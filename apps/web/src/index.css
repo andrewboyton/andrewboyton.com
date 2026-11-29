@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", sans-serif;
+  overflow-x: clip;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+
+.font-serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+}
+
+/* Site-wide scrolling announcement bar */
+.ab-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 40px;
+  height: 40px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+.ab-ticker__track {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  animation: ab-scroll 28s linear infinite;
+  will-change: transform;
+}
+.ab-ticker__item {
+  padding-right: 4rem;
+}
+.ab-ticker:hover .ab-ticker__track,
+.ab-ticker:focus-within .ab-ticker__track,
+.ab-ticker--paused .ab-ticker__track {
+  animation-play-state: paused;
+}
+.ab-ticker__controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding-right: 0.5rem;
+  padding-left: 0.75rem;
+  height: 100%;
+}
+.ab-ticker__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background-color 0.15s ease-out, transform 0.15s ease-out;
+  cursor: pointer;
+}
+.ab-ticker__btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.ab-ticker__btn:active {
+  transform: scale(0.94);
+}
+.ab-ticker__btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@keyframes ab-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+  .ab-ticker {
+    font-size: 14px;
+    line-height: 36px;
+    height: 36px;
+  }
+  .ab-ticker__btn {
+    width: 24px;
+    height: 24px;
+  }
+  .ab-ticker__controls {
+    padding-right: 0.375rem;
+    padding-left: 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-ticker {
+    white-space: normal;
+    height: auto;
+    padding: 0.5rem 1rem;
+    line-height: 1.4;
+  }
+  .ab-ticker__track {
+    animation: none;
+    display: block;
+  }
+  .ab-ticker__item[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/*
+  ---break---
+*/
+
+@layer base {
+  :root {
+    --background: 42 30% 96%;
+    --foreground: 218 42% 11%;
+    --card: 42 25% 98%;
+    --card-foreground: 218 42% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 42% 11%;
+    --primary: 218 42% 11%;
+    --primary-foreground: 42 30% 96%;
+    --secondary: 40 25% 91%;
+    --secondary-foreground: 218 42% 11%;
+    --muted: 40 20% 88%;
+    --muted-foreground: 220 17% 41%;
+    --accent: 38 62% 46%;
+    --accent-foreground: 218 42% 11%;
+    --accent-text: 38 63% 30%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 218 18% 84%;
+    --input: 219 12% 56%;
+    --ring: 218 42% 11%;
+    --radius: 0.25rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    --background: 218 42% 8%;
+    --foreground: 42 30% 92%;
+    --card: 218 40% 11%;
+    --card-foreground: 42 30% 92%;
+    --popover: 218 40% 11%;
+    --popover-foreground: 42 30% 92%;
+    --primary: 42 30% 92%;
+    --primary-foreground: 218 42% 11%;
+    --secondary: 218 30% 18%;
+    --secondary-foreground: 42 30% 92%;
+    --muted: 218 30% 18%;
+    --muted-foreground: 42 20% 60%;
+    --accent: 38 62% 46%;
+    --accent-foreground: 218 42% 11%;
+    --accent-text: 42 80% 70%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 218 30% 20%;
+    --input: 218 30% 20%;
+    --ring: 42 30% 80%;
+    --sidebar-background: 218 42% 8%;
+    --sidebar-foreground: 42 30% 92%;
+    --sidebar-primary: 38 62% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 218 30% 18%;
+    --sidebar-accent-foreground: 42 30% 92%;
+    --sidebar-border: 218 30% 20%;
+    --sidebar-ring: 38 62% 46%;
+  }
+}
+
+/*
+  Gold (accent) buttons & links — accessibility overrides.
+  Unlayered so these win over Tailwind's layered utilities (text-white,
+  text-[12px], tracking-[0.18em], focus-visible:outline-none, etc.).
+
+  1. Navy text on every solid-gold button/link (normal, hover and focus),
+     overriding any hardcoded text-white. --accent-foreground is also set
+     to navy above, so text-accent-foreground usages (incl. shadcn) match.
+  2. Button text >= 14px with letter-spacing <= 0.12em for readability.
+  3. Visible 2px navy focus outline with 2px offset on all interactive
+     elements. Navy buttons are left unchanged otherwise.
+*/
+a.bg-accent.text-white,
+button.bg-accent.text-white {
+  color: hsl(var(--primary));
+  font-size: 0.875rem;     /* 14px minimum */
+  letter-spacing: 0.12em;  /* readable, <= 0.12em */
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/*
+  Body-text links must not rely on colour alone.
+  Inline links inside paragraphs and list items get an underline unless they
+  already declare one (including hover-only underlines). Button-like links
+  (gold/navy backgrounds) are excluded so their label text is not underlined.
+*/
+main p a:not([class*="underline"]):not([class*="bg-accent"]):not([class*="bg-primary"]),
+main li a:not([class*="underline"]):not([class*="bg-accent"]):not([class*="bg-primary"]) {
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--accent-text) / 0.5);
+  text-underline-offset: 3px;
+}
+main p a:not([class*="underline"]):not([class*="bg-accent"]):not([class*="bg-primary"]):hover,
+main li a:not([class*="underline"]):not([class*="bg-accent"]):not([class*="bg-primary"]):hover {
+  text-decoration-color: hsl(var(--accent-text));
+}
+
+/*
+  Gold text on light surfaces -> deeper bronze (--accent-text) for WCAG AA
+  contrast on cream/white/card/banded backgrounds.
+
+  Only text-bearing elements are recoloured. SVG icons keep the brighter
+  --accent gold, and icon-container spans (which directly wrap an <svg>) are
+  excluded via :has(> svg) so decorative iconography is unchanged. The span
+  rule is kept separate so that browsers without :has() support still recolour
+  p/a/li/headings and only drop the span refinement.
+
+  Gold text on navy (.bg-primary) is restored to --accent, where it already
+  passes contrast. Gold button backgrounds, borders/rules and decorative
+  lines use bg-accent/border-accent and are not affected.
+*/
+p.text-accent,
+a.text-accent,
+li.text-accent,
+h1.text-accent, h2.text-accent, h3.text-accent, h4.text-accent, h5.text-accent, h6.text-accent,
+td.text-accent, th.text-accent, label.text-accent, blockquote.text-accent {
+  color: hsl(var(--accent-text));
+}
+span.text-accent:not(:has(> svg)) {
+  color: hsl(var(--accent-text));
+}
+.bg-primary p.text-accent,
+.bg-primary a.text-accent,
+.bg-primary li.text-accent,
+.bg-primary h1.text-accent, .bg-primary h2.text-accent, .bg-primary h3.text-accent,
+.bg-primary h4.text-accent, .bg-primary h5.text-accent, .bg-primary h6.text-accent,
+.bg-primary td.text-accent, .bg-primary th.text-accent, .bg-primary label.text-accent,
+.bg-primary blockquote.text-accent,
+.bg-primary span.text-accent {
+  color: hsl(var(--accent));
+}
+
+/*
+  Eyebrow labels (uppercase gold markers) are at least 12px, overriding the
+  11px arbitrary utility on both light and navy surfaces.
+*/
+p.text-accent.uppercase,
+a.text-accent.uppercase,
+span.text-accent.uppercase,
+li.text-accent.uppercase {
+  font-size: 0.75rem;
+}

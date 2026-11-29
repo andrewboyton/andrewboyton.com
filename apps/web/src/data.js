@@ -1,0 +1,226 @@
+export const IMAGES = {
+    portrait: '/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp',
+    hero: 'https://images.hostinger.com/98544949-0a58-41a0-a066-74c1d48f2243.png',
+    counselling: '/counselling-room.webp',
+    individuals: '/individual-counselling-therapy-session.webp',
+    couples: '/couples-counselling-walk-with-therapist.webp',
+    groupTherapy: '/group-therapy-session-leamington-spa.webp',
+};
+
+export const SERVICES = [
+    {
+        slug: 'individuals',
+        title: 'Individuals',
+        image: IMAGES.individuals,
+        imageAlt: 'A therapist talking with a woman during an individual counselling session',
+        who: 'Individual counselling & psychotherapy',
+        intro: 'A confidential space to explore anxiety, grief, life changes or patterns that feel difficult to understand. Together we work at a pace that feels right for you.',
+        href: '/individual-therapy',
+        linkText: 'About individual therapy',
+    },
+    {
+        slug: 'couples',
+        title: 'Counselling Couples',
+        image: IMAGES.couples,
+        imageAlt: 'A couple walking and talking with a therapist on a wooded path',
+        who: 'Couples counselling',
+        intro: 'A space to understand the patterns in your relationship, improve communication and explore a way forward together, whether that means reconnecting or ending well.',
+        href: '/couples-counselling',
+        linkText: 'About couples counselling',
+    },
+    {
+        slug: 'groups',
+        title: 'Groups',
+        image: IMAGES.groupTherapy,
+        imageAlt: 'Adults sitting together in a group therapy session in Leamington Spa',
+        who: 'Group therapy',
+        intro: 'Small, facilitated therapy groups in Leamington Spa.',
+        href: '/group-therapy',
+        linkText: 'About group therapy',
+    },
+];
+
+export const QUALIFICATIONS = ['Individual Member of BACP', 'PGCD', 'MSc'];
+
+export const MODALITIES = [
+    {
+        slug: 'existential',
+        title: 'Existential Therapy',
+        subtitle: 'For the bigger questions that bring people to therapy.',
+        description: 'Existential Therapy is less about finding the right answers and more about exploring what truly matters to you. Together we look at the choices you make, the values that guide you, and how you relate to life\'s unavoidable realities: change, loss, responsibility and uncertainty. It offers an open, thoughtful space to reflect on meaning, freedom and what kind of life feels most honest and worthwhile to you.',
+        suits: [
+            'You are thinking about direction, identity or purpose.',
+            'You are adjusting to a major life change or decision.',
+            'You tend to look at the bigger picture.',
+            'You are, at heart, a thinker and a questioner.',
+        ],
+    },
+    {
+        slug: 'psychodynamic',
+        title: 'Psychodynamic Therapy',
+        subtitle: 'When the past has more of a presence in the present than we would like.',
+        description: 'We all develop ways of coping, reacting and protecting ourselves. This approach helps you trace those habits back, see how they show up now, and make sense of the emotions behind them. Rather than reliving the past, you notice what still lingers and make room for something new. Over time, that awareness can shift how you see yourself, your relationships and the choices you make.',
+        suits: [
+            'You notice similar stressors repeating themselves.',
+            'You are curious about how past experiences shape your reactions.',
+            'You want to understand your emotions on a deeper level.',
+            'You are ready to connect the dots between then and now.',
+        ],
+    },
+    {
+        slug: 'integrative',
+        title: 'Integrative Therapy',
+        subtitle: 'Therapy that adapts as you do.',
+        description: 'Integrative Therapy blends several different approaches to create something flexible and personal. We work together to find what is most useful: sometimes that means learning new ways to handle familiar situations, other times slowing down to uncover the stories behind your thoughts and feelings. The process evolves with you, helping you stay balanced and supported without being confined to one approach.',
+        suits: [
+            'You are unsure what you need, but want to start somewhere.',
+            'You would like a balance of conversational and practical tools.',
+            'You want therapy that changes as your needs do.',
+            'You value flexibility over a one-size-fits-all approach.',
+        ],
+    },
+    {
+        slug: 'humanistic',
+        title: 'Humanistic Therapy',
+        subtitle: 'An approach that begins with the belief you already have what you need to grow.',
+        description: 'Humanistic Therapy focuses on your potential rather than your problems. It is about reconnecting with your values, needs and capacity for change, with the relationship between us at its heart. Built on empathy, trust and honesty, this space helps you explore safely and move towards confidence, clarity and self-acceptance. Gestalt, person-centred and transactional analysis are all humanistic approaches.',
+        suits: [
+            'You want to feel more connected to yourself and your choices.',
+            'You value warmth and honesty in your relationship with your therapist.',
+            'You want to focus on personal growth, not just problem-solving.',
+            'You are ready to see yourself with more compassion and curiosity.',
+        ],
+    },
+    {
+        slug: 'cbt',
+        title: 'Cognitive Behavioural Therapy (CBT)',
+        subtitle: 'When it feels like your internal monologue is running the show.',
+        description: 'CBT helps you understand how your thoughts, feelings and actions feed each other. We work together to experiment with new ways of thinking and responding, trying things out between sessions to see what works for you. It is an active, practical approach that helps you feel more in control of your mind, rather than at its mercy. Over time, you learn to face challenges with more clarity, calm and confidence.',
+        suits: [
+            'You want clear, structured tools for managing thoughts and emotions.',
+            'You are dealing with anxiety, low mood or stress.',
+            'You prefer practical, goal-focused sessions.',
+            'You want to learn to manage your reactions.',
+        ],
+    },
+    {
+        slug: 'gestalt',
+        title: 'Gestalt Therapy',
+        subtitle: 'Therapy that keeps you in the moment.',
+        description: 'Gestalt Therapy slows things down so you can get to know what is really happening: how you feel, how you react and what you need right now. We might discuss real-life moments, try short exercises or role-play conversations to see situations from a new angle. It is active, creative work that helps you feel more connected to yourself and others.',
+        suits: [
+            'You want to feel more present in your life.',
+            'You want to learn more about your reactions and habits.',
+            'You are more of a doer than a talker.',
+            'You want to feel more connected to those around you.',
+        ],
+    },
+    {
+        slug: 'somatic-experiencing',
+        title: 'Somatic Experiencing (SE)',
+        subtitle: 'When stress lives under the skin.',
+        description: 'Somatic Experiencing helps you observe and release tension held in your nervous system. Rather than starting with long conversations, you tune into physical sensations, emotions and reactions as they arise. With gentle guidance, you build awareness, recognise your body\'s signals and give your system the chance to settle and reset. It is calm, steady work that supports balance and resilience, without forcing anything before you are ready.',
+        suits: [
+            'Stress shows up physically: tightness, restlessness, tension.',
+            'You want to feel more balanced.',
+            'You prefer guidance over analysis.',
+            'You are interested in how your body and emotions connect.',
+        ],
+    },
+    {
+        slug: 'transactional-analysis',
+        title: 'Transactional Analysis (TA)',
+        subtitle: 'The study of how we talk, to others and to ourselves.',
+        description: 'TA looks at the roles we play in communication: the part that takes charge, the part that reacts quickly and the part that stays calm and rational. These patterns often start early and replay without us noticing. In therapy, you learn to spot those dynamics and choose clearer, more constructive ways to connect.',
+        suits: [
+            'You want to improve communication and relationship habits.',
+            'You want to unpack the reasons behind your reactions.',
+            'You like clear frameworks and usable insights.',
+            'You want simple techniques to support healthier interactions.',
+        ],
+    },
+];
+
+export const SPECIALISMS = [
+    {
+        slug: 'anxiety',
+        title: 'Anxiety',
+        tagline: 'Finding steadiness when the mind races ahead.',
+        description: 'Anxiety can feel like a constant hum beneath everything: a racing mind, a tight chest, a sense that something is about to go wrong. It narrows life, shaping the choices we make and the risks we avoid. Left unexamined, it often becomes the quiet architect of how we live.',
+        approach: 'Together we slow things down enough to understand what your anxiety is protecting you from and where it took root. Rather than only managing symptoms, we work with the underlying story: building a felt sense of safety, so that calm becomes something you carry rather than chase.',
+    },
+    {
+        slug: 'identity-and-self-worth',
+        title: 'Identity and self-worth',
+        tagline: 'Knowing who you are, and that you are enough.',
+        description: 'Questions of identity and self-worth sit at the centre of how we move through the world. When our sense of self is uncertain, or built on the approval of others, we can feel like impostors in our own lives, achieving much yet feeling little of it inside.',
+        approach: 'I help you trace where your sense of worth was formed and gently loosen the beliefs that no longer serve you. This is depth work: not affirmations, but a genuine re-rooting of confidence in who you are, so self-worth becomes stable rather than conditional.',
+    },
+    {
+        slug: 'addiction-and-recovery',
+        title: 'Addiction and recovery',
+        tagline: 'Understanding the need beneath the habit.',
+        description: 'Addiction is rarely about the substance or behaviour alone. It is often an attempt to soothe pain, fill absence, or regain control. Recovery asks not only that we stop, but that we understand and tend to what the addiction was doing for us.',
+        approach: 'I offer a non-judgemental space to explore the roots of addictive patterns and the feelings they hold at bay. We work with compassion rather than shame, building the internal resources and relationships that make lasting recovery and a fuller life possible.',
+    },
+    {
+        slug: 'abuse-and-coercive-dynamics',
+        title: 'Overcoming Abuse and Coercion',
+        tagline: 'Reclaiming clarity, safety and your own voice.',
+        description: 'Abuse and coercive control distort our sense of reality. They erode confidence, blur boundaries, and can leave us doubting our own perceptions long after the relationship or situation has ended. Naming these dynamics is often the first step towards freedom.',
+        approach: 'I provide a steady, trauma-informed space to make sense of what happened without pressure or blame. Together we rebuild trust in your own judgement, restore boundaries, and support you in reclaiming a sense of safety and agency in your relationships and yourself.',
+    },
+    {
+        slug: 'grief-and-loss',
+        title: 'Grief and loss',
+        tagline: 'Room to mourn, at your own pace.',
+        description: 'Grief is not only about death. It follows the ending of relationships, health, roles, or the futures we imagined. It can arrive in waves, resist tidy stages, and leave us feeling isolated in a world that expects us to move on.',
+        approach: 'I offer space where your grief can be felt fully and without hurry. Rather than aiming to "get over" loss, we work to carry it: honouring what mattered, integrating the loss into your life, and slowly finding a way to live meaningfully alongside it.',
+    },
+    {
+        slug: 'trauma-and-post-traumatic-growth',
+        title: 'Trauma and post-traumatic growth',
+        tagline: 'From surviving towards meaning and growth.',
+        description: 'Trauma lives in the body and the nervous system as much as in memory. It can shape how safe we feel, how we relate to others, and how we respond to the present. Yet alongside its wounds, trauma also holds the potential for profound growth.',
+        approach: 'Working at a pace your system can tolerate, I help you process what happened so it no longer controls the present. Drawing on relational and body-aware approaches, we move gradually from survival towards resilience, meaning, and the possibility of post-traumatic growth.',
+    },
+    {
+        slug: 'leadership-and-organisational-culture',
+        title: 'Leadership and organisational culture',
+        tagline: 'Understanding your experience of leadership and work.',
+        description: 'Leadership and workplace culture can shape how you feel, relate to others and respond to pressure. Difficult dynamics at work may leave you feeling isolated, uncertain or exhausted.',
+        approach: 'In individual counselling, we can explore how your working relationships and responsibilities affect you. Together we make space to reflect on patterns, boundaries and the choices available to you.',
+    },
+    {
+        slug: 'psychological-safety',
+        title: 'Psychological safety',
+        tagline: 'Finding space to speak honestly and feel heard.',
+        description: 'Psychological safety is the sense that it is possible to speak openly without fear of humiliation or reprisal. When that sense of safety is missing, relationships and working life can feel difficult to navigate.',
+        approach: 'In individual counselling, we can explore experiences that have affected your sense of safety, as well as your relationships, boundaries and ways of communicating.',
+    },
+    {
+        slug: 'personal-and-professional-transitions',
+        title: 'Personal and professional transitions',
+        tagline: 'Meeting change with clarity and courage.',
+        description: 'Transitions: a new role, a relationship ending, becoming a parent, retirement, or simply a season of change, unsettle who we thought we were. Even welcome change can bring loss, uncertainty and a search for new footing.',
+        approach: 'I help you navigate the in-between with clarity and self-compassion. We make sense of what you are leaving behind and what you are moving towards, so that transition becomes not just something to endure, but an opportunity to grow into who you want to be.',
+    },
+    {
+        slug: 'neurodivergence-autism-adhd',
+        title: 'Neurodivergence, autism and ADHD',
+        tagline: 'Understanding how your mind works, not changing who you are.',
+        description: 'Living with autism, ADHD or another form of neurodivergence shapes how you think, connect and experience the world. The same wiring that brings focus, creativity and depth can also make daily life, relationships and work feel overwhelming — especially if you\'ve spent years adapting to fit expectations that were never quite the right shape for you. There\'s nothing wrong with how your mind works. The aim here is understanding it, and finding ways of living and relating that actually work for you.',
+        approach: 'I support individuals navigating personal and professional challenges related to neurodivergence, including autism and ADHD — whether you have a formal diagnosis, are exploring one, or simply recognise yourself in the description. The work is neurodiversity-affirming: building self-understanding, recognising your own patterns, setting boundaries and communicating your needs with confidence, rather than trying to change who you are. Sessions are available individually, in Leamington Spa or online.',
+        understandingLabel: 'neurodivergence',
+        sessionsInfo: 'Individual sessions £75, or group sessions £50–£60. Typically 60 minutes for individuals, weekly or at a pace that suits you.',
+        groupDetails: {
+            heading: 'Autism, ADHD and Anxiety Group',
+            text: 'A weekly, neurodiversity-affirming group for adults, building Relational Intelligence together — understanding yourself and others, recognising patterns, setting boundaries and communicating your needs with confidence.',
+            details: [
+                'Every Wednesday, 6:30–8:30pm',
+                '19 Binswood Street, Leamington Spa',
+                '£50–£60 per session',
+            ],
+        },
+    },
+];
