@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import JsonLd from '@/components/JsonLd';
 import { Link } from 'react-router';
 import BookIntroSection from '@/components/BookIntroSection';
-import { Phone, Mail, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { Phone, Mail, MessageCircle, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { CONTACT, ADDRESS } from '@/config/site';
@@ -88,9 +88,9 @@ const ContactPage = () => {
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-4">Other ways to reach me</p>
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Prefer to get straight in touch?</h2>
                     <p className="mt-4 text-foreground/70 leading-relaxed max-w-xl">
-                        You&rsquo;re welcome to call, email or send an enquiry using the form below.
+                        You&rsquo;re welcome to call, message me on WhatsApp, email, or send an enquiry using the form below.
                     </p>
-                    <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                    <div className="mt-10 grid gap-4 sm:grid-cols-2 max-w-4xl">
                         <a href={`tel:${PHONE_TEL}`} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <Phone size={20} />
@@ -98,6 +98,15 @@ const ContactPage = () => {
                             <span>
                                 <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">Call</span>
                                 <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors">{PHONE}</span>
+                            </span>
+                        </a>
+                        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                            <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
+                                <MessageCircle size={20} />
+                            </span>
+                            <span>
+                                <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">WhatsApp</span>
+                                <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors">Message on WhatsApp</span>
                             </span>
                         </a>
                         <a href={`mailto:${EMAIL}`} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">

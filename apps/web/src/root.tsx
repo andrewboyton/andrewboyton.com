@@ -121,8 +121,8 @@ export default function App() {
 		initConsentSync();
 	}, []);
 
-	// Site-wide phone/email click tracking. Fires gtag events for tel: and
-	// mailto: links. Capture phase so it runs before the browser navigates.
+	// Site-wide phone/email/WhatsApp click tracking. Fires gtag events for
+	// tel:, mailto: and wa.me links. Capture phase so it runs before the browser navigates.
 	useEffect(() => {
 		const handleClick = (event: MouseEvent) => {
 			const anchor = (event.target as HTMLElement | null)?.closest?.('a');
@@ -134,6 +134,8 @@ export default function App() {
 				gtag('event', 'phone_click', { page_path: window.location.pathname });
 			} else if (href.startsWith('mailto:')) {
 				gtag('event', 'email_click', { page_path: window.location.pathname });
+			} else if (href.startsWith('https://wa.me/')) {
+				gtag('event', 'whatsapp_click', { page_path: window.location.pathname });
 			}
 		};
 		document.addEventListener('click', handleClick, true);

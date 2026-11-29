@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { Menu, X, ChevronDown, Phone } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone, MessageCircle } from 'lucide-react';
 import { QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { openCookiePreferences } from '@/lib/cookie-consent';
 import { CONTACT, ADDRESS } from '@/config/site';
@@ -188,6 +188,7 @@ const Layout = ({
           isActive
         }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Contact</NavLink>
                         <a href={CONTACT.telHref} onClick={() => setOpen(false)} className="py-2.5 text-sm text-primary-foreground/70">{CONTACT.phoneDisplay}</a>
+                        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="py-2.5 text-sm text-primary-foreground/70">Message on WhatsApp</a>
                         <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">About</p>
                         <NavLink to="/about" onClick={() => setOpen(false)} className={({
           isActive
@@ -267,6 +268,9 @@ const Layout = ({
                         <ul className="space-y-3 text-sm">
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
                                 <Phone size={14} className="mt-0.5 shrink-0 text-accent" /> <a href={CONTACT.telHref} className="hover:text-primary-foreground transition-colors">{CONTACT.phoneDisplay}</a>
+                            </li>
+                            <li className="flex items-start gap-2.5 text-primary-foreground/60">
+                                <MessageCircle size={14} className="mt-0.5 shrink-0 text-accent" /> <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-primary-foreground transition-colors">Message on WhatsApp</a>
                             </li>
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
                                 <span className="mt-0.5 text-accent">✉</span> <a href={CONTACT.mailtoHref} className="hover:text-primary-foreground transition-colors">{CONTACT.email}</a>
