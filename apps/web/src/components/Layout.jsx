@@ -273,7 +273,7 @@ const Layout = ({
                                 <MessageCircle size={14} className="mt-0.5 shrink-0 text-accent" /> <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-primary-foreground transition-colors">Message on WhatsApp</a>
                             </li>
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
-                                <span className="mt-0.5 text-accent">✉</span> <a href={CONTACT.mailtoHref} className="hover:text-primary-foreground transition-colors">{CONTACT.email}</a>
+                                <span className="mt-0.5 text-accent">✉</span> <a href={CONTACT.mailtoHref} className="min-w-0 break-all hover:text-primary-foreground transition-colors">{CONTACT.email}</a>
                             </li>
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
                                 <span className="mt-0.5 text-accent">✦</span> {ADDRESS.line}
