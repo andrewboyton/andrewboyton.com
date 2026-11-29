@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router';
-import JsonLd from '@/components/JsonLd';
 import { IMAGES } from '@/data';
 
 const COLOURS = [
@@ -173,8 +172,6 @@ const Pill = ({ children }) => (
 const BrandGuidelinesPage = () => {
     return (
         <div>
-            <JsonLd>
-            </JsonLd>
 
             {/* Hero */}
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 pt-24 pb-16">

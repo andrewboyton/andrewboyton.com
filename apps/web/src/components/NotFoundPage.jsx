@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router';
-import JsonLd from '@/components/JsonLd';
 import { ArrowRight } from 'lucide-react';
 
 const SUGGESTED = [
@@ -15,8 +14,6 @@ const SUGGESTED = [
 const NotFoundPage = () => {
     return (
         <div>
-            <JsonLd>
-            </JsonLd>
 
             <section className="bg-primary text-primary-foreground">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24 sm:py-32">

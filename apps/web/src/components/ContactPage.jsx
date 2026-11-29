@@ -212,7 +212,7 @@ const ContactPage = () => {
                             {
                                 n: '1',
                                 title: 'I reply',
-                                body: <>I&rsquo;ll reply personally, usually within two working days, to acknowledge your enquiry.</>
+                                body: <>I&rsquo;ll reply personally, usually within 24 hours, to acknowledge your enquiry.</>
                             },
                             {
                                 n: '2',

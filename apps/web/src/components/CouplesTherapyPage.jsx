@@ -146,7 +146,7 @@ const FAQS = [
     },
     {
         q: 'How long is a session and what does it cost?',
-        a: 'Couples sessions are 60 minutes at £120, held in person in Leamington Spa or online. Concession and flexible terms are available, so please do ask if cost is a concern. A free 15 to 30 minute initial consultation helps us explore whether this feels like the right fit.'
+        a: 'Couples sessions are 60 minutes, at £120 on weekdays and £150 at weekends, held in person in Leamington Spa or online. Concession and flexible terms are available, so please do ask if cost is a concern. A free 15-minute call, then a free 30-minute session, helps us explore whether this feels like the right fit.'
     },
     {
         q: 'Is couples counselling the same as couples therapy or marriage counselling?',
@@ -401,7 +401,7 @@ const CouplesTherapyPage = () => (
                     </p>
                     <p className="mt-4 text-foreground/65 leading-relaxed">
                         Concession and flexible terms are available, so please do ask if cost is a concern. A free
-                        15 to 30 minute initial consultation helps us explore whether this feels like the right fit,
+                        15-minute call, then a free 30-minute session, helps us explore whether this feels like the right fit,
                         and you are not locked into a fixed package.
                     </p>
                 </div>

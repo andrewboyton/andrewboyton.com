@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router';
-import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Check } from 'lucide-react';
 import { MODALITIES } from '@/data';
 import { CONTACT } from '@/config/site';
@@ -8,8 +7,6 @@ import { CONTACT } from '@/config/site';
 const ModalitiesPage = () => {
     return (
         <div>
-            <JsonLd>
-            </JsonLd>
 
             {/* Intro */}
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 pt-24 pb-12">

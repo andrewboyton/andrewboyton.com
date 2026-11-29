@@ -30,9 +30,8 @@ const PHONE = CONTACT.phoneDisplay;
 const ADDRESS_LINE = ADDRESS.line;
 const MAP_QUERY = ADDRESS.line;
 
-// Price, questionnaire, bio and cancellation policy are left as clearly
-// labelled placeholders for Andrew to confirm before publishing.
-const PRICE_PLACEHOLDER = '£[PRICE — to be confirmed]';
+// The MOT price is not published yet; people ask for it when they enquire.
+const PRICE = 'Price on request';
 
 const WARNING_LIGHTS = [
     {
@@ -114,11 +113,6 @@ const DAY_STEPS = [
         body: 'Get in touch through the contact page and we will find a time that works. You book the MOT, pick in person or online, and that is that.',
     },
     {
-        icon: HelpCircle,
-        title: 'Optional questionnaire',
-        body: 'If you would like, you can fill in a short pre-session questionnaire so we can make the most of the time. [CONFIRM whether to include this.]',
-    },
-    {
         icon: Wrench,
         title: 'Under the bonnet',
         body: 'Your two hours. You set the agenda; I hold the space and ask the useful questions. There is a comfort break if you want one.',
@@ -161,7 +155,7 @@ const FAQS = [
     },
     {
         q: 'Cancellations and rescheduling?',
-        a: '[INSERT CANCELLATION POLICY — to be confirmed. The full cancellation policy is on the fees and practical information page.]',
+        a: 'The same policy applies as for all sessions: there is no charge if you give at least 48 hours’ notice on working days (Monday to Friday). The full cancellation policy is on the fees and practical information page.',
     },
     {
         q: 'Who is this not right for?',
@@ -262,14 +256,9 @@ const MentalHealthMotPage = () => {
                     </div>
                     <div>
                         <p className="text-[11px] uppercase tracking-widest text-accent mb-2">Price</p>
-                        <p className="font-serif text-xl">{PRICE_PLACEHOLDER}</p>
+                        <p className="font-serif text-xl">{PRICE}</p>
                         <p className="mt-2 text-sm text-primary-foreground/65 leading-relaxed">No obligation to book anything further afterwards.</p>
                     </div>
-                </div>
-                <div className="mx-auto max-w-[80rem] px-5 sm:px-8 pb-16">
-                    <p className="text-sm text-primary-foreground/60 max-w-2xl">
-                        Optional: a short pre-session questionnaire so we can make the most of the time. [CONFIRM whether to include.]
-                    </p>
                 </div>
             </section>
 
@@ -395,7 +384,7 @@ const MentalHealthMotPage = () => {
                     </h2>
                     <div className="mt-6 space-y-4 text-foreground/70 leading-relaxed max-w-xl">
                         <p>
-                            [INSERT 2–3 SENTENCES OF GENUINE BACKGROUND AND APPROACH — to be confirmed. Andrew is a counsellor and psychotherapist based in Leamington Spa, working with individuals, couples and leaders.]
+                            Andrew is a counsellor and psychotherapist based in Leamington Spa, supporting individuals, couples and families since 2005. He trained in Transactional Analysis at The Berne Institute and holds a Post Graduate Clinical Diploma and an MSc from Middlesex University.
                         </p>
                     </div>
                     <p className="mt-6 text-sm text-foreground/80">

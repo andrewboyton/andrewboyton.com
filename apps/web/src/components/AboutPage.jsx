@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import ClientReviews from '@/components/ClientReviews';
 import { ArrowRight } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
-import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
+import { CONTACT, POSTAL_ADDRESS, SITE } from '@/config/site';
 
 const VALUES = [
     { t: 'Relational', d: 'I believe our difficulties and our growth both live inside relationships. That belief shapes everything I do.' },
@@ -24,7 +24,7 @@ const AboutPage = () => {
                     jobTitle: 'Counsellor and Psychotherapist',
                     description: 'Individual Member of BACP psychotherapist based in Leamington Spa. Offers counselling and psychotherapy in person and online for individuals, couples and families.',
                     url: 'https://andrewboyton.com/about',
-                    image: IMAGES.portrait,
+                    image: `${SITE.url}${IMAGES.portrait}`,
                     telephone: CONTACT.phone,
                     email: CONTACT.email,
                     knowsAbout: ['Counselling', 'Psychotherapy', 'Couples Counselling', 'Family Therapy', 'Trauma', 'Post-traumatic growth', 'Addiction', 'Recovery', 'Abuse and coercive dynamics', 'Grief and loss', 'Anxiety', 'Identity and self-worth', 'Life transitions'],

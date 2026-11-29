@@ -342,8 +342,8 @@ const RecommendedBooksPage = ({ books, fetchError }) => {
                                                 </div>
                                             )}
 
-                                            {/* Why I recommend — omitted when no recommendation has been written */}
-                                            {book.why ? (
+                                            {/* Why I recommend: hidden until a real recommendation (not a [placeholder]) is written */}
+                                            {book.why && !book.why.startsWith('[') ? (
                                                 <p className="mt-4 text-[13px] leading-relaxed text-foreground/75">
                                                     <span className="font-medium text-primary">Why I recommend this: </span>
                                                     {book.why}

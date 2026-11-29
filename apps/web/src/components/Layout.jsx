@@ -228,7 +228,7 @@ const Layout = ({
           isActive
         }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Contact</NavLink>
                         <a href={CONTACT.telHref} onClick={() => setOpen(false)} className="py-2.5 text-sm text-primary-foreground/70">{CONTACT.phoneDisplay}</a>
-                        <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/40">About</p>
+                        <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">About</p>
                         <NavLink to="/about" onClick={() => setOpen(false)} className={({
           isActive
         }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>About Andrew</NavLink>
@@ -247,7 +247,7 @@ const Layout = ({
                         <NavLink to="/privacy" onClick={() => setOpen(false)} className={({
           isActive
         }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Privacy Notice</NavLink>
-                        <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/40">Areas of support</p>
+                        <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">Areas of support</p>
                         {SPECIALISMS.map(s => <NavLink key={s.slug} to={`/specialisms/${s.slug}`} onClick={() => setOpen(false)} className={({
           isActive
         }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>
@@ -271,18 +271,17 @@ const Layout = ({
                             <span className="block h-px bg-accent my-[5px] w-3/4 opacity-80" />
                             <span className="text-[8px] tracking-[0.30em] uppercase text-primary-foreground/50">Change Made Possible</span>
                         </Link>
-                        <p className="text-sm text-primary-foreground/50 mt-4 leading-relaxed max-w-xs">
+                        <p className="text-sm text-primary-foreground/70 mt-4 leading-relaxed max-w-xs">
                             Counselling and psychotherapy in Leamington Spa and online.
                         </p>
-                        <p className="text-xs text-primary-foreground/40 mt-3">{QUALIFICATIONS.join(' · ')}</p>
+                        <p className="text-xs text-primary-foreground/70 mt-3">{QUALIFICATIONS.join(' · ')}</p>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/40 mb-4">About</p>
+                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">About</p>
                         <ul className="space-y-2.5 text-sm">
                             <li><Link to="/about" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">About</Link></li>
                             <li><Link to="/counselling" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Counselling</Link></li>
                             <li><Link to="/psychotherapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Psychotherapy</Link></li>
-                            <li><Link to="/contact" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Getting Started</Link></li>
                             <li><Link to="/family-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Family Therapy</Link></li>
                             <li><Link to="/online-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Online Counselling</Link></li>
                             <li><Link to="/individual-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Individual Therapy</Link></li>
@@ -299,7 +298,7 @@ const Layout = ({
                         </ul>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/40 mb-4">Insights</p>
+                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Insights</p>
                         <ul className="space-y-2.5 text-sm">
                             <li><Link to="/insights" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Insights &amp; Resources</Link></li>
                             <li><Link to="/from-dating-to-relating" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">From Dating to Relating</Link></li>
@@ -310,7 +309,7 @@ const Layout = ({
                         </ul>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/40 mb-4">Contact</p>
+                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Contact</p>
                         <ul className="space-y-3 text-sm">
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
                                 <Phone size={14} className="mt-0.5 shrink-0 text-accent" /> <a href={CONTACT.telHref} className="hover:text-primary-foreground transition-colors">{CONTACT.phoneDisplay}</a>
@@ -327,12 +326,18 @@ const Layout = ({
                         </ul>
                     </div>
                 </div>
+                <div className="border-t border-white/10">
+                    <p className="mx-auto max-w-[90rem] px-6 sm:px-10 py-5 text-sm text-primary-foreground/80 leading-relaxed">
+                        <strong className="font-medium text-primary-foreground">If you need help right now:</strong>{' '}
+                        call 999 or go to A&amp;E if a life is at risk. For urgent mental health support, call NHS 111 and select the mental health option, or call Samaritans free on 116 123, any time.
+                        I&rsquo;m not able to offer a crisis service.
+                    </p>
+                </div>
                 <div className="border-t border-white/10 py-5 px-6 sm:px-10 flex flex-wrap items-center justify-between gap-4 max-w-[90rem] mx-auto">
-                    <p className="text-xs text-primary-foreground/40">© 2026 Andrew Boyton. All rights reserved.</p>
-                    <div className="flex gap-6 text-xs text-primary-foreground/40">
+                    <p className="text-xs text-primary-foreground/70">© {new Date().getFullYear()} Andrew Boyton. All rights reserved.</p>
+                    <div className="flex gap-6 text-xs text-primary-foreground/70">
                         <span><Link to="/privacy" className="hover:text-primary-foreground/70 transition-colors">Privacy Notice</Link></span>
                         <Link to="/sitemap" className="hover:text-primary-foreground/70 transition-colors">Sitemap</Link>
-                        <span>Terms &amp; Conditions</span>
                         <button type="button" onClick={openCookiePreferences} className="hover:text-primary-foreground/70 transition-colors text-left">Cookie settings</button>
                     </div>
                 </div>

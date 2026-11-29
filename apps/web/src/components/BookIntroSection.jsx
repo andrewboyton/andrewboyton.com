@@ -5,7 +5,7 @@ import { CONTACT } from '@/config/site';
 
 const PHONE_TEL = CONTACT.phone;
 const PHONE_DISPLAY = CONTACT.phoneDisplay;
-const EMAIL = 'drew@andrewboyton.com';
+const EMAIL = CONTACT.email;
 
 /**
  * "Book a free initial session" — full two-step section.
