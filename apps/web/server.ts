@@ -47,6 +47,19 @@ const httpServer = createServer(app);
 
 app.disable('x-powered-by');
 app.use(compression());
+// Baseline security headers for every response.
+app.use((_request, response, next) => {
+	response.setHeader('X-Content-Type-Options', 'nosniff');
+	response.setHeader('X-Frame-Options', 'SAMEORIGIN');
+	response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+	response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+
+	if (!isDevelopment) {
+		response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+	}
+
+	next();
+});
 app.use((request, response, next) => {
 	if (URL.canParse(request.url, REQUEST_URL_BASE)) {
 		next();
@@ -92,8 +105,8 @@ const escapeHtml = (text: string): string => text
 
 // A module that fails to load (a missing import, a syntax error) stops React Router before it
 // renders a document, so none of the preview scripts that report errors to the builder run.
-// This page reports the error itself; the script is inline because the module graph is what failed.
-const sendServerAppErrorPage = ({ editorOrigins }: { editorOrigins: string[] }): ErrorRequestHandler => (error, request, response, next) => {
+// Development only: shows the server error and its stack instead of a blank page.
+const sendServerAppErrorPage: ErrorRequestHandler = (error, request, response, next) => {
 	if (response.headersSent || !request.accepts('html')) {
 		next(error);
 
@@ -103,16 +116,10 @@ const sendServerAppErrorPage = ({ editorOrigins }: { editorOrigins: string[] }):
 	console.error(`[server] request failed: ${request.method} ${request.path}`, error);
 
 	const detail = error instanceof Error ? error.stack ?? error.message : String(error);
-	const report = JSON.stringify({ type: 'horizons-ssr-error', error: `SSR error on ${request.path}: ${detail}` })
-		.replaceAll('<', '\\u003c');
-	// The parent's origin is also the postMessage target, so only the editor can receive the report.
-	const reportScript = `const origin = location.ancestorOrigins?.[0] ?? (document.referrer ? new URL(document.referrer).origin : null);`
-		+ `if (window.parent !== window && ${JSON.stringify(editorOrigins)}.includes(origin)) window.parent.postMessage(${report}, origin);`;
 
 	response.status(500).type('html').send(
 		`<!doctype html><html><head><meta charset="utf-8"><title>Server error</title></head><body>`
 		+ `<pre>${escapeHtml(detail)}</pre>`
-		+ `<script>${reportScript}</script>`
 		+ `</body></html>`,
 	);
 };
@@ -157,7 +164,7 @@ const serveDevelopment = async () => {
 	});
 
 	// The port opens before pre-bundling, which can take up to a minute on an empty cache: while the
-	// port is closed the sandbox shows its "preview is starting" page. Requests wait here for Vite instead.
+	// port is closed, requests would fail. Requests wait here for Vite instead.
 	app.use((_request, _response, next) => {
 		viteAttached.then(() => next());
 	});
@@ -166,7 +173,6 @@ const serveDevelopment = async () => {
 	await prebundleDependencies();
 
 	const { createServer: createViteServer } = await import('vite');
-	const { ALLOWED_PARENT_ORIGINS: editorOrigins } = await import('./plugins/visual-editor/utils/parent-frame.js');
 	const vite = await createViteServer({
 		root: appDirectory,
 		// Vite's HMR socket shares this server; it only claims upgrades that carry its own subprotocol.
@@ -204,7 +210,7 @@ const serveDevelopment = async () => {
 			next(error);
 		}
 	});
-	app.use(sendServerAppErrorPage({ editorOrigins }));
+	app.use(sendServerAppErrorPage);
 
 	httpServer.on('upgrade', async (request: IncomingMessage, socket: Duplex, head: Buffer) => {
 		// Vite's HMR socket shares this server and must survive a broken server/app.ts.

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
 import { ArrowRight } from 'lucide-react';
 
 const SUGGESTED = [
@@ -15,11 +14,6 @@ const SUGGESTED = [
 const NotFoundPage = () => {
     return (
         <div>
-            <Helmet>
-                <title>Page not found | Andrew Boyton</title>
-                <meta name="description" content="Sorry, this page doesn't exist or has moved. Find your way back to counselling and psychotherapy with Andrew Boyton." />
-                <meta name="robots" content="noindex" />
-            </Helmet>
 
             <section className="bg-primary text-primary-foreground">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24 sm:py-32">

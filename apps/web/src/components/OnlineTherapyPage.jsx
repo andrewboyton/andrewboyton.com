@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Video, Clock, Wifi, Shield, Phone, Calendar, Mail, MapPin } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
+import { CONTACT } from '@/config/site';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -20,8 +20,8 @@ const SERVICE_SCHEMA = {
         'name': 'Andrew Boyton',
         'jobTitle': 'Counsellor and Psychotherapist',
         'qualificationCategory': QUALIFICATIONS.join(', '),
-        'telephone': '+447343055940',
-        'email': 'enquiries@andrewboyton.com'
+        'telephone': CONTACT.phone,
+        'email': CONTACT.email
     },
     'areaServed': {
         '@type': 'Country',
@@ -46,22 +46,10 @@ const BREADCRUMB_SCHEMA = {
 
 const OnlineTherapyPage = () => (
     <div>
-        <Seo
-            title="Online Counselling & Psychotherapy (UK) | Andrew Boyton"
-            description="Online counselling and psychotherapy by video with Andrew Boyton, Individual Member of BACP psychotherapist. Available across the UK. Book a free initial consultation."
-            path="/online-therapy"
-            image={IMAGES.counselling}
-        />
-        <Helmet>
-            <title>Online Counselling &amp; Psychotherapy (UK) | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Online counselling and psychotherapy by video with Andrew Boyton, Individual Member of BACP psychotherapist. Available across the UK. Book a free initial consultation."
-            />
-            <meta name="keywords" content="online counselling UK, online psychotherapy, video therapy UK, online therapist, online counselling Leamington Spa" />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO */}
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
@@ -84,8 +72,8 @@ const OnlineTherapyPage = () => (
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
                             Book a free chat
                         </Link>
-                        <a href="tel:+447343055940" className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
-                            <Phone size={14} /> +44 7343 055940
+                        <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
+                            <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
                     <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
@@ -294,7 +282,7 @@ const OnlineTherapyPage = () => (
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
                             <Calendar size={14} /> Book a free chat
                         </Link>
-                        <a href="mailto:enquiries@andrewboyton.com" className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me
                         </a>
                     </div>

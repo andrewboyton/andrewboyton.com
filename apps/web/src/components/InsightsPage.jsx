@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, BookOpen, HelpCircle, Activity, Layers } from 'lucide-react';
 
 const SITE_URL = 'https://andrewboyton.com';
@@ -62,19 +61,9 @@ const BREADCRUMB_SCHEMA = {
 
 const InsightsPage = () => (
     <div>
-        <Seo
-            title="Insights on Therapy & Relationships | Andrew Boyton"
-            description="Explore insights and resources from Andrew Boyton: how to tell if therapy is working, recommended reading, therapy modalities and frequently asked questions."
-            path="/insights"
-        />
-        <Helmet>
-            <title>Insights on Therapy &amp; Relationships | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Explore insights and resources from Andrew Boyton: how to tell if therapy is working, recommended reading, therapy modalities and frequently asked questions."
-            />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO */}
         <section className="bg-primary text-primary-foreground">

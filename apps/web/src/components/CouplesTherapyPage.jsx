@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import BookIntroBanner from '@/components/BookIntroBanner';
 import { ArrowRight, Phone, Mail, Calendar, MapPin, Video, Shield, Clock, Brain, Scale, HeartHandshake, Compass } from 'lucide-react';
 import { QUALIFICATIONS } from '@/data';
+import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -24,8 +24,8 @@ const SERVICE_SCHEMA = {
         name: 'Andrew Boyton',
         jobTitle: 'Counsellor and Psychotherapist',
         qualificationCategory: QUALIFICATIONS.join(', '),
-        telephone: '+447343055940',
-        email: 'enquiries@andrewboyton.com'
+        telephone: CONTACT.phone,
+        email: CONTACT.email
     },
     areaServed: [
         { '@type': 'City', name: 'Leamington Spa' },
@@ -40,15 +40,8 @@ const SERVICE_SCHEMA = {
             name: 'In-person sessions',
             serviceLocation: {
                 '@type': 'Place',
-                name: 'Private therapy room, 19 Binswood Street',
-                address: {
-                    '@type': 'PostalAddress',
-                    streetAddress: '19 Binswood Street',
-                    addressLocality: 'Leamington Spa',
-                    postalCode: 'CV32 5RW',
-                    addressRegion: 'Warwickshire',
-                    addressCountry: 'GB'
-                }
+                name: `Private therapy room, ${ADDRESS.street}`,
+                address: POSTAL_ADDRESS
             }
         },
         {
@@ -153,7 +146,7 @@ const FAQS = [
     },
     {
         q: 'How long is a session and what does it cost?',
-        a: 'Couples sessions are 60 minutes at £120, held in person in Leamington Spa or online. Concession and flexible terms are available, so please do ask if cost is a concern. A free 15 to 30 minute initial consultation helps us explore whether this feels like the right fit.'
+        a: 'Couples sessions are 60 minutes, at £120 on weekdays and £150 at weekends, held in person in Leamington Spa or online. Concession and flexible terms are available, so please do ask if cost is a concern. A free 15-minute call, then a free 30-minute session, helps us explore whether this feels like the right fit.'
     },
     {
         q: 'Is couples counselling the same as couples therapy or marriage counselling?',
@@ -173,31 +166,11 @@ const FAQ_SCHEMA = {
 
 const CouplesTherapyPage = () => (
     <div>
-        <Seo
-            title="Couples Therapy & Counselling, Leamington Spa | Andrew Boyton"
-            description="Couples counselling and marriage counselling in Leamington Spa and online with Andrew Boyton, Individual Member of BACP, in practice since 2005. Starts with a free 15-minute call."
-            path="/couples-counselling"
-            image={HERO_IMG}
-        />
-        <Helmet>
-            <title>Couples Therapy & Counselling, Leamington Spa | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Couples counselling and marriage counselling in Leamington Spa and online with Andrew Boyton, Individual Member of BACP, in practice since 2005. Starts with a free 15-minute call."
-            />
-            <meta name="keywords" content="couples counselling Leamington Spa, separation support Leamington Spa, divorce counselling Warwickshire, pre-legal separation therapy, relationship breakdown support, family lawyer counselling" />
-            <link rel="canonical" href={`${SITE_URL}/couples-counselling`} />
-            <meta property="og:title" content="Couples Counselling in Leamington Spa | Andrew Boyton" />
-            <meta property="og:description" content="Specialist couples counselling in Leamington Spa and online for relationship transitions, separation and divorce. Individual Member of BACP. Free consultation." />
-            <meta property="og:url" content={`${SITE_URL}/couples-counselling`} />
-            <meta property="og:type" content="website" />
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content="Couples Counselling in Leamington Spa | Andrew Boyton" />
-            <meta name="twitter:description" content="Specialist couples counselling in Leamington Spa and online for relationship transitions, separation and divorce. Individual Member of BACP. Free consultation." />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO */}
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
@@ -223,8 +196,8 @@ const CouplesTherapyPage = () => (
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
                             Book a free chat
                         </Link>
-                        <a href="tel:+447343055940" className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
-                            <Phone size={14} /> +44 7343 055940
+                        <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
+                            <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
                     <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
@@ -428,7 +401,7 @@ const CouplesTherapyPage = () => (
                     </p>
                     <p className="mt-4 text-foreground/65 leading-relaxed">
                         Concession and flexible terms are available, so please do ask if cost is a concern. A free
-                        15 to 30 minute initial consultation helps us explore whether this feels like the right fit,
+                        15-minute call, then a free 30-minute session, helps us explore whether this feels like the right fit,
                         and you are not locked into a fixed package.
                     </p>
                 </div>
@@ -499,16 +472,16 @@ const CouplesTherapyPage = () => (
                         <ul className="space-y-4">
                             <li className="flex items-start gap-3">
                                 <Phone size={16} className="mt-0.5 shrink-0 text-accent" />
-                                <a href="tel:+447343055940" className="text-sm text-foreground/80 hover:text-accent transition-colors">+44 7343 055940</a>
+                                <a href={CONTACT.telHref} className="text-sm text-foreground/80 hover:text-accent transition-colors">{CONTACT.phoneDisplay}</a>
                             </li>
                             <li className="flex items-start gap-3">
                                 <Mail size={16} className="mt-0.5 shrink-0 text-accent" />
-                                <a href="mailto:enquiries@andrewboyton.com" className="text-sm text-foreground/80 hover:text-accent transition-colors break-all">enquiries@andrewboyton.com</a>
+                                <a href={CONTACT.mailtoHref} className="text-sm text-foreground/80 hover:text-accent transition-colors break-all">{CONTACT.email}</a>
                             </li>
                             <li className="flex items-start gap-3">
                                 <MapPin size={16} className="mt-0.5 shrink-0 text-accent" />
                                 <div>
-                                    <p className="text-sm text-foreground/80 leading-relaxed">19 Binswood Street, Leamington Spa, CV32 5RW</p>
+                                    <p className="text-sm text-foreground/80 leading-relaxed">{ADDRESS.line}</p>
                                     <Link to="/leamington-spa-counselling" className="mt-1 inline-block text-sm text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Counselling in Leamington Spa</Link>
                                 </div>
                             </li>
@@ -620,7 +593,7 @@ const CouplesTherapyPage = () => (
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
                             <Calendar size={14} /> Book a free chat
                         </Link>
-                        <a href="mailto:enquiries@andrewboyton.com" className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me
                         </a>
                     </div>

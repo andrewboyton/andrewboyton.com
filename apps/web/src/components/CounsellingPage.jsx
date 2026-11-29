@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, Calendar, MapPin, Video, Shield, Clock } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS } from '@/data';
 import BookIntroBanner from '@/components/BookIntroBanner';
@@ -11,6 +10,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion';
+import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -29,8 +29,8 @@ const SERVICE_SCHEMA = {
         name: 'Andrew Boyton',
         jobTitle: 'Counsellor and Psychotherapist',
         qualificationCategory: QUALIFICATIONS.join(', '),
-        telephone: '+447343055940',
-        email: 'enquiries@andrewboyton.com'
+        telephone: CONTACT.phone,
+        email: CONTACT.email
     },
     areaServed: [
         { '@type': 'City', name: 'Royal Leamington Spa' },
@@ -46,15 +46,8 @@ const SERVICE_SCHEMA = {
             name: 'In-person sessions',
             serviceLocation: {
                 '@type': 'Place',
-                name: 'Private therapy room, 19 Binswood Street',
-                address: {
-                    '@type': 'PostalAddress',
-                    streetAddress: '19 Binswood Street',
-                    addressLocality: 'Leamington Spa',
-                    postalCode: 'CV32 5RW',
-                    addressRegion: 'Warwickshire',
-                    addressCountry: 'GB'
-                }
+                name: `Private therapy room, ${ADDRESS.street}`,
+                address: POSTAL_ADDRESS
             }
         },
         {
@@ -123,22 +116,10 @@ const FAQS = [
 
 const CounsellingPage = () => (
     <div>
-        <Seo
-            title="Counsellor in Leamington Spa & Warwickshire | Andrew Boyton"
-            description="Counselling in Leamington Spa with Andrew Boyton, BACP counsellor. Focused support face to face, close to Warwick and Kenilworth, or online."
-            path="/counselling"
-            image={IMAGES.individuals}
-        />
-        <Helmet>
-            <title>Counsellor in Leamington Spa & Warwickshire | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Counselling in Leamington Spa with Andrew Boyton, BACP counsellor. Focused support face to face, close to Warwick and Kenilworth, or online."
-            />
-            <meta name="keywords" content="counselling Leamington Spa, counsellor Leamington Spa, counselling Warwickshire, counselling online UK, BACP counsellor Warwick" />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO — Option C: portrait always on the right, side-by-side from md */}
         <section className="relative min-h-[92dvh] md:min-h-0 md:h-[clamp(520px,50vw,720px)] flex flex-col md:flex-row bg-primary overflow-hidden">
@@ -158,8 +139,8 @@ const CounsellingPage = () => (
                         <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium w-full md:w-auto">
                             Book a free chat
                         </Link>
-                        <a href="tel:+447343055940" className="inline-flex items-center justify-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium w-full md:w-auto">
-                            <Phone size={14} /> +44 7343 055940
+                        <a href={CONTACT.telHref} className="inline-flex items-center justify-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium w-full md:w-auto">
+                            <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
                 </div>
@@ -500,7 +481,7 @@ const CounsellingPage = () => (
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
                             <Calendar size={14} /> Book a free chat
                         </Link>
-                        <a href="mailto:enquiries@andrewboyton.com" className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me
                         </a>
                     </div>

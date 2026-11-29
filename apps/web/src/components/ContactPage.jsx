@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
-import { Helmet } from '@/lib/helmet';
+import JsonLd from '@/components/JsonLd';
 import { Link } from 'react-router';
-import Seo from '@/components/Seo';
 import BookIntroSection from '@/components/BookIntroSection';
 import { Phone, Mail, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
+import { CONTACT, ADDRESS } from '@/config/site';
 
 const FIELD = 'w-full border border-input bg-card px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-accent/50';
 const LABEL = 'block text-[11px] uppercase tracking-widest text-muted-foreground mb-2';
 const SERVICES = ['Counselling', 'Psychotherapy', 'Couples counselling', 'Not sure yet', 'General Enquiry'];
 const FORMATS = ['Leamington Spa', 'Online', 'Either'];
 
-const PHONE = '+44 7343 055940';
-const PHONE_TEL = '+447343055940';
-const EMAIL = 'enquiries@andrewboyton.com';
-const ADDRESS_LINE = '19 Binswood Street, Leamington Spa, CV32 5RW';
-const MAP_QUERY = '19 Binswood Street, Leamington Spa CV32 5RW';
+const PHONE = CONTACT.phoneDisplay;
+const PHONE_TEL = CONTACT.phone;
+const EMAIL = CONTACT.email;
+const ADDRESS_LINE = ADDRESS.line;
+const MAP_QUERY = ADDRESS.line;
 
 const ContactPage = () => {
     const [form, setForm] = useState({
@@ -44,25 +44,14 @@ const ContactPage = () => {
             setStatus('done');
             trackLead('Contact enquiry', form.service);
         } catch (err) {
-            setError('Something went wrong sending your enquiry. Please try again or email enquiries@andrewboyton.com.');
+            setError(`Something went wrong sending your enquiry. Please try again or email ${CONTACT.email}.`);
             setStatus('idle');
         }
     };
 
     return (
         <div>
-            <Seo
-                title="Book a Free Introductory Session | Andrew Boyton"
-                description="Book a free 30-minute introductory session with Andrew Boyton, Individual Member of BACP psychotherapist, at 19 Binswood Street, Leamington Spa, or online. Reach out by phone, email or form."
-                path="/contact"
-            />
-            <Helmet>
-                <title>Book a Free Introductory Session | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="Book a free 30-minute introductory session with Andrew Boyton, Individual Member of BACP psychotherapist, at 19 Binswood Street, Leamington Spa, or online. Reach out by phone, email or form."
-                />
-                <meta name="keywords" content="book counselling Leamington Spa, free introductory session, free consultation psychotherapist, contact Andrew Boyton" />
+            <JsonLd>
                 <script type="application/ld+json">
                     {JSON.stringify({
                         '@context': 'https://schema.org',
@@ -73,7 +62,7 @@ const ContactPage = () => {
                         email: EMAIL
                     })}
                 </script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">
@@ -223,7 +212,7 @@ const ContactPage = () => {
                             {
                                 n: '1',
                                 title: 'I reply',
-                                body: <>I&rsquo;ll reply personally, usually within two working days, to acknowledge your enquiry.</>
+                                body: <>I&rsquo;ll reply personally, usually within 24 hours, to acknowledge your enquiry.</>
                             },
                             {
                                 n: '2',

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 
 const ARTICLE_SCHEMA = {
@@ -25,20 +24,9 @@ const ext = (href, label) => (
 const IsTherapyWorthItPage = () => {
 	return (
 		<div>
-			<Seo
-				title="Is Therapy Worth the Investment? | Andrew Boyton"
-				description="Is counselling or psychotherapy worth the cost? Explore the evidence, benefits and value of therapy with Andrew Boyton in Leamington Spa."
-				path="/insights/is-therapy-worth-the-investment"
-				type="article"
-			/>
-			<Helmet>
-				<title>Is Therapy Worth the Investment? | Andrew Boyton</title>
-				<meta
-					name="description"
-					content="Is counselling or psychotherapy worth the cost? Explore the evidence, benefits and value of therapy with Andrew Boyton in Leamington Spa."
-				/>
+			<JsonLd>
 				<script type="application/ld+json">{JSON.stringify(ARTICLE_SCHEMA)}</script>
-			</Helmet>
+			</JsonLd>
 
 			{/* Article header */}
 			<section className="border-b border-border/60 bg-secondary/40">

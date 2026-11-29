@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, HelpCircle } from 'lucide-react';
 import {
     Accordion,
@@ -9,6 +8,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion';
+import { CONTACT } from '@/config/site';
 
 const FAQ_GROUPS = [
     {
@@ -144,13 +144,9 @@ const FAQ_SCHEMA = {
 const FaqPage = () => {
     return (
         <div>
-            <Seo title="FAQs About Counselling & Therapy | Andrew Boyton" description="Common questions about counselling and psychotherapy with Andrew Boyton in Leamington Spa. Sessions, fees, confidentiality and getting started." path="/faq" />
-            <Helmet>
-                <title>FAQs About Counselling & Therapy | Andrew Boyton</title>
-                <meta name="description" content="Common questions about counselling and psychotherapy with Andrew Boyton in Leamington Spa. Sessions, fees, confidentiality and getting started." />
-                <meta name="keywords" content="counselling FAQs Leamington Spa, therapy questions, what to expect counselling, how therapy works" />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Header */}
             <section className="border-b border-border/60 bg-secondary/40">
@@ -210,7 +206,7 @@ const FaqPage = () => {
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
                             Book a free chat <ArrowRight size={18} />
                         </Link>
-                        <a href="mailto:enquiries@andrewboyton.com" className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-primary hover:bg-background transition-colors">
+                        <a href={CONTACT.mailtoHref} className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-primary hover:bg-background transition-colors">
                             Email me
                         </a>
                     </div>

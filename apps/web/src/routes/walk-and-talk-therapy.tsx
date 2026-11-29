@@ -5,6 +5,7 @@ import { WalkAndTalkApproach } from '@/components/walk-and-talk/approach';
 import { WalkAndTalkDetails } from '@/components/walk-and-talk/details';
 import { WalkAndTalkGallery } from '@/components/walk-and-talk/gallery';
 import { WalkAndTalkFaq } from '@/components/walk-and-talk/faq';
+import { CONTACT } from '@/config/site';
 
 export function meta({ matches, location }: Route.MetaArgs) {
   return seo({ matches, location }, {
@@ -16,7 +17,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
       '@type': 'Service',
       name: 'Walk and Talk Therapy',
       description: 'Outdoor counselling and psychotherapy in Leamington Spa with Andrew Boyton.',
-      provider: { '@type': 'Person', name: 'Andrew Boyton', jobTitle: 'Counsellor and Psychotherapist', telephone: '+447343055940', email: 'enquiries@andrewboyton.com' },
+      provider: { '@type': 'Person', name: 'Andrew Boyton', jobTitle: 'Counsellor and Psychotherapist', telephone: CONTACT.phone, email: CONTACT.email },
       areaServed: { '@type': 'City', name: 'Leamington Spa' },
     },
   });

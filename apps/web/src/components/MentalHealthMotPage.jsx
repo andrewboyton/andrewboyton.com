@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import {
     AlertTriangle,
     ArrowRight,
@@ -22,17 +21,17 @@ import {
     Wrench,
 } from 'lucide-react';
 import { IMAGES } from '@/data';
+import { CONTACT, ADDRESS } from '@/config/site';
 
 const SITE_URL = 'https://andrewboyton.com';
 const HERO_IMG = '/mental-health-mot-hero.webp';
-const PHONE_TEL = '+447343055940';
-const PHONE = '+44 7343 055940';
-const ADDRESS_LINE = '19 Binswood Street, Leamington Spa, CV32 5RW';
-const MAP_QUERY = '19 Binswood Street, Leamington Spa CV32 5RW';
+const PHONE_TEL = CONTACT.phone;
+const PHONE = CONTACT.phoneDisplay;
+const ADDRESS_LINE = ADDRESS.line;
+const MAP_QUERY = ADDRESS.line;
 
-// Price, questionnaire, bio and cancellation policy are left as clearly
-// labelled placeholders for Andrew to confirm before publishing.
-const PRICE_PLACEHOLDER = '£[PRICE — to be confirmed]';
+// The MOT price is not published yet; people ask for it when they enquire.
+const PRICE = 'Price on request';
 
 const WARNING_LIGHTS = [
     {
@@ -114,11 +113,6 @@ const DAY_STEPS = [
         body: 'Get in touch through the contact page and we will find a time that works. You book the MOT, pick in person or online, and that is that.',
     },
     {
-        icon: HelpCircle,
-        title: 'Optional questionnaire',
-        body: 'If you would like, you can fill in a short pre-session questionnaire so we can make the most of the time. [CONFIRM whether to include this.]',
-    },
-    {
         icon: Wrench,
         title: 'Under the bonnet',
         body: 'Your two hours. You set the agenda; I hold the space and ask the useful questions. There is a comfort break if you want one.',
@@ -161,7 +155,7 @@ const FAQS = [
     },
     {
         q: 'Cancellations and rescheduling?',
-        a: '[INSERT CANCELLATION POLICY — to be confirmed. The full cancellation policy is on the fees and practical information page.]',
+        a: 'The same policy applies as for all sessions: there is no charge if you give at least 48 hours’ notice on working days (Monday to Friday). The full cancellation policy is on the fees and practical information page.',
     },
     {
         q: 'Who is this not right for?',
@@ -172,22 +166,7 @@ const FAQS = [
 const MentalHealthMotPage = () => {
     return (
         <div className="pb-20 md:pb-0">
-            <Seo
-                title="Mental Health MOT | Leamington Spa | Andrew Boyton"
-                description="A two-hour, no-pass-no-fail check-in with counsellor Andrew Boyton, in Leamington Spa or online. Take stock of your life, head or therapy."
-                path="/mental-health-mot"
-            />
-            <Helmet>
-                <title>Mental Health MOT | Leamington Spa | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="A two-hour, no-pass-no-fail check-in with counsellor Andrew Boyton, in Leamington Spa or online. Take stock of your life, head or therapy."
-                />
-                <meta
-                    name="keywords"
-                    content="mental health MOT, MOT check-in Leamington Spa, second opinion therapy, two-hour therapy session, online check-in UK"
-                />
-                <link rel="canonical" href={`${SITE_URL}/mental-health-mot`} />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'Service',
@@ -203,7 +182,7 @@ const MentalHealthMotPage = () => {
                     url: `${SITE_URL}/mental-health-mot`,
                     duration: 'PT2H',
                 })}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-secondary/50 border-b border-border/60">
@@ -277,14 +256,9 @@ const MentalHealthMotPage = () => {
                     </div>
                     <div>
                         <p className="text-[11px] uppercase tracking-widest text-accent mb-2">Price</p>
-                        <p className="font-serif text-xl">{PRICE_PLACEHOLDER}</p>
+                        <p className="font-serif text-xl">{PRICE}</p>
                         <p className="mt-2 text-sm text-primary-foreground/65 leading-relaxed">No obligation to book anything further afterwards.</p>
                     </div>
-                </div>
-                <div className="mx-auto max-w-[80rem] px-5 sm:px-8 pb-16">
-                    <p className="text-sm text-primary-foreground/60 max-w-2xl">
-                        Optional: a short pre-session questionnaire so we can make the most of the time. [CONFIRM whether to include.]
-                    </p>
                 </div>
             </section>
 
@@ -410,7 +384,7 @@ const MentalHealthMotPage = () => {
                     </h2>
                     <div className="mt-6 space-y-4 text-foreground/70 leading-relaxed max-w-xl">
                         <p>
-                            [INSERT 2–3 SENTENCES OF GENUINE BACKGROUND AND APPROACH — to be confirmed. Andrew is a counsellor and psychotherapist based in Leamington Spa, working with individuals, couples and leaders.]
+                            Andrew is a counsellor and psychotherapist based in Leamington Spa, supporting individuals, couples and families since 2005. He trained in Transactional Analysis at The Berne Institute and holds a Post Graduate Clinical Diploma and an MSc from Middlesex University.
                         </p>
                     </div>
                     <p className="mt-6 text-sm text-foreground/80">
@@ -473,10 +447,10 @@ const MentalHealthMotPage = () => {
                             Still unsure? Reach out and we can talk it through before you book.
                         </p>
                         <a
-                            href={`mailto:enquiries@andrewboyton.com`}
+                            href={CONTACT.mailtoHref}
                             className="mt-6 inline-flex items-center gap-2 text-sm text-accent hover:underline"
                         >
-                            enquiries@andrewboyton.com <ArrowRight size={14} />
+                            {CONTACT.email} <ArrowRight size={14} />
                         </a>
                     </div>
                     <div className="lg:col-span-8 divide-y divide-border/70 border-y border-border/70">

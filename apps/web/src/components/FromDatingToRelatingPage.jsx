@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import {
     ArrowRight,
     CheckCircle2,
@@ -20,6 +19,7 @@ import {
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
+import { CONTACT } from '@/config/site';
 
 const PILLARS = [
     {
@@ -177,41 +177,14 @@ const FromDatingToRelatingPage = () => {
             setStatus('done');
             trackLead('Masterclass interest registration');
         } catch {
-            setError('Something went wrong registering your interest. Please try again, or call +44 7343 055940.');
+            setError(`Something went wrong registering your interest. Please try again, or call ${CONTACT.phoneDisplay}.`);
             setStatus('idle');
         }
     };
 
     return (
         <div>
-            <Seo
-                title="From Dating to Relating | Andrew Boyton"
-                description="A relationship readiness masterclass for adults in their 40s and 50s. Build emotional resilience, self-awareness and relational intelligence. Leamington Spa and online."
-                path="/from-dating-to-relating"
-            />
-            <Helmet>
-                <title>From Dating to Relating | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="A relationship readiness masterclass for adults in their 40s and 50s. Build emotional resilience, self-awareness and relational intelligence. Leamington Spa and online."
-                />
-                <meta
-                    name="keywords"
-                    content="relationship readiness masterclass, dating to relating, relational intelligence, emotional resilience, relationships in your 40s, Leamington Spa, online"
-                />
-                <meta property="og:title" content="From Dating to Relating | Andrew Boyton" />
-                <meta
-                    property="og:description"
-                    content="A relationship readiness masterclass for adults in their 40s and 50s. Build emotional resilience, self-awareness and relational intelligence."
-                />
-                <meta property="og:url" content="https://andrewboyton.com/from-dating-to-relating" />
-                <meta property="og:type" content="website" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="From Dating to Relating | Andrew Boyton" />
-                <meta
-                    name="twitter:description"
-                    content="A relationship readiness masterclass for adults in their 40s and 50s, with Andrew Boyton."
-                />
+            <JsonLd>
                 <script type="application/ld+json">
                     {JSON.stringify({
                         '@context': 'https://schema.org',
@@ -223,8 +196,8 @@ const FromDatingToRelatingPage = () => {
                             '@type': 'Person',
                             name: 'Andrew Boyton',
                             jobTitle: 'Counsellor and Psychotherapist',
-                            telephone: '+447343055940',
-                            email: 'enquiries@andrewboyton.com',
+                            telephone: CONTACT.phone,
+                            email: CONTACT.email,
                         },
                         url: 'https://andrewboyton.com/from-dating-to-relating',
                     })}
@@ -250,7 +223,7 @@ const FromDatingToRelatingPage = () => {
                         })),
                     })}
                 </script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-background">
@@ -419,11 +392,11 @@ const FromDatingToRelatingPage = () => {
                         <div className="mt-8 space-y-3 text-sm text-foreground/70">
                             <p className="flex items-center gap-2">
                                 <Mail size={15} className="text-accent" />
-                                <a href="mailto:enquiries@andrewboyton.com" className="hover:text-accent">enquiries@andrewboyton.com</a>
+                                <a href={CONTACT.mailtoHref} className="hover:text-accent">{CONTACT.email}</a>
                             </p>
                             <p className="flex items-center gap-2">
                                 <Phone size={15} className="text-accent" />
-                                <a href="tel:+447343055940" className="hover:text-accent">+44 7343 055940</a>
+                                <a href={CONTACT.telHref} className="hover:text-accent">{CONTACT.phoneDisplay}</a>
                             </p>
                             <p className="flex items-center gap-2">
                                 <Lock size={15} className="text-accent" />

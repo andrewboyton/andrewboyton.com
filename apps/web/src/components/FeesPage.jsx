@@ -1,11 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
 import { ArrowRight } from 'lucide-react';
 const FEES = [{
-  service: 'Initial consultation',
-  fee: 'FREE / 30 Minutes'
+  service: 'Initial consultation: a 15-minute call, then a 30-minute session',
+  fee: 'Free'
 }, {
   service: 'Individual session',
   fee: '£75 / 60 Minutes'
@@ -20,20 +18,10 @@ const FEES = [{
   fee: '£150 / 60 Minutes'
 }, {
   service: 'Mental Health MOT',
-  fee: '[Price TBC] / 2 Hours'
+  fee: 'Price on request / 2 Hours'
 }];
 const FeesPage = () => {
   return <div>
-            <Seo title="Fees for Counselling & Psychotherapy | Andrew Boyton" description="Session fees and practical information for counselling and psychotherapy with Andrew Boyton in Leamington Spa and online, including session length, payment, cancellations and availability." path="/fees" />
-            <Helmet>
-                <title>Fees for Counselling &amp; Psychotherapy | Andrew Boyton</title>
-                <meta name="description" content="Session fees and practical information for counselling and psychotherapy with Andrew Boyton in Leamington Spa and online, including session length, payment, cancellations and availability." />
-                <meta property="og:title" content="Fees for Counselling & Psychotherapy | Andrew Boyton" />
-                <meta property="og:description" content="Session fees and practical information for counselling and psychotherapy with Andrew Boyton in Leamington Spa and online." />
-                <meta property="og:url" content="https://andrewboyton.com/fees" />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://andrewboyton.com/fees" />
-            </Helmet>
 
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">
@@ -109,19 +97,12 @@ const FeesPage = () => {
                         </div>
 
                         <div>
-                            <h3 className="font-serif text-xl text-primary">How to pay</h3>
-                            <p className="mt-3 text-foreground/75 leading-relaxed">
-                                [PLACEHOLDER &mdash; payment methods, e.g. bank transfer before or after each
-                                session, card payments, invoicing arrangements]
-                            </p>
-                        </div>
-
-                        <div>
                             <h3 className="font-serif text-xl text-primary">Cancellation policy</h3>
-                            <p className="mt-3 text-foreground/75 leading-relaxed"><p dir="ltr">Life doesn’t always go according to plan, and I understand you may need to reschedule or cancel a session.<br /><br /></p>
-<p dir="ltr">If you give me at least <strong>48 hours’ notice</strong> on working days (Monday to Friday), there’s no charge. For example, to cancel a Tuesday session, please let me know by the Friday before.<br /><br /></p>
-<p dir="ltr">If you cancel with less notice, or don’t attend, I may charge the full session fee. If something serious or unexpected has happened, please tell me, and I’ll take that into account.<br /><br /></p>
-<p dir="ltr">If you can’t come in person, I can usually offer an online or phone session instead.<br /><br />If you repeatedly cancel or miss sessions, we’ll talk about it together. We’ll look at what’s getting in the way and whether our arrangement still works for you. If regular attendance isn’t possible, I may end our sessions. If I do, I’ll explain why and help you find other support where I can.</p></p>
+                            <div className="mt-3 space-y-4 text-foreground/75 leading-relaxed"><p>Life doesn’t always go according to plan, and I understand you may need to reschedule or cancel a session.</p>
+<p>If you give me at least <strong>48 hours’ notice</strong> on working days (Monday to Friday), there’s no charge. For example, to cancel a Tuesday session, please let me know by the Friday before.</p>
+<p>If you cancel with less notice, or don’t attend, I may charge the full session fee. If something serious or unexpected has happened, please tell me, and I’ll take that into account.</p>
+<p>If you can’t come in person, I can usually offer an online or phone session instead.</p>
+<p>If you repeatedly cancel or miss sessions, we’ll talk about it together. We’ll look at what’s getting in the way and whether our arrangement still works for you. If regular attendance isn’t possible, I may end our sessions. If I do, I’ll explain why and help you find other support where I can.</p></div>
                         </div>
 
                         <div>
@@ -130,39 +111,29 @@ const FeesPage = () => {
                         </div>
 
                         <div>
-                            <h3 className="font-serif text-xl text-primary">Availability</h3>
-                            <p className="mt-3 text-foreground/75 leading-relaxed">
-                                [PLACEHOLDER &mdash; days and evenings available, e.g. weekday appointments
-                                including early mornings and evenings, and some Saturdays]
-                            </p>
-                        </div>
-
-                        <div>
                             <h3 className="font-serif text-xl text-primary">Confidentiality</h3>
-                            <p className="mt-3 text-foreground/75 leading-relaxed"><p dir="ltr">What you share in our sessions stays between us, regardless of who pays for them. I only use your information to provide our sessions.<br /><br /></p>
-<p dir="ltr"><strong>When I may share information</strong></p>
-<p dir="ltr">I would only consider this in serious situations, such as:</p>
-<ul dir="ltr">
+                            <div className="mt-3 space-y-4 text-foreground/75 leading-relaxed"><p>What you share in our sessions stays between us, regardless of who pays for them. I only use your information to provide our sessions.</p>
+<p><strong>When I may share information</strong></p>
+<p>I would only consider this in serious situations, such as:</p>
+<ul className="list-disc space-y-2 pl-5">
 <li>if I believe you are at serious risk of ending your life or seriously harming yourself</li>
 <li>if I believe someone else, especially a child or vulnerable adult, is at risk of serious harm</li>
 <li>to help prevent or detect a serious crime</li>
 </ul>
-<p dir="ltr">With your agreement, I may also share information with other professionals involved in your care.<br /><br /></p>
-<p dir="ltr"><strong>When the law requires me to share information</strong></p>
-<ul dir="ltr">
-<li><strong>Terrorism:</strong> if I learn something that could help prevent terrorism or bring someone involved to justice (Terrorism Act 2000)<br /><br /></li>
-<li><strong>Court orders:</strong> if a court or coroner orders me to release notes or give evidence<br /><br /></li>
+<p>With your agreement, I may also share information with other professionals involved in your care.</p>
+<p><strong>When the law requires me to share information</strong></p>
+<ul className="list-disc space-y-2 pl-5">
+<li><strong>Terrorism:</strong> if I learn something that could help prevent terrorism or bring someone involved to justice (Terrorism Act 2000)</li>
+<li><strong>Court orders:</strong> if a court or coroner orders me to release notes or give evidence</li>
 <li><strong>Driving offences:</strong> if police formally ask me to identify the driver of a vehicle (Road Traffic Act 1988)</li>
 </ul>
-<p dir="ltr">I won’t otherwise answer police questions about you without your consent or a legal requirement.<br /><br /></p>
-<p dir="ltr"><strong>Telling you first</strong></p>
-<p dir="ltr">Wherever it is safe and legal, I’ll talk to you before sharing anything. In a few situations, such as terrorism or where warning someone could put a person at risk, the law or safety may prevent me from doing this. I’ll only share what is necessary, and with the right person.<br /><br /></p>
-<p dir="ltr"><strong>Supervision</strong></p>
-<p dir="ltr">Like all counsellors and psychotherapists, I have regular clinical supervision with an experienced colleague. I never use your name or details that could identify you, and my supervisor is bound by the same confidentiality standards.</p></p>
+<p>I won’t otherwise answer police questions about you without your consent or a legal requirement.</p>
+<p><strong>Telling you first</strong></p>
+<p>Wherever it is safe and legal, I’ll talk to you before sharing anything. In a few situations, such as terrorism or where warning someone could put a person at risk, the law or safety may prevent me from doing this. I’ll only share what is necessary, and with the right person.</p>
+<p><strong>Supervision</strong></p>
+<p>Like all counsellors and psychotherapists, I have regular clinical supervision with an experienced colleague. I never use your name or details that could identify you, and my supervisor is bound by the same confidentiality standards.</p></div>
 
                         </div>
-
-                        <p className="text-foreground/75 leading-relaxed"></p>
                     </div>
                 </div>
             </section>

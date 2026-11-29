@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 
 const ARTICLE_SCHEMA = {
@@ -25,20 +24,9 @@ const ext = (href, label) => (
 const TouchBoundariesPage = () => {
 	return (
 		<div>
-			<Seo
-				title="Touch, Boundaries and Contracts in Therapy | Andrew Boyton"
-				description="How touch and physical contact are agreed in counselling and psychotherapy: UK guidance, research, TA contracting, and how Andrew works."
-				path="/insights/touch-boundaries-and-contracts"
-				type="article"
-			/>
-			<Helmet>
-				<title>Touch, Boundaries and Contracts in Therapy | Andrew Boyton</title>
-				<meta
-					name="description"
-					content="How touch and physical contact are agreed in counselling and psychotherapy: UK guidance, research, TA contracting, and how Andrew works."
-				/>
+			<JsonLd>
 				<script type="application/ld+json">{JSON.stringify(ARTICLE_SCHEMA)}</script>
-			</Helmet>
+			</JsonLd>
 
 			{/* Article header */}
 			<section className="border-b border-border/60 bg-secondary/40">

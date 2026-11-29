@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import Seo from '@/components/Seo';
 import { ArrowRight, Shield, MessageSquare, Leaf, Users, Mail, Phone, MapPin, Send, CheckCircle, Calendar, Loader2, AlertCircle } from 'lucide-react';
 import { IMAGES, SERVICES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
 import BookIntroBanner from '@/components/BookIntroBanner';
 import ClientReviews from '@/components/ClientReviews';
+import { CONTACT, ADDRESS, POSTAL_ADDRESS } from '@/config/site';
 const APPROACH_PILLARS = [{
   icon: Shield,
   title: 'Safe & Confidential',
@@ -55,7 +55,7 @@ const ContactSection = () => {
       setSubmitted(true);
       trackLead('Homepage enquiry', 'General Enquiry');
     } catch (err) {
-      setError('Something went wrong sending your message. Please try again, or email enquiries@andrewboyton.com directly.');
+      setError(`Something went wrong sending your message. Please try again, or email ${CONTACT.email} directly.`);
     } finally {
       setLoading(false);
     }
@@ -72,17 +72,17 @@ const ContactSection = () => {
                         {[{
             icon: Phone,
             label: 'Phone',
-            value: '+44 7343 055940',
-            href: 'tel:+447343055940'
+            value: CONTACT.phoneDisplay,
+            href: CONTACT.telHref
           }, {
             icon: Mail,
             label: 'Email',
-            value: 'enquiries@andrewboyton.com',
-            href: 'mailto:enquiries@andrewboyton.com'
+            value: CONTACT.email,
+            href: CONTACT.mailtoHref
           }, {
             icon: MapPin,
             label: 'Location',
-            value: 'Top Floor, Therapy Room, 19 Binswood St, Leamington Spa CV32 5RW',
+            value: ADDRESS.lineWithRoom,
             sub: 'In-person & online sessions available'
           }].map(({
             icon: Icon,
@@ -152,20 +152,13 @@ const LOCAL_SCHEMA = {
   "name": "Andrew Boyton",
   "description": "Professional counselling and psychotherapy for individuals, couples and families. Individual Member of BACP psychotherapist based in Leamington Spa, with sessions available in person and online.",
   "url": "https://andrewboyton.com/",
-  "telephone": "+447343055940",
-  "email": "enquiries@andrewboyton.com",
+  "telephone": CONTACT.phone,
+  "email": CONTACT.email,
   "image": IMAGES.portrait,
   "priceRange": "££",
   "currenciesAccepted": "GBP",
   "openingHours": "By appointment",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "19 Binswood Street",
-    "addressLocality": "Leamington Spa",
-    "addressRegion": "Warwickshire",
-    "postalCode": "CV32 5RW",
-    "addressCountry": "GB"
-  },
+  "address": POSTAL_ADDRESS,
   "areaServed": [{
     "@type": "City",
     "name": "Leamington Spa"
@@ -233,7 +226,6 @@ const LOCAL_SCHEMA = {
 };
 const HomePage = () => {
   return <div>
-            <Seo title="Counsellor & Psychotherapist | Andrew Boyton" description="Individual Member of BACP psychotherapist offering counselling and psychotherapy at 19 Binswood Street, Leamington Spa and online. Book a free initial consultation." path="/" />
 
             {/* HERO — dark navy left + chair image right */}
             <section className="relative min-h-[100dvh] flex items-center bg-primary overflow-hidden">

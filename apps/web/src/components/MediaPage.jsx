@@ -2,11 +2,12 @@ import React from 'react';
 import { Link } from 'react-router';
 import { Mail, Phone, ArrowRight } from 'lucide-react';
 import { IMAGES } from '@/data';
+import { CONTACT } from '@/config/site';
 
-const PHONE_DISPLAY = '+44 7343 055940';
-const PHONE_TEL = '+447343055940';
-const EMAIL = 'enquiries@andrewboyton.com';
-const MAILTO = 'mailto:enquiries@andrewboyton.com?subject=Media%20enquiry';
+const PHONE_DISPLAY = CONTACT.phoneDisplay;
+const PHONE_TEL = CONTACT.phone;
+const EMAIL = CONTACT.email;
+const MAILTO = `${CONTACT.mailtoHref}?subject=Media%20enquiry`;
 
 const TOPICS = [
     'Relationships, couples and communication',

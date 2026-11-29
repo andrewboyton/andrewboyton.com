@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Shield, MessageSquare, Leaf, Users } from 'lucide-react';
 
 const PILLARS = [
@@ -33,15 +32,7 @@ const FOUNDATIONS = [
 const ApproachPage = () => {
     return (
         <div>
-            <Seo
-                title="My Therapeutic Approach | Andrew Boyton"
-                description="Andrew Boyton's therapeutic approach: integrative, psychodynamic, relational work, grounded in the R-Model framework. Therapy in Leamington Spa and online."
-                path="/approach"
-            />
-            <Helmet>
-                <title>My Therapeutic Approach | Andrew Boyton</title>
-                <meta name="description" content="Andrew Boyton's therapeutic approach: integrative, psychodynamic, relational work, grounded in the R-Model framework. Therapy in Leamington Spa and online." />
-                <meta name="keywords" content="counselling approach Leamington Spa, integrative therapy, psychodynamic, humanistic, relational therapy, R-Model" />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'WebPage',
@@ -56,7 +47,7 @@ const ApproachPage = () => {
                         description: 'Integrative, psychodynamic, humanistic and relational counselling grounded in the R-Model framework.'
                     }
                 })}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">

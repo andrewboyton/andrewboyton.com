@@ -1,10 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { MapPin, Video, Phone, Mail, ArrowRight } from 'lucide-react';
+import { CONTACT } from '@/config/site';
 
-const PHONE_TEL = '+447343055940';
-const PHONE_DISPLAY = '+44 7343 055940';
-const EMAIL = 'drew@andrewboyton.com';
+const PHONE_TEL = CONTACT.phone;
+const PHONE_DISPLAY = CONTACT.phoneDisplay;
+const EMAIL = CONTACT.email;
 
 /**
  * "Book a free initial session" — full two-step section.

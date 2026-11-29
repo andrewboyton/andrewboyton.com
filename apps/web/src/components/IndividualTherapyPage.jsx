@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, Clock, ShieldCheck, MessageCircle, CalendarCheck } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
+import { CONTACT, ADDRESS } from '@/config/site';
 const ROOM_IMG = '/individual-therapy-room.webp';
 const CHALLENGES = [{
   label: 'Anxiety',
@@ -95,23 +95,12 @@ const IndividualTherapyPage = () => {
       setStatus('done');
       trackLead('Individual therapy enquiry', 'Counselling', 'Individual');
     } catch {
-      setError('Something went wrong sending your message. Please try again, or call +44 7343 055940.');
+      setError(`Something went wrong sending your message. Please try again, or call ${CONTACT.phoneDisplay}.`);
       setStatus('idle');
     }
   };
   return <div>
-            <Seo title="Individual Therapy | Andrew Boyton, Leamington Spa" description="Confidential one-to-one counselling and psychotherapy in Leamington Spa and online. Individual Member of BACP. Anxiety, trauma, grief and life transitions." path="/individual-therapy" />
-            <Helmet>
-                <title>Individual Therapy | Andrew Boyton, Leamington Spa</title>
-                <meta name="description" content="Confidential one-to-one counselling and psychotherapy in Leamington Spa and online. Individual Member of BACP. Anxiety, trauma, grief and life transitions." />
-                <meta name="keywords" content="individual therapy Leamington Spa, one to one counselling Warwickshire, private psychotherapy Leamington Spa, individual counselling online UK, therapist Leamington Spa" />
-                <meta property="og:title" content="Individual Therapy | Andrew Boyton, Leamington Spa" />
-                <meta property="og:description" content="A confidential one-to-one space for adults, in person at 19 Binswood Street, Leamington Spa, and online across the UK." />
-                <meta property="og:url" content="https://andrewboyton.com/individual-therapy" />
-                <meta property="og:type" content="website" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Individual Therapy | Andrew Boyton, Leamington Spa" />
-                <meta name="twitter:description" content="Confidential individual counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP." />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -122,8 +111,8 @@ const IndividualTherapyPage = () => {
             '@type': 'Person',
             name: 'Andrew Boyton',
             jobTitle: 'Counsellor and Psychotherapist',
-            telephone: '+447343055940',
-            email: 'enquiries@andrewboyton.com'
+            telephone: CONTACT.phone,
+            email: CONTACT.email
           },
           areaServed: [{
             '@type': 'City',
@@ -169,7 +158,7 @@ const IndividualTherapyPage = () => {
             }
           }))
         })}</script>
-            </Helmet>
+            </JsonLd>
 
             <section className="bg-background">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 pt-16 pb-14 lg:pt-24 lg:pb-20 grid gap-12 lg:grid-cols-2 items-center">
@@ -318,7 +307,7 @@ const IndividualTherapyPage = () => {
                     {[{
           icon: MapPin,
           label: 'In person',
-          value: 'Top Floor, Therapy Room, 19 Binswood Street, Leamington Spa, CV32 5RW'
+          value: ADDRESS.lineWithRoom
         }, {
           icon: Clock,
           label: 'Sessions',
@@ -326,13 +315,13 @@ const IndividualTherapyPage = () => {
         }, {
           icon: Phone,
           label: 'Call',
-          value: '+44 7343 055940',
-          href: 'tel:+447343055940'
+          value: CONTACT.phoneDisplay,
+          href: CONTACT.telHref
         }, {
           icon: Mail,
           label: 'Email',
-          value: 'enquiries@andrewboyton.com',
-          href: 'mailto:enquiries@andrewboyton.com'
+          value: CONTACT.email,
+          href: CONTACT.mailtoHref
         }].map(item => {
           const Icon = item.icon;
           return <div key={item.label}>
@@ -370,8 +359,8 @@ const IndividualTherapyPage = () => {
                             Send a message and I will reply personally, usually within 24 hours. Or call if that
                             feels simpler. Nothing you write here is shared.
                         </p>
-                        <a href="tel:+447343055940" className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
-                            <Phone size={15} className="text-accent" /> +44 7343 055940
+                        <a href={CONTACT.telHref} className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
+                            <Phone size={15} className="text-accent" /> {CONTACT.phoneDisplay}
                         </a>
                         <p className="mt-5 text-sm text-muted-foreground">
                             See current <Link to="/fees" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">fees and practical information</Link>.

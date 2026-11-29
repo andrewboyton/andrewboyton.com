@@ -10,8 +10,14 @@ import {
 	ScrollRestoration,
 } from 'react-router';
 import type { Route } from './+types/root';
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
 import stylesheet from '@/index.css?url';
-import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import SiteLayout from '@/components/Layout';
 import CookieBanner from '@/components/CookieBanner';
 import { initConsentSync } from '@/lib/consentSync';
@@ -98,15 +104,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				/>
 				<link rel="stylesheet" href={stylesheet} />
 				<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
-				<link rel="preconnect" href="https://fonts.googleapis.com" />
-				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-				<link
-					rel="stylesheet"
-					href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
-				/>
 				<Meta />
 				<Links />
-				<HorizonsPreviewScripts />
 			</head>
 			<body suppressHydrationWarning>
 				<div id="root">{children}</div>

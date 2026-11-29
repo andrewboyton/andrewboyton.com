@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { BookOpen, Search, X, Star, ExternalLink, BookMarked } from 'lucide-react';
 
 const OG_IMAGE = 'https://images.hostinger.com/4d112401-bb83-478a-83fd-34a428df3657.png';
@@ -148,20 +147,10 @@ const RecommendedBooksPage = ({ books, fetchError }) => {
 
     return (
         <div>
-            <Seo
-                title="Recommended Books on Relationships & Therapy | Andrew Boyton"
-                description="Recommended books on therapy, marriage, relationships and personal growth, curated by Andrew Boyton for clients in Leamington Spa and online."
-                path="/recommended-books"
-                image={OG_IMAGE}
-            />
-            <Helmet>
-                <title>Recommended Books on Relationships & Therapy | Andrew Boyton</title>
-                <meta name="description" content="Recommended books on therapy, marriage, relationships and personal growth, curated by Andrew Boyton for clients in Leamington Spa and online." />
-                <meta property="og:image" content={OG_IMAGE} />
-                <meta name="twitter:image" content={OG_IMAGE} />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify(personLd)}</script>
                 {itemListLd && <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>}
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">
@@ -353,8 +342,8 @@ const RecommendedBooksPage = ({ books, fetchError }) => {
                                                 </div>
                                             )}
 
-                                            {/* Why I recommend — omitted when no recommendation has been written */}
-                                            {book.why ? (
+                                            {/* Why I recommend: hidden until a real recommendation (not a [placeholder]) is written */}
+                                            {book.why && !book.why.startsWith('[') ? (
                                                 <p className="mt-4 text-[13px] leading-relaxed text-foreground/75">
                                                     <span className="font-medium text-primary">Why I recommend this: </span>
                                                     {book.why}
