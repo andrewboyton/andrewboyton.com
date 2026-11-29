@@ -6,7 +6,7 @@ import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
 
 const LOCAL_SCHEMA = {
 	'@context': 'https://schema.org',
-	'@type': ['LocalBusiness', 'MedicalBusiness', 'ProfessionalService'],
+	'@type': ['LocalBusiness', 'ProfessionalService'],
 	'@id': 'https://andrewboyton.com/#business',
 	name: 'Andrew Boyton',
 	description:
