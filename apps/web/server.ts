@@ -261,7 +261,18 @@ const serveProduction = async () => {
 	return async () => {};
 };
 
-const closeDependencies = isDevelopment ? await serveDevelopment() : await serveProduction();
+// No top-level await: some hosts (Hostinger's LiteSpeed Node runner) load this
+// file with require(), which cannot load a module that awaits at the top level.
+let closeDependencies: () => Promise<void> = async () => {};
+
+const start = async () => {
+	closeDependencies = isDevelopment ? await serveDevelopment() : await serveProduction();
+};
+
+start().catch((error) => {
+	console.error('[server] failed to start', error);
+	process.exit(1);
+});
 
 const shutdown = async () => {
 	activeServerApp?.realtime.close({ reason: 'server stopping' });
