@@ -7,7 +7,7 @@ Baseline record of every page, taken on **29 November 2026** from the code on br
 - Search Console: property `sc-domain:andrewboyton.com`, 26 Aug to 26 Nov 2026, page view. Clicks and impressions for `www.`, trailing-slash and `?utm_` versions of the same path are added together. Page-view totals (75 clicks, 1,208 impressions) are higher than the site total (72 clicks, 716 impressions) because Google counts an impression for each page shown in a result.
 - Live sitemap: `https://andrewboyton.com/sitemap.xml`, read 29 Nov 2026 (38 URLs).
 
-**Purpose labels marked "(confirm)"** are services or products the site offers that are not in the principal list in `CLAUDE.md` (individual, couples, group). They are not proposals to delete anything. Andrew needs to confirm each is still offered.
+**Offers outside the principal services.** On 29 Nov 2026 Andrew confirmed he still offers family therapy, walk-and-talk, the Mental Health MOT, Couples in Chaos (`/packages`), From Dating to Relating and the two organisational specialisms. All these pages stay.
 
 ## Indexable pages and internal pages
 
@@ -22,10 +22,10 @@ Every page below returns HTTP 200, has one H1, a unique title and description, a
 | `/contact` | Conversion: enquiry | Book a Free Introductory Session – Andrew Boyton (48) | Book a free chat | 756 | ContactPage | yes | yes | 0 / 2 |
 | `/counselling` | Service | Counsellor in Leamington Spa & Warwickshire – Andrew Boyton (59) | Counselling with Andrew Boyton | 1173 | BreadcrumbList, Service | yes | yes | 0 / 10 |
 | `/couples-counselling` | Service (principal) | Couples Therapy & Counselling Leamington Spa – Andrew Boyton (60) | Couples counselling in Leamington Spa | 1778 | BreadcrumbList, FAQPage, Service | yes | yes | 0 / 13 |
-| `/family-therapy` | Service (confirm) | Family Therapy in Leamington Spa – Andrew Boyton (48) | Family therapy in Leamington Spa | 933 | Service | yes | yes | 0 / 1 |
+| `/family-therapy` | Service | Family Therapy in Leamington Spa – Andrew Boyton (48) | Family therapy in Leamington Spa | 933 | Service | yes | yes | 0 / 1 |
 | `/faq` | Decision: reassurance | FAQs About Counselling & Therapy – Andrew Boyton (48) | Questions about starting therapy | 519 | FAQPage | yes | yes | 1 / 24 |
 | `/fees` | Decision: price and practicalities | Fees for Counselling & Psychotherapy – Andrew Boyton (52) | Fees and practical information | 938 | — | yes | yes | 0 / 5 |
-| `/from-dating-to-relating` | Product: masterclass (confirm) | From Dating to Relating – Andrew Boyton (39) | From Dating to Relating | 977 | BreadcrumbList, Course, FAQPage | yes | yes | 0 / 12 |
+| `/from-dating-to-relating` | Product: masterclass | From Dating to Relating – Andrew Boyton (39) | From Dating to Relating | 977 | BreadcrumbList, Course, FAQPage | yes | yes | 0 / 12 |
 | `/group-therapy` | Service (principal) | Group Therapy in Leamington Spa – Andrew Boyton (47) | Group therapy in Leamington Spa | 1392 | BreadcrumbList, FAQPage, Service | yes | yes | 0 / 9 |
 | `/image-library` | Internal (noindex) | Image Reference Library – Andrew Boyton (39) | Image reference library | 901 | — | noindex | no | 0 / 0 |
 | `/individual-therapy` | Service (principal) | Individual Therapy – Andrew Boyton, Leamington Spa (50) | Individual Therapy | 1116 | BreadcrumbList, FAQPage, Service | yes | yes | 0 / 13 |
@@ -36,10 +36,10 @@ Every page below returns HTTP 200, has one H1, a unique title and description, a
 | `/insights/touch-boundaries-and-contracts` | Article: answers a question | Touch, Boundaries and Contracts in Therapy – Andrew Boyton (58) | Touch, Boundaries and Contracts in Counselling and Psychotherapy | 3042 | Article | yes | yes | 1 / 51 |
 | `/leamington-spa-counselling` | Local landing page | Counselling & Psychotherapy, Leamington Spa – Andrew Boyton (59) | Face-to-face counselling in Leamington Spa | 990 | BreadcrumbList, Service | yes | yes | 1 / 101 |
 | `/media` | Press | Media Enquiries – Andrew Boyton, Psychotherapist (48) | Media enquiries | 778 | — | yes | yes | 0 / 1 |
-| `/mental-health-mot` | Product (confirm) | Mental Health MOT – Leamington Spa – Andrew Boyton (50) | The Mental Health MOT: no pass, no fail, no one judging you. | 2049 | Service | yes | yes | 0 / 5 |
+| `/mental-health-mot` | Product | Mental Health MOT – Leamington Spa – Andrew Boyton (50) | The Mental Health MOT: no pass, no fail, no one judging you. | 2049 | Service | yes | yes | 0 / 5 |
 | `/modalities` | Education | Types of Therapy Explained – Andrew Boyton (42) | Types of therapy, explained in plain English | 1415 | — | yes | yes | 0 / 18 |
 | `/online-therapy` | Service: online | Online Counselling & Psychotherapy (UK) – Andrew Boyton (55) | Online counselling and psychotherapy | 1142 | BreadcrumbList, Service | yes | yes | 1 / 15 |
-| `/packages` | Product: Couples in Chaos (confirm) | Couples in Chaos: 8-Session Programme – Andrew Boyton (53) | Couples in Chaos | 705 | — | yes | yes | 0 / 2 |
+| `/packages` | Product: Couples in Chaos | Couples in Chaos: 8-Session Programme – Andrew Boyton (53) | Couples in Chaos | 705 | — | yes | yes | 0 / 2 |
 | `/privacy` | Legal | Privacy Notice – Andrew Boyton (30) | Privacy notice | 1976 | WebPage | yes | yes | 0 / 10 |
 | `/psychotherapy` | Service | Psychotherapy in Leamington Spa & Warwick – Andrew Boyton (57) | Psychotherapy with Andrew Boyton | 1465 | BreadcrumbList, Service | yes | yes | 0 / 14 |
 | `/recommended-books` | Resource | Recommended Books on Relationships & Therapy – Andrew Boyton (60) | Recommended Reading: Books for Relationships, Therapy and Personal Growth | 947 | ItemList, Person | yes | yes | 0 / 17 |
@@ -55,7 +55,7 @@ Every page below returns HTTP 200, has one H1, a unique title and description, a
 | `/specialisms/personal-and-professional-transitions` | Issue page: who it helps | Counselling for Life & Career Transitions – Andrew Boyton (57) | Support through personal and professional transitions | 508 | BreadcrumbList, Service | yes | yes | 0 / 14 |
 | `/specialisms/psychological-safety` | Issue page: who it helps | Psychological Safety – Andrew Boyton, Leamington Spa (52) | Psychological safety | 481 | BreadcrumbList, Service | yes | yes | 0 / 0 |
 | `/specialisms/trauma-and-post-traumatic-growth` | Issue page: who it helps | Trauma Therapy in Leamington Spa – Andrew Boyton (48) | Therapy for trauma and post-traumatic growth | 512 | BreadcrumbList, Service | yes | yes | 0 / 0 |
-| `/walk-and-talk-therapy` | Service (confirm) | Walk and Talk Therapy in Leamington Spa – Andrew Boyton (55) | Walk and talk therapy in Leamington Spa | 908 | Service | yes | yes | 0 / 6 |
+| `/walk-and-talk-therapy` | Service | Walk and Talk Therapy in Leamington Spa – Andrew Boyton (55) | Walk and talk therapy in Leamington Spa | 908 | Service | yes | yes | 0 / 6 |
 
 **Change from the live site:** `/insights/key-things-to-include-when-disclosing-infidelity` is in the new build's sitemap (39 URLs) but not in the live sitemap (38). Every other live sitemap URL exists in the new build.
 

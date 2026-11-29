@@ -83,25 +83,20 @@ Business Medium · UX Medium · Risk Low · Effort S.
 
 Business Medium · UX Low · Risk Low · Effort S.
 
-### C6. Several offers sit outside the principal services: Andrew to confirm
-**Evidence:** the site has pages for:
+### C6. Offers outside the principal services: decided, all stay
+On 29 Nov 2026 Andrew confirmed he still offers all of these:
 - family therapy;
-- walk-and-talk therapy;
+- walk-and-talk;
 - the Mental Health MOT;
-- the "Couples in Chaos" 8-session programme (`/packages`);
-- the "From Dating to Relating" masterclass;
-- two organisation-facing specialisms (`/specialisms/leadership-and-organisational-culture`, `/specialisms/psychological-safety`).
+- Couples in Chaos;
+- From Dating to Relating;
+- the two organisational specialisms.
 
-The organisational topics overlap with the Resilience Recovery brand.
+No pages change.
 
-**Change:** none until Andrew confirms each is still offered and belongs on this site. Then:
-- Pages still offered stay, and are linked from the relevant principal service page.
-- Retired pages get a 301 to the closest page, recorded in PAGE_REGISTRY.
-- Organisational pages could cross-refer to resiliencerecovery.co.uk.
+**Remaining improvement:** link each offer from the principal service page it relates to. For example, Couples in Chaos from `/couples-counselling`, and walk-and-talk from `/individual-therapy`. That way, visitors who start on a principal service can find it.
 
-No page is deleted without approval.
-
-Business Medium · SEO Medium · Risk Medium (URL changes) · Effort S per page.
+Business Low · SEO Low · Risk Low · Effort S.
 
 ### C7. The enquiry form, five times over: Medium
 **Evidence:**
