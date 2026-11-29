@@ -21,7 +21,6 @@
 		"horizons-oxlint-plugin.mjs",
 		"eslint.unicode-escapes-plugin.mjs",
 		"src/components/ui/**",
-		"src/hooks/use-toast.ts",
 		"vite.config.ts",
 		"react-router.config.ts"
 	],
