@@ -2,13 +2,13 @@ import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin, Video, Shield, Phone, Calendar, Mail, CheckCircle } from 'lucide-react';
 import { IMAGES, SPECIALISMS } from '@/data';
+import { CONTACT, ADDRESS } from '@/config/site';
 
-const PHONE_TEL = '+447343055940';
-const PHONE_DISPLAY = '+44 7343 055940';
-const EMAIL = 'enquiries@andrewboyton.com';
-const ADDRESS_LINE = 'Top Floor, Therapy Room, 19 Binswood St, Leamington Spa, CV32 5RW';
-const MAP_EMBED =
-	'https://www.google.com/maps?q=19+Binswood+Street,+Leamington+Spa+CV32+5RW&output=embed';
+const PHONE_TEL = CONTACT.phone;
+const PHONE_DISPLAY = CONTACT.phoneDisplay;
+const EMAIL = CONTACT.email;
+const ADDRESS_LINE = ADDRESS.lineWithRoom;
+const MAP_EMBED = ADDRESS.mapEmbedUrl;
 
 const PRACTICAL_POINTS = [
 	{

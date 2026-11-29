@@ -2,6 +2,7 @@ import type { Route } from './+types/home';
 import { seo } from '@/lib/seo';
 import { IMAGES, SPECIALISMS } from '@/data';
 import HomePage from '@/components/HomePage';
+import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
 
 const LOCAL_SCHEMA = {
 	'@context': 'https://schema.org',
@@ -11,20 +12,13 @@ const LOCAL_SCHEMA = {
 	description:
 		'Professional counselling and psychotherapy for individuals, couples and families. Individual Member of BACP psychotherapist based in Leamington Spa, with sessions available in person and online.',
 	url: 'https://andrewboyton.com/',
-	telephone: '+447343055940',
-	email: 'enquiries@andrewboyton.com',
+	telephone: CONTACT.phone,
+	email: CONTACT.email,
 	image: `https://andrewboyton.com${IMAGES.portrait}`,
 	priceRange: '££',
 	currenciesAccepted: 'GBP',
 	openingHours: 'By appointment',
-	address: {
-		'@type': 'PostalAddress',
-		streetAddress: '19 Binswood Street',
-		addressLocality: 'Leamington Spa',
-		addressRegion: 'Warwickshire',
-		postalCode: 'CV32 5RW',
-		addressCountry: 'GB',
-	},
+	address: POSTAL_ADDRESS,
 	areaServed: [
 		{ '@type': 'City', name: 'Leamington Spa' },
 		{ '@type': 'City', name: 'Warwick' },

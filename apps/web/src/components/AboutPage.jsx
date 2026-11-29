@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import ClientReviews from '@/components/ClientReviews';
 import { ArrowRight } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
+import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
 
 const VALUES = [
     { t: 'Relational', d: 'I believe our difficulties and our growth both live inside relationships. That belief shapes everything I do.' },
@@ -24,17 +25,10 @@ const AboutPage = () => {
                     description: 'Individual Member of BACP psychotherapist based in Leamington Spa. Offers counselling and psychotherapy in person and online for individuals, couples and families.',
                     url: 'https://andrewboyton.com/about',
                     image: IMAGES.portrait,
-                    telephone: '+447343055940',
-                    email: 'enquiries@andrewboyton.com',
+                    telephone: CONTACT.phone,
+                    email: CONTACT.email,
                     knowsAbout: ['Counselling', 'Psychotherapy', 'Couples Counselling', 'Family Therapy', 'Trauma', 'Post-traumatic growth', 'Addiction', 'Recovery', 'Abuse and coercive dynamics', 'Grief and loss', 'Anxiety', 'Identity and self-worth', 'Life transitions'],
-                    address: {
-                        '@type': 'PostalAddress',
-                        streetAddress: 'Top Floor, Therapy Room, 19 Binswood St',
-                        addressLocality: 'Leamington Spa',
-                        addressRegion: 'Warwickshire',
-                        postalCode: 'CV32 5RW',
-                        addressCountry: 'GB'
-                    },
+                    address: POSTAL_ADDRESS,
                     areaServed: 'Leamington Spa, Warwickshire and online across the United Kingdom',
                     affiliation: { '@type': 'Organization', 'name': 'British Association for Counselling and Psychotherapy (BACP)' },
                     hasOccupation: {
@@ -50,7 +44,7 @@ const AboutPage = () => {
                         <div className="flex items-center gap-3 mb-5"><span className="w-8 h-px bg-accent" /><p className="text-[11px] uppercase tracking-[0.30em] text-accent">About</p></div>
                         <h1 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.08]">About Andrew Boyton</h1>
                         <p className="mt-3 text-foreground/65">Counsellor and Psychotherapist in Leamington Spa · <strong>Individual Member of BACP</strong> · Post Graduate Clinical Diploma and MSc, Middlesex University</p>
-                        <a href="tel:+447343055940" className="mt-3 inline-flex text-sm text-foreground/70 hover:text-primary transition-colors">+44 7343 055940</a>
+                        <a href={CONTACT.telHref} className="mt-3 inline-flex text-sm text-foreground/70 hover:text-primary transition-colors">{CONTACT.phoneDisplay}</a>
                         <div className="mt-8 rounded-2xl overflow-hidden">
                             {/* eslint-disable-next-line react/no-unknown-property */}
                             <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" fetchPriority="high" decoding="async" className="w-full object-cover" />

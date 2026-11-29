@@ -2,6 +2,7 @@ import type { Route } from './+types/leamington-spa-counselling';
 import { seo } from '@/lib/seo';
 import { IMAGES, QUALIFICATIONS } from '@/data';
 import LeamingtonCounsellingPage from '@/components/LeamingtonCounsellingPage';
+import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -19,8 +20,8 @@ const SERVICE_SCHEMA = {
 		name: 'Andrew Boyton',
 		jobTitle: 'Counsellor and Psychotherapist',
 		qualificationCategory: QUALIFICATIONS.join(', '),
-		telephone: '+447343055940',
-		email: 'enquiries@andrewboyton.com',
+		telephone: CONTACT.phone,
+		email: CONTACT.email,
 	},
 	areaServed: [
 		{ '@type': 'City', name: 'Leamington Spa' },
@@ -36,14 +37,7 @@ const SERVICE_SCHEMA = {
 			serviceLocation: {
 				'@type': 'Place',
 				name: 'Andrew Boyton Counselling & Psychotherapy',
-				address: {
-					'@type': 'PostalAddress',
-					streetAddress: '19 Binswood Street',
-					addressLocality: 'Leamington Spa',
-					addressRegion: 'Warwickshire',
-					postalCode: 'CV32 5RW',
-					addressCountry: 'GB',
-				},
+				address: POSTAL_ADDRESS,
 			},
 		},
 		{

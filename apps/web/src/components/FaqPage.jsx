@@ -8,6 +8,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion';
+import { CONTACT } from '@/config/site';
 
 const FAQ_GROUPS = [
     {
@@ -205,7 +206,7 @@ const FaqPage = () => {
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
                             Book a free chat <ArrowRight size={18} />
                         </Link>
-                        <a href="mailto:enquiries@andrewboyton.com" className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-primary hover:bg-background transition-colors">
+                        <a href={CONTACT.mailtoHref} className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-primary hover:bg-background transition-colors">
                             Email me
                         </a>
                     </div>

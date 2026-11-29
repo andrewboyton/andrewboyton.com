@@ -14,6 +14,7 @@ import {
     Shield,
     Sparkles,
 } from 'lucide-react';
+import { CONTACT } from '@/config/site';
 
 const HERO_IMG = '/family-therapy-hero.webp';
 const FAMILY_IMG = '/family-therapy-secondary.webp';
@@ -384,10 +385,10 @@ const FamilyTherapyPage = () => {
                             Still unsure? Reach out and we can talk it through before you commit to anything.
                         </p>
                         <a
-                            href="mailto:enquiries@andrewboyton.com"
+                            href={CONTACT.mailtoHref}
                             className="mt-6 inline-flex items-center gap-2 text-sm text-accent hover:underline"
                         >
-                            enquiries@andrewboyton.com <ArrowRight size={14} />
+                            {CONTACT.email} <ArrowRight size={14} />
                         </a>
                     </div>
                     <div className="lg:col-span-8 divide-y divide-border/70 border-y border-border/70">
@@ -442,7 +443,7 @@ const FamilyTherapyPage = () => {
                             Book a free chat <ArrowRight size={16} />
                         </Link>
                         <a
-                            href="mailto:enquiries@andrewboyton.com"
+                            href={CONTACT.mailtoHref}
                             className="inline-flex items-center gap-2 border border-white/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors"
                         >
                             Email Andrew

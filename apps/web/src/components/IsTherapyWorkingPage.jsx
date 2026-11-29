@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft, Compass, Target, Brain, Heart, Users, Activity, Hourglass, MessageSquare, RefreshCw, Sparkles, Clock } from 'lucide-react';
+import { CONTACT } from '@/config/site';
 const HERO_IMG = '/is-therapy-working-hero.webp';
 const SIGNPOSTS = [{
   icon: Compass,
@@ -177,7 +178,7 @@ const IsTherapyWorkingPage = () => {
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
                             Book a free chat <ArrowRight size={16} />
                         </Link>
-                        <a href="mailto:enquiries@andrewboyton.com" className="inline-flex items-center gap-2 border border-white/25 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors">
+                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-white/25 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors">
                             Email Andrew
                         </a>
                     </div>

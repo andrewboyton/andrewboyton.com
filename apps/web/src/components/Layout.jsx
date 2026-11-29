@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { Menu, X, ChevronDown, Phone } from 'lucide-react';
 import { QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { openCookiePreferences } from '@/lib/cookie-consent';
+import { CONTACT, ADDRESS } from '@/config/site';
 const NAV = [{
   to: '/about',
   label: 'About'
@@ -226,7 +227,7 @@ const Layout = ({
                         <NavLink to="/contact" onClick={() => setOpen(false)} className={({
           isActive
         }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Contact</NavLink>
-                        <a href="tel:+447343055940" onClick={() => setOpen(false)} className="py-2.5 text-sm text-primary-foreground/70">+44 7343 055940</a>
+                        <a href={CONTACT.telHref} onClick={() => setOpen(false)} className="py-2.5 text-sm text-primary-foreground/70">{CONTACT.phoneDisplay}</a>
                         <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/40">About</p>
                         <NavLink to="/about" onClick={() => setOpen(false)} className={({
           isActive
@@ -312,13 +313,13 @@ const Layout = ({
                         <p className="text-[10px] uppercase tracking-widest text-primary-foreground/40 mb-4">Contact</p>
                         <ul className="space-y-3 text-sm">
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
-                                <Phone size={14} className="mt-0.5 shrink-0 text-accent" /> <a href="tel:+447343055940" className="hover:text-primary-foreground transition-colors">+44 7343 055940</a>
+                                <Phone size={14} className="mt-0.5 shrink-0 text-accent" /> <a href={CONTACT.telHref} className="hover:text-primary-foreground transition-colors">{CONTACT.phoneDisplay}</a>
                             </li>
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
-                                <span className="mt-0.5 text-accent">✉</span> <a href="mailto:enquiries@andrewboyton.com" className="hover:text-primary-foreground transition-colors">enquiries@andrewboyton.com</a>
+                                <span className="mt-0.5 text-accent">✉</span> <a href={CONTACT.mailtoHref} className="hover:text-primary-foreground transition-colors">{CONTACT.email}</a>
                             </li>
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
-                                <span className="mt-0.5 text-accent">✦</span> 19 Binswood Street, Leamington Spa, CV32 5RW
+                                <span className="mt-0.5 text-accent">✦</span> {ADDRESS.line}
                             </li>
                             <li className="pl-6">
                                 <Link to="/leamington-spa-counselling" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">Counselling in Leamington Spa</Link>

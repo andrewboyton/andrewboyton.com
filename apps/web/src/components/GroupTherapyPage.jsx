@@ -5,6 +5,7 @@ import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCirc
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
+import { CONTACT, ADDRESS } from '@/config/site';
 const IDEAL_FOR = [{
   icon: MessageSquare,
   title: 'Repeating relational patterns',
@@ -95,7 +96,7 @@ const GroupTherapyPage = () => {
       setStatus('done');
       trackLead('Group therapy enquiry', 'Counselling', 'Group');
     } catch {
-      setError('Something went wrong sending your message. Please try again, or call +44 7343 055940.');
+      setError(`Something went wrong sending your message. Please try again, or call ${CONTACT.phoneDisplay}.`);
       setStatus('idle');
     }
   };
@@ -111,8 +112,8 @@ const GroupTherapyPage = () => {
             '@type': 'Person',
             name: 'Andrew Boyton',
             jobTitle: 'Counsellor and Psychotherapist',
-            telephone: '+447343055940',
-            email: 'enquiries@andrewboyton.com'
+            telephone: CONTACT.phone,
+            email: CONTACT.email
           },
           areaServed: [{
             '@type': 'City',
@@ -308,7 +309,7 @@ const GroupTherapyPage = () => {
                     {[{
           icon: MapPin,
           label: 'In person',
-          value: 'Top Floor, Therapy Room, 19 Binswood Street, Leamington Spa, CV32 5RW'
+          value: ADDRESS.lineWithRoom
         }, {
           icon: Users,
           label: 'Group size',
@@ -316,13 +317,13 @@ const GroupTherapyPage = () => {
         }, {
           icon: Phone,
           label: 'Call',
-          value: '+44 7343 055940',
-          href: 'tel:+447343055940'
+          value: CONTACT.phoneDisplay,
+          href: CONTACT.telHref
         }, {
           icon: Mail,
           label: 'Email',
-          value: 'enquiries@andrewboyton.com',
-          href: 'mailto:enquiries@andrewboyton.com'
+          value: CONTACT.email,
+          href: CONTACT.mailtoHref
         }].map(item => {
           const Icon = item.icon;
           return <div key={item.label}>
@@ -363,8 +364,8 @@ const GroupTherapyPage = () => {
                             conversation about what you are looking for and what is currently forming. Nothing you write
                             here is shared.
                         </p>
-                        <a href="tel:+447343055940" className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
-                            <Phone size={15} className="text-accent" /> +44 7343 055940
+                        <a href={CONTACT.telHref} className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
+                            <Phone size={15} className="text-accent" /> {CONTACT.phoneDisplay}
                         </a>
                         <p className="mt-5 text-sm text-muted-foreground">
                             See current <Link to="/fees" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">fees and practical information</Link>.

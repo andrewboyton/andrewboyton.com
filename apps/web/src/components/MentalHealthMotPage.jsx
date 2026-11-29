@@ -21,13 +21,14 @@ import {
     Wrench,
 } from 'lucide-react';
 import { IMAGES } from '@/data';
+import { CONTACT, ADDRESS } from '@/config/site';
 
 const SITE_URL = 'https://andrewboyton.com';
 const HERO_IMG = '/mental-health-mot-hero.webp';
-const PHONE_TEL = '+447343055940';
-const PHONE = '+44 7343 055940';
-const ADDRESS_LINE = '19 Binswood Street, Leamington Spa, CV32 5RW';
-const MAP_QUERY = '19 Binswood Street, Leamington Spa CV32 5RW';
+const PHONE_TEL = CONTACT.phone;
+const PHONE = CONTACT.phoneDisplay;
+const ADDRESS_LINE = ADDRESS.line;
+const MAP_QUERY = ADDRESS.line;
 
 // Price, questionnaire, bio and cancellation policy are left as clearly
 // labelled placeholders for Andrew to confirm before publishing.
@@ -457,10 +458,10 @@ const MentalHealthMotPage = () => {
                             Still unsure? Reach out and we can talk it through before you book.
                         </p>
                         <a
-                            href={`mailto:enquiries@andrewboyton.com`}
+                            href={CONTACT.mailtoHref}
                             className="mt-6 inline-flex items-center gap-2 text-sm text-accent hover:underline"
                         >
-                            enquiries@andrewboyton.com <ArrowRight size={14} />
+                            {CONTACT.email} <ArrowRight size={14} />
                         </a>
                     </div>
                     <div className="lg:col-span-8 divide-y divide-border/70 border-y border-border/70">

@@ -19,6 +19,7 @@ import {
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
+import { CONTACT } from '@/config/site';
 
 const PILLARS = [
     {
@@ -176,7 +177,7 @@ const FromDatingToRelatingPage = () => {
             setStatus('done');
             trackLead('Masterclass interest registration');
         } catch {
-            setError('Something went wrong registering your interest. Please try again, or call +44 7343 055940.');
+            setError(`Something went wrong registering your interest. Please try again, or call ${CONTACT.phoneDisplay}.`);
             setStatus('idle');
         }
     };
@@ -195,8 +196,8 @@ const FromDatingToRelatingPage = () => {
                             '@type': 'Person',
                             name: 'Andrew Boyton',
                             jobTitle: 'Counsellor and Psychotherapist',
-                            telephone: '+447343055940',
-                            email: 'enquiries@andrewboyton.com',
+                            telephone: CONTACT.phone,
+                            email: CONTACT.email,
                         },
                         url: 'https://andrewboyton.com/from-dating-to-relating',
                     })}
@@ -391,11 +392,11 @@ const FromDatingToRelatingPage = () => {
                         <div className="mt-8 space-y-3 text-sm text-foreground/70">
                             <p className="flex items-center gap-2">
                                 <Mail size={15} className="text-accent" />
-                                <a href="mailto:enquiries@andrewboyton.com" className="hover:text-accent">enquiries@andrewboyton.com</a>
+                                <a href={CONTACT.mailtoHref} className="hover:text-accent">{CONTACT.email}</a>
                             </p>
                             <p className="flex items-center gap-2">
                                 <Phone size={15} className="text-accent" />
-                                <a href="tel:+447343055940" className="hover:text-accent">+44 7343 055940</a>
+                                <a href={CONTACT.telHref} className="hover:text-accent">{CONTACT.phoneDisplay}</a>
                             </p>
                             <p className="flex items-center gap-2">
                                 <Lock size={15} className="text-accent" />

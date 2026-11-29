@@ -2,11 +2,12 @@ import React from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight } from 'lucide-react';
+import { CONTACT, ADDRESS } from '@/config/site';
 
-const PHONE = '+44 7343 055940';
-const PHONE_TEL = '+447343055940';
-const EMAIL = 'enquiries@andrewboyton.com';
-const ADDRESS_LINE = '19 Binswood Street, Leamington Spa, CV32 5RW';
+const PHONE = CONTACT.phoneDisplay;
+const PHONE_TEL = CONTACT.phone;
+const EMAIL = CONTACT.email;
+const ADDRESS_LINE = ADDRESS.line;
 
 const SECTIONS = [
     {
