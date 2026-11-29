@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown, Phone } from 'lucide-react';
 import { QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { openCookiePreferences } from '@/lib/cookie-consent';
 import { CONTACT, ADDRESS } from '@/config/site';
+import { COUNSELLING_MENU } from '@/config/navigation';
 const NAV = [{
   to: '/about',
   label: 'About'
@@ -33,7 +34,7 @@ const Layout = ({
             </a>
             {/* Sticky dark navy header */}
             <div className="sticky top-0 z-50">
-            <header className="bg-primary">
+            <header className="relative bg-primary">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 flex items-center justify-between h-[68px]">
                     {/* Logo */}
                     <Link to="/" className="flex flex-col leading-none shrink-0" style={{
@@ -42,55 +43,35 @@ const Layout = ({
 
                     {/* Desktop nav */}
                     <nav className="hidden md:flex items-center gap-7 lg:gap-8">
-                        {/* Counselling dropdown */}
-                        <div className="relative group">
-                            <NavLink to="/services" className={({
+                        {/* Counselling: full-width three-column panel */}
+                        <div className="group">
+                            <NavLink to="/services" aria-haspopup="true" className={({
               isActive
             }) => `flex items-center gap-1 text-[13px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/75 hover:text-primary-foreground'}`}>
-                                Counselling <ChevronDown size={12} />
+                                Counselling <ChevronDown size={12} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                             </NavLink>
-                            <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                                <div className="w-64 border border-white/10 bg-primary shadow-xl rounded-sm p-1.5 max-h-[70vh] overflow-y-auto">
-                                    <Link to="/leamington-spa-counselling" className="block rounded-sm px-3 py-2 text-[13px] text-accent hover:bg-white/10 hover:text-accent transition-colors">
-                                        Counselling in Leamington Spa
-                                    </Link>
-                                    <Link to="/counselling" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Counselling
-                                    </Link>
-                                    <Link to="/psychotherapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Psychotherapy
-                                    </Link>
-                                    <Link to="/online-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Online Counselling
-                                    </Link>
-                                    <Link to="/individual-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Individual Therapy
-                                    </Link>
-                                    <Link to="/walk-and-talk-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Walk and Talk Therapy
-                                    </Link>
-                                    <Link to="/couples-counselling" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Couples Counselling
-                                    </Link>
-                                    <Link to="/group-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Group Therapy
-                                    </Link>
-                                    <Link to="/contact" className="block rounded-sm px-3 py-2 text-[13px] text-accent hover:bg-white/10 hover:text-accent transition-colors">
-                                        Getting Started
-                                    </Link>
-                                    <Link to="/family-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Family Therapy
-                                    </Link>
-                                    <Link to="/mental-health-mot" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Mental Health MOT
-                                    </Link>
-                                    <Link to="/packages" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Packages
-                                    </Link>
-                                    <div className="my-1.5 border-t border-white/10" />
-                                    {SPECIALISMS.map(s => <Link key={s.slug} to={`/specialisms/${s.slug}`} className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                            {s.title}
-                                        </Link>)}
+                            <div className="absolute inset-x-0 top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
+                                <div className="border-t border-white/10 bg-primary shadow-2xl">
+                                    <div className="mx-auto max-w-[90rem] px-10 py-10 grid grid-cols-[1fr_1fr_1.25fr_minmax(0,17rem)] gap-10">
+                                        {COUNSELLING_MENU.columns.map(column => <div key={column.heading}>
+                                                <p className="mb-5 text-[11px] uppercase tracking-[0.2em] text-primary-foreground/70">{column.heading}</p>
+                                                <ul className="space-y-3">
+                                                    {column.links.map(link => <li key={link.to}>
+                                                            <NavLink to={link.to} className={({
+                      isActive
+                    }) => `text-[12px] uppercase tracking-[0.16em] leading-snug transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/85 hover:text-accent'}`}>
+                                                                {link.label}
+                                                            </NavLink>
+                                                        </li>)}
+                                                </ul>
+                                            </div>)}
+                                        <Link to={COUNSELLING_MENU.feature.to} className="group/feature block">
+                                            <img src={COUNSELLING_MENU.feature.image} alt={COUNSELLING_MENU.feature.alt} width={544} height={680} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                                            <span className="mt-3 block text-center font-serif text-[15px] tracking-wide text-primary-foreground group-hover/feature:text-accent transition-colors">
+                                                {COUNSELLING_MENU.feature.caption}
+                                            </span>
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -178,37 +159,13 @@ const Layout = ({
         }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Home</NavLink>
                         <NavLink to="/services" onClick={() => setOpen(false)} className={({
           isActive
-        }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Services</NavLink>
-                        <NavLink to="/counselling" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Counselling</NavLink>
-                        <NavLink to="/psychotherapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Psychotherapy</NavLink>
-                        <NavLink to="/individual-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Individual Therapy</NavLink>
-                        <NavLink to="/walk-and-talk-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Walk and Talk Therapy</NavLink>
-                        <NavLink to="/couples-counselling" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Couples Counselling</NavLink>
-                        <NavLink to="/group-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Group Therapy</NavLink>
-                        <NavLink to="/contact" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Getting Started</NavLink>
-                        <NavLink to="/online-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Online Counselling</NavLink>
-                        <NavLink to="/family-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Family Therapy</NavLink>
-                        <NavLink to="/mental-health-mot" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Mental Health MOT</NavLink>
+        }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Counselling</NavLink>
+                        {COUNSELLING_MENU.columns.map(column => <div key={column.heading} className="pl-3">
+                                <p className="pt-3 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">{column.heading}</p>
+                                {column.links.map(link => <NavLink key={link.to} to={link.to} onClick={() => setOpen(false)} className={({
+            isActive
+          }) => `block py-2 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>{link.label}</NavLink>)}
+                            </div>)}
                         <NavLink to="/insights" onClick={() => setOpen(false)} className={({
           isActive
         }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Resources</NavLink>
@@ -250,12 +207,6 @@ const Layout = ({
                         <NavLink to="/privacy" onClick={() => setOpen(false)} className={({
           isActive
         }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Privacy Notice</NavLink>
-                        <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">Areas of support</p>
-                        {SPECIALISMS.map(s => <NavLink key={s.slug} to={`/specialisms/${s.slug}`} onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>
-                                {s.title}
-                            </NavLink>)}
                         <Link to="/contact" onClick={() => setOpen(false)} className="mt-4 w-full inline-flex items-center justify-center bg-accent px-5 py-3 text-[12px] tracking-[0.18em] uppercase text-white font-semibold">
                             Book a free chat
                         </Link>
