@@ -137,7 +137,7 @@ const AboutPage = () => {
                 </div>
             </section>
 
-            <ClientReviews showRating />
+            <ClientReviews />
 
             <section className="mx-auto max-w-[56rem] px-5 sm:px-8 pb-24">
                 <div className="bg-primary text-primary-foreground p-10 sm:p-14 text-center">

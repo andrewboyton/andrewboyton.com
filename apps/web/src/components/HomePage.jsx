@@ -389,7 +389,7 @@ const HomePage = () => {
             </section>
 
             {/* WHAT CLIENTS SAY — Google review */}
-            <ClientReviews showRating />
+            <ClientReviews />
 
             {/* CTA STRIP */}
             <section className="bg-secondary border-b border-border/60">
