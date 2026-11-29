@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight } from 'lucide-react';
 import { SPECIALISMS, MODALITIES } from '@/data';
 
@@ -79,16 +78,9 @@ const SitemapPage = () => {
 
     return (
         <div>
-            <Seo
-                title="Sitemap | Andrew Boyton, Leamington Spa"
-                description="A complete index of every page on the Andrew Boyton counselling and psychotherapy website, including services, specialisms, modalities and insights."
-                path="/sitemap"
-            />
-            <Helmet>
-                <title>Sitemap | Andrew Boyton, Leamington Spa</title>
-                <meta name="description" content="A complete index of every page on the Andrew Boyton counselling and psychotherapy website, including services, specialisms, modalities and insights." />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Page header */}
             <section className="bg-primary text-primary-foreground">

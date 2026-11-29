@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import BookIntroBanner from '@/components/BookIntroBanner';
 import { ArrowRight, Phone, Mail, Calendar, MapPin, Video, Shield, Clock, Brain, Scale, HeartHandshake, Compass } from 'lucide-react';
 import { QUALIFICATIONS } from '@/data';
@@ -173,31 +172,11 @@ const FAQ_SCHEMA = {
 
 const CouplesTherapyPage = () => (
     <div>
-        <Seo
-            title="Couples Therapy & Counselling, Leamington Spa | Andrew Boyton"
-            description="Couples counselling and marriage counselling in Leamington Spa and online with Andrew Boyton, Individual Member of BACP, in practice since 2005. Starts with a free 15-minute call."
-            path="/couples-counselling"
-            image={HERO_IMG}
-        />
-        <Helmet>
-            <title>Couples Therapy & Counselling, Leamington Spa | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Couples counselling and marriage counselling in Leamington Spa and online with Andrew Boyton, Individual Member of BACP, in practice since 2005. Starts with a free 15-minute call."
-            />
-            <meta name="keywords" content="couples counselling Leamington Spa, separation support Leamington Spa, divorce counselling Warwickshire, pre-legal separation therapy, relationship breakdown support, family lawyer counselling" />
-            <link rel="canonical" href={`${SITE_URL}/couples-counselling`} />
-            <meta property="og:title" content="Couples Counselling in Leamington Spa | Andrew Boyton" />
-            <meta property="og:description" content="Specialist couples counselling in Leamington Spa and online for relationship transitions, separation and divorce. Individual Member of BACP. Free consultation." />
-            <meta property="og:url" content={`${SITE_URL}/couples-counselling`} />
-            <meta property="og:type" content="website" />
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content="Couples Counselling in Leamington Spa | Andrew Boyton" />
-            <meta name="twitter:description" content="Specialist couples counselling in Leamington Spa and online for relationship transitions, separation and divorce. Individual Member of BACP. Free consultation." />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO */}
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, HelpCircle } from 'lucide-react';
 import {
     Accordion,
@@ -144,13 +143,9 @@ const FAQ_SCHEMA = {
 const FaqPage = () => {
     return (
         <div>
-            <Seo title="FAQs About Counselling & Therapy | Andrew Boyton" description="Common questions about counselling and psychotherapy with Andrew Boyton in Leamington Spa. Sessions, fees, confidentiality and getting started." path="/faq" />
-            <Helmet>
-                <title>FAQs About Counselling & Therapy | Andrew Boyton</title>
-                <meta name="description" content="Common questions about counselling and psychotherapy with Andrew Boyton in Leamington Spa. Sessions, fees, confidentiality and getting started." />
-                <meta name="keywords" content="counselling FAQs Leamington Spa, therapy questions, what to expect counselling, how therapy works" />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Header */}
             <section className="border-b border-border/60 bg-secondary/40">

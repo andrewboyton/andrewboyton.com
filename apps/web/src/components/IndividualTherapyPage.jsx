@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, Clock, ShieldCheck, MessageCircle, CalendarCheck } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
@@ -100,18 +99,7 @@ const IndividualTherapyPage = () => {
     }
   };
   return <div>
-            <Seo title="Individual Therapy | Andrew Boyton, Leamington Spa" description="Confidential one-to-one counselling and psychotherapy in Leamington Spa and online. Individual Member of BACP. Anxiety, trauma, grief and life transitions." path="/individual-therapy" />
-            <Helmet>
-                <title>Individual Therapy | Andrew Boyton, Leamington Spa</title>
-                <meta name="description" content="Confidential one-to-one counselling and psychotherapy in Leamington Spa and online. Individual Member of BACP. Anxiety, trauma, grief and life transitions." />
-                <meta name="keywords" content="individual therapy Leamington Spa, one to one counselling Warwickshire, private psychotherapy Leamington Spa, individual counselling online UK, therapist Leamington Spa" />
-                <meta property="og:title" content="Individual Therapy | Andrew Boyton, Leamington Spa" />
-                <meta property="og:description" content="A confidential one-to-one space for adults, in person at 19 Binswood Street, Leamington Spa, and online across the UK." />
-                <meta property="og:url" content="https://andrewboyton.com/individual-therapy" />
-                <meta property="og:type" content="website" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Individual Therapy | Andrew Boyton, Leamington Spa" />
-                <meta name="twitter:description" content="Confidential individual counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP." />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -169,7 +157,7 @@ const IndividualTherapyPage = () => {
             }
           }))
         })}</script>
-            </Helmet>
+            </JsonLd>
 
             <section className="bg-background">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 pt-16 pb-14 lg:pt-24 lg:pb-20 grid gap-12 lg:grid-cols-2 items-center">

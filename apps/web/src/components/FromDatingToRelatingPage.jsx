@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import {
     ArrowRight,
     CheckCircle2,
@@ -184,34 +183,7 @@ const FromDatingToRelatingPage = () => {
 
     return (
         <div>
-            <Seo
-                title="From Dating to Relating | Andrew Boyton"
-                description="A relationship readiness masterclass for adults in their 40s and 50s. Build emotional resilience, self-awareness and relational intelligence. Leamington Spa and online."
-                path="/from-dating-to-relating"
-            />
-            <Helmet>
-                <title>From Dating to Relating | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="A relationship readiness masterclass for adults in their 40s and 50s. Build emotional resilience, self-awareness and relational intelligence. Leamington Spa and online."
-                />
-                <meta
-                    name="keywords"
-                    content="relationship readiness masterclass, dating to relating, relational intelligence, emotional resilience, relationships in your 40s, Leamington Spa, online"
-                />
-                <meta property="og:title" content="From Dating to Relating | Andrew Boyton" />
-                <meta
-                    property="og:description"
-                    content="A relationship readiness masterclass for adults in their 40s and 50s. Build emotional resilience, self-awareness and relational intelligence."
-                />
-                <meta property="og:url" content="https://andrewboyton.com/from-dating-to-relating" />
-                <meta property="og:type" content="website" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="From Dating to Relating | Andrew Boyton" />
-                <meta
-                    name="twitter:description"
-                    content="A relationship readiness masterclass for adults in their 40s and 50s, with Andrew Boyton."
-                />
+            <JsonLd>
                 <script type="application/ld+json">
                     {JSON.stringify({
                         '@context': 'https://schema.org',
@@ -250,7 +222,7 @@ const FromDatingToRelatingPage = () => {
                         })),
                     })}
                 </script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-background">

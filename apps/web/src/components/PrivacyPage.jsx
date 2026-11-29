@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight } from 'lucide-react';
 
 const PHONE = '+44 7343 055940';
@@ -221,25 +220,7 @@ const SECTIONS = [
 const PrivacyPage = () => {
     return (
         <div>
-            <Seo
-                title="Privacy Notice | Andrew Boyton"
-                description="How Andrew Boyton collects, uses and protects the personal information you share through the contact form. Your rights and how to complain to the ICO."
-                path="/privacy"
-            />
-            <Helmet>
-                <title>Privacy Notice | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="How Andrew Boyton collects, uses and protects the personal information you share through the contact form. Your rights and how to complain to the ICO."
-                />
-                <link rel="canonical" href="https://andrewboyton.com/privacy" />
-                <meta property="og:title" content="Privacy Notice | Andrew Boyton" />
-                <meta
-                    property="og:description"
-                    content="How Andrew Boyton collects, uses and protects the personal information you share through the contact form. Your rights and how to complain to the ICO."
-                />
-                <meta property="og:url" content="https://andrewboyton.com/privacy" />
-                <meta property="og:type" content="website" />
+            <JsonLd>
                 <script type="application/ld+json">
                     {JSON.stringify({
                         '@context': 'https://schema.org',
@@ -252,7 +233,7 @@ const PrivacyPage = () => {
                         isPartOf: { '@type': 'WebSite', name: 'Andrew Boyton Counselling & Psychotherapy', url: 'https://andrewboyton.com' },
                     })}
                 </script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft, Clock } from 'lucide-react';
 
 const ARTICLE_SCHEMA = {
@@ -18,20 +17,9 @@ const ARTICLE_SCHEMA = {
 const DisclosingInfidelityPage = () => {
 	return (
 		<div>
-			<Seo
-				title="Disclosing an Affair: What to Include | Andrew Boyton"
-				description="Thinking of telling your partner about an affair? A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards."
-				path="/insights/key-things-to-include-when-disclosing-infidelity"
-				type="article"
-			/>
-			<Helmet>
-				<title>Disclosing an Affair: What to Include | Andrew Boyton</title>
-				<meta
-					name="description"
-					content="Thinking of telling your partner about an affair? A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards."
-				/>
+			<JsonLd>
 				<script type="application/ld+json">{JSON.stringify(ARTICLE_SCHEMA)}</script>
-			</Helmet>
+			</JsonLd>
 
 			{/* Article header */}
 			<section className="border-b border-border/60 bg-secondary/40">

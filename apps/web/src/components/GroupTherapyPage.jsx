@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, ShieldCheck, Users, HeartHandshake, Eye, MessageSquare, Sparkles } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbase-client';
 import { trackLead } from '@/lib/trackLead';
@@ -101,18 +100,7 @@ const GroupTherapyPage = () => {
     }
   };
   return <div>
-            <Seo title="Group Therapy in Leamington Spa | Andrew Boyton" description="Group therapy in Leamington Spa and online. A small, facilitated space to understand relational patterns, ease loneliness and grow alongside others." path="/group-therapy" />
-            <Helmet>
-                <title>Group Therapy in Leamington Spa | Andrew Boyton</title>
-                <meta name="description" content="Group therapy in Leamington Spa and online. A small, facilitated space to understand relational patterns, ease loneliness and grow alongside others." />
-                <meta name="keywords" content="group therapy Leamington Spa, group counselling Warwickshire, relational group therapy online UK, attachment group therapy, therapist Leamington Spa" />
-                <meta property="og:title" content="Group Therapy in Leamington Spa | Andrew Boyton" />
-                <meta property="og:description" content="Group therapy in Leamington Spa and online. A small, facilitated space to understand relational patterns, ease loneliness and grow alongside others." />
-                <meta property="og:url" content="https://andrewboyton.com/group-therapy" />
-                <meta property="og:type" content="website" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Group Therapy in Leamington Spa | Andrew Boyton" />
-                <meta name="twitter:description" content="Group therapy in Leamington Spa and online. A small, facilitated space to understand relational patterns, ease loneliness and grow alongside others." />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -170,7 +158,7 @@ const GroupTherapyPage = () => {
             }
           }))
         })}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-background">

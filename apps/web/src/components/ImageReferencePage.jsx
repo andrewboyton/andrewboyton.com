@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { IMAGES } from '@/data';
 
 /**
@@ -155,20 +154,8 @@ const ImageReferencePage = () => {
 
     return (
         <div>
-            <Seo
-                title="Image Reference Library | Andrew Boyton"
-                description="Internal reference library of the images used across Andrew Boyton's website, labelled by purpose and page."
-                path="/image-library"
-            />
-            <Helmet>
-                <title>Image Reference Library | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="Internal reference library of the images used across Andrew Boyton's website, labelled by purpose and page."
-                />
-                <meta name="robots" content="noindex, nofollow" />
-                <link rel="canonical" href="https://andrewboyton.com/image-library" />
-            </Helmet>
+            <JsonLd>
+            </JsonLd>
 
             {/* Hero */}
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 pt-24 pb-12">

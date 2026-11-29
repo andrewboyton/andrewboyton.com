@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import Seo from '@/components/Seo';
 import { ArrowRight, Shield, MessageSquare, Leaf, Users, Mail, Phone, MapPin, Send, CheckCircle, Calendar, Loader2, AlertCircle } from 'lucide-react';
 import { IMAGES, SERVICES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import pocketbaseClient from '@/lib/pocketbase-client';
@@ -233,7 +232,6 @@ const LOCAL_SCHEMA = {
 };
 const HomePage = () => {
   return <div>
-            <Seo title="Counsellor & Psychotherapist | Andrew Boyton" description="Individual Member of BACP psychotherapist offering counselling and psychotherapy at 19 Binswood Street, Leamington Spa and online. Book a free initial consultation." path="/" />
 
             {/* HERO — dark navy left + chair image right */}
             <section className="relative min-h-[100dvh] flex items-center bg-primary overflow-hidden">

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, Calendar, MapPin, Video, Shield, Clock } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS } from '@/data';
 import BookIntroBanner from '@/components/BookIntroBanner';
@@ -123,22 +122,10 @@ const FAQS = [
 
 const CounsellingPage = () => (
     <div>
-        <Seo
-            title="Counsellor in Leamington Spa & Warwickshire | Andrew Boyton"
-            description="Counselling in Leamington Spa with Andrew Boyton, BACP counsellor. Focused support face to face, close to Warwick and Kenilworth, or online."
-            path="/counselling"
-            image={IMAGES.individuals}
-        />
-        <Helmet>
-            <title>Counsellor in Leamington Spa & Warwickshire | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Counselling in Leamington Spa with Andrew Boyton, BACP counsellor. Focused support face to face, close to Warwick and Kenilworth, or online."
-            />
-            <meta name="keywords" content="counselling Leamington Spa, counsellor Leamington Spa, counselling Warwickshire, counselling online UK, BACP counsellor Warwick" />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO — Option C: portrait always on the right, side-by-side from md */}
         <section className="relative min-h-[92dvh] md:min-h-0 md:h-[clamp(520px,50vw,720px)] flex flex-col md:flex-row bg-primary overflow-hidden">

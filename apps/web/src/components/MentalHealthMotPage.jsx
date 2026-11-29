@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import {
     AlertTriangle,
     ArrowRight,
@@ -172,22 +171,7 @@ const FAQS = [
 const MentalHealthMotPage = () => {
     return (
         <div className="pb-20 md:pb-0">
-            <Seo
-                title="Mental Health MOT | Leamington Spa | Andrew Boyton"
-                description="A two-hour, no-pass-no-fail check-in with counsellor Andrew Boyton, in Leamington Spa or online. Take stock of your life, head or therapy."
-                path="/mental-health-mot"
-            />
-            <Helmet>
-                <title>Mental Health MOT | Leamington Spa | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="A two-hour, no-pass-no-fail check-in with counsellor Andrew Boyton, in Leamington Spa or online. Take stock of your life, head or therapy."
-                />
-                <meta
-                    name="keywords"
-                    content="mental health MOT, MOT check-in Leamington Spa, second opinion therapy, two-hour therapy session, online check-in UK"
-                />
-                <link rel="canonical" href={`${SITE_URL}/mental-health-mot`} />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'Service',
@@ -203,7 +187,7 @@ const MentalHealthMotPage = () => {
                     url: `${SITE_URL}/mental-health-mot`,
                     duration: 'PT2H',
                 })}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-secondary/50 border-b border-border/60">

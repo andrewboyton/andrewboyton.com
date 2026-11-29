@@ -1,19 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Check } from 'lucide-react';
 import { MODALITIES } from '@/data';
 
 const ModalitiesPage = () => {
     return (
         <div>
-            <Seo title="Types of Therapy Explained | Andrew Boyton" description="A clear guide to the therapy approaches Andrew Boyton draws on in Leamington Spa and online: existential, psychodynamic, CBT, gestalt, somatic and more." path="/modalities" />
-            <Helmet>
-                <title>Types of Therapy Explained | Andrew Boyton</title>
-                <meta name="description" content="A clear guide to the therapy approaches Andrew Boyton draws on in Leamington Spa and online: existential, psychodynamic, CBT, gestalt, somatic and more." />
-                <meta name="keywords" content="therapy modalities Leamington Spa, existential therapy, psychodynamic therapy, integrative therapy, humanistic therapy, CBT Leamington Spa, gestalt therapy, somatic experiencing, transactional analysis" />
-            </Helmet>
+            <JsonLd>
+            </JsonLd>
 
             {/* Intro */}
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 pt-24 pb-12">

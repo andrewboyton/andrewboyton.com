@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { IMAGES } from '@/data';
 
 const COLOURS = [
@@ -174,20 +173,8 @@ const Pill = ({ children }) => (
 const BrandGuidelinesPage = () => {
     return (
         <div>
-            <Seo
-                title="Brand Guidelines | Andrew Boyton"
-                description="Brand guidelines for Andrew Boyton's counselling and psychotherapy practice: colours, typography, visual style, layout, accessibility, writing conventions and tone of voice."
-                path="/brand-guidelines"
-            />
-            <Helmet>
-                <title>Brand Guidelines | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="Brand guidelines for Andrew Boyton's counselling and psychotherapy practice: colours, typography, visual style, layout, accessibility, writing conventions and tone of voice."
-                />
-                <meta name="robots" content="noindex, nofollow" />
-                <link rel="canonical" href="https://andrewboyton.com/brand-guidelines" />
-            </Helmet>
+            <JsonLd>
+            </JsonLd>
 
             {/* Hero */}
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 pt-24 pb-16">

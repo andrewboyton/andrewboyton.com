@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { Check, ArrowRight, MapPin, Monitor } from 'lucide-react';
 import { IMAGES, SPECIALISMS } from '@/data';
 import BookIntroBanner from '@/components/BookIntroBanner';
@@ -20,11 +19,7 @@ const specialismBySlug = (slug) => SPECIALISMS.find((s) => s.slug === slug);
 const ServicesPage = () => {
     return (
         <div>
-            <Seo title="Services | Andrew Boyton" description="An overview of counselling and psychotherapy with Andrew Boyton, in Leamington Spa and online. Find the right way to work together." path="/services" />
-            <Helmet>
-                <title>Services | Andrew Boyton</title>
-                <meta name="description" content="An overview of counselling and psychotherapy with Andrew Boyton, in Leamington Spa and online. Find the right way to work together." />
-                <meta name="keywords" content="individual counselling Leamington Spa, couples counselling Leamington Spa, psychotherapy Warwickshire, psychotherapist Leamington Spa" />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'Service',
@@ -34,7 +29,7 @@ const ServicesPage = () => {
                     areaServed: { '@type': 'City', name: 'Leamington Spa' },
                     url: 'https://andrewboyton.com/services'
                 })}</script>
-            </Helmet>
+            </JsonLd>
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 pt-24 pb-12">
                 <p className="text-xs uppercase tracking-[0.28em] text-accent mb-5">Services in Leamington Spa</p>
                 <h1 className="font-serif text-4xl sm:text-5xl text-primary max-w-2xl leading-[1.08]">

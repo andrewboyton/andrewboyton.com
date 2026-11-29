@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight } from 'lucide-react';
 const FEES = [{
   service: 'Initial consultation',
@@ -24,16 +23,8 @@ const FEES = [{
 }];
 const FeesPage = () => {
   return <div>
-            <Seo title="Fees for Counselling & Psychotherapy | Andrew Boyton" description="Session fees and practical information for counselling and psychotherapy with Andrew Boyton in Leamington Spa and online, including session length, payment, cancellations and availability." path="/fees" />
-            <Helmet>
-                <title>Fees for Counselling &amp; Psychotherapy | Andrew Boyton</title>
-                <meta name="description" content="Session fees and practical information for counselling and psychotherapy with Andrew Boyton in Leamington Spa and online, including session length, payment, cancellations and availability." />
-                <meta property="og:title" content="Fees for Counselling & Psychotherapy | Andrew Boyton" />
-                <meta property="og:description" content="Session fees and practical information for counselling and psychotherapy with Andrew Boyton in Leamington Spa and online." />
-                <meta property="og:url" content="https://andrewboyton.com/fees" />
-                <meta property="og:type" content="website" />
-                <link rel="canonical" href="https://andrewboyton.com/fees" />
-            </Helmet>
+            <JsonLd>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">

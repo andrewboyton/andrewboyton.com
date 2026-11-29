@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import ClientReviews from '@/components/ClientReviews';
 import { ArrowRight } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
@@ -15,11 +14,7 @@ const VALUES = [
 const AboutPage = () => {
     return (
         <div>
-            <Seo title="About Andrew Boyton | Individual Member of BACP Psychotherapist" description="About Andrew Boyton, Individual Member of BACP psychotherapist in Leamington Spa. Over 23 years supporting people and relationships." path="/about" />
-            <Helmet>
-                <title>About Andrew Boyton | Individual Member of BACP Psychotherapist</title>
-                <meta name="description" content="About Andrew Boyton, Individual Member of BACP psychotherapist in Leamington Spa. Over 23 years supporting people and relationships." />
-                <meta name="keywords" content="Andrew Boyton, counsellor Leamington Spa, Individual Member of BACP Leamington Spa, psychotherapist Leamington Spa" />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'Person',
@@ -48,7 +43,7 @@ const AboutPage = () => {
                         'qualificationCategory': 'Individual Member of BACP, Post Graduate Clinical Diploma and MSc, Middlesex University'
                     }
                 })}</script>
-            </Helmet>
+            </JsonLd>
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 pt-24 pb-20">
                 <div className="grid gap-12 md:grid-cols-[minmax(15rem,0.7fr)_minmax(0,1.3fr)] md:items-start">
                     <div className="md:sticky md:top-24">

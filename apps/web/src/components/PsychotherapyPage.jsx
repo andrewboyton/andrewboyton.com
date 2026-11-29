@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, Calendar, MapPin, Video, Shield, Clock } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS } from '@/data';
 import BookIntroBanner from '@/components/BookIntroBanner';
@@ -128,22 +127,10 @@ const FAQS = [
 
 const PsychotherapyPage = () => (
     <div>
-        <Seo
-            title="Psychotherapy in Leamington Spa & Warwick | Andrew Boyton"
-            description="Psychotherapy in Leamington Spa with Andrew Boyton, BACP psychotherapist. Weekly, longer-term therapy face to face near Warwick and Kenilworth, or online."
-            path="/psychotherapy"
-            image={IMAGES.counselling}
-        />
-        <Helmet>
-            <title>Psychotherapy in Leamington Spa & Warwick | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Psychotherapy in Leamington Spa with Andrew Boyton, BACP psychotherapist. Weekly, longer-term therapy face to face near Warwick and Kenilworth, or online."
-            />
-            <meta name="keywords" content="psychotherapy Leamington Spa, psychotherapist Leamington Spa, long-term therapy Warwickshire, depth psychotherapy online UK, integrative psychotherapy" />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO */}
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">

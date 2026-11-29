@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Helmet } from '@/lib/helmet';
+import JsonLd from '@/components/JsonLd';
 import { Link } from 'react-router';
-import Seo from '@/components/Seo';
 import BookIntroSection from '@/components/BookIntroSection';
 import { Phone, Mail, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import pocketbaseClient from '@/lib/pocketbase-client';
@@ -51,18 +50,7 @@ const ContactPage = () => {
 
     return (
         <div>
-            <Seo
-                title="Book a Free Introductory Session | Andrew Boyton"
-                description="Book a free 30-minute introductory session with Andrew Boyton, Individual Member of BACP psychotherapist, at 19 Binswood Street, Leamington Spa, or online. Reach out by phone, email or form."
-                path="/contact"
-            />
-            <Helmet>
-                <title>Book a Free Introductory Session | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="Book a free 30-minute introductory session with Andrew Boyton, Individual Member of BACP psychotherapist, at 19 Binswood Street, Leamington Spa, or online. Reach out by phone, email or form."
-                />
-                <meta name="keywords" content="book counselling Leamington Spa, free introductory session, free consultation psychotherapist, contact Andrew Boyton" />
+            <JsonLd>
                 <script type="application/ld+json">
                     {JSON.stringify({
                         '@context': 'https://schema.org',
@@ -73,7 +61,7 @@ const ContactPage = () => {
                         email: EMAIL
                     })}
                 </script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">

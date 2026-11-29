@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft, Compass, Target, Brain, Heart, Users, Activity, Hourglass, MessageSquare, RefreshCw, Sparkles, Clock } from 'lucide-react';
 const HERO_IMG = '/is-therapy-working-hero.webp';
 const SIGNPOSTS = [{
@@ -63,13 +62,9 @@ const ARTICLE_SCHEMA = {
 };
 const IsTherapyWorkingPage = () => {
   return <div>
-            <Seo title="Is Therapy Working? How to Tell | Andrew Boyton" description="Wondering whether counselling is helping? A practical guide to recognising progress, with ten signposts to tell if you are on the right track." path="/insights/is-therapy-working" type="article" />
-            <Helmet>
-                <title>Is Therapy Working? How to Tell | Andrew Boyton</title>
-                <meta name="description" content="Wondering whether counselling is helping? A practical guide to recognising progress, with ten signposts to tell if you are on the right track." />
-                <meta name="keywords" content="is therapy working, how to know if therapy is helping, counselling progress Leamington Spa, therapy results, am I on the right track in therapy" />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify(ARTICLE_SCHEMA)}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Article header */}
             <section className="border-b border-border/60 bg-secondary/40">

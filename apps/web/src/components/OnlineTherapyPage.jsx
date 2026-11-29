@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Video, Clock, Wifi, Shield, Phone, Calendar, Mail, MapPin } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 
@@ -46,22 +45,10 @@ const BREADCRUMB_SCHEMA = {
 
 const OnlineTherapyPage = () => (
     <div>
-        <Seo
-            title="Online Counselling & Psychotherapy (UK) | Andrew Boyton"
-            description="Online counselling and psychotherapy by video with Andrew Boyton, Individual Member of BACP psychotherapist. Available across the UK. Book a free initial consultation."
-            path="/online-therapy"
-            image={IMAGES.counselling}
-        />
-        <Helmet>
-            <title>Online Counselling &amp; Psychotherapy (UK) | Andrew Boyton</title>
-            <meta
-                name="description"
-                content="Online counselling and psychotherapy by video with Andrew Boyton, Individual Member of BACP psychotherapist. Available across the UK. Book a free initial consultation."
-            />
-            <meta name="keywords" content="online counselling UK, online psychotherapy, video therapy UK, online therapist, online counselling Leamington Spa" />
+        <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
-        </Helmet>
+        </JsonLd>
 
         {/* HERO */}
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">

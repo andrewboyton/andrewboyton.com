@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import {
     ArrowRight,
     Check,
@@ -147,17 +146,7 @@ const FamilyTherapyPage = () => {
 
     return (
         <div>
-            <Seo title="Family Therapy in Leamington Spa | Andrew Boyton" description="Family therapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. A calm space for families to listen, speak and rebuild connection together." path="/family-therapy" />
-            <Helmet>
-                <title>Family Therapy in Leamington Spa | Andrew Boyton</title>
-                <meta
-                    name="description"
-                    content="Family therapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. A calm space for families to listen, speak and rebuild connection together."
-                />
-                <meta
-                    name="keywords"
-                    content="family therapy Leamington Spa, family counselling Leamington Spa, family therapist Warwickshire, blended family therapy, online family therapy UK"
-                />
+            <JsonLd>
                 <script type="application/ld+json">{JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'Service',
@@ -167,7 +156,7 @@ const FamilyTherapyPage = () => {
                     areaServed: { '@type': 'City', name: 'Leamington Spa' },
                     url: 'https://andrewboyton.com/family-therapy'
                 })}</script>
-            </Helmet>
+            </JsonLd>
 
             {/* Hero */}
             <section className="bg-secondary/50 border-b border-border/60">

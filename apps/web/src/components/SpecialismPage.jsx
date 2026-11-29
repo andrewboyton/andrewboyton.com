@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router';
-import { Helmet } from '@/lib/helmet';
-import Seo from '@/components/Seo';
+import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { SPECIALISMS } from '@/data';
 
@@ -111,14 +110,10 @@ const SpecialismPage = () => {
 
     return (
         <div>
-            <Seo title={meta.title} description={meta.description} path={`/specialisms/${item.slug}`} />
-            <Helmet>
-                <title>{meta.title}</title>
-                <meta name="description" content={meta.description} />
-                <meta name="keywords" content={`${item.title} Leamington Spa, ${item.title.toLowerCase()} therapy Leamington Spa, counselling Leamington Spa`} />
+            <JsonLd>
                 {serviceSchema && <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>}
                 {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
-            </Helmet>
+            </JsonLd>
             <section className="mx-auto max-w-[56rem] px-5 sm:px-8 pt-24 pb-14">
                 <Link to="/about" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
                     <ArrowLeft size={15} /> Areas of specialism
