@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, Clock, ShieldCheck, MessageCircle, CalendarCheck } from 'lucide-react';
-import pocketbaseClient from '@/lib/pocketbase-client';
+import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
@@ -83,14 +83,13 @@ const IndividualTherapyPage = () => {
     setStatus('loading');
     setError('');
     try {
-      await pocketbaseClient.collection('bookings').create({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-        service: 'Counselling',
-        audience: 'Individual',
-        status: 'new'
+      await submitForm({
+        kind: 'enquiry',
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: form.message,
+        service: 'Counselling'
       });
       setStatus('done');
       trackLead('Individual therapy enquiry', 'Counselling', 'Individual');

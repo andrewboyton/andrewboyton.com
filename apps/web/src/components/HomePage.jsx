@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Shield, MessageSquare, Leaf, Users, Mail, Phone, MapPin, Send, CheckCircle, Calendar, Loader2, AlertCircle } from 'lucide-react';
 import { IMAGES, SERVICES, QUALIFICATIONS, SPECIALISMS } from '@/data';
-import pocketbaseClient from '@/lib/pocketbase-client';
+import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import BookIntroBanner from '@/components/BookIntroBanner';
 import ClientReviews from '@/components/ClientReviews';
@@ -44,13 +44,13 @@ const ContactSection = () => {
     setLoading(true);
     setError('');
     try {
-      await pocketbaseClient.collection('bookings').create({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-        service: 'General Enquiry',
-        status: 'new'
+      await submitForm({
+        kind: 'enquiry',
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: form.message,
+        service: 'General enquiry'
       });
       setSubmitted(true);
       trackLead('Homepage enquiry', 'General Enquiry');

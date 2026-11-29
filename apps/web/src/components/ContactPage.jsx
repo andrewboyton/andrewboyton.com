@@ -3,7 +3,7 @@ import JsonLd from '@/components/JsonLd';
 import { Link } from 'react-router';
 import BookIntroSection from '@/components/BookIntroSection';
 import { Phone, Mail, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
-import pocketbaseClient from '@/lib/pocketbase-client';
+import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { CONTACT, ADDRESS } from '@/config/site';
 
@@ -25,7 +25,8 @@ const ContactPage = () => {
         phone: '',
         service: '',
         format: '',
-        message: ''
+        message: '',
+        source: ''
     });
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
@@ -37,10 +38,7 @@ const ContactPage = () => {
         setStatus('loading');
         setError('');
         try {
-            await pocketbaseClient.collection('bookings').create({
-                ...form,
-                status: 'new'
-            });
+            await submitForm({ kind: 'enquiry', ...form });
             setStatus('done');
             trackLead('Contact enquiry', form.service);
         } catch (err) {
@@ -148,38 +146,42 @@ const ContactPage = () => {
                             <form onSubmit={submit} className="space-y-5">
                                 <div className="grid gap-5 sm:grid-cols-2">
                                     <div>
-                                        <label className={LABEL}>Name</label>
-                                        <input className={FIELD} required value={form.name} onChange={update('name')} autoComplete="name" />
+                                        <label htmlFor="contact-name" className={LABEL}>Name</label>
+                                        <input id="contact-name" name="name" className={FIELD} required value={form.name} onChange={update('name')} autoComplete="name" />
                                     </div>
                                     <div>
-                                        <label className={LABEL}>Email</label>
-                                        <input type="email" className={FIELD} required value={form.email} onChange={update('email')} autoComplete="email" />
+                                        <label htmlFor="contact-email" className={LABEL}>Email</label>
+                                        <input id="contact-email" name="email" type="email" className={FIELD} required value={form.email} onChange={update('email')} autoComplete="email" />
                                     </div>
                                 </div>
                                 <div className="grid gap-5 sm:grid-cols-2">
                                     <div>
-                                        <label className={LABEL}>Phone <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
-                                        <input className={FIELD} value={form.phone} onChange={update('phone')} autoComplete="tel" />
+                                        <label htmlFor="contact-phone" className={LABEL}>Phone <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                        <input id="contact-phone" name="phone" type="tel" className={FIELD} value={form.phone} onChange={update('phone')} autoComplete="tel" />
                                     </div>
                                     <div>
-                                        <label className={LABEL}>Are you interested in&hellip;</label>
-                                        <select className={FIELD} required value={form.service} onChange={update('service')}>
+                                        <label htmlFor="contact-service" className={LABEL}>Are you interested in&hellip;</label>
+                                        <select id="contact-service" name="service" className={FIELD} required value={form.service} onChange={update('service')}>
                                             <option value="">Select&hellip;</option>
                                             {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
                                         </select>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className={LABEL}>In person or online?</label>
-                                    <select className={FIELD} value={form.format} onChange={update('format')}>
+                                    <label htmlFor="contact-format" className={LABEL}>In person or online?</label>
+                                    <select id="contact-format" name="format" className={FIELD} value={form.format} onChange={update('format')}>
                                         <option value="">Select&hellip;</option>
                                         {FORMATS.map((f) => <option key={f} value={f}>{f}</option>)}
                                     </select>
                                 </div>
                                 <div>
-                                    <label className={LABEL}>Message <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
-                                    <textarea rows={4} className={FIELD} value={form.message} onChange={update('message')} />
+                                    <label htmlFor="contact-message" className={LABEL}>Message <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                    <textarea id="contact-message" name="message" rows={4} className={FIELD} value={form.message} onChange={update('message')} />
                                     <p className="mt-2 text-xs text-muted-foreground">Share as much or as little as you like.</p>
+                                </div>
+                                <div>
+                                    <label htmlFor="contact-source" className={LABEL}>How did you hear about me? <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                    <input id="contact-source" name="source" className={FIELD} value={form.source} onChange={update('source')} />
                                 </div>
                                 {error && <p className="text-sm text-destructive">{error}</p>}
                                 <button type="submit" disabled={status === 'loading'} className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">

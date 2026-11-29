@@ -7,7 +7,8 @@ The website for Andrew Boyton's counselling and psychotherapy practice in Leamin
 | Part | What it is | Where |
 | --- | --- | --- |
 | Website | React Router 7 (server-rendered React), Tailwind CSS, served by Express | `apps/web` |
-| Forms and books database | PocketBase: enquiry and booking forms, the masterclass interest list, the recommended-books list | `apps/pocketbase` |
+| Forms | Two Google Forms in Andrew's Google Workspace receive every submission (see below) | `apps/web/src/config/forms.ts` |
+| Books database | PocketBase still serves the recommended-books list (to be moved) | `apps/pocketbase` |
 
 Every page is rendered on the server, so search engines and AI assistants receive complete HTML.
 
@@ -24,6 +25,17 @@ apps/web/
 │   └── root.tsx           HTML shell, analytics with consent, fonts
 └── public/                Images and favicon
 ```
+
+## How the forms work
+
+Visitors only see the site's own branded forms. Each one posts to `/api/enquiry` on this server, which checks it (name, valid email, spam trap, 5 submissions per 10 minutes per visitor) and forwards it to a Google Form:
+
+| Site form | Google Form | Responses |
+| --- | --- | --- |
+| Contact, home, individual therapy, group therapy | Website enquiry - andrewboyton.com | Google Sheet "Website enquiry - andrewboyton.com (Responses)" + email alert |
+| From Dating to Relating | From Dating to Relating - register interest | Google Sheet "… (Responses)" + email alert |
+
+Both Google Forms use the brand theme (navy #101928, Cormorant Garamond headings, Inter text). Their question IDs live in `src/config/forms.ts`: if a question is deleted and re-added in Google Forms, copy its new ID there.
 
 ## Common changes
 
