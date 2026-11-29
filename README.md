@@ -8,7 +8,7 @@ The website for Andrew Boyton's counselling and psychotherapy practice in Leamin
 | --- | --- | --- |
 | Website | React Router 7 (server-rendered React), Tailwind CSS, served by Express | `apps/web` |
 | Forms | Two Google Forms in Andrew's Google Workspace receive every submission (see below) | `apps/web/src/config/forms.ts` |
-| Books database | PocketBase still serves the recommended-books list (to be moved) | `apps/pocketbase` |
+| Books and audiobooks | Google Sheet "Recommended books - andrewboyton.com" (tab `Books`), read every 5 minutes; falls back to the snapshot in `src/content/books.json`. Covers live in `public/books/` | `apps/web/src/config/books.ts`, `apps/web/src/lib/books.server.ts` |
 
 Every page is rendered on the server, so search engines and AI assistants receive complete HTML.
 
@@ -51,7 +51,7 @@ Requires Node 22 and [Bun](https://bun.sh).
 ```bash
 bun install
 npm run build                 # production build into dist/
-npm run start                 # serves http://localhost:3000 (forms need PocketBase running)
+npm run start                 # serves http://localhost:3000 
 npm run lint && npm run typecheck
 npx knip                      # reports unused files, exports and dependencies
 ```
@@ -59,3 +59,12 @@ npx knip                      # reports unused files, exports and dependencies
 ## Before anything goes live
 
 Changes are made on a branch and reviewed in a pull request. Nothing is published to andrewboyton.com without Andrew's explicit approval.
+
+## Adding a book or audiobook
+
+1. Open the Google Sheet "Recommended books - andrewboyton.com" and add a row on the `Books` tab.
+2. Set **Format** to Book or Audiobook, fill in Title, Author, Topics (comma-separated), Why I recommend, Best for and Link (Amazon or Audible; the affiliate tag is added automatically for amazon.co.uk).
+3. Cover image: paste a full image URL, or add a file to `apps/web/public/books/` and enter `/books/<file>.webp`. With no cover, a branded placeholder shows.
+4. Set **Show** to No to hide a row without deleting it. The site picks up changes within about 5 minutes.
+
+The Sheet must be shared as "anyone with the link can view" for the site to read it. If it can't be read, the site shows the last good copy, then the built-in snapshot.

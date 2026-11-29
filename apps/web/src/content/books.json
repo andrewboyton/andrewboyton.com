@@ -1,0 +1,192 @@
+[
+  {
+    "format": "book",
+    "title": "Counselling for Toads",
+    "author": "Robert de Board",
+    "topics": [
+      "Transactional Analysis",
+      "Therapy"
+    ],
+    "topPick": false,
+    "why": "Counselling for Toads gently shows what counselling looks and feels like, introduces technical terms for TA and shows what changes are possible.",
+    "bestFor": "An accessible, story-led introduction to Transactional Analysis and the counselling process",
+    "link": "https://www.amazon.co.uk/Counselling-Toads-Psychological-Robert-Board/dp/0415174295?crid=3W2EGRLB62GFH&dib=eyJ2IjoiMSJ9.5t5H7RYkffi3s6L4tLFuRH9u12otNaKeADxTgLwYSRVjaEO8s45m7Rs3xZVecHl4nyYKuUYwpqhF6BYrLV37q6Q6MQZn_R8UQve4Ui0ku9nfZrN3b8nHZ1qw_-U9H8bOg6BIPUoG7Dxyw-barvhKwE6dNVSun2sWm7QcK7n0uGCstGdWbIdG1lwL-Jh5dulqgnHhj9cQUeO5UmjwXXEfgnGZpUk-0uL2A5qcZtnG84w.JjRR60LG_2k6WnWncgZ4bbcZr1E27BYuV7igU4DkxA4&dib_tag=se&keywords=counselling+for+toads&qid=1792299965&sprefix=counselling+for+%2Caps%2C208&sr=8-1&linkCode=ll2&tag=andrewboyton-21&linkId=c7571fea9c4320d2eac9c464c9d63349&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/counselling-for-toads.webp",
+    "coverAlt": "Cover of Counselling for Toads by Robert de Board, with red title lettering over a grey illustration of Toad and a red badge noting over 3 million copies sold"
+  },
+  {
+    "format": "book",
+    "title": "Games People Play",
+    "author": "Eric Berne",
+    "topics": [
+      "Transactional Analysis"
+    ],
+    "topPick": true,
+    "why": "",
+    "bestFor": "Understanding the social games people play",
+    "link": "https://www.amazon.co.uk/Games-People-Play-Psychology-Relationships/dp/0241257476?&linkCode=ll2&tag=andrewboyton-21&linkId=6b9efc9a10d19d6081a93bf4ca3ee744&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/games-people-play.webp",
+    "coverAlt": "Cover of Games People Play by Eric Berne, featuring two stylised theatre masks"
+  },
+  {
+    "format": "book",
+    "title": "TA Today",
+    "author": "Ian Stewart & Vann Joines",
+    "topics": [
+      "Transactional Analysis"
+    ],
+    "topPick": false,
+    "why": "TA Today is the trusted, beginner-friendly guide that helps you understand your patterns between sessions and choose new responses.",
+    "bestFor": "A clear introduction to Transactional Analysis",
+    "link": "https://www.amazon.co.uk/Today-New-Introduction-Transactional-Analysis/dp/1870244028?crid=PT7ABWJ17Y0N&dib=eyJ2IjoiMSJ9.0hvag4rBSKm2ft-ouTWlUy43nZzppsVvIjIfL99iXuz7rPmkbCb5A39-YPKjaPRU2h8PX4jX7pkIw9GNsaRUjT7lodio7KgJUjP_0e_Uz4E.ZcwbegI-8tlVBiAwOtoQ1I6MqIit2cZgu1sZ2Cju3Ww&dib_tag=se&keywords=TA+Today&qid=1792233841&s=books&sprefix=ta+today%2Cstripbooks%2C317&sr=1-1&linkCode=ll2&tag=andrewboyton-21&linkId=5d72638e3abd45a60635a048a71a025d&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/ta-today.webp",
+    "coverAlt": "Cover of TA Today: A New Introduction to Transactional Analysis by Ian Stewart and Vann Joines"
+  },
+  {
+    "format": "book",
+    "title": "The Seven Principles for Making Marriage Work",
+    "author": "John Gottman",
+    "topics": [
+      "Marriage & Couples"
+    ],
+    "topPick": true,
+    "why": "",
+    "bestFor": "Couples who want to strengthen their friendship and repair conflict",
+    "link": "https://www.amazon.co.uk/Seven-Principles-Making-Marriage-Work/dp/1398718394",
+    "cover": "/books/the-seven-principles-for-making-marriage-work.webp",
+    "coverAlt": "Cover of The Seven Principles for Making Marriage Work by John Gottman, with bold white title lettering on a red background"
+  },
+  {
+    "format": "book",
+    "title": "Attached",
+    "author": "Amir Levine & Rachel Heller",
+    "topics": [
+      "Attachment",
+      "Relationships"
+    ],
+    "topPick": false,
+    "why": "",
+    "bestFor": "Understanding anxious and avoidant attachment styles",
+    "link": "https://www.amazon.co.uk/Attached-Anxious-Avoidant-science-attachment/dp/1529032172",
+    "cover": "/books/attached.webp",
+    "coverAlt": "Cover of Attached by Amir Levine and Rachel Heller"
+  },
+  {
+    "format": "book",
+    "title": "Hold Me Tight",
+    "author": "Sue Johnson",
+    "topics": [
+      "Marriage & Couples",
+      "Attachment"
+    ],
+    "topPick": false,
+    "why": "",
+    "bestFor": "Couples caught in negative emotional cycles",
+    "link": "https://www.amazon.co.uk/Hold-Me-Tight-Successful-Relationships/dp/0749955481",
+    "cover": "/books/hold-me-tight.webp",
+    "coverAlt": "Cover of Hold Me Tight by Sue Johnson, featuring two couples in vibrant colours above the title"
+  },
+  {
+    "format": "book",
+    "title": "Maybe You Should Talk to Someone",
+    "author": "Lori Gottlieb",
+    "topics": [
+      "Therapy"
+    ],
+    "topPick": false,
+    "why": "",
+    "bestFor": "Anyone curious about what really happens in therapy",
+    "link": "https://www.amazon.co.uk/Maybe-You-Should-Talk-Someone/dp/191334892X",
+    "cover": "/books/maybe-you-should-talk-to-someone.webp",
+    "coverAlt": "Cover of Maybe You Should Talk to Someone by Lori Gottlieb"
+  },
+  {
+    "format": "book",
+    "title": "The Body Keeps the Score",
+    "author": "Bessel van der Kolk",
+    "topics": [
+      "Trauma",
+      "Therapy"
+    ],
+    "topPick": true,
+    "why": "",
+    "bestFor": "Making sense of how trauma is held in the body",
+    "link": "https://www.amazon.co.uk/Body-Keeps-Score-Transformation-Trauma/dp/0141978619?crid=6YJ5ZTQSICKD&dib=eyJ2IjoiMSJ9.YulqD7Hk3-gU9XIdYyQ_wNYrLzzEbyGQ1hF1EhgMXtOmFrj4Nr0Ck-3xfh7Wqh6U3gRI4S97xvGKrSVdbnq_f3ovV_01s3HoOThkE5RBuvb3uun_uGDq6yX0SuGmd2BrHTu2NwGrBUMufJU1NrE6c5M7N4lN-TFQ9l2u3DO6bTpfNglk1P10MHger1_aHgqPGJl6ZApgLI7EVqJTMglW2-gE4I1On1uJql1s3cpbGVA.5JxwEWaIWIbMMmBbZ6S_aSDQzRRJHjbKv8Nxi-ihPSs&dib_tag=se&keywords=The+Body+Keeps+the+Score&qid=1792234449&sprefix=the+body+keeps+the+score%2Caps%2C257&sr=8-1&linkCode=ll2&tag=andrewboyton-21&linkId=3b2f21ee860770ac4a085fa5ded9a37a&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/the-body-keeps-the-score.webp",
+    "coverAlt": "Cover of The Body Keeps the Score by Bessel van der Kolk, with a blue illustrated figure on a light background"
+  },
+  {
+    "format": "book",
+    "title": "Man's Search for Meaning",
+    "author": "Viktor Frankl",
+    "topics": [
+      "Personal Growth"
+    ],
+    "topPick": false,
+    "why": "",
+    "bestFor": "Finding meaning and purpose in difficult circumstances",
+    "link": "https://www.amazon.co.uk/Mans-Search-Meaning-classic-Holocaust/dp/1844132390?crid=ACQJ4FEM8H9X&dib=eyJ2IjoiMSJ9.Xt_3slIS75bpBVedUVlNXK4civURqHqRhVChcVlcdmEjPJE3XV4XAeKR2E0m7djnT_ChwaB48WjxRB89duFjtCGwRG_g6qrD84WJTYMvixdpFeJ5w4VgYRzxUiSB4woPtSFoARbymEHmzxkRL_H7tRjdQ7lm_Vhcr6il2Wd1GL6ISCmUxBV4E2diHZqzHw0teat9Nq0AySu1_6yUHnjoX4Y-2zMaUdcBxX3TKne9bQs.Pu4vzpeOG6g8e34JUA4IEqRsNQxJ8QpXg3N2W2J9wWo&dib_tag=se&keywords=man%27s+search+for+meaning+by+viktor+frankl+book&qid=1792234224&sprefix=man%27s+search+for+meaning+by+viktor+frankl+book%2Caps%2C230&sr=8-1&linkCode=ll2&tag=andrewboyton-21&linkId=52f64c40c4cf6dbadda48b6b3240dad8&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/mans-search-for-meaning.webp",
+    "coverAlt": "Cover of Man's Search for Meaning by Viktor Frankl, with a bird above an offshore platform and a 75 years in print emblem"
+  },
+  {
+    "format": "book",
+    "title": "A General Theory of Love",
+    "author": "Thomas Lewis, Fari Amini and Richard Lannon",
+    "topics": [
+      "Attachment",
+      "Relationships",
+      "Personal Growth"
+    ],
+    "topPick": false,
+    "why": "",
+    "bestFor": "Understanding how attachment and emotion shape the brain and close relationships",
+    "link": "https://www.amazon.co.uk/General-Theory-Love-Vintage/dp/0375709223?crid=1AGQ1EC65I8O7&dib=eyJ2IjoiMSJ9.OKMFehL3H2XGf7JMD3L_DEJtD-QX0hvVDzbMi5mMmKPGjHj071QN20LucGBJIEps.8oxQjSzD5KWUt0_kpoDZ3_GM9vON3hRUaUqHqkhGmvo&dib_tag=se&keywords=general+theory+of+love&qid=1792307776&s=books&sprefix=general+theory+of+love%2Cstripbooks%2C306&sr=1-1&linkCode=ll2&tag=andrewboyton-21&linkId=010ab53145c224fb3e6bda9ed92e7ce0&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/a-general-theory-of-love.webp",
+    "coverAlt": "Cover of A General Theory of Love by Thomas Lewis, Fari Amini and Richard Lannon, showing two red chairs in an empty pale room, one leaning toward the other"
+  },
+  {
+    "format": "book",
+    "title": "The Gift of Therapy",
+    "author": "Irvin D. Yalom",
+    "topics": [
+      "Therapy",
+      "Personal Growth"
+    ],
+    "topPick": false,
+    "why": "The Gift of Therapy offers a therapist’s perspective, showing that a genuine, human relationship is at the heart of change.",
+    "bestFor": "Therapists and clients curious about what makes therapy work",
+    "link": "https://www.amazon.co.uk/Gift-Therapy-generation-therapists-Reflections/dp/0749923733?crid=30Q2YTPAGA74F&dib=eyJ2IjoiMSJ9.vUi5qUnoG9g5VKnLjR5dOKI78weRRX7fBmIW0x2GxoocMlb_e7uEC63nAGgh5axMym-FByHdcI8TXWqred4RMDsMeaHhAHRCYH7HHXjPjNvsJ83jVZhXnWAtNf9fdtNBGcQSk_Vf2H_KBdWKmfKfmqJwisz-mhEYJnOgcbbSJXetz2tMaPX7JyKHEQqVAco3JveWUfoSKZ_RW1ApP_Qihmct6IoJSI4e6XZSEJZbqT4.jTfWUQveAFIoC8onNyMvSB6UxpWH8_FvtyYXQRTXbGs&dib_tag=se&keywords=gift+of+therapy&qid=1792308044&s=books&sprefix=gift+of+therapy%2Cstripbooks%2C443&sr=1-1&linkCode=ll2&tag=andrewboyton-21&linkId=aab2d74391778a0664eba52313775c22&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/the-gift-of-therapy.webp",
+    "coverAlt": "Cover of The Gift of Therapy by Irvin D. Yalom, with cream title lettering on a teal background and stippled clouds"
+  },
+  {
+    "format": "book",
+    "title": "Love's Executioner",
+    "author": "Irvin D. Yalom",
+    "topics": [
+      "Therapy"
+    ],
+    "topPick": false,
+    "why": "Love's Executioner shows real people facing life's hardest truths in therapy, proving honesty, imperfection and courage can lead to growth.",
+    "bestFor": "Therapists and clients curious about what makes therapy work",
+    "link": "https://www.amazon.co.uk/Loves-Executioner-Irvin-D-Yalom/dp/014197544X?pd_rd_i=014197544X&pd_rd_w=2nGyX&content-id=amzn1.sym.38d3f6fc-85e7-410c-b401-86449a3fbc4c%3Aamzn1.symc.70414431-cb84-4353-b3a2-572da1d4b405&pf_rd_p=38d3f6fc-85e7-410c-b401-86449a3fbc4c&pf_rd_r=6ZZ93Q6716MXP7VSWYMT&pd_rd_wg=LGOCG&pd_rd_r=1fc8da0c-c001-4d93-82b0-7653f3819d04&linkCode=ll2&tag=andrewboyton-21&linkId=b424233c2747f4ac2560bb5a75876c04&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/loves-executioner.webp",
+    "coverAlt": "Cover of Love's Executioner and Other Tales of Psychotherapy by Irvin D. Yalom, with a cream collage of a profile, a classical bust and a teal blindfold"
+  },
+  {
+    "format": "book",
+    "title": "The Examined Life: How We Lose and Find Ourselves",
+    "author": "Stephen Grosz",
+    "topics": [
+      "Therapy",
+      "Personal Growth"
+    ],
+    "topPick": false,
+    "why": "The Examined Life shows, offers moving stories, how unspoken experiences shape us and how telling them helps us change.",
+    "bestFor": "Therapists and clients curious about what makes therapy work",
+    "link": "https://www.amazon.co.uk/Examined-Life-Lose-Find-Ourselves/dp/0099549034?crid=3RDQQARGMV19Y&dib=eyJ2IjoiMSJ9.QZRwim0uMe9plUrmFnyY_eU9KUaDgb5DcSH132_Dk3Evcj12R0Ly2yUTgJO4z6sN.MjrEeeyrgTF4t_zvyf6nx_UC7zuoqt6bxemhDwfdaD8&dib_tag=se&keywords=The+Examined+Life%3A+How+We+Lose+and+Find+Ourselves&qid=1792446263&s=books&sprefix=the+examined+life+how+we+lose+and+find+ourselves%2Cstripbooks%2C137&sr=1-1&linkCode=ll2&tag=andrewboyton-21&linkId=e37852a7dc99b9dc81b99c11cd0e4104&gaOptInStatus=true&ref_=as_li_ss_tl",
+    "cover": "/books/the-examined-life.webp",
+    "coverAlt": "Cover of The Examined Life by Stephen Grosz, showing pale pillows on a bed in front of sheer curtains, with gold title lettering"
+  }
+]
