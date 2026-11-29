@@ -47,6 +47,19 @@ const httpServer = createServer(app);
 
 app.disable('x-powered-by');
 app.use(compression());
+// Baseline security headers for every response.
+app.use((_request, response, next) => {
+	response.setHeader('X-Content-Type-Options', 'nosniff');
+	response.setHeader('X-Frame-Options', 'SAMEORIGIN');
+	response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+	response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+
+	if (!isDevelopment) {
+		response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+	}
+
+	next();
+});
 app.use((request, response, next) => {
 	if (URL.canParse(request.url, REQUEST_URL_BASE)) {
 		next();
