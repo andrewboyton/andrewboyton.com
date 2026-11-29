@@ -18,7 +18,6 @@
 		"dist/**",
 		"build/**",
 		".react-router/**",
-		"plugins/**",
 		"horizons-oxlint-plugin.mjs",
 		"eslint.unicode-escapes-plugin.mjs",
 		"src/components/ui/**",

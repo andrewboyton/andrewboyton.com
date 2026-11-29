@@ -11,7 +11,6 @@ import {
 } from 'react-router';
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
-import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import SiteLayout from '@/components/Layout';
 import CookieBanner from '@/components/CookieBanner';
 import { initConsentSync } from '@/lib/consentSync';
@@ -106,7 +105,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				/>
 				<Meta />
 				<Links />
-				<HorizonsPreviewScripts />
 			</head>
 			<body suppressHydrationWarning>
 				<div id="root">{children}</div>
