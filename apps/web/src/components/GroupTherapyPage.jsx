@@ -359,7 +359,7 @@ const GroupTherapyPage = () => {
                             Enquire about joining a group.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed max-w-md">
-                            Send a message and I will reply personally, usually within 24 hours, to arrange a private
+                            Send a message and I will reply personally, usually within one working day, to arrange a private
                             conversation about what you are looking for and what is currently forming. Nothing you write
                             here is shared.
                         </p>
@@ -375,7 +375,7 @@ const GroupTherapyPage = () => {
                                 <CheckCircle2 size={44} className="text-accent" />
                                 <h3 className="font-serif text-2xl text-primary mt-5">Message received</h3>
                                 <p className="mt-3 text-sm text-foreground/70 max-w-sm">
-                                    Thank you. I will read what you have sent and reply personally, usually within 24 hours, to arrange a conversation.
+                                    Thank you. I will read what you have sent and reply personally, usually within one working day, to arrange a conversation.
                                 </p>
                             </div> : <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="space-y-2">

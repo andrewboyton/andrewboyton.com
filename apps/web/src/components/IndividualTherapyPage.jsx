@@ -355,7 +355,7 @@ const IndividualTherapyPage = () => {
                             A first conversation, when you are ready.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed max-w-md">
-                            Send a message and I will reply personally, usually within 24 hours. Or call if that
+                            Send a message and I will reply personally, usually within one working day. Or call if that
                             feels simpler. Nothing you write here is shared.
                         </p>
                         <a href={CONTACT.telHref} className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
@@ -370,7 +370,7 @@ const IndividualTherapyPage = () => {
                                 <CheckCircle2 size={44} className="text-accent" />
                                 <h3 className="font-serif text-2xl text-primary mt-5">Message received</h3>
                                 <p className="mt-3 text-sm text-foreground/70 max-w-sm">
-                                    Thank you. I will read what you have sent and reply personally, usually within 24 hours.
+                                    Thank you. I will read what you have sent and reply personally, usually within one working day.
                                 </p>
                             </div> : <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="space-y-2">

@@ -82,7 +82,7 @@ const LeamingtonCounsellingPage = () => (
 					<p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">
 						Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.
 					</p>
-					<p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within 24 hours.</p>
+					<p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
 				</div>
 			</div>
 		</section>
@@ -279,7 +279,7 @@ const LeamingtonCounsellingPage = () => (
 					</h2>
 					<p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
 						The hardest part is reaching out. Send a confidential message and I will get back
-						to you, usually within 24 hours, to arrange a free initial conversation about
+						to you, usually within one working day, to arrange a free initial conversation about
 						counselling or psychotherapy in Leamington Spa or online.
 					</p>
 					<div className="flex flex-wrap justify-center gap-4">

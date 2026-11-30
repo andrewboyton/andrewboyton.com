@@ -475,7 +475,7 @@ const CounsellingPage = () => (
                     <p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
                         A first conversation is free and confidential: a chance to talk about what brings you and
                         see whether working together feels like the right fit. Send a message and I will reply
-                        personally, usually within 24 hours.
+                        personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">

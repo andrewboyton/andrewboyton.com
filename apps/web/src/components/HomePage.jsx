@@ -66,7 +66,7 @@ const ContactSection = () => {
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-5">Get in touch</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.05]">Ready to take the next step?</h2>
                     <p className="mt-5 text-foreground/65 leading-relaxed max-w-md">
-                        The hardest part is reaching out. Send me a message and I'll get back to you within 24 hours to arrange a free, confidential initial conversation.
+                        The hardest part is reaching out. Send me a message and I'll get back to you within one working day to arrange a free, confidential initial conversation.
                     </p>
                     <ul className="mt-10 space-y-5">
                         {[{
@@ -107,7 +107,7 @@ const ContactSection = () => {
                     {submitted ? <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
                             <CheckCircle size={48} className="text-accent" />
                             <h3 className="font-serif text-2xl text-primary">Message received</h3>
-                            <p className="text-foreground/65 max-w-xs">Thank you for getting in touch. I'll respond within 24 hours.</p>
+                            <p className="text-foreground/65 max-w-xs">Thank you for getting in touch. I'll respond within one working day.</p>
                         </div> : <form onSubmit={handleSubmit} className="space-y-5">
                             {[{
             id: 'name',
@@ -135,7 +135,7 @@ const ContactSection = () => {
                                 <label className="block text-[12px] uppercase tracking-widest text-muted-foreground mb-1.5" htmlFor="message">How can I help?</label>
                                 <textarea id="message" name="message" value={form.message} onChange={handleChange} required rows={4} placeholder="Tell me a little about what's bringing you here..." className="w-full border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent/50 transition resize-none" />
                             </div>
-                            <p className="text-xs text-muted-foreground">All messages are confidential. I aim to respond within 24 hours.</p>
+                            <p className="text-xs text-muted-foreground">All messages are confidential. I aim to respond within one working day.</p>
                             {error && <p className="text-sm text-destructive flex items-start gap-2"><AlertCircle size={15} className="mt-0.5 shrink-0" /> {error}</p>}
                             <button type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
                                 {loading ? <><Loader2 size={14} className="animate-spin" /> Sending…</> : <><Send size={14} /> Send Message</>}

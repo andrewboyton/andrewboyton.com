@@ -200,7 +200,7 @@ const FaqPage = () => {
                     </h2>
                     <p className="mt-5 text-foreground/75 leading-relaxed max-w-md mx-auto">
                         If your question isn't answered here, send me a message. I'll get back to you
-                        within 24 hours to arrange a free, confidential initial conversation.
+                        within one working day to arrange a free, confidential initial conversation.
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
