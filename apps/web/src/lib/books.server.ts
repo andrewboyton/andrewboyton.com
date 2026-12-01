@@ -6,58 +6,17 @@
 import { BOOKS_REFRESH_SECONDS, BOOKS_SHEET_ID, BOOKS_SHEET_TAB, type Book } from '@/config/books';
 import snapshot from '@/content/books.json';
 import logger from '@/lib/logger.server';
+import { parseCsv } from '@/lib/sheet-csv.server';
+
+export { parseCsv };
 
 const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${BOOKS_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(BOOKS_SHEET_TAB)}`;
 
 type Source = 'sheet' | 'cache' | 'snapshot';
 
 let cache: { books: Book[]; at: number } | null = null;
-
-/** Parses CSV text (quoted fields, escaped quotes, newlines inside quotes). */
-export function parseCsv(text: string): string[][] {
-	const rows: string[][] = [];
-	let row: string[] = [];
-	let field = '';
-	let quoted = false;
-
-	for (let i = 0; i < text.length; i += 1) {
-		const char = text.charAt(i);
-
-		if (quoted) {
-			if (char === '"' && text.charAt(i + 1) === '"') {
-				field += '"';
-				i += 1;
-			} else if (char === '"') {
-				quoted = false;
-			} else {
-				field += char;
-			}
-		} else if (char === '"') {
-			quoted = true;
-		} else if (char === ',') {
-			row.push(field);
-			field = '';
-		} else if (char === '\n' || char === '\r') {
-			if (char === '\r' && text.charAt(i + 1) === '\n') {
-				i += 1;
-			}
-
-			row.push(field);
-			rows.push(row);
-			row = [];
-			field = '';
-		} else {
-			field += char;
-		}
-	}
-
-	if (field || row.length) {
-		row.push(field);
-		rows.push(row);
-	}
-
-	return rows;
-}
+/** After a failed fetch, wait a minute before asking Google again. */
+let failedAt = 0;
 
 const yes = (value: string) => value.trim().toLowerCase() === 'yes';
 
@@ -94,6 +53,10 @@ export async function getBooks(): Promise<{ books: Book[]; source: Source }> {
 		return { books: cache.books, source: 'cache' };
 	}
 
+	if (Date.now() - failedAt < 60_000) {
+		return cache ? { books: cache.books, source: 'cache' } : { books: snapshotBooks(), source: 'snapshot' };
+	}
+
 	try {
 		const response = await fetch(SHEET_CSV_URL, { signal: AbortSignal.timeout(8000) });
 		const type = response.headers.get('content-type') ?? '';
@@ -113,6 +76,7 @@ export async function getBooks(): Promise<{ books: Book[]; source: Source }> {
 
 		return { books, source: 'sheet' };
 	} catch (error) {
+		failedAt = Date.now();
 		logger.warn(`Books Sheet unavailable, using ${cache ? 'last good copy' : 'snapshot'}: ${String(error)}`);
 
 		return cache ? { books: cache.books, source: 'cache' } : { books: snapshotBooks(), source: 'snapshot' };

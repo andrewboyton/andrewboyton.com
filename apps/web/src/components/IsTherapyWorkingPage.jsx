@@ -71,10 +71,10 @@ const IsTherapyWorkingPage = () => {
             <section className="border-b border-border/60 bg-secondary/40">
                 <div className="mx-auto max-w-[50rem] px-5 sm:px-8 pt-16 pb-12">
                     <Link to="/faq" className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-accent transition-colors mb-8">
-                        <ArrowLeft size={14} /> Back to Insights
+                        <ArrowLeft size={14} /> Back to the blog
                     </Link>
                     <p className="text-xs uppercase tracking-[0.28em] text-accent mb-5">
-                        Insights · Counselling
+                        Blog · Counselling
                     </p>
                     <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] text-primary leading-[1.08]">Is my therapy working? How to know if you are on the right track</h1>
                     <p className="mt-6 text-lg text-foreground/75 leading-relaxed">
