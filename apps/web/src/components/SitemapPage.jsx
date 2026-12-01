@@ -94,7 +94,7 @@ const SitemapPage = () => {
                         A complete index of every page on the Andrew Boyton Counselling and Psychotherapy website. Use it to find what you are looking for, or get in touch if you have a question.
                     </p>
                     <a
-                        href="/sitemap-andrewboyton.xml"
+                        href="/sitemap.xml"
                         className="inline-flex items-center gap-2 mt-8 text-[12px] tracking-[0.18em] uppercase text-accent hover:text-accent/85 transition-colors"
                     >
                         Machine-readable XML sitemap
