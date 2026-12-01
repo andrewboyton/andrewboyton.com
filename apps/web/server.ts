@@ -39,6 +39,7 @@ const SERVER_APP_RELOAD_DELAY_MS = 300;
 const REALTIME_PATH = '/ws';
 const VITE_HMR_PROTOCOLS = new Set(['vite-hmr', 'vite-ping']);
 const REQUEST_URL_BASE = 'http://localhost';
+const UNPUBLISHED_HOST_SUFFIXES = ['.app-preview.com', '.app-preview.io', '.hostingersite.com', '.hostingersite.dev'];
 
 type ServerApp = typeof import('./server/app');
 
@@ -56,6 +57,16 @@ app.use((_request, response, next) => {
 
 	if (!isDevelopment) {
 		response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+	}
+
+	// Keep preview and test copies of the site (e.g. the Hostinger test
+	// address) out of search results. robots.txt already blocks crawling on
+	// these hosts; this header also stops a page being indexed from a link.
+	// Keep this list in step with UNPUBLISHED_HOST_SUFFIXES in robots.txt.ts.
+	const hostname = (_request.hostname || '').toLowerCase();
+
+	if (UNPUBLISHED_HOST_SUFFIXES.some(suffix => hostname.endsWith(suffix))) {
+		response.setHeader('X-Robots-Tag', 'noindex, nofollow');
 	}
 
 	next();
