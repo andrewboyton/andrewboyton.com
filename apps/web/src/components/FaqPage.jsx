@@ -151,7 +151,7 @@ const FaqPage = () => {
             {/* Header */}
             <section className="border-b border-border/60 bg-secondary/40">
                 <div className="mx-auto max-w-[56rem] px-5 sm:px-8 py-20 text-center">
-                    <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.28em] text-accent mb-5">
+                    <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.28em] text-accent-text mb-5">
                         <HelpCircle size={15} /> Frequently asked questions
                     </span>
                     <h1 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1]">

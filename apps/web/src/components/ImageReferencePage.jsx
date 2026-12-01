@@ -168,7 +168,7 @@ const ImageReferencePage = () => {
                     grouped by purpose and labelled with the page each one appears on. Use this page
                     alongside the brand guidelines to keep future imagery consistent.
                 </p>
-                <p className="mt-4 max-w-2xl text-sm text-foreground/55 leading-relaxed">
+                <p className="mt-4 max-w-2xl text-sm text-foreground/70 leading-relaxed">
                     This is an internal reference page and is not indexed for search. {totalImages} images
                     are listed across {SECTIONS.length} categories. Book covers on the Recommended Reading
                     page are managed separately through the PocketBase dashboard and are not duplicated here.
@@ -206,21 +206,21 @@ const ImageReferencePage = () => {
                                     </div>
                                     <figcaption className="flex flex-1 flex-col gap-2 p-5">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span className="text-[11px] uppercase tracking-[0.18em] text-foreground/55">
+                                            <span className="text-[11px] uppercase tracking-[0.18em] text-foreground/70">
                                                 {img.decorative ? 'Decorative' : 'Purpose'}
                                             </span>
                                             {img.decorative && (
-                                                <span className="rounded-full border border-border/70 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-foreground/50">
+                                                <span className="rounded-full border border-border/70 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-foreground/70">
                                                     alt = empty
                                                 </span>
                                             )}
                                         </div>
                                         <p className="text-sm font-medium text-primary leading-snug">{img.alt}</p>
-                                        <p className="text-xs text-foreground/60 leading-relaxed">
-                                            <span className="uppercase tracking-[0.14em] text-foreground/45">Used on: </span>
+                                        <p className="text-xs text-foreground/70 leading-relaxed">
+                                            <span className="uppercase tracking-[0.14em] text-foreground/70">Used on: </span>
                                             {img.used}
                                         </p>
-                                        <p className="mt-auto break-all font-mono text-[10px] text-foreground/40">{img.src}</p>
+                                        <p className="mt-auto break-all font-mono text-[10px] text-foreground/70">{img.src}</p>
                                     </figcaption>
                                 </figure>
                             ))}

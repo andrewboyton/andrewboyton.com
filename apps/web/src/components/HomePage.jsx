@@ -252,7 +252,7 @@ const HomePage = () => {
                         </div>
                         <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                         <div className="mt-8">
-                            <p className="text-[11px] uppercase tracking-[0.22em] text-primary-foreground/45 mb-3">Or explore what's bringing you here</p>
+                            <p className="text-[11px] uppercase tracking-[0.22em] text-primary-foreground/60 mb-3">Or explore what's bringing you here</p>
                             <div className="flex flex-wrap gap-x-6 gap-y-2">
                                 <Link to="/specialisms/anxiety" className="inline-flex items-center gap-1.5 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors">
                                     Anxiety <ArrowRight size={13} />
@@ -398,7 +398,7 @@ const HomePage = () => {
                         <Calendar size={32} strokeWidth={1} className="text-accent shrink-0" />
                         <div>
                             <p className="font-serif text-xl text-primary">Ready to take the next step?</p>
-                            <p className="text-sm text-foreground/60">Book a confidential counselling session.</p>
+                            <p className="text-sm text-foreground/70">Book a confidential counselling session.</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-5">
