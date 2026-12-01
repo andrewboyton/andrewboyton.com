@@ -196,7 +196,7 @@ const RecommendedBooksPage = ({ books }) => {
                         </Link>
                     </div>
                     {/* Affiliate disclosure (near the top) */}
-                    <p className="mt-10 max-w-2xl text-[11px] leading-relaxed text-primary-foreground/45 border-l-2 border-accent/40 pl-3">
+                    <p className="mt-10 max-w-2xl text-[11px] leading-relaxed text-primary-foreground/60 border-l-2 border-accent/40 pl-3">
                         {DISCLOSURE}
                     </p>
                 </div>
@@ -266,7 +266,7 @@ const RecommendedBooksPage = ({ books }) => {
                                     : 'border-border bg-card text-foreground/75 hover:border-accent/60 hover:text-foreground'
                             }`}
                         >
-                            All <span className="ml-1 opacity-60">({books.length})</span>
+                            All <span className="ml-1 opacity-80">({books.length})</span>
                         </button>
                         {TOPICS.map((topic) => {
                             const count = topicCounts[topic] || 0;
@@ -284,7 +284,7 @@ const RecommendedBooksPage = ({ books }) => {
                                             : 'border-border bg-card text-foreground/75 hover:border-accent/60 hover:text-foreground'
                                     }`}
                                 >
-                                    {topic} <span className="ml-1 opacity-60">({count})</span>
+                                    {topic} <span className="ml-1 opacity-80">({count})</span>
                                 </button>
                             );
                         })}
@@ -325,7 +325,7 @@ const RecommendedBooksPage = ({ books }) => {
                                             {/* Cover */}
                                             <div className="relative mx-auto w-full max-w-[10rem]">
                                                 {book.topPick && (
-                                                    <span className="absolute -top-2 -right-2 z-10 inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-white shadow">
+                                                    <span className="absolute -top-2 -right-2 z-10 inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary shadow">
                                                         <Star size={11} className="fill-white" /> Top pick
                                                     </span>
                                                 )}

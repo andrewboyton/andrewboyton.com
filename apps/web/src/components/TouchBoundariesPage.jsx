@@ -108,7 +108,7 @@ const TouchBoundariesPage = () => {
 						<p className="text-foreground/75 leading-relaxed mb-5">
 							The largest study so far is {ext('https://discovery.ucl.ac.uk/id/eprint/10221312/1/Touch%20in%20psychotherapy%20%20Experiences%20%20desires%20and%20attitudes%20in%20a%20large%20population%20survey.pdf', 'Tanzer et al. (2025)')}, published in <em>Psychotherapy Research</em>. It drew on 6,878 UK adults who had had therapy in the previous ten years.
 						</p>
-						<div className="overflow-x-auto my-6 border border-border/70">
+						<div className="overflow-x-auto my-6 border border-border/70" tabIndex={0} role="region" aria-label="Table 1, scrolls sideways on small screens">
 							<table className="w-full border-collapse text-sm">
 								<thead className="bg-secondary/60">
 									<tr className="border-b border-border">
@@ -234,7 +234,7 @@ const TouchBoundariesPage = () => {
 						<p className="text-foreground/75 leading-relaxed mb-5">
 							He described three levels of contract, explained in detail by Charlotte Sills in {ext('https://edge.sagepub.com/sites/default/files/6_Contracts.pdf', 'Contracts in Counselling and Psychotherapy')} (2006).
 						</p>
-						<div className="overflow-x-auto my-6 border border-border/70">
+						<div className="overflow-x-auto my-6 border border-border/70" tabIndex={0} role="region" aria-label="Table 2, scrolls sideways on small screens">
 							<table className="w-full border-collapse text-sm">
 								<thead className="bg-secondary/60">
 									<tr className="border-b border-border">
@@ -288,7 +288,7 @@ const TouchBoundariesPage = () => {
 						<p className="text-foreground/75 leading-relaxed mb-5">
 							Her contracting matrix offers four kinds of agreement, depending on how clear the goal is and how well the client understands what needs to change:
 						</p>
-						<div className="overflow-x-auto my-6 border border-border/70">
+						<div className="overflow-x-auto my-6 border border-border/70" tabIndex={0} role="region" aria-label="Table 3, scrolls sideways on small screens">
 							<table className="w-full border-collapse text-sm">
 								<thead className="bg-secondary/60">
 									<tr className="border-b border-border">
@@ -338,7 +338,7 @@ const TouchBoundariesPage = () => {
 						<h3 className="font-serif text-xl sm:text-2xl text-primary leading-snug mt-8 mb-4">
 							Putting it together: touch at each level of contract
 						</h3>
-						<div className="overflow-x-auto my-6 border border-border/70">
+						<div className="overflow-x-auto my-6 border border-border/70" tabIndex={0} role="region" aria-label="Table 4, scrolls sideways on small screens">
 							<table className="w-full border-collapse text-sm">
 								<thead className="bg-secondary/60">
 									<tr className="border-b border-border">
@@ -485,7 +485,7 @@ const TouchBoundariesPage = () => {
 				<div className="mx-auto max-w-[50rem] px-5 sm:px-8 py-12 flex flex-wrap items-center gap-6 justify-between">
 					<div>
 						<p className="font-serif text-2xl text-primary">Ready to take the next step?</p>
-						<p className="text-sm text-foreground/60 mt-1">Book a free initial conversation, in person or online.</p>
+						<p className="text-sm text-foreground/70 mt-1">Book a free initial conversation, in person or online.</p>
 					</div>
 					<Link
 						to="/contact"

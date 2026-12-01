@@ -29,7 +29,7 @@ const ModalitiesPage = () => {
             {/* Quick jump */}
             <section className="border-y border-border/60 bg-secondary/40">
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-8">
-                    <p className="text-[10px] uppercase tracking-widest text-foreground/50 mb-4">Looking for something in particular?</p>
+                    <p className="text-[10px] uppercase tracking-widest text-foreground/70 mb-4">Looking for something in particular?</p>
                     <div className="flex flex-wrap gap-2.5">
                         {MODALITIES.map((m) => (
                             <a key={m.slug} href={`#${m.slug}`}

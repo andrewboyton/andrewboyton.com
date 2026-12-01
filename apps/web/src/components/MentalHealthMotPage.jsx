@@ -211,7 +211,7 @@ const MentalHealthMotPage = () => {
                                 Ask a question <ArrowRight size={14} />
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-foreground/60 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-foreground/70 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     </div>
                     <div className="overflow-hidden rounded-sm border border-border/70 shadow-sm">
                         <img

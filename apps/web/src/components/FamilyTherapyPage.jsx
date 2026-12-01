@@ -242,7 +242,7 @@ const FamilyTherapyPage = () => {
                                     <p className="font-serif text-lg leading-snug text-primary-foreground">
                                         {item.title}
                                     </p>
-                                    <p className="text-[11px] uppercase tracking-widest text-primary-foreground/45 mt-auto">
+                                    <p className="text-[11px] uppercase tracking-widest text-primary-foreground/60 mt-auto">
                                         {item.label}
                                     </p>
                                 </div>
@@ -407,7 +407,7 @@ const FamilyTherapyPage = () => {
                                         </span>
                                         <ChevronDown
                                             size={18}
-                                            className={`shrink-0 text-foreground/40 transition-transform ${
+                                            className={`shrink-0 text-foreground/70 transition-transform ${
                                                 open ? 'rotate-180 text-accent' : ''
                                             }`}
                                         />

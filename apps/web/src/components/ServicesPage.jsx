@@ -77,7 +77,7 @@ const ServicesPage = () => {
                             <span className="inline-flex items-center gap-2"><MapPin size={15} className="text-accent shrink-0" /> Face-to-face sessions at 19 Binswood Street, Leamington Spa</span>
                             <span className="inline-flex items-center gap-2"><Monitor size={15} className="text-accent shrink-0" /> Online therapy, wherever you feel most at ease</span>
                         </div>
-                        <h3 className="mt-8 text-xs uppercase tracking-[0.22em] text-foreground/60">Areas I work with</h3>
+                        <h3 className="mt-8 text-xs uppercase tracking-[0.22em] text-foreground/70">Areas I work with</h3>
                         <div className="mt-3 flex flex-wrap gap-2">
                             {CLINICAL_SPECIALISMS.map((slug) => {
                                 const s = specialismBySlug(slug);
