@@ -11,6 +11,7 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion';
 import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -147,8 +148,8 @@ const CounsellingPage = () => (
             </div>
             {/* Portrait column — right side at every breakpoint */}
             <div className="absolute inset-y-0 right-0 w-[65%] md:relative md:inset-auto md:w-[42%] md:order-2">
-                <img
-                    src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.jpg"
+                <Img
+                    src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp"
                     alt="Andrew Boyton, BACP counsellor in Leamington Spa, Warwickshire"
                     width={1600}
                     height={1600}
@@ -349,7 +350,7 @@ const CounsellingPage = () => (
                 </div>
                 <div className="space-y-8">
                     <div className="overflow-hidden border border-border/70">
-                        <img
+                        <Img
                             src={ROOM_IMG}
                             width="1200"
                             height="686"
@@ -398,7 +399,7 @@ const CounsellingPage = () => (
                     </Link>
                 </div>
                 <div className="order-1 lg:order-2 overflow-hidden">
-                    <img
+                    <Img
                         src="/hero-therapy-room.webp"
                         width="1280"
                         height="832"

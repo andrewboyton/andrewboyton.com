@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { IMAGES } from '@/data';
+import Img from '@/components/Img';
 
 /**
  * Internal, noindex reference page cataloguing the images already in use across
@@ -196,7 +197,7 @@ const ImageReferencePage = () => {
                                     className="flex flex-col rounded-2xl border border-border/70 bg-card overflow-hidden"
                                 >
                                     <div className="aspect-[4/3] overflow-hidden bg-muted">
-                                        <img
+                                        <Img
                                             src={img.src}
                                             alt={img.alt}
                                             loading="lazy"

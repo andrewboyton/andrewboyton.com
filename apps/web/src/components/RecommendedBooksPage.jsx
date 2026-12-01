@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { BookOpen, Search, X, Star, ExternalLink, BookMarked, Headphones } from 'lucide-react';
 import { AMAZON_ASSOCIATE_TAG, BOOK_TOPICS as TOPICS } from '@/config/books';
+import Img from '@/components/Img';
 
 const DISCLOSURE =
     'Some links on this page are Amazon affiliate links. If you buy through them I may earn a small commission at no extra cost to you. I only recommend books I genuinely use with clients.';
@@ -49,7 +50,7 @@ const BookCover = ({ book, isAudio }) => {
     }, []);
     if (book.cover && !failed) {
         return (
-            <img
+            <Img
                 ref={img}
                 src={book.cover}
                 alt={book.coverAlt || `Cover of ${book.title} by ${book.author}`}

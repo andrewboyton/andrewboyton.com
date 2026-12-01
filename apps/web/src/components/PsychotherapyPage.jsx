@@ -11,6 +11,7 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion';
 import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -130,7 +131,7 @@ const PsychotherapyPage = () => (
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
             <div className="absolute inset-0">
                 {/* eslint-disable-next-line react/no-unknown-property */}
-                <img src={IMAGES.counselling} alt="A psychotherapist in conversation with clients in a warmly lit therapy room in Leamington Spa, Warwickshire" width={1200} height={675} fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+                <Img src={IMAGES.counselling} alt="A psychotherapist in conversation with clients in a warmly lit therapy room in Leamington Spa, Warwickshire" width={1200} height={675} fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/40" />
             </div>
             <div className="relative mx-auto max-w-[90rem] px-6 sm:px-10 py-24 w-full">

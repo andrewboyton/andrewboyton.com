@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { walkAndTalkImages } from '@/data/walk-and-talk-images';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 export function WalkAndTalkHero() {
   const image = walkAndTalkImages[0];
@@ -20,7 +21,7 @@ export function WalkAndTalkHero() {
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
         </div>
         <div className="overflow-hidden">
-          <img src={image.src} srcSet={`${image.file} ${image.width}w`} sizes="(min-width: 768px) 45vw, 100vw" width={image.width} height={image.height} alt={image.alt} fetchPriority="high" decoding="async" className="h-36 w-full object-cover sm:h-64 md:h-auto md:aspect-[4/3]" />
+          <Img src={image.src} srcSet={`${image.file} ${image.width}w`} sizes="(min-width: 768px) 45vw, 100vw" width={image.width} height={image.height} alt={image.alt} fetchPriority="high" decoding="async" className="h-36 w-full object-cover sm:h-64 md:h-auto md:aspect-[4/3]" />
         </div>
       </div>
     </section>

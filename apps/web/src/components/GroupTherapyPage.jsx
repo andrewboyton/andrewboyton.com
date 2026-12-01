@@ -6,6 +6,7 @@ import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 const IDEAL_FOR = [{
   icon: MessageSquare,
   title: 'Repeating relational patterns',
@@ -183,7 +184,7 @@ const GroupTherapyPage = () => {
                     </div>
                     <div className="overflow-hidden">
                         {/* eslint-disable-next-line react/no-unknown-property */}
-                        <img src={IMAGES.groupTherapy} width="1024" height="572" alt="Adults sitting together in a group therapy session in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
+                        <Img src={IMAGES.groupTherapy} width="1024" height="572" alt="Adults sitting together in a group therapy session in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
                     </div>
                 </div>
             </section>
@@ -297,7 +298,7 @@ const GroupTherapyPage = () => {
                         </Link>
                     </div>
                     <div className="overflow-hidden">
-                        <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
+                        <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </section>

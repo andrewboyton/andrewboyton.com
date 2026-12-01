@@ -7,6 +7,7 @@ import { trackLead } from '@/lib/trackLead';
 import BookIntroBanner from '@/components/BookIntroBanner';
 import ClientReviews from '@/components/ClientReviews';
 import { CONTACT, ADDRESS, POSTAL_ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 const APPROACH_PILLARS = [{
   icon: Shield,
   title: 'Safe & Confidential',
@@ -232,7 +233,7 @@ const HomePage = () => {
                 {/* Chair image on right half */}
                 <div className="absolute inset-y-0 right-0 w-full md:w-[52%]">
                     {/* eslint-disable-next-line react/no-unknown-property */}
-                    <img src="/hero-therapy-room.webp" width="1280" height="832" alt="A calm therapy room with a comfortable armchair in warm light, in Leamington Spa" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+                    <Img src="/hero-therapy-room.webp" width="1280" height="832" alt="A calm therapy room with a comfortable armchair in warm light, in Leamington Spa" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/60 to-transparent md:from-primary/80 md:via-primary/20 md:to-transparent" />
                 </div>
 
@@ -273,7 +274,7 @@ const HomePage = () => {
             <section className="bg-background">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24 grid gap-14 md:grid-cols-2 items-center">
                     <div className="overflow-hidden">
-                        <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" loading="lazy" decoding="async" className="w-full object-cover" style={{
+                        <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" loading="lazy" decoding="async" className="w-full object-cover" style={{
             maxHeight: '600px',
             objectPosition: 'top'
           }} />
@@ -322,7 +323,7 @@ const HomePage = () => {
                     <div className="grid gap-8 md:grid-cols-3">
                         {SERVICES.map(s => <div key={s.slug} className="bg-card border border-border/60 overflow-hidden">
                                 <div className="h-64 overflow-hidden">
-                                    <img src={s.image} width="1200" height="670" alt={s.imageAlt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                                    <Img src={s.image} width="1200" height="670" alt={s.imageAlt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                 </div>
                                 <div className="p-8">
                                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-3">{s.who}</p>

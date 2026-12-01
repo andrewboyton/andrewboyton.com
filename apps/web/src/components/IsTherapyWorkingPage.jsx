@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft, Compass, Target, Brain, Heart, Users, Activity, Hourglass, MessageSquare, RefreshCw, Sparkles, Clock } from 'lucide-react';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 const HERO_IMG = '/is-therapy-working-hero.webp';
 const SIGNPOSTS = [{
   icon: Compass,
@@ -92,7 +93,7 @@ const IsTherapyWorkingPage = () => {
                 </div>
                 <div className="mx-auto max-w-[50rem] px-5 sm:px-8 pb-0">
                     <div className="overflow-hidden border border-border/70">
-                        <img src={HERO_IMG} width="1024" height="1024" alt="A calm, contemplative therapy room with a single armchair near a window" className="w-full aspect-[16/9] object-cover" />
+                        <Img src={HERO_IMG} width="1024" height="1024" alt="A calm, contemplative therapy room with a single armchair near a window" className="w-full aspect-[16/9] object-cover" />
                     </div>
                 </div>
             </section>

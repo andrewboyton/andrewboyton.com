@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, BookOpen, HelpCircle, Layers } from 'lucide-react';
 import { formatDate } from '@/lib/format-date';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -69,7 +70,7 @@ const InsightsPage = ({ posts = [] }) => (
                                 className="group flex h-full flex-col border border-border/60 bg-card p-8 no-underline hover:border-accent/60 transition-colors"
                             >
                                 {post.image && (
-                                    <img src={post.image} alt={post.imageAlt} width={800} height={450} loading="lazy" className="mb-6 aspect-[16/9] w-full object-cover" />
+                                    <Img src={post.image} alt={post.imageAlt} width={800} height={450} loading="lazy" className="mb-6 aspect-[16/9] w-full object-cover" />
                                 )}
                                 <p className="text-[11px] uppercase tracking-[0.22em] text-foreground/70 mb-3">
                                     {[post.topic, formatDate(post.date)].filter(Boolean).join(' · ') || 'Article'}

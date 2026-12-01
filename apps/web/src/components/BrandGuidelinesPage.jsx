@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { IMAGES } from '@/data';
+import Img from '@/components/Img';
 
 const COLOURS = [
     {
@@ -565,7 +566,7 @@ const BrandGuidelinesPage = () => {
                         {SAMPLE_IMAGES.map((img) => (
                             <figure key={img.src} className="rounded-2xl border border-border/70 bg-card overflow-hidden">
                                 <div className="aspect-[4/3] overflow-hidden bg-muted">
-                                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                                    <Img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                                 </div>
                                 <figcaption className="p-4">
                                     <p className="font-serif text-base text-primary">{img.label}</p>

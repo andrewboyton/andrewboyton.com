@@ -15,6 +15,7 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 const HERO_IMG = '/family-therapy-hero.webp';
 const FAMILY_IMG = '/family-therapy-secondary.webp';
@@ -189,7 +190,7 @@ const FamilyTherapyPage = () => {
                         <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     </div>
                     <div className="overflow-hidden rounded-sm border border-border/70 shadow-sm">
-                        <img
+                        <Img
                             src={HERO_IMG}
                             width="1200"
                             height="686"
@@ -203,7 +204,7 @@ const FamilyTherapyPage = () => {
             {/* Opening story */}
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-12 items-center">
                 <div className="md:col-span-5 overflow-hidden rounded-sm border border-border/70">
-                    <img
+                    <Img
                         src={FAMILY_IMG}
                         width="1200"
                         height="884"
@@ -325,7 +326,7 @@ const FamilyTherapyPage = () => {
                     </Link>
                 </div>
                 <div className="overflow-hidden rounded-sm border border-border/70 lg:sticky lg:top-28">
-                    <img
+                    <Img
                         src={HERO_IMG}
                         width="1200"
                         height="686"
