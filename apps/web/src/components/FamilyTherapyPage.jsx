@@ -122,7 +122,7 @@ const FAQS = [
     },
     {
         q: 'Can we come just once to see how it feels?',
-        a: 'Yes. An initial conversation or longer consultation can stand alone. You leave with insight and a clearer sense of direction, then decide together whether ongoing work feels right.',
+        a: 'Yes. A free initial conversation or a longer consultation can stand alone. You leave with insight and a clearer sense of direction, then decide together whether ongoing work feels right.',
     },
     {
         q: 'What if one of us is not sure about coming?',
@@ -183,10 +183,10 @@ const FamilyTherapyPage = () => {
                                 to="/contact"
                                 className="inline-flex items-center gap-2 border border-primary/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors"
                             >
-                                Book a free chat
+                                Book a free initial conversation
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     </div>
                     <div className="overflow-hidden rounded-sm border border-border/70 shadow-sm">
                         <img
@@ -440,7 +440,7 @@ const FamilyTherapyPage = () => {
                             to="/contact"
                             className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
                         >
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <a
                             href={CONTACT.mailtoHref}

@@ -66,7 +66,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
 		title: 'Counsellor & Psychotherapist | Andrew Boyton',
 		description:
-			'Counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. Book a free initial consultation.',
+			'Counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. Book a free initial conversation.',
 		path: '/',
 		image: IMAGES.portrait,
 		jsonLd: [LOCAL_SCHEMA, WEBSITE_SCHEMA],

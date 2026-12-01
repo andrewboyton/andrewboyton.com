@@ -54,7 +54,7 @@ const ContactPage = () => {
                     {JSON.stringify({
                         '@context': 'https://schema.org',
                         '@type': 'ContactPage',
-                        name: 'Book a Free Introductory Session',
+                        name: 'Book a Free Initial Conversation',
                         url: 'https://andrewboyton.com/contact',
                         telephone: PHONE_TEL,
                         email: EMAIL
@@ -65,17 +65,17 @@ const ContactPage = () => {
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20 sm:py-28">
-                    <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Book a free chat</p>
+                    <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Book a free initial conversation</p>
                     <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-primary-foreground max-w-3xl">
-                        Book a free chat
+                        Book a free initial conversation
                     </h1>
                     <div className="w-12 h-px bg-accent my-7" />
                     <p className="text-primary-foreground/75 leading-relaxed max-w-xl">
-                        Getting in touch is the first step, and it doesn&rsquo;t commit you to anything. A
-                        free 30-minute introductory session is a chance to talk about what&rsquo;s bringing
+                        Getting in touch is the first step, and it doesn&rsquo;t commit you to anything. Your
+                        free initial conversation is a chance to talk about what&rsquo;s bringing
                         you here, ask questions, and decide together whether working with me feels right.
                     </p>
-                    <p className="mt-4 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                    <p className="mt-4 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                 </div>
             </section>
 
@@ -138,7 +138,7 @@ const ContactPage = () => {
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Send an enquiry</h2>
                     <p className="mt-4 text-foreground/70 leading-relaxed max-w-xl">
                         Share a few details and I&rsquo;ll be in touch personally to arrange your free
-                        introductory session.
+                        initial conversation.
                     </p>
 
                     <div className="mt-10 rounded-2xl border border-border/70 bg-card p-7 sm:p-9">
@@ -148,7 +148,7 @@ const ContactPage = () => {
                                 <h3 className="font-serif text-2xl text-primary mt-5">Thank you for reaching out.</h3>
                                 <p className="mt-3 text-foreground/70 max-w-sm">
                                     Your enquiry has been received. I&rsquo;ll be in touch personally very soon to
-                                    arrange your free introductory session.
+                                    arrange your free initial conversation.
                                 </p>
                             </div>
                         ) : (
@@ -228,12 +228,12 @@ const ContactPage = () => {
                             {
                                 n: '2',
                                 title: 'We meet briefly',
-                                body: <>We&rsquo;ll arrange a free 15-minute call by phone or video to talk through what you&rsquo;re looking for.</>
+                                body: <>We&rsquo;ll start your free initial conversation with a 15-minute call by phone or video to talk through what you&rsquo;re looking for.</>
                             },
                             {
                                 n: '3',
                                 title: 'We begin',
-                                body: <>If it feels right for both of us, we&rsquo;ll book your free 30-minute introductory session and take it from there.</>
+                                body: <>If it feels right for both of us, we&rsquo;ll book the 30-minute session and take it from there.</>
                             }
                         ].map((step) => (
                             <div key={step.n} className="border-t border-border/70 pt-6">
@@ -289,7 +289,7 @@ const ContactPage = () => {
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-4">Fees</p>
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Fees</h2>
                     <p className="mt-6 text-foreground/70 leading-relaxed max-w-xl mx-auto">
-                        The introductory session is free. For ongoing session fees, length, payment,
+                        The initial conversation is free. For ongoing session fees, length, payment,
                         cancellations and availability, see the{' '}
                         <Link to="/fees" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">
                             fees and practical information
@@ -304,7 +304,7 @@ const ContactPage = () => {
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-16 flex flex-wrap items-center gap-6 justify-between">
                     <div>
                         <p className="font-serif text-2xl text-primary-foreground">Ready to take the first step?</p>
-                        <p className="text-sm text-primary-foreground/60 mt-1">Book your free introductory session today.</p>
+                        <p className="text-sm text-primary-foreground/60 mt-1">Book your free initial conversation today.</p>
                     </div>
                     <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                         {PHONE} <ArrowRight size={15} />

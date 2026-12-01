@@ -158,9 +158,9 @@ const SpecialismPage = () => {
                     </div>
                 )}
                 <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                    Book a free chat <ArrowRight size={16} />
+                    Book a free initial conversation <ArrowRight size={16} />
                 </Link>
-                <p className="mt-4 text-sm text-muted-foreground">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                <p className="mt-4 text-sm text-muted-foreground">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
             </section>
 
             <section className="border-y border-border/60 bg-card">

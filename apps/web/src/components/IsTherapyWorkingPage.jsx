@@ -176,7 +176,7 @@ const IsTherapyWorkingPage = () => {
                     </p>
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-white/25 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors">
                             Email Andrew

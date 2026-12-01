@@ -233,8 +233,8 @@ const IsTherapyWorthItPage = () => {
 							circumstances.
 						</p>
 						<p className="text-foreground/75 leading-relaxed mb-5">
-							To make that easier, the first steps with me are free: a short phone
-							call, followed by a free initial session, either face to face in
+							To make that easier, the first step with me is free: a free initial
+							conversation, which is a short phone call followed by a 30-minute session, either face to face in
 							Leamington Spa or <Link to="/online-therapy" className="text-primary font-medium transition-colors">online</Link>. There is no obligation to continue afterwards. You can see my current fees on the <Link to="/fees" className="text-primary font-medium transition-colors">counselling and psychotherapy fees page</Link>.
 						</p>
 						<p className="text-foreground/75 leading-relaxed">

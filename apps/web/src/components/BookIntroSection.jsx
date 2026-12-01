@@ -8,8 +8,9 @@ const PHONE_DISPLAY = CONTACT.phoneDisplay;
 const EMAIL = CONTACT.email;
 
 /**
- * "Book a free initial session" — full two-step section.
- * Step 1: book the 15-minute call. Step 2: choose in-person or online.
+ * "Book a free initial conversation" — full two-step section.
+ * The free initial conversation is a 15-minute call, then a 30-minute
+ * session. Step 1: the call. Step 2: choose in-person or online.
  * Followed by the "Afterwards" paragraph, a primary button and tel/email links.
  */
 const BookIntroSection = ({ withEyebrow = true }) => (
@@ -20,11 +21,11 @@ const BookIntroSection = ({ withEyebrow = true }) => (
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-4">Getting started</p>
                 )}
                 <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1]">
-                    Book a free initial session
+                    Book a free initial conversation
                 </h2>
                 <p className="mt-5 text-foreground/70 leading-relaxed">
-                    Starting is simple. First a brief call to arrange things, then a free 30-minute
-                    introductory session to see if we&rsquo;re a good fit &mdash; in person or online.
+                    Starting is simple. Your free initial conversation is a 15-minute call to arrange
+                    things, then a 30-minute session to see if we&rsquo;re a good fit &mdash; in person or online.
                 </p>
             </div>
 
@@ -36,7 +37,7 @@ const BookIntroSection = ({ withEyebrow = true }) => (
                     </span>
                     <h3 className="font-serif text-2xl text-primary mt-5">Book your call</h3>
                     <p className="mt-3 text-sm text-foreground/70 leading-relaxed">
-                        Send a quick message or call to arrange a free 15-minute call. It&rsquo;s a chance
+                        Send a quick message or call to arrange the 15-minute call. It&rsquo;s a chance
                         to say hello, share a little of what&rsquo;s bringing you here, and find a time
                         that works for you.
                     </p>
@@ -64,8 +65,8 @@ const BookIntroSection = ({ withEyebrow = true }) => (
             <div className="mt-12 max-w-2xl">
                 <h3 className="font-serif text-2xl text-primary">Afterwards</h3>
                 <p className="mt-3 text-foreground/70 leading-relaxed">
-                    If it feels right for both of us, we&rsquo;ll book your free 30-minute introductory
-                    session &mdash; a longer, no-obligation conversation to explore what you&rsquo;d like
+                    If it feels right for both of us, we&rsquo;ll book the 30-minute session of your free
+                    initial conversation &mdash; a longer, no-obligation conversation to explore what you&rsquo;d like
                     to work on and whether working together feels like the right fit. There&rsquo;s no
                     pressure to continue.
                 </p>
@@ -77,7 +78,7 @@ const BookIntroSection = ({ withEyebrow = true }) => (
                     to="/contact"
                     className="inline-flex items-center gap-2 bg-accent px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
                 >
-                    Book a free chat <ArrowRight size={16} />
+                    Book a free initial conversation <ArrowRight size={16} />
                 </Link>
                 <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
                     <a

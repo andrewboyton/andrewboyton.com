@@ -42,7 +42,7 @@ const ServicesPage = () => {
                     Based in Leamington Spa, I offer counselling and psychotherapy for individuals and couples,
                     built on relationship, depth and care. Explore the option that fits you.
                 </p>
-                <p className="mt-4 text-sm text-muted-foreground">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                <p className="mt-4 text-sm text-muted-foreground">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
             </section>
 
             {/* Counselling & Psychotherapy */}
@@ -91,7 +91,7 @@ const ServicesPage = () => {
                         </div>
                         <div className="mt-7 flex flex-wrap items-center gap-4">
                             <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                                Book a free chat <ArrowRight size={16} />
+                                Book a free initial conversation <ArrowRight size={16} />
                             </Link>
                             <Link to="/individual-therapy" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">Individual therapy</Link>
                             <Link to="/modalities" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">How I work</Link>
@@ -143,7 +143,7 @@ const ServicesPage = () => {
                         </ul>
                         <div className="mt-7 flex flex-wrap items-center gap-4">
                             <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                                Book a free chat <ArrowRight size={16} />
+                                Book a free initial conversation <ArrowRight size={16} />
                             </Link>
                             <Link to="/couples-counselling" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">More about couples counselling</Link>
                             <Link to="/approach" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">My approach</Link>
@@ -161,7 +161,7 @@ const ServicesPage = () => {
                     </p>
                     <div className="mt-7 flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <Link to="/contact" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors">
                             How getting started works

@@ -42,7 +42,7 @@ const Layout = ({
         }}><span className="font-serif text-[15px] tracking-[0.22em] uppercase text-primary-foreground font-medium">Andrew Boyton</span><span className="block h-px bg-accent my-[5px] w-full opacity-80"></span><span className="text-[8px] tracking-[0.30em] uppercase text-primary-foreground/50">Change Made Possible</span></Link>
 
                     {/* Desktop nav */}
-                    <nav className="hidden md:flex items-center gap-7 lg:gap-8">
+                    <nav className="hidden lg:flex items-center gap-7 lg:gap-8">
                         {/* Counselling: full-width three-column panel */}
                         <div className="group">
                             <NavLink to="/services" aria-haspopup="true" className={({
@@ -141,19 +141,19 @@ const Layout = ({
                             </div>
                         </div>
 
-                        <Link to="/contact" className="rounded-none bg-accent px-5 py-2.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
-                            Book a free chat
+                        <Link to="/contact" className="rounded-none bg-accent px-4 xl:px-5 py-2.5 text-[11px] xl:text-[12px] tracking-[0.08em] xl:tracking-[0.18em] whitespace-nowrap uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+                            Book a free initial conversation
                         </Link>
                     </nav>
 
                     {/* Mobile toggle */}
-                    <button className="md:hidden text-primary-foreground" onClick={() => setOpen(!open)} aria-label="Menu">
+                    <button className="lg:hidden text-primary-foreground" onClick={() => setOpen(!open)} aria-label="Menu">
                         {open ? <X /> : <Menu />}
                     </button>
                 </div>
 
                 {/* Mobile nav */}
-                {open && <nav className="md:hidden border-t border-white/10 px-6 py-5 flex flex-col gap-1 bg-primary">
+                {open && <nav className="lg:hidden border-t border-white/10 px-6 py-5 flex flex-col gap-1 bg-primary">
                         <NavLink to="/" end onClick={() => setOpen(false)} className={({
           isActive
         }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Home</NavLink>
@@ -209,7 +209,7 @@ const Layout = ({
           isActive
         }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Privacy Notice</NavLink>
                         <Link to="/contact" onClick={() => setOpen(false)} className="mt-4 w-full inline-flex items-center justify-center bg-accent px-5 py-3 text-[12px] tracking-[0.18em] uppercase text-white font-semibold">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                     </nav>}
             </header>

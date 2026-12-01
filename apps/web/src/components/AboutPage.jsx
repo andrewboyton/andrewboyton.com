@@ -144,7 +144,7 @@ const AboutPage = () => {
                     <h2 className="font-serif text-3xl">Let's talk about what you need.</h2>
                     <p className="mt-4 text-primary-foreground/80 max-w-lg mx-auto">A first conversation is free and confidential: a chance to see whether we're the right fit.</p>
                     <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                        Book a free chat <ArrowRight size={16} />
+                        Book a free initial conversation <ArrowRight size={16} />
                     </Link>
                 </div>
             </section>

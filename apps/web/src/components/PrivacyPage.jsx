@@ -88,7 +88,7 @@ const SECTIONS = [
             <>
                 <p>
                     I use the information you provide solely to respond to your enquiry, arrange a free initial
-                    consultation, and, if we go on to work together, to begin taking the details needed to offer you
+                    conversation, and, if we go on to work together, to begin taking the details needed to offer you
                     a service. I do not use your information for marketing unless you have separately given me
                     consent to do so.
                 </p>

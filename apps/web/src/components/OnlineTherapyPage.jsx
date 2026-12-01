@@ -70,13 +70,13 @@ const OnlineTherapyPage = () => (
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
-                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
                 </div>
             </div>
@@ -160,7 +160,7 @@ const OnlineTherapyPage = () => (
                     </div>
                 </div>
                 <p className="lg:col-span-2 text-primary-foreground/70 leading-relaxed max-w-2xl">
-                    There is no single right answer. In the free consultation we can talk through your circumstances and decide together whether online, face-to-face or a mix of the two would work best for you.
+                    There is no single right answer. In the free initial conversation we can talk through your circumstances and decide together whether online, face-to-face or a mix of the two would work best for you.
                 </p>
             </div>
         </section>
@@ -280,7 +280,7 @@ const OnlineTherapyPage = () => (
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <Calendar size={14} /> Book a free chat
+                            <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me

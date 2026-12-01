@@ -115,7 +115,7 @@ const FAQS = [
     },
     {
         q: 'Should I choose counselling or psychotherapy?',
-        a: (<>If you are unsure, that is completely normal. Read about <Link to="/counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">counselling</Link>, or talk it through in your free initial consultation and we can decide together.</>)
+        a: (<>If you are unsure, that is completely normal. Read about <Link to="/counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">counselling</Link>, or talk it through in your free initial conversation and we can decide together.</>)
     }
 ];
 
@@ -147,13 +147,13 @@ const PsychotherapyPage = () => (
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
-                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
                 </div>
             </div>
@@ -295,7 +295,7 @@ const PsychotherapyPage = () => (
                 <p className="mt-8 text-sm text-muted-foreground">
                     If you are unsure whether psychotherapy or{' '}
                     <Link to="/counselling" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">shorter-term counselling</Link>
-                    {' '}is the better fit, we can talk it through in a free initial consultation and decide together.
+                    {' '}is the better fit, we can talk it through in a free initial conversation and decide together.
                 </p>
             </div>
         </section>
@@ -480,7 +480,7 @@ const PsychotherapyPage = () => (
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-[1.1] mb-4">Fees for psychotherapy</h2>
                     <p className="text-foreground/65 leading-relaxed max-w-2xl">
                         <span className="font-medium text-primary">Psychotherapy sessions are £75 per hour</span>. The initial
-                        consultation is free, and there is no obligation to continue. Current fees, session length,
+                        conversation is free, and there is no obligation to continue. Current fees, session length,
                         payment and cancellation details are on the fees page.
                     </p>
                 </div>
@@ -496,7 +496,7 @@ const PsychotherapyPage = () => (
                 <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
-                        Book a free chat
+                        Book a free initial conversation
                     </h2>
                     <p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
                         A first conversation is free and confidential: a chance to talk about what brings you and
@@ -505,7 +505,7 @@ const PsychotherapyPage = () => (
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <Calendar size={14} /> Book a free chat
+                            <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me

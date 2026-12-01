@@ -55,10 +55,10 @@ const PackagesPage = () => {
 							to="/contact"
 							className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
 						>
-							Book a free chat <ArrowRight size={15} />
+							Book a free initial conversation <ArrowRight size={15} />
 						</Link>
 						<p className="mt-3 text-xs text-primary-foreground/55 leading-relaxed max-w-md">
-							Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.
+							Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.
 						</p>
 					</div>
 				</div>
@@ -174,14 +174,14 @@ const PackagesPage = () => {
 					<div>
 						<p className="font-serif text-2xl text-primary-foreground">Ready to talk it through?</p>
 						<p className="text-sm text-primary-foreground/60 mt-1">
-							Start with a free 15-minute call, then a free 30-minute session. No obligation to continue.
+							Start with a free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.
 						</p>
 					</div>
 					<Link
 						to="/contact"
 						className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
 					>
-						Book a free chat <ArrowRight size={15} />
+						Book a free initial conversation <ArrowRight size={15} />
 					</Link>
 				</div>
 			</section>

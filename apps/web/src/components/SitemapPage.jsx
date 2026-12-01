@@ -16,7 +16,7 @@ const SECTIONS = [
             { to: '/leamington-spa-counselling', label: 'Leamington Spa Counselling & Psychotherapy', desc: 'Face-to-face counselling and psychotherapy at 19 Binswood Street, Leamington Spa, and online for adults and couples.' },
             { to: '/counselling', label: 'Counselling', desc: 'Focused, short- to medium-term counselling in Leamington Spa and online with Andrew Boyton, BACP counsellor, for adults working through a difficult time or a particular problem.' },
             { to: '/online-therapy', label: 'Online Counselling & Psychotherapy', desc: 'Online counselling and psychotherapy by video, available across the UK with Andrew Boyton.' },
-            { to: '/contact', label: 'Contact & Book a Free Consultation', desc: 'Send a confidential enquiry or arrange a free initial consultation by phone, email or form.' },
+            { to: '/contact', label: 'Contact & Book a Free Initial Conversation', desc: 'Send a confidential enquiry or arrange a free initial conversation by phone, email or form.' },
             { to: '/fees', label: 'Fees & Practical Information', desc: 'Session fees for counselling and psychotherapy, plus session length, payment, cancellations and availability.' },
             { to: '/media', label: 'Media Enquiries', desc: 'Information for journalists, producers and researchers seeking expert comment or interviews from Andrew Boyton.' },
             { to: '/packages', label: 'Couples in Chaos Programme', desc: 'An eight-session structured programme for couples facing rupture, lost trust or disconnection, in Leamington Spa and online.' },
@@ -25,7 +25,7 @@ const SECTIONS = [
     {
         heading: 'Counselling',
         links: [
-            { to: '/contact', label: 'Getting Started', desc: 'Book a free initial consultation and find out what happens next.' },
+            { to: '/contact', label: 'Getting Started', desc: 'Book a free initial conversation and find out what happens next.' },
             { to: '/family-therapy', label: 'Family Therapy', desc: 'Therapy for families working through conflict, change and communication.' },
             { to: '/individual-therapy', label: 'Individual Therapy', desc: 'Confidential one-to-one counselling and psychotherapy in Leamington Spa and online.' },
             { to: '/walk-and-talk-therapy', label: 'Walk and Talk Therapy', desc: 'Outdoor counselling in Leamington Spa, with space to talk, reflect and explore what comes next.' },
@@ -174,7 +174,7 @@ const SitemapPage = () => {
                         to="/contact"
                         className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
                     >
-                        Book a free chat <ArrowRight size={15} />
+                        Book a free initial conversation <ArrowRight size={15} />
                     </Link>
                 </div>
             </section>
