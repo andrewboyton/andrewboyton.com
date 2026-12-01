@@ -33,7 +33,7 @@ export const CONTACT = {
 	 * nothing personal is put in the link.
 	 */
 	whatsappHref: `https://wa.me/${PHONE.replace('+', '')}?text=${encodeURIComponent(
-		"Hello Andrew, I'd like to arrange a free 15-minute call.",
+		"Hello Andrew, I'd like to arrange a free initial conversation.",
 	)}`,
 } as const;
 

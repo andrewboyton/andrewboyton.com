@@ -150,7 +150,7 @@ const LAYOUT = [
 const HERO_GLOBAL_RULES = [
     'The hero must never fill the whole screen. The start of the next section must be visible without scrolling at 1440×900 desktop and 375×667 mobile. This shared rule applies to all three hero standards and supersedes any per-standard maximum-height wording below.',
     'One H1 per page, inside the hero.',
-    'One primary CTA: \u201CBook a free chat\u201D (navy text on gold). Optional secondary CTA: \u201CAsk a question\u201D or the tap-to-call phone number.',
+    'One primary CTA: \u201CBook a free initial conversation\u201D (navy text on gold). Optional secondary CTA: \u201CAsk a question\u201D or the tap-to-call phone number.',
     'At 375px mobile width, the H1, one line of supporting text and the primary CTA must all be visible without scrolling.',
     'No autoplay video, carousels or animated text. Any fade-in must respect prefers-reduced-motion.',
     'Hero images: WebP, under 200KB, explicit width and height, not lazy-loaded, preloaded on that page.',
@@ -350,7 +350,7 @@ const BrandGuidelinesPage = () => {
                         <li className="flex gap-3">
                             <span className="mt-2.5 w-5 h-px shrink-0 bg-accent" aria-hidden="true" />
                             <span className="text-foreground/75 leading-relaxed">
-                                <span className="font-medium text-foreground/90">A gentle, free start:</span> a 15-minute phone call, then a free 30-minute session, with no obligation to continue.
+                                <span className="font-medium text-foreground/90">A gentle, free start:</span> a free initial conversation (a 15-minute phone call, then a 30-minute session), with no obligation to continue.
                             </span>
                         </li>
                         <li className="flex gap-3">
@@ -676,7 +676,7 @@ const BrandGuidelinesPage = () => {
                                     <p className="font-serif text-2xl leading-tight text-primary-foreground">Counselling and psychotherapy in Leamington Spa and online</p>
                                     <p className="mt-2 text-xs text-primary-foreground/80 leading-relaxed">Relational therapy for adults and couples.</p>
                                 </div>
-                                <span className="inline-flex self-start items-center bg-accent px-4 py-2 text-[12px] tracking-[0.12em] uppercase text-primary">Book a free chat</span>
+                                <span className="inline-flex self-start items-center bg-accent px-4 py-2 text-[12px] tracking-[0.12em] uppercase text-primary">Book a free initial conversation</span>
                             </div>
                             <figcaption className="p-4 bg-card">
                                 <p className="font-serif text-base text-primary">Standard A: Brand Hero</p>
@@ -733,8 +733,8 @@ const BrandGuidelinesPage = () => {
                             <li>H1 (Cormorant Garamond, cream): &ldquo;Counselling and psychotherapy in Leamington Spa and online&rdquo;</li>
                             <li>Supporting line (Inter 18px, cream): &ldquo;Relational therapy for adults and couples. In person at Binswood Street, Leamington Spa, or online across the UK.&rdquo;</li>
                             <li>Primary and secondary CTA.</li>
-                            <li>Reassurance line (Inter 14px, cream at reduced emphasis but still at least 4.5:1): &ldquo;Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.&rdquo;</li>
-                            <li>Trust strip below the hero on cream, a single row that wraps on mobile: &ldquo;Individual Member of BACP · In person in Leamington Spa · Online across the UK · Free chat&rdquo;</li>
+                            <li>Reassurance line (Inter 14px, cream at reduced emphasis but still at least 4.5:1): &ldquo;Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.&rdquo;</li>
+                            <li>Trust strip below the hero on cream, a single row that wraps on mobile: &ldquo;Individual Member of BACP · In person in Leamington Spa · Online across the UK · Free initial conversation&rdquo;</li>
                         </ol>
                         <p className="mt-3 text-sm text-foreground/75 leading-relaxed">
                             <span className="font-medium text-foreground/90">Background image alt text:</span> empty (<code className="font-mono text-foreground/80">alt=&quot;&quot;</code>).
@@ -944,7 +944,7 @@ const BrandGuidelinesPage = () => {
                         <div>
                             <h3 className="font-serif text-xl text-primary">1. Primary CTA</h3>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-                                The primary call to action everywhere is <strong>&ldquo;Book a free chat&rdquo;</strong>, linking to the contact/booking page. Use it on the header button, hero sections and the main CTA at the end of each page. Only one primary CTA appears per section.
+                                The primary call to action everywhere is <strong>&ldquo;Book a free initial conversation&rdquo;</strong>, linking to the contact/booking page. Use it on the header button, hero sections and the main CTA at the end of each page. Only one primary CTA appears per section.
                             </p>
                         </div>
                         <div>
@@ -956,13 +956,13 @@ const BrandGuidelinesPage = () => {
                         <div>
                             <h3 className="font-serif text-xl text-primary">3. Replace variants</h3>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-                                Replace any other wording, for example &ldquo;Book free introductory session&rdquo;, &ldquo;Get in touch&rdquo;, &ldquo;Book now&rdquo;, &ldquo;Book a session&rdquo; or &ldquo;Enquire about &hellip;&rdquo;, with the primary or secondary wording as appropriate. Do not introduce new CTA labels.
+                                Replace any other wording, for example &ldquo;Book a free chat&rdquo;, &ldquo;Book free introductory session&rdquo;, &ldquo;Get in touch&rdquo;, &ldquo;Book now&rdquo;, &ldquo;Book a session&rdquo; or &ldquo;Enquire about &hellip;&rdquo;, with the primary or secondary wording as appropriate. Do not introduce new CTA labels.
                             </p>
                         </div>
                         <div>
                             <h3 className="font-serif text-xl text-primary">4. The process line</h3>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-                                Directly beneath or beside the primary CTA on the homepage, the contact page and each service page, include this line in secondary text: <em>&ldquo;Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.&rdquo;</em> The first call is by phone; the 30-minute first session can be face to face in Leamington Spa or online via Google Meet; and there is no obligation to continue.
+                                Directly beneath or beside the primary CTA on the homepage, the contact page and each service page, include this line in secondary text: <em>&ldquo;Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.&rdquo;</em> The first call is by phone; the 30-minute first session can be face to face in Leamington Spa or online via Google Meet; and there is no obligation to continue.
                             </p>
                         </div>
                     </div>

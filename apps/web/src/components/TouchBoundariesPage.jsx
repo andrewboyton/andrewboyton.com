@@ -485,7 +485,7 @@ const TouchBoundariesPage = () => {
 				<div className="mx-auto max-w-[50rem] px-5 sm:px-8 py-12 flex flex-wrap items-center gap-6 justify-between">
 					<div>
 						<p className="font-serif text-2xl text-primary">Ready to take the next step?</p>
-						<p className="text-sm text-foreground/60 mt-1">Book a free initial consultation, in person or online.</p>
+						<p className="text-sm text-foreground/60 mt-1">Book a free initial conversation, in person or online.</p>
 					</div>
 					<Link
 						to="/contact"

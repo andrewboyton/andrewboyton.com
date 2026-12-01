@@ -26,7 +26,7 @@ export const COUNSELLING_MENU = {
 				{ to: '/mental-health-mot', label: 'Mental Health MOT' },
 				{ to: '/packages', label: 'Packages' },
 				{ to: '/fees', label: 'Fees' },
-				{ to: '/contact', label: 'Book a free call' },
+				{ to: '/contact', label: 'Book a free initial conversation' },
 			],
 		},
 		{
@@ -38,6 +38,6 @@ export const COUNSELLING_MENU = {
 		to: '/contact',
 		image: IMAGES.counselling,
 		alt: 'Andrew Boyton in his counselling room in Leamington Spa',
-		caption: 'Start with a free 15-minute call',
+		caption: 'Start with a free initial conversation',
 	},
 };

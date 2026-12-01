@@ -106,7 +106,7 @@ const FAQS = [
     },
     {
         q: 'Should I choose counselling or psychotherapy?',
-        a: 'If you are unsure, that is completely normal. We can talk it through in your free initial consultation and decide together.'
+        a: 'If you are unsure, that is completely normal. We can talk it through in your free initial conversation and decide together.'
     },
     {
         q: 'Can I have counselling online?',
@@ -137,7 +137,7 @@ const CounsellingPage = () => (
                     </p>
                     <div className="mt-9 flex flex-col sm:flex-row gap-4">
                         <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium w-full md:w-auto">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="inline-flex items-center justify-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium w-full md:w-auto">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
@@ -194,7 +194,7 @@ const CounsellingPage = () => (
                         If you would like to explore longer-standing patterns in more depth,{' '}
                         <Link to="/psychotherapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">psychotherapy</Link>
                         {' '}may suit you better. Many people are unsure which they need, and that is fine. We can decide
-                        together in a free initial consultation.
+                        together in a free initial conversation.
                     </p>
                 </div>
                 <div className="border border-border/70 bg-card p-8 sm:p-10">
@@ -453,7 +453,7 @@ const CounsellingPage = () => (
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-[1.1] mb-4">Fees for counselling</h2>
                     <p className="text-foreground/65 leading-relaxed max-w-2xl">
                         <span className="font-medium text-primary">Individual counselling sessions are £75 per hour</span>. The initial
-                        consultation is free, and there is no obligation to continue. Current fees, payment and cancellation
+                        conversation is free, and there is no obligation to continue. Current fees, payment and cancellation
                         details are on the fees page. For couples, see{' '}
                         <Link to="/couples-counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">couples counselling</Link>.
                     </p>
@@ -470,7 +470,7 @@ const CounsellingPage = () => (
                 <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
-                        Book a free chat
+                        Book a free initial conversation
                     </h2>
                     <p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
                         A first conversation is free and confidential: a chance to talk about what brings you and
@@ -479,7 +479,7 @@ const CounsellingPage = () => (
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <Calendar size={14} /> Book a free chat
+                            <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me

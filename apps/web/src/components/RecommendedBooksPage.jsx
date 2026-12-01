@@ -186,7 +186,7 @@ const RecommendedBooksPage = ({ books }) => {
                             to="/contact"
                             className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
                         >
-                            <BookOpen size={16} /> Book a free chat
+                            <BookOpen size={16} /> Book a free initial conversation
                         </Link>
                         <Link
                             to="/services"
@@ -412,7 +412,7 @@ const RecommendedBooksPage = ({ books }) => {
                     </p>
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <BookOpen size={16} /> Book a free chat
+                            <BookOpen size={16} /> Book a free initial conversation
                         </Link>
                         <Link to="/services" className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase text-primary/80 hover:text-accent transition-colors">
                             Explore services

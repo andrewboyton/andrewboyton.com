@@ -29,8 +29,8 @@ const PRACTICAL_POINTS = [
 ];
 
 const GETTING_STARTED_STEPS = [
-	'A free 15-minute call to say hello, share a little of what is bringing you here, and find a time that works.',
-	'A free 30-minute introductory session, in person or online, to explore what you would like to work on and whether working together feels right.',
+	'A 15-minute call to say hello, share a little of what is bringing you here, and find a time that works.',
+	'A 30-minute session, in person or online, to explore what you would like to work on and whether working together feels right.',
 	'No obligation to continue. You take time to decide whether it feels like the right fit for you.',
 ];
 
@@ -70,7 +70,7 @@ const LeamingtonCounsellingPage = () => (
 							to="/contact"
 							className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
 						>
-							Book a free chat
+							Book a free initial conversation
 						</Link>
 						<a
 							href={`tel:${PHONE_TEL}`}
@@ -80,7 +80,7 @@ const LeamingtonCounsellingPage = () => (
 						</a>
 					</div>
 					<p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">
-						Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.
+						Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.
 					</p>
 					<p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
 				</div>
@@ -247,7 +247,7 @@ const LeamingtonCounsellingPage = () => (
 						Taking the first step
 					</h2>
 					<p className="text-foreground/65 leading-relaxed max-w-2xl">
-						Therapy begins with an initial, low-pressure conversation to explore what brings
+						Therapy begins with a free initial conversation, a low-pressure chance to explore what brings
 						you to counselling and see if working together feels like the right fit. There is no
 						need to have everything worked out before we speak.
 					</p>
@@ -255,7 +255,7 @@ const LeamingtonCounsellingPage = () => (
 						to="/contact"
 						className="mt-8 inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
 					>
-						Book a free chat <ArrowRight size={16} />
+						Book a free initial conversation <ArrowRight size={16} />
 					</Link>
 				</div>
 				<ul className="space-y-3 text-sm text-foreground/70">
@@ -287,7 +287,7 @@ const LeamingtonCounsellingPage = () => (
 							to="/contact"
 							className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
 						>
-							<Calendar size={14} /> Book a free chat
+							<Calendar size={14} /> Book a free initial conversation
 						</Link>
 						<a
 							href={`mailto:${EMAIL}`}

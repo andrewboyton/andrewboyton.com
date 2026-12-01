@@ -247,10 +247,10 @@ const HomePage = () => {
                         <p className="text-primary-foreground/70 leading-relaxed max-w-md">For adults and couples seeking a safe, confidential space to navigate anxiety, trauma, relationship patterns or life transitions with an experienced <strong>Individual Member of BACP</strong>. Face-to-face sessions are available in Leamington Spa, with online options also available.</p>
                         <div className="mt-9 flex flex-wrap gap-4">
                             <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
-                                Book a free chat
+                                Book a free initial conversation
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                         <div className="mt-8">
                             <p className="text-[11px] uppercase tracking-[0.22em] text-primary-foreground/45 mb-3">Or explore what's bringing you here</p>
                             <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -403,7 +403,7 @@ const HomePage = () => {
                     </div>
                     <div className="flex items-center gap-5">
                         <Link to="/contact" className="bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <Link to="/contact" className="inline-flex items-center gap-1.5 text-sm text-primary hover:gap-2.5 transition-all">
                             Ask a question <ArrowRight size={15} />

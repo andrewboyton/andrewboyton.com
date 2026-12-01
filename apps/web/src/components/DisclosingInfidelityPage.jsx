@@ -243,7 +243,7 @@ const DisclosingInfidelityPage = () => {
 							Counselling can&rsquo;t promise a particular outcome. What it can offer is a steady place where the hardest conversations can happen safely, and where both of you are heard.
 						</p>
 						<p className="text-foreground/75 leading-relaxed">
-							Sessions are 60 minutes and take place weekly, either at 19 Binswood Street in Leamington Spa or online. Getting started is simple: a free 15-minute call, then a free 30-minute session, with no obligation to continue.
+							Sessions are 60 minutes and take place weekly, either at 19 Binswood Street in Leamington Spa or online. Getting started is simple: a free initial conversation (a 15-minute call, then a 30-minute session), with no obligation to continue.
 						</p>
 					</section>
 				</div>
@@ -263,7 +263,7 @@ const DisclosingInfidelityPage = () => {
 					</p>
 					<div className="mt-8 flex flex-wrap items-center justify-center gap-4">
 						<Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-							Book a free chat <ArrowRight size={16} />
+							Book a free initial conversation <ArrowRight size={16} />
 						</Link>
 					</div>
 					<p className="mt-8 text-sm text-primary-foreground/70 leading-relaxed">

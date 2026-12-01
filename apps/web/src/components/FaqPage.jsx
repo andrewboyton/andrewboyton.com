@@ -97,16 +97,16 @@ const FAQ_GROUPS = [
                 a: 'Yes. Everything you share is kept confidential, and I will let you know about the legal and ethical limits to that confidentiality. Your information is never shared without your consent.',
             },
             {
-                q: 'What is the free introductory session?',
-                a: 'A free, no-obligation 30-minute conversation to explore what is bringing you here and whether working together feels like the right fit. There is no pressure to continue afterwards.',
+                q: 'What is the free initial conversation?',
+                a: 'It has two parts: a 15-minute call to say hello and find a time, then a 30-minute session, in person or online, to explore what is bringing you here and whether working together feels like the right fit. Both are free, and there is no pressure to continue afterwards.',
             },
             {
                 q: 'What is the 15-minute call for?',
-                a: 'The 15-minute call is a brief, no-pressure conversation to arrange your free introductory session and answer any practical questions you have before we meet. You can request it through the contact form or by phone.',
+                a: 'The 15-minute call is the first part of your free initial conversation: a brief, no-pressure chat to arrange the 30-minute session and answer any practical questions you have before we meet. You can request it through the contact form or by phone.',
             },
             {
-                q: 'Can my introductory session be in person or online?',
-                a: 'Yes. Free introductory sessions are available in person at 19 Binswood Street, Leamington Spa, or online across the UK — whichever feels most comfortable for you.',
+                q: 'Can my free initial conversation be in person or online?',
+                a: 'Yes. Free initial conversations are available in person at 19 Binswood Street, Leamington Spa, or online across the UK — whichever feels most comfortable for you.',
             },
         ],
     },
@@ -204,7 +204,7 @@ const FaqPage = () => {
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                            Book a free chat <ArrowRight size={18} />
+                            Book a free initial conversation <ArrowRight size={18} />
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-primary hover:bg-background transition-colors">
                             Email me
