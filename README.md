@@ -68,3 +68,13 @@ Changes are made on a branch and reviewed in a pull request. Nothing is publishe
 4. Set **Show** to No to hide a row without deleting it. The site picks up changes within about 5 minutes.
 
 The Sheet must be shared as "anyone with the link can view" for the site to read it. If it can't be read, the site shows the last good copy, then the built-in snapshot.
+
+## Writing a blog post
+
+The menu's "Blog" is `/insights`. It lists the built-in articles plus posts written in Google Docs:
+
+1. Write the post as a Google Doc in the Drive folder "Blog - andrewboyton.com" (copy the EXAMPLE Doc there). Use Heading 1 and Heading 2 for sections; don't repeat the title.
+2. Add a row to the "Blog posts - andrewboyton.com" Sheet, tab `Posts`: Date, Title, Summary, Google Doc link (Web address, Topic and Image are optional).
+3. Set Show to **Preview** to check it at `/insights/<web address>` (hidden from Google and the list), then **Yes** to publish. Changes appear within about 5 minutes.
+
+The folder and the Sheet must be shared as "anyone with the link can view". The Doc is cleaned on the server (`src/lib/blog-html.server.ts`): only headings, paragraphs, lists, links, bold, italic, images, simple tables and quotes survive; comments, suggestions, footnotes and scripts never reach the page. Code: `src/config/blog.ts`, `src/lib/blog.server.ts`, `src/routes/insights.$slug.tsx`.

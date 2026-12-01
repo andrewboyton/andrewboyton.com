@@ -44,6 +44,11 @@ type Pages = {
   "/insights/key-things-to-include-when-disclosing-infidelity": {
     params: {};
   };
+  "/insights/:slug": {
+    params: {
+      "slug": string;
+    };
+  };
   "/about": {
     params: {};
   };
@@ -165,7 +170,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/services" | "/counselling" | "/psychotherapy" | "/leamington-spa-counselling" | "/online-therapy" | "/insights" | "/insights/is-therapy-working" | "/insights/is-therapy-worth-the-investment" | "/insights/touch-boundaries-and-contracts" | "/insights/key-things-to-include-when-disclosing-infidelity" | "/about" | "/specialisms/:slug" | "/faq" | "/modalities" | "/family-therapy" | "/individual-therapy" | "/walk-and-talk-therapy" | "/group-therapy" | "/couples-counselling" | "/couples-therapy" | "/mental-health-mot" | "/mot-check" | "/contact" | "/book" | "/getting-started" | "/coaching" | "/executive-coaching" | "/sleep-coaching" | "/projects" | "/projects/*" | "/approach" | "/recommended-books" | "/from-dating-to-relating" | "/fees" | "/media" | "/packages" | "/brand-guidelines" | "/image-library" | "/privacy" | "/sitemap" | "/*" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/enquiry" | "/api/*";
+    page: "/" | "/services" | "/counselling" | "/psychotherapy" | "/leamington-spa-counselling" | "/online-therapy" | "/insights" | "/insights/is-therapy-working" | "/insights/is-therapy-worth-the-investment" | "/insights/touch-boundaries-and-contracts" | "/insights/key-things-to-include-when-disclosing-infidelity" | "/insights/:slug" | "/about" | "/specialisms/:slug" | "/faq" | "/modalities" | "/family-therapy" | "/individual-therapy" | "/walk-and-talk-therapy" | "/group-therapy" | "/couples-counselling" | "/couples-therapy" | "/mental-health-mot" | "/mot-check" | "/contact" | "/book" | "/getting-started" | "/coaching" | "/executive-coaching" | "/sleep-coaching" | "/projects" | "/projects/*" | "/approach" | "/recommended-books" | "/from-dating-to-relating" | "/fees" | "/media" | "/packages" | "/brand-guidelines" | "/image-library" | "/privacy" | "/sitemap" | "/*" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/enquiry" | "/api/*";
   };
   "routes/home.tsx": {
     id: "routes/home";
@@ -210,6 +215,10 @@ type RouteFiles = {
   "routes/key-things-to-include-when-disclosing-infidelity.tsx": {
     id: "routes/key-things-to-include-when-disclosing-infidelity";
     page: "/insights/key-things-to-include-when-disclosing-infidelity";
+  };
+  "routes/insights.$slug.tsx": {
+    id: "routes/insights.$slug";
+    page: "/insights/:slug";
   };
   "routes/about.tsx": {
     id: "routes/about";
@@ -369,6 +378,7 @@ type RouteModules = {
   "routes/is-therapy-worth-the-investment": typeof import("./src/routes/is-therapy-worth-the-investment.tsx");
   "routes/touch-boundaries-and-contracts": typeof import("./src/routes/touch-boundaries-and-contracts.tsx");
   "routes/key-things-to-include-when-disclosing-infidelity": typeof import("./src/routes/key-things-to-include-when-disclosing-infidelity.tsx");
+  "routes/insights.$slug": typeof import("./src/routes/insights.$slug.tsx");
   "routes/about": typeof import("./src/routes/about.tsx");
   "routes/specialisms.$slug": typeof import("./src/routes/specialisms.$slug.tsx");
   "routes/faq": typeof import("./src/routes/faq.tsx");

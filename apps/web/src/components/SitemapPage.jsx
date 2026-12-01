@@ -43,9 +43,9 @@ const SECTIONS = [
         ],
     },
     {
-        heading: 'Insights',
+        heading: 'Blog and resources',
         links: [
-            { to: '/insights', label: 'Insights & Resources', desc: 'A hub of articles, reading lists and guides on therapy and relationships.' },
+            { to: '/insights', label: 'Blog', desc: 'Articles on therapy, relationships and taking the first step.' },
             { to: '/from-dating-to-relating', label: 'From Dating to Relating', desc: 'A relationship readiness masterclass for adults in their 40s and 50s, exploring the resilience and relational intelligence needed for healthier relationships.' },
             { to: '/faq', label: 'Frequently Asked Questions', desc: 'Common questions about counselling and getting started.' },
             { to: '/insights/is-therapy-working', label: 'Is Therapy Working?', desc: 'How to tell whether therapy is helping you move in the right direction.' },

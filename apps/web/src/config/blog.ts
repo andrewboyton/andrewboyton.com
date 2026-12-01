@@ -1,0 +1,85 @@
+/**
+ * The blog: articles written as Google Docs and listed in a Google Sheet
+ * ("Blog posts - andrewboyton.com", tab "Posts"), plus the articles that are
+ * built into the site. Both appear on /insights, which the menu calls "Blog".
+ *
+ * Sheet columns (by heading): Show (Yes / Preview / No), Date, Title,
+ * Web address, Summary, Google Doc link, Topic, Image URL, Image description.
+ * The Sheet and the "Blog - andrewboyton.com" Drive folder must be shared as
+ * "Anyone with the link can view" for the site to read them.
+ */
+export const BLOG_SHEET_ID = '1xgXD9lvlSOZEp88nnVaehWSGgUqb-wu-Pxy3nlirx64';
+export const BLOG_SHEET_TAB = 'Posts';
+
+/** How long a fetched index or post is reused before asking Google again. */
+export const BLOG_REFRESH_SECONDS = 300;
+
+/** The blog's base path. Posts live at /insights/<web address>. */
+export const BLOG_PATH = '/insights';
+
+export type BlogListing = {
+	slug: string;
+	to: string;
+	title: string;
+	summary: string;
+	/** ISO date (YYYY-MM-DD), or empty when unknown. */
+	date: string;
+	topic: string;
+	image: string;
+	imageAlt: string;
+};
+
+export type BlogPostMeta = BlogListing & {
+	docId: string;
+	/** Preview posts are reachable by address but hidden from Google and the list. */
+	preview: boolean;
+};
+
+/**
+ * Articles built into the site as their own pages. Their addresses are
+ * reserved, so a Sheet row can't replace them by accident.
+ */
+export const BUILT_IN_ARTICLES: BlogListing[] = [
+	{
+		slug: 'key-things-to-include-when-disclosing-infidelity',
+		to: '/insights/key-things-to-include-when-disclosing-infidelity',
+		title: 'Disclosing an affair: what to include',
+		summary: "A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
+		date: '',
+		topic: 'Couples',
+		image: '',
+		imageAlt: '',
+	},
+	{
+		slug: 'is-therapy-worth-the-investment',
+		to: '/insights/is-therapy-worth-the-investment',
+		title: 'Is therapy worth the investment?',
+		summary: 'An honest look at the evidence, the value and the cost of counselling and psychotherapy.',
+		date: '2026-11-05',
+		topic: 'Getting started',
+		image: '',
+		imageAlt: '',
+	},
+	{
+		slug: 'touch-boundaries-and-contracts',
+		to: '/insights/touch-boundaries-and-contracts',
+		title: 'Touch, boundaries and contracts in therapy',
+		summary: 'How touch, handshakes and boundaries are agreed in counselling, and why every form of contact is contracted.',
+		date: '2026-11-05',
+		topic: 'How therapy works',
+		image: '',
+		imageAlt: '',
+	},
+	{
+		slug: 'is-therapy-working',
+		to: '/insights/is-therapy-working',
+		title: 'Is therapy working?',
+		summary: 'How to tell whether therapy is helping you move in the right direction.',
+		date: '',
+		topic: 'How therapy works',
+		image: '',
+		imageAlt: '',
+	},
+];
+
+export const RESERVED_SLUGS = new Set(BUILT_IN_ARTICLES.map(a => a.slug));

@@ -28,10 +28,10 @@ const DisclosingInfidelityPage = () => {
 						to="/insights"
 						className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-accent transition-colors mb-8"
 					>
-						<ArrowLeft size={14} /> Back to Insights
+						<ArrowLeft size={14} /> Back to the blog
 					</Link>
 					<p className="text-xs uppercase tracking-[0.28em] text-accent mb-5">
-						Insights · Counselling
+						Blog · Counselling
 					</p>
 					<h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] text-primary leading-[1.08]">
 						Telling Your Partner About an Affair: What to Include, and How to Prepare
