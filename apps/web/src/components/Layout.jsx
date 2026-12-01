@@ -5,6 +5,7 @@ import { QUALIFICATIONS } from '@/data';
 import { openCookiePreferences } from '@/lib/cookie-consent';
 import { CONTACT, ADDRESS } from '@/config/site';
 import { SERVICES_MENU, FEES_LINK, RESOURCES_MENU, ABOUT_MENU, trackNav } from '@/config/navigation';
+import Img from '@/components/Img';
 
 const topLinkClass = ({ isActive }) => `flex items-center gap-1 text-[14px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/85 hover:text-primary-foreground'}`;
 const mobileTopClass = ({ isActive }) => `block py-3.5 text-[15px] ${isActive ? 'text-accent' : 'text-primary-foreground/90'}`;
@@ -59,7 +60,7 @@ const Layout = ({
                                                     </div>)}
                                             </div>)}
                                         <Link to={SERVICES_MENU.feature.to} onClick={() => trackNav('services', { to: SERVICES_MENU.feature.to, label: SERVICES_MENU.feature.caption })} className="group/feature block">
-                                            <img src={SERVICES_MENU.feature.image} alt={SERVICES_MENU.feature.alt} width={544} height={680} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                                            <Img src={SERVICES_MENU.feature.image} alt={SERVICES_MENU.feature.alt} width={544} height={680} sizes="272px" loading="lazy" className="aspect-[4/5] w-full object-cover" />
                                             <span className="mt-3 block text-center font-serif text-[15px] tracking-wide text-primary-foreground group-hover/feature:text-accent transition-colors">
                                                 {SERVICES_MENU.feature.caption}
                                             </span>

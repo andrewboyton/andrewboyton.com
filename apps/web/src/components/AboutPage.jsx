@@ -5,6 +5,7 @@ import ClientReviews from '@/components/ClientReviews';
 import { ArrowRight } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { CONTACT, POSTAL_ADDRESS, SITE } from '@/config/site';
+import Img from '@/components/Img';
 
 const VALUES = [
     { t: 'Relational', d: 'I believe our difficulties and our growth both live inside relationships. That belief shapes everything I do.' },
@@ -47,7 +48,7 @@ const AboutPage = () => {
                         <a href={CONTACT.telHref} className="mt-3 inline-flex text-sm text-foreground/70 hover:text-primary transition-colors">{CONTACT.phoneDisplay}</a>
                         <div className="mt-8 rounded-2xl overflow-hidden">
                             {/* eslint-disable-next-line react/no-unknown-property */}
-                            <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" fetchPriority="high" decoding="async" className="w-full object-cover" />
+                            <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" fetchPriority="high" decoding="async" className="w-full object-cover" />
                         </div>
                     </div>
                     <div className="max-w-3xl text-foreground/75 leading-relaxed">

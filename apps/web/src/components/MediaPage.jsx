@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Mail, Phone, ArrowRight } from 'lucide-react';
 import { IMAGES } from '@/data';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 const PHONE_DISPLAY = CONTACT.phoneDisplay;
 const PHONE_TEL = CONTACT.phone;
@@ -83,7 +84,7 @@ const MediaPage = () => {
                             </div>
                             <div className="rounded-2xl overflow-hidden">
                                 {/* eslint-disable-next-line react/no-unknown-property */}
-                                <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa" fetchPriority="high" decoding="async" className="w-full object-cover" />
+                                <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa" fetchPriority="high" decoding="async" className="w-full object-cover" />
                             </div>
                         </div>
                         <div className="max-w-3xl text-foreground/75 leading-relaxed">

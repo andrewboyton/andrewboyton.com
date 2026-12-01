@@ -6,6 +6,7 @@ import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 const ROOM_IMG = '/individual-therapy-room.webp';
 const CHALLENGES = [{
   label: 'Anxiety',
@@ -180,7 +181,7 @@ const IndividualTherapyPage = () => {
                     </div>
                     <div className="overflow-hidden">
                         {/* eslint-disable-next-line react/no-unknown-property */}
-                        <img src={ROOM_IMG} width="1200" height="686" alt="A quiet therapy armchair in warm afternoon light, the kind of room used for individual therapy in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
+                        <Img src={ROOM_IMG} width="1200" height="686" alt="A quiet therapy armchair in warm afternoon light, the kind of room used for individual therapy in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
                     </div>
                 </div>
             </section>
@@ -296,7 +297,7 @@ const IndividualTherapyPage = () => {
                         </Link>
                     </div>
                     <div className="overflow-hidden">
-                        <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
+                        <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </section>

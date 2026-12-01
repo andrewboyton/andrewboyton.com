@@ -20,6 +20,7 @@ import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 const PILLARS = [
     {
@@ -256,7 +257,7 @@ const FromDatingToRelatingPage = () => {
                         </p>
                     </div>
                     <div className="overflow-hidden">
-                        <img
+                        <Img
                             src={IMAGES.portrait}
                             alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors"
                             className="w-full aspect-[4/5] object-cover object-top"

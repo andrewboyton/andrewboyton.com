@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 const HERO_IMG = '/mental-health-mot-hero.webp';
@@ -214,7 +215,7 @@ const MentalHealthMotPage = () => {
                         <p className="mt-5 text-sm text-foreground/70 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     </div>
                     <div className="overflow-hidden rounded-sm border border-border/70 shadow-sm">
-                        <img
+                        <Img
                             src={HERO_IMG}
                             width="1024"
                             height="1024"
@@ -368,7 +369,7 @@ const MentalHealthMotPage = () => {
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-12 items-start">
                 <div className="md:col-span-5">
                     <div className="overflow-hidden rounded-sm border border-border/70">
-                        <img
+                        <Img
                             src={IMAGES.portrait}
                             width="1200"
                             height="1200"

@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Video, Clock, Wifi, Shield, Phone, Calendar, Mail, MapPin } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -55,7 +56,7 @@ const OnlineTherapyPage = () => (
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
             <div className="absolute inset-0">
                 {/* eslint-disable-next-line react/no-unknown-property */}
-                <img src={IMAGES.counselling} width="1200" height="675" alt="A calm, private space for online therapy" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+                <Img src={IMAGES.counselling} width="1200" height="675" alt="A calm, private space for online therapy" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/40" />
             </div>
             <div className="relative mx-auto max-w-[90rem] px-6 sm:px-10 py-24 w-full">

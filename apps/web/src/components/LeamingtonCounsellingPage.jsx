@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight, MapPin, Video, Shield, Phone, Calendar, Mail, CheckCircle } from 'lucide-react';
 import { IMAGES, SPECIALISMS } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 
 const PHONE_TEL = CONTACT.phone;
 const PHONE_DISPLAY = CONTACT.phoneDisplay;
@@ -40,7 +41,7 @@ const LeamingtonCounsellingPage = () => (
 		<section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
 			<div className="absolute inset-0">
 				{/* eslint-disable-next-line react/no-unknown-property */}
-				<img
+				<Img
 					src={IMAGES.counselling}
 					width="1200"
 					height="675"

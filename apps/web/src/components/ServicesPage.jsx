@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import { Check, ArrowRight, MapPin, Monitor } from 'lucide-react';
 import { IMAGES, SPECIALISMS } from '@/data';
 import BookIntroBanner from '@/components/BookIntroBanner';
+import Img from '@/components/Img';
 
 const CLINICAL_SPECIALISMS = [
     'anxiety',
@@ -49,7 +50,7 @@ const ServicesPage = () => {
             <section id="counselling" aria-labelledby="counselling-heading" className="scroll-mt-24">
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-2 items-center">
                     <div className="rounded-2xl overflow-hidden">
-                        <img src={IMAGES.individuals} width="1200" height="670" alt="A therapist talking with a woman during an individual counselling session" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
+                        <Img src={IMAGES.individuals} width="1200" height="670" alt="A therapist talking with a woman during an individual counselling session" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
                     </div>
                     <div>
                         <p className="text-xs uppercase tracking-widest text-accent">Individual counselling &amp; psychotherapy</p>
@@ -110,7 +111,7 @@ const ServicesPage = () => {
                         <p className="mt-4 max-w-2xl text-foreground/75 leading-relaxed">A conversation outdoors can offer space to think more freely, ease some of the pressure of stress and explore the choices ahead at your own pace.</p>
                         <Link to="/walk-and-talk-therapy" className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent">Explore walk and talk therapy <ArrowRight size={16} /></Link>
                     </div>
-                    <img src="/walk-and-talk-therapy-walking-in-park.webp" srcSet="/walk-and-talk-therapy-walking-in-park.webp 1200w" sizes="(min-width: 768px) 35vw, 100vw" width="1200" height="670" alt="Two people talking while walking along a leafy park path" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+                    <Img src="/walk-and-talk-therapy-walking-in-park.webp" srcSet="/walk-and-talk-therapy-walking-in-park.webp 1200w" sizes="(min-width: 768px) 35vw, 100vw" width="1200" height="670" alt="Two people talking while walking along a leafy park path" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
                 </div>
             </section>
 
@@ -119,7 +120,7 @@ const ServicesPage = () => {
                 <span id="consulting" className="scroll-mt-24" aria-hidden="true" />
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-2 items-center">
                     <div className="rounded-2xl overflow-hidden">
-                        <img src={IMAGES.couples} width="1200" height="670" alt="A couple walking and talking with a therapist on a wooded path" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
+                        <Img src={IMAGES.couples} width="1200" height="670" alt="A couple walking and talking with a therapist on a wooded path" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
                     </div>
                     <div>
                         <p className="text-xs uppercase tracking-widest text-accent">Couples counselling</p>
