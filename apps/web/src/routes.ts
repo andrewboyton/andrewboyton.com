@@ -12,6 +12,7 @@ export default [
 	route('insights/is-therapy-worth-the-investment', 'routes/is-therapy-worth-the-investment.tsx'),
 	route('insights/touch-boundaries-and-contracts', 'routes/touch-boundaries-and-contracts.tsx'),
 	route('insights/key-things-to-include-when-disclosing-infidelity', 'routes/key-things-to-include-when-disclosing-infidelity.tsx'),
+	route('insights/walking-on-eggshells-in-a-relationship', 'routes/walking-on-eggshells-in-a-relationship.tsx'),
 	route('insights/:slug', 'routes/insights.$slug.tsx'),
 	route('about', 'routes/about.tsx'),
 	route('specialisms/:slug', 'routes/specialisms.$slug.tsx'),
