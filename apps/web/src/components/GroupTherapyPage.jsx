@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
-import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, ShieldCheck, Users, HeartHandshake, Eye, MessageSquare, Sparkles } from 'lucide-react';
+import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, ShieldCheck, Users, HeartHandshake, Eye, MessageSquare, Sparkles, CalendarDays } from 'lucide-react';
 import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
@@ -305,8 +305,12 @@ const GroupTherapyPage = () => {
 
             {/* Practical details */}
             <section className="bg-secondary/40 border-y border-border">
-                <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
                     {[{
+          icon: CalendarDays,
+          label: 'Current group',
+          value: 'Autism, ADHD and Anxiety Group: Wednesdays, 7–9pm, in person at Binswood Street. £50 per two-hour session.'
+        }, {
           icon: MapPin,
           label: 'In person',
           value: ADDRESS.lineWithRoom
