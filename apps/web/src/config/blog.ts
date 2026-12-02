@@ -41,6 +41,16 @@ export type BlogPostMeta = BlogListing & {
  */
 export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
+		slug: 'walking-on-eggshells-in-a-relationship',
+		to: '/insights/walking-on-eggshells-in-a-relationship',
+		title: 'Walking on eggshells in a relationship',
+		summary: 'When keeping the peace means losing yourself: why it happens, how it affects you, and how individual or couples therapy can help.',
+		date: '2026-12-02',
+		topic: 'Couples',
+		image: '/walking-on-eggshells-hero-800w.webp',
+		imageAlt: 'A woman on a sofa looks away towards the window while her partner sits quietly behind her.',
+	},
+	{
 		slug: 'key-things-to-include-when-disclosing-infidelity',
 		to: '/insights/key-things-to-include-when-disclosing-infidelity',
 		title: 'Disclosing an affair: what to include',
