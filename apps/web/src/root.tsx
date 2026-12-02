@@ -72,8 +72,14 @@ export function loader({ request }: Route.LoaderArgs) {
 	}
 
 	if (hasTrailingSlash) {
-		const base = isLocal ? `http://${url.host}` : CANONICAL_ORIGIN;
-		return redirect(`${base}${url.pathname.replace(/\/$/, '')}${url.search}`, { status: 301 });
+		// A path-only Location keeps the visitor on the host they used (the
+		// live domain, or the test site when testing). Browsers and crawlers
+		// resolve it against the current address.
+		// Leading slashes are collapsed so "//other-site.com/" can't become a
+		// redirect to another site.
+		const path = `/${url.pathname.replace(/^\/+/, '').replace(/\/+$/, '')}`;
+
+		return redirect(`${path}${url.search}`, { status: 301 });
 	}
 
 	const origin = isLocal ? `http://${url.host}` : CANONICAL_ORIGIN;
