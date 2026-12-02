@@ -309,7 +309,7 @@ const GroupTherapyPage = () => {
                     {[{
           icon: CalendarDays,
           label: 'Current group',
-          value: 'Autism, ADHD and Anxiety Group: Wednesdays, 6:30–8:30pm, £50 per session.'
+          value: 'Autism, ADHD and Anxiety Group: Wednesdays, 7–9pm, in person at Binswood Street. £50 per two-hour session.'
         }, {
           icon: MapPin,
           label: 'In person',

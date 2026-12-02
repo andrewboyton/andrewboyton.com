@@ -14,7 +14,7 @@ const FEES = [{
   service: 'Couples session (weekend)',
   fee: '£150 / 60 Minutes'
 }, {
-  service: 'Autism, ADHD and Anxiety Group (Wednesdays, 6:30–8:30pm)',
+  service: 'Autism, ADHD and Anxiety Group (Wednesdays, 7–9pm, in person)',
   fee: '£50 / 2 Hours'
 }, {
   service: 'Emergency session',
