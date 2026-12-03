@@ -13,7 +13,8 @@ const VALUES = [
     { t: 'Depth with direction', d: 'I combine psychological depth with practical, honest movement forward.' },
 ];
 
-const AboutPage = () => {
+/** @param {{ reviews?: import('@/config/reviews').Review[] }} props */
+const AboutPage = ({ reviews }) => {
     return (
         <div>
             <JsonLd>
@@ -138,7 +139,7 @@ const AboutPage = () => {
                 </div>
             </section>
 
-            <ClientReviews />
+            <ClientReviews reviews={reviews} />
 
             <section className="mx-auto max-w-[56rem] px-5 sm:px-8 pb-24">
                 <div className="bg-primary text-primary-foreground p-10 sm:p-14 text-center">
