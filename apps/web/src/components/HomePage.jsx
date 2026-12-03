@@ -225,7 +225,8 @@ const LOCAL_SCHEMA = {
   },
   "knowsAbout": SPECIALISMS.map(s => s.title)
 };
-const HomePage = () => {
+/** @param {{ reviews?: import('@/config/reviews').Review[] }} props */
+const HomePage = ({ reviews }) => {
   return <div>
 
             {/* HERO — dark navy left + chair image right */}
@@ -390,7 +391,7 @@ const HomePage = () => {
             </section>
 
             {/* WHAT CLIENTS SAY — Google review */}
-            <ClientReviews />
+            <ClientReviews reviews={reviews} />
 
             {/* CTA STRIP */}
             <section className="bg-secondary border-b border-border/60">

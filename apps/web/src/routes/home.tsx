@@ -3,6 +3,7 @@ import { seo } from '@/lib/seo';
 import { IMAGES, SPECIALISMS } from '@/data';
 import HomePage from '@/components/HomePage';
 import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
+import { getReviews } from '@/lib/reviews.server';
 
 const LOCAL_SCHEMA = {
 	'@context': 'https://schema.org',
@@ -73,6 +74,11 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	});
 }
 
-export default function Home() {
-	return <HomePage />;
+/** Approved reviews from Andrew's Google Sheet, rendered on the server. */
+export async function loader() {
+	return { reviews: await getReviews() };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+	return <HomePage reviews={loaderData.reviews} />;
 }
