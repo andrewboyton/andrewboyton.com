@@ -71,6 +71,26 @@ app.use((_request, response, next) => {
 
 	next();
 });
+
+// andrewboyton.co.uk is parked on this website. Send every request on it
+// (pages, robots.txt, sitemap.xml, images) to the same address on the main
+// domain with a permanent redirect, so it never serves a duplicate site.
+// Only the path and query are taken from the request; the destination host
+// is fixed, so the redirect can't be pointed at another site.
+const REDIRECT_TO_MAIN_HOSTS = new Set(['andrewboyton.co.uk', 'www.andrewboyton.co.uk']);
+
+app.use((request, response, next) => {
+	const hostname = (request.hostname || '').toLowerCase();
+
+	if (!REDIRECT_TO_MAIN_HOSTS.has(hostname)) {
+		next();
+
+		return;
+	}
+
+	const path = `/${(request.originalUrl || '/').replace(/^\/+/, '')}`;
+	response.redirect(301, `https://andrewboyton.com${path}`);
+});
 app.use((request, response, next) => {
 	if (URL.canParse(request.url, REQUEST_URL_BASE)) {
 		next();
