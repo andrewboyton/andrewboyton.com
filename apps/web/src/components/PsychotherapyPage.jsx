@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/accordion';
 import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
 import Img from '@/components/Img';
+import { faqId, faqSchema } from '@/lib/faq';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -112,11 +113,13 @@ const FAQS = [
     },
     {
         q: 'Can I have psychotherapy online?',
-        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online psychotherapy</Link> is available by video across the UK.</>)
+        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online psychotherapy</Link> is available by video across the UK.</>),
+        text: 'Yes. Online psychotherapy is available by video across the UK.'
     },
     {
         q: 'Should I choose counselling or psychotherapy?',
-        a: (<>If you are unsure, that is completely normal. Read about <Link to="/counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">counselling</Link>, or talk it through in your free initial conversation and we can decide together.</>)
+        a: (<>If you are unsure, that is completely normal. Read about <Link to="/counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">counselling</Link>, or talk it through in your free initial conversation and we can decide together.</>),
+        text: 'If you are unsure, that is completely normal. Read about counselling, or talk it through in your free initial conversation and we can decide together.'
     }
 ];
 
@@ -125,6 +128,7 @@ const PsychotherapyPage = () => (
         <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
+            <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/psychotherapy'))}</script>
         </JsonLd>
 
         {/* HERO */}
@@ -452,7 +456,7 @@ const PsychotherapyPage = () => (
                     {FAQS.map((item, idx) => {
                         const value = `psychotherapy-faq-${idx}`;
                         return (
-                            <AccordionItem key={value} value={value} className="border-b border-border/70">
+                            <AccordionItem key={value} value={value} id={faqId(item.q)} className="border-b border-border/70 scroll-mt-28">
                                 <AccordionTrigger className="text-left font-serif text-lg text-primary hover:no-underline py-5">
                                     {item.q}
                                 </AccordionTrigger>

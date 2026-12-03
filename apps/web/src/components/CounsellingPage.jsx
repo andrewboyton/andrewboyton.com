@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/accordion';
 import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
 import Img from '@/components/Img';
+import { faqId, faqSchema } from '@/lib/faq';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -111,7 +112,8 @@ const FAQS = [
     },
     {
         q: 'Can I have counselling online?',
-        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online counselling</Link> is available by video across the UK.</>)
+        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online counselling</Link> is available by video across the UK.</>),
+        text: 'Yes. Online counselling is available by video across the UK.'
     }
 ];
 
@@ -120,6 +122,7 @@ const CounsellingPage = () => (
         <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
+            <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/counselling'))}</script>
         </JsonLd>
 
         {/* HERO — Option C: portrait always on the right, side-by-side from md */}
@@ -425,7 +428,7 @@ const CounsellingPage = () => (
                     {FAQS.map((item, idx) => {
                         const value = `counselling-faq-${idx}`;
                         return (
-                            <AccordionItem key={value} value={value} className="border-b border-border/70">
+                            <AccordionItem key={value} value={value} id={faqId(item.q)} className="border-b border-border/70 scroll-mt-28">
                                 <AccordionTrigger className="text-left font-serif text-lg text-primary hover:no-underline py-5">
                                     {item.q}
                                 </AccordionTrigger>
