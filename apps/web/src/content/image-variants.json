@@ -190,5 +190,85 @@
    1600
   ],
   "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/specialism-anxiety-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-identity-and-self-worth-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-addiction-and-recovery-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-abuse-and-coercive-dynamics-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-grief-and-loss-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-trauma-and-post-traumatic-growth-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-leadership-and-organisational-culture-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-psychological-safety-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-personal-and-professional-transitions-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-neurodivergence-autism-adhd-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
  }
 }
