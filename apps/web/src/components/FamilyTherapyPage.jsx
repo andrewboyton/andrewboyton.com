@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { CONTACT } from '@/config/site';
 import Img from '@/components/Img';
+import { faqSchema } from '@/lib/faq';
 
 const HERO_IMG = '/family-therapy-hero.webp';
 const FAMILY_IMG = '/family-therapy-secondary.webp';
@@ -158,6 +159,7 @@ const FamilyTherapyPage = () => {
                     areaServed: { '@type': 'City', name: 'Leamington Spa' },
                     url: 'https://andrewboyton.com/family-therapy'
                 })}</script>
+                <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/family-therapy'))}</script>
             </JsonLd>
 
             {/* Hero */}
@@ -402,6 +404,7 @@ const FamilyTherapyPage = () => {
                                         onClick={() => setOpenFaq(open ? null : i)}
                                         className="w-full flex items-center justify-between gap-4 py-5 text-left group"
                                         aria-expanded={open}
+                                        aria-controls={`family-faq-${i}`}
                                     >
                                         <span className="font-serif text-lg text-primary group-hover:text-accent transition-colors pr-4">
                                             {item.q}
@@ -413,11 +416,10 @@ const FamilyTherapyPage = () => {
                                             }`}
                                         />
                                     </button>
-                                    {open && (
-                                        <p className="pb-5 text-foreground/70 leading-relaxed max-w-2xl -mt-1">
-                                            {item.a}
-                                        </p>
-                                    )}
+                                    {/* Always rendered so the answer is in the page HTML for search; hidden while closed. */}
+                                    <p id={`family-faq-${i}`} hidden={!open} className="pb-5 text-foreground/70 leading-relaxed max-w-2xl -mt-1">
+                                        {item.a}
+                                    </p>
                                 </div>
                             );
                         })}

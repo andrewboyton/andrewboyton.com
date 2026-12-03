@@ -5,6 +5,7 @@ import { ArrowRight, Video, Clock, Wifi, Shield, Phone, Calendar, Mail, MapPin }
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { CONTACT } from '@/config/site';
 import Img from '@/components/Img';
+import { faqSchema } from '@/lib/faq';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -45,11 +46,39 @@ const BREADCRUMB_SCHEMA = {
     ]
 };
 
+const FAQS = [
+                        {
+                            q: 'Is online therapy as effective as meeting in person?',
+                            a: 'For most people and most difficulties, yes. The relationship and the conversation are the work, and those carry just as well over video. Some people find they actually settle more quickly when they are in their own space.',
+                        },
+                        {
+                            q: 'What will I need for an online session?',
+                            a: 'A quiet, private room where you will not be overheard, a device with a camera, and a stable internet connection. Before our first session I will send clear joining instructions so you know exactly what to expect.',
+                        },
+                        {
+                            q: 'Can I switch between online and in-person sessions?',
+                            a: 'Yes. Some people begin online and later meet in person in Leamington Spa, or move online when life makes travelling harder. We can talk about what works best for you as we go.',
+                        },
+                        {
+                            q: 'Is what I share online confidential?',
+                            a: 'Everything you share is held in confidence, just as it would be in person. My practice follows the BACP ethical framework, I use a secure platform, and sessions are not recorded.',
+                        },
+                        {
+                            q: 'Can I have online couples counselling too?',
+                            a: 'Yes. Couples counselling is available online as well as in person, so you and your partner can join from the same room or from separate locations.',
+                        },
+                        {
+                            q: 'How do I get started?',
+                            a: 'Send a confidential message or call. We begin with a free initial conversation to understand what is bringing you and whether online feels like the right fit, with no obligation to continue.',
+                        },
+                    ];
+
 const OnlineTherapyPage = () => (
     <div>
         <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
+            <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/online-therapy'))}</script>
         </JsonLd>
 
         {/* HERO */}
@@ -230,32 +259,7 @@ const OnlineTherapyPage = () => (
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1]">Questions about online therapy</h2>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
-                    {[
-                        {
-                            q: 'Is online therapy as effective as meeting in person?',
-                            a: 'For most people and most difficulties, yes. The relationship and the conversation are the work, and those carry just as well over video. Some people find they actually settle more quickly when they are in their own space.',
-                        },
-                        {
-                            q: 'What will I need for an online session?',
-                            a: 'A quiet, private room where you will not be overheard, a device with a camera, and a stable internet connection. Before our first session I will send clear joining instructions so you know exactly what to expect.',
-                        },
-                        {
-                            q: 'Can I switch between online and in-person sessions?',
-                            a: 'Yes. Some people begin online and later meet in person in Leamington Spa, or move online when life makes travelling harder. We can talk about what works best for you as we go.',
-                        },
-                        {
-                            q: 'Is what I share online confidential?',
-                            a: 'Everything you share is held in confidence, just as it would be in person. My practice follows the BACP ethical framework, I use a secure platform, and sessions are not recorded.',
-                        },
-                        {
-                            q: 'Can I have online couples counselling too?',
-                            a: 'Yes. Couples counselling is available online as well as in person, so you and your partner can join from the same room or from separate locations.',
-                        },
-                        {
-                            q: 'How do I get started?',
-                            a: 'Send a confidential message or call. We begin with a free initial conversation to understand what is bringing you and whether online feels like the right fit, with no obligation to continue.',
-                        },
-                    ].map((item) => (
+                    {FAQS.map((item) => (
                         <div key={item.q} className="border border-border/60 bg-card p-7">
                             <h3 className="font-serif text-xl text-primary leading-snug mb-3">{item.q}</h3>
                             <p className="text-sm text-foreground/70 leading-relaxed">{item.a}</p>
