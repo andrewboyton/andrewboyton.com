@@ -370,3 +370,30 @@ li.text-accent.uppercase {
 	html:has(.eggshells) { scroll-behavior: auto !important; }
 }
 html:has(.eggshells) { scroll-behavior: smooth; }
+
+/* Shared editorial layout: extra elements used by the older articles. */
+@layer components {
+	.eggshells-body > p + ol, .eggshells-body > ol + p, .eggshells-body > p + .eggshells-table, .eggshells-body > .eggshells-table + p { margin-top: 1.25rem; }
+	.eggshells-olist { @apply my-6 space-y-3 pl-0; counter-reset: eggshells; }
+	.eggshells-olist > li { @apply relative pl-10; counter-increment: eggshells; }
+	.eggshells-olist > li::before { content: counter(eggshells); @apply absolute left-0 top-0 font-serif text-xl leading-[1.6] text-accent-text tabular-nums; }
+	.eggshells-list > li > strong:first-child, .eggshells-olist > li > strong:first-child { @apply text-primary; }
+	.eggshells-prompts { @apply my-6 space-y-2 border-l-2 border-accent/60 pl-5; }
+	.eggshells-prompts li { @apply font-serif italic text-primary text-[1.25rem] sm:text-[1.375rem] leading-snug; }
+	.eggshells-table { @apply my-8 overflow-x-auto border border-border bg-card; }
+	.eggshells-table table { @apply w-full border-collapse text-[15px] leading-relaxed; }
+	.eggshells-table th { @apply bg-secondary text-left py-3 px-4 font-medium text-primary align-bottom; }
+	.eggshells-table td { @apply py-3 px-4 text-foreground/85 align-top border-t border-border/70; }
+	.eggshells-refs { @apply mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/80; }
+	.eggshells-body .blog-html h2 { @apply font-serif text-primary text-[2rem] sm:text-[2.5rem] leading-[1.12] mt-16 mb-6 pt-10 border-t border-accent/40; scroll-margin-top: 7rem; }
+	.eggshells-body .blog-html h3 { @apply font-serif text-primary text-2xl sm:text-[1.75rem] leading-snug mt-10 mb-4; }
+	.eggshells-body .blog-html p + p, .eggshells-body .blog-html p + ul, .eggshells-body .blog-html ul + p, .eggshells-body .blog-html p + ol { margin-top: 1.25rem; }
+	.eggshells-body .blog-html ul { @apply my-6 space-y-3 pl-0; }
+	.eggshells-body .blog-html ul > li { @apply relative pl-7; }
+	.eggshells-body .blog-html ul > li::before { content: ''; @apply absolute left-0 top-[0.8em] h-px w-4 bg-accent; }
+	.eggshells-body .blog-html ol { @apply my-6 list-decimal pl-6 space-y-3; }
+	.eggshells-body .blog-html a { @apply text-primary underline decoration-accent/70 underline-offset-4 hover:text-accent-text; }
+	.eggshells-body .blog-html strong { @apply font-semibold text-primary; }
+	.eggshells-body .blog-html blockquote { @apply my-8 border-l-2 border-accent/60 pl-5 font-serif italic text-primary text-2xl leading-snug; }
+	.eggshells-body .blog-html img { @apply my-10 w-full h-auto; }
+}

@@ -57,8 +57,8 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		summary: "A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
 		date: '',
 		topic: 'Couples',
-		image: '',
-		imageAlt: '',
+		image: '/disclosing-an-affair-hero-800w.webp',
+		imageAlt: 'A couple sit across a kitchen table in the evening, one speaking quietly while the other listens.',
 	},
 	{
 		slug: 'is-therapy-worth-the-investment',
@@ -67,8 +67,8 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		summary: 'An honest look at the evidence, the value and the cost of counselling and psychotherapy.',
 		date: '2026-11-05',
 		topic: 'Getting started',
-		image: '',
-		imageAlt: '',
+		image: '/is-therapy-worth-it-hero-800w.webp',
+		imageAlt: 'An open notebook, a pen and a cup of tea on a wooden kitchen table.',
 	},
 	{
 		slug: 'touch-boundaries-and-contracts',
@@ -77,8 +77,8 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		summary: 'How touch, handshakes and boundaries are agreed in counselling, and why every form of contact is contracted.',
 		date: '2026-11-05',
 		topic: 'How therapy works',
-		image: '',
-		imageAlt: '',
+		image: '/touch-boundaries-hero-800w.webp',
+		imageAlt: 'Two armchairs face each other at a comfortable distance in a calm counselling room.',
 	},
 	{
 		slug: 'is-therapy-working',
@@ -87,8 +87,8 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		summary: 'How to tell whether therapy is helping you move in the right direction.',
 		date: '',
 		topic: 'How therapy works',
-		image: '',
-		imageAlt: '',
+		image: '/is-therapy-working-hero-800w.webp',
+		imageAlt: 'A calm therapy room with a single armchair near a window.',
 	},
 ];
 

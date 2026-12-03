@@ -166,5 +166,29 @@
    1200
   ],
   "sizes": "(max-width: 767px) 100vw, 700px"
+ },
+ "/touch-boundaries-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/is-therapy-worth-it-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/disclosing-an-affair-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
  }
 }
