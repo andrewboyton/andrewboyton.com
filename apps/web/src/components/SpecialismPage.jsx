@@ -241,6 +241,12 @@ const SpecialismPage = () => {
                         {guide.otherSupport && (
                             <p className="mt-5 text-foreground/75 leading-relaxed">{guide.otherSupport}</p>
                         )}
+                        {guide.organisationLink && (
+                            <p className="mt-5 text-foreground/75 leading-relaxed">
+                                {guide.organisationLink.text}{' '}
+                                <a href={guide.organisationLink.url} className="underline decoration-accent/60 underline-offset-4 hover:text-accent">{guide.organisationLink.label}</a>.
+                            </p>
+                        )}
                         {guide.helplines && (
                             <ul className="mt-5 space-y-2 text-foreground/80">
                                 {guide.helplines.map((h) => (

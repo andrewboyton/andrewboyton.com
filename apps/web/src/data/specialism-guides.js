@@ -265,6 +265,11 @@ export const SPECIALISM_GUIDES = {
         ],
         otherSupport:
             'Mind suggests talking to your manager or HR if work is affecting your mental health, and using a Wellness Action Plan to agree what helps.',
+        organisationLink: {
+            text: 'Looking for support for a leadership team or a whole organisation? See',
+            label: 'Resilience Recovery: Leadership & Organisational Culture',
+            url: 'https://resiliencerecovery.co.uk/services/leadership-and-culture',
+        },
         sources: [
             { label: 'Mind: How to cope with stress at work', url: 'https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/work-and-stress/' },
             { label: 'Mind: Getting support at work', url: 'https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/getting-support-at-work/' },
@@ -300,6 +305,11 @@ export const SPECIALISM_GUIDES = {
         ],
         otherSupport:
             'If the difficulty is at work, Mind\'s guidance on talking to your manager and asking for changes may help alongside counselling.',
+        organisationLink: {
+            text: 'Looking for support for a team or a whole organisation? See',
+            label: 'Resilience Recovery: Psychological Safety',
+            url: 'https://resiliencerecovery.co.uk/services/psychological-safety',
+        },
         sources: [
             MIND_THERAPY,
             { label: 'Mind: Getting support at work', url: 'https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/getting-support-at-work/' },
