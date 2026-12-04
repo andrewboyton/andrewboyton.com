@@ -117,7 +117,6 @@ const ServicesPage = () => {
 
             {/* Couples counselling */}
             <section id="couples" aria-labelledby="couples-heading" className="scroll-mt-24">
-                <span id="consulting" className="scroll-mt-24" aria-hidden="true" />
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-2 items-center">
                     <div className="rounded-2xl overflow-hidden">
                         <Img src={IMAGES.couples} width="1200" height="670" alt="A couple walking and talking with a therapist on a wooded path" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
