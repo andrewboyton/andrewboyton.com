@@ -158,6 +158,7 @@ const Layout = ({
                             Counselling and psychotherapy in Leamington Spa and online.
                         </p>
                         <p className="text-xs text-primary-foreground/70 mt-3">{QUALIFICATIONS.join(' · ')}</p>
+                        <p className="text-xs text-primary-foreground/70 mt-1">BACP membership no. 00618074</p>
                     </div>
                     <div>
                         <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Services</p>
