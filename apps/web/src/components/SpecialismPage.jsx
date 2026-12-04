@@ -5,6 +5,7 @@ import { ArrowRight, ArrowLeft, ExternalLink, Phone } from 'lucide-react';
 import { SPECIALISMS } from '@/data';
 import { SPECIALISM_GUIDES } from '@/data/specialism-guides';
 import Img from '@/components/Img';
+import { faqId, faqSchema } from '@/lib/faq';
 
 // Unique, length-constrained metadata per specialism route.
 // Titles follow the pattern `[Topic] | Andrew Boyton, Leamington Spa`
@@ -117,6 +118,7 @@ const SpecialismPage = () => {
             <JsonLd>
                 {serviceSchema && <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>}
                 {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
+                {guide?.faq?.length ? <script type="application/ld+json">{JSON.stringify(faqSchema(guide.faq, `https://andrewboyton.com/specialisms/${item.slug}`))}</script> : null}
             </JsonLd>
             <section className="mx-auto max-w-[56rem] px-5 sm:px-8 pt-24 pb-14">
                 <Link to="/about" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
@@ -214,6 +216,20 @@ const SpecialismPage = () => {
                 </Link>
                 <p className="mt-4 text-sm text-muted-foreground">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
             </section>
+
+            {guide?.faq?.length ? (
+                <section className="mx-auto max-w-[56rem] px-5 sm:px-8 pb-16" aria-labelledby="common-questions">
+                    <h2 id="common-questions" className="font-serif text-2xl sm:text-3xl text-primary">Common questions</h2>
+                    <div className="mt-6 divide-y divide-border/80 border-y border-border/80">
+                        {guide.faq.map((f) => (
+                            <div key={f.q} id={faqId(f.q)} className="py-6" style={{ scrollMarginTop: '7rem' }}>
+                                <h3 className="font-serif text-xl sm:text-2xl text-primary leading-snug">{f.q}</h3>
+                                <p className="mt-2 text-foreground/75 leading-relaxed text-lg">{f.a}</p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            ) : null}
 
             {guide && (
                 <section className="bg-secondary/40 border-t border-border/60">

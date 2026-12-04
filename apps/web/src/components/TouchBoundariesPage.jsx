@@ -12,6 +12,11 @@ export const ARTICLE = {
 	minutes: 14,
 	hero: '/touch-boundaries-hero.webp',
 	heroAlt: 'Two armchairs face each other at a comfortable distance in a calm, softly lit counselling room.',
+	faq: [
+		{ q: "Will my therapist touch me during counselling?", a: "Not without agreement. In Andrew Boyton's work all touch is contracted and he never initiates it: from a greeting at the door onwards, nothing physical is assumed, and anything that happens is agreed together." },
+		{ q: "Is touch allowed in counselling and psychotherapy in the UK?", a: "Touch in therapy is neither forbidden nor routine. UK professional guidance asks therapists to discuss touch with the client, ask permission, and explore its purpose and meaning." },
+		{ q: "Can I change my mind about touch later?", a: "Yes. Either person can change or withdraw an agreement about touch at any time, and checking in again is normal, not a sign that something is wrong." },
+	],
 };
 
 const ext = (href, label) => (
@@ -43,6 +48,7 @@ const TouchBoundariesPage = () => (
 		hero={ARTICLE.hero}
 		heroAlt={ARTICLE.heroAlt}
 		sections={SECTIONS}
+		faq={ARTICLE.faq}
 		inviteHeading="Ready to take the next step?"
 		inviteBody={
 			<>

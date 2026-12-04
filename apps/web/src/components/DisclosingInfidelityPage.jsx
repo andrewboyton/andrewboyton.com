@@ -13,6 +13,12 @@ export const ARTICLE = {
 	minutes: 7,
 	hero: '/disclosing-an-affair-hero.webp',
 	heroAlt: 'A couple sit across a kitchen table in the evening, one speaking quietly while the other listens.',
+	faq: [
+		{ q: "Should I tell my partner I cheated?", a: "Only you can decide, and it is worth deciding carefully rather than in a moment of guilt or panic. Secrets rarely stay secret, and finding out without being told often adds to the hurt. A counsellor can help you get clear about what you want to do, and why." },
+		{ q: "What should I include when telling my partner about an affair?", a: "Usually what happened, who with, when it started and ended, any sexual health risk, where things stand now, and anything connected to it, such as money spent or lies told to cover it. Be clear and honest, but not graphic." },
+		{ q: "Why should I tell the whole truth at once?", a: "Telling part of the truth now and the rest later, sometimes called “trickle truth”, means each new piece of information lands as a fresh shock and resets the clock on rebuilding trust." },
+		{ q: "Can counselling help after an affair?", a: "Counselling can help you prepare for a disclosure, be with you both while it happens, or help you make sense of what comes next, whether that means rebuilding the relationship or parting with as much care as possible. It cannot promise a particular outcome." },
+	],
 };
 
 const SECTIONS = [
@@ -38,6 +44,7 @@ const DisclosingInfidelityPage = () => (
 		hero={ARTICLE.hero}
 		heroAlt={ARTICLE.heroAlt}
 		sections={SECTIONS}
+		faq={ARTICLE.faq}
 		inviteHeading="You don’t have to do this alone"
 		inviteBody={
 			<>

@@ -404,3 +404,10 @@ html:has(.eggshells) { scroll-behavior: smooth; }
 	.eggshells-checkin-title { @apply text-[12px] font-medium uppercase tracking-[0.22em] text-primary; }
 	.eggshells-checkin .eggshells-olist { @apply mt-5 mb-0 space-y-5; }
 }
+
+/* "Common questions" block in editorial articles and specialism pages (Dec 2026). */
+@layer components {
+	.eggshells-faq { @apply mt-2 divide-y divide-border/80 border-y border-border/80; }
+	.eggshells-faq-item { @apply py-6; scroll-margin-top: 7rem; }
+	.eggshells-faq-q { @apply font-serif text-primary text-[1.375rem] sm:text-2xl leading-snug mb-2; }
+}

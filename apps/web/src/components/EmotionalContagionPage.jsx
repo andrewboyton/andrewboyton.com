@@ -14,6 +14,12 @@ export const ARTICLE = {
 	hero: '/emotional-contagion-hero.webp',
 	heroAlt:
 		'A man still wearing his rucksack and coat walks into a warm kitchen at the end of the day, where his partner leans against the counter holding a mug, looking tired and preoccupied.',
+	faq: [
+		{ q: "What is emotional contagion in a relationship?", a: "Emotional contagion is the subconscious process of mimicking and absorbing the feelings, posture, and tone of the people around you. In a relationship or family home, one person's stress, anxiety, or irritability can quickly ripple through the household, leaving everyone else feeling tense or exhausted without realising why." },
+		{ q: "Why do I absorb my partner's or family member's bad mood so easily?", a: "Humans are wired for empathy and social connection, which helps us bond with the people we love. However, if you naturally take on the role of peacemaker or feel responsible for keeping everyone happy, it is very easy to cross the line from supporting a loved one to absorbing their emotional weather as your own." },
+		{ q: "How can I stop catching other people's negative emotions at home?", a: "Start by pausing for ten seconds when your mood shifts and asking, 'Did this feeling start with me, or did I pick it up from someone else?' Taking a brief breather—such as making a cup of tea in another room, slowing your breathing, or consciously relaxing your shoulders—helps reset your nervous system so you can stay supportive without taking on their stress." },
+		{ q: "How can counselling in Leamington Spa help with family and relationship stress?", a: "Working with a qualified counsellor offers a calm, confidential space to untangle what belongs to you and what you are carrying for others. Through counselling in Leamington Spa, you can explore recurring relationship patterns, build healthier emotional boundaries, and feel more grounded at home." },
+	],
 };
 
 const SECTIONS = [
@@ -38,6 +44,7 @@ const EmotionalContagionPage = () => (
 		hero={ARTICLE.hero}
 		heroAlt={ARTICLE.heroAlt}
 		sections={SECTIONS}
+		faq={ARTICLE.faq}
 		inviteHeading="You don’t have to carry it all"
 		inviteBody={
 			<>

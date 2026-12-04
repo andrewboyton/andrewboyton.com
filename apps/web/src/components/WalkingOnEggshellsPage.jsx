@@ -25,6 +25,12 @@ export const EGGSHELLS = {
 		'A woman sits on a sofa in a softly lit living room, looking away towards the window, while her partner sits quietly in an armchair behind her.',
 	reflect: '/walking-on-eggshells-reflection.webp',
 	reflectAlt: 'A woman sits beside a window holding a mug of tea, looking out thoughtfully.',
+	faq: [
+		{ q: "What does walking on eggshells mean in a relationship?", a: "It means feeling that you have to watch what you say and do so that you don't upset your partner: rehearsing conversations, softening what you need, or saying “it's fine” when it isn't. Over time it can leave you less sure of your own feelings and judgement." },
+		{ q: "Is walking on eggshells a sign of emotional abuse?", a: "Not always. It can grow out of a pattern that both partners are caught in. But if your partner frightens, threatens, humiliates or controls you, or punishes you for disagreeing, that is not simply a communication problem. It can be emotional abuse or coercive control, and your safety comes first." },
+		{ q: "Can couples counselling help if we walk on eggshells around each other?", a: "It can help couples understand the pattern that has developed between them, communicate more honestly and find ways of repairing after conflict. Couples therapy is not always appropriate where there is coercive control; individual support and specialist domestic abuse advice come first." },
+		{ q: "What if my partner won't come to counselling?", a: "You can begin on your own. Individual therapy can help you understand why you have become so careful, recognise your own boundaries and think about what you need, without having to decide first whether to stay or leave." },
+	],
 };
 
 const SECTIONS = [
@@ -50,6 +56,7 @@ const WalkingOnEggshellsPage = () => (
 		hero={EGGSHELLS.hero}
 		heroAlt={EGGSHELLS.heroAlt}
 		sections={SECTIONS}
+		faq={EGGSHELLS.faq}
 		inviteBody={
 			<>
 				<p>If you recognise yourself in this article, whether as the person walking on eggshells or the person whose reactions have made a partner feel they must, therapy can provide a place to begin understanding what is happening.</p>
