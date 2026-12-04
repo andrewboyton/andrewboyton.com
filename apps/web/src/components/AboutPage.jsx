@@ -98,7 +98,7 @@ const AboutPage = ({ reviews }) => {
                     </div>
                     <div className="grid gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 py-8">
                         <h2 className="font-serif text-2xl text-primary">Memberships</h2>
-                        <p className="text-foreground/75 leading-relaxed max-w-3xl">Individual Member of the British Association for Counselling and Psychotherapy (<strong>Individual Member of BACP</strong>).</p>
+                        <p className="text-foreground/75 leading-relaxed max-w-3xl">I am an Individual Member of the British Association for Counselling and Psychotherapy (BACP), membership number 00618074, and work within the BACP Ethical Framework for the Counselling Professions.</p>
                     </div>
                     <div className="grid gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 py-8">
                         <h2 className="font-serif text-2xl text-primary">Training</h2>
