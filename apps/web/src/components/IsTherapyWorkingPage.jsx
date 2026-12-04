@@ -12,6 +12,11 @@ export const ARTICLE = {
 	minutes: 5,
 	hero: '/is-therapy-working-hero.webp',
 	heroAlt: 'A calm, contemplative therapy room with a single armchair near a window',
+	faq: [
+		{ q: "How do I know if my therapy is working?", a: "Look for small shifts rather than dramatic change: noticing unhelpful thoughts sooner, handling feelings with a little more ease, or setting boundaries you would not have set before. Revisiting the goals you started with can also show how far you have come." },
+		{ q: "Is it normal to feel worse before feeling better in therapy?", a: "It can be. Therapy can bring difficult feelings to the surface, and setbacks are often part of moving forward rather than a sign of going backwards. What matters is the overall direction over time." },
+		{ q: "What should I do if I feel therapy isn't helping?", a: "Talk to your therapist about it. Being open about how things are going makes it possible to reassess your goals or try a different way of working. Feeling understood, supported and safe with your therapist matters a great deal." },
+	],
 };
 
 const SIGNPOSTS = [
@@ -84,6 +89,7 @@ const IsTherapyWorkingPage = () => (
 		heroHeight={1024}
 		heroPosition="object-center"
 		sections={SECTIONS}
+		faq={ARTICLE.faq}
 		inviteHeading="A first conversation is enough to begin"
 		inviteBody={
 			<>

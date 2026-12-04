@@ -1,5 +1,6 @@
 import { seo } from '@/lib/seo';
 import { SITE } from '@/config/site';
+import { faqSchema, type FaqItem } from '@/lib/faq';
 
 type ArticleInfo = {
 	path: string;
@@ -8,6 +9,7 @@ type ArticleInfo = {
 	description: string;
 	date?: string;
 	hero?: string;
+	faq?: FaqItem[];
 };
 
 /**
@@ -45,6 +47,7 @@ export function articleMeta(args: Parameters<typeof seo>[0], article: ArticleInf
 					{ '@type': 'ListItem', position: 3, name: article.title, item: url },
 				],
 			},
+			...(article.faq?.length ? [faqSchema(article.faq, url)] : []),
 		],
 	});
 }

@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import Img from '@/components/Img';
 import { CONTACT } from '@/config/site';
 import { formatDate } from '@/lib/format-date';
+import { faqId } from '@/lib/faq';
 
 /**
  * The shared editorial layout for every blog article (Dec 2026), first built
@@ -78,6 +79,21 @@ const Contents = ({ sections }) => (
 	</ol>
 );
 
+/** Visible "Common questions" block. The same items feed the FAQPage data (lib/article-meta.ts). */
+export const ArticleFaq = ({ items }) => (
+	<section aria-labelledby="common-questions">
+		<h2 id="common-questions" className="eggshells-h2">Common questions</h2>
+		<div className="eggshells-faq">
+			{items.map((item) => (
+				<div key={item.q} id={faqId(item.q)} className="eggshells-faq-item">
+					<h3 className="eggshells-faq-q">{item.q}</h3>
+					<p>{item.a}</p>
+				</div>
+			))}
+		</div>
+	</section>
+);
+
 const DEFAULT_INVITE_BODY = (
 	<>
 		<p>If something in this article feels familiar, therapy can offer a calm, confidential place to begin understanding what is happening, on your own or together with your partner.</p>
@@ -118,9 +134,11 @@ const EditorialArticle = ({
 	inviteBody = DEFAULT_INVITE_BODY,
 	closing,
 	notice,
+	faq,
 	children,
 }) => {
 	const dateLabel = formatDate(date);
+	if (faq?.length) sections = [...sections, { id: 'common-questions', label: 'Common questions' }];
 	const hasContents = sections.length > 1;
 
 	return (
@@ -212,6 +230,8 @@ const EditorialArticle = ({
 					)}
 
 					{children}
+
+					{faq?.length ? <ArticleFaq items={faq} /> : null}
 
 					<section className="eggshells-invite" aria-labelledby="invite-heading">
 						<h2 id="invite-heading" className="font-serif text-3xl sm:text-4xl leading-tight text-primary">

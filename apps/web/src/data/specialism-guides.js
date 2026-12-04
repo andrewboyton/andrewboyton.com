@@ -50,6 +50,11 @@ export const SPECIALISM_GUIDES = {
             { label: 'Mind: How to manage anxiety and worry', url: 'https://www.mind.org.uk/information-support/types-of-mental-health-problems/anxiety-and-panic-attacks/self-care/' },
             NHS_TALKING_THERAPIES,
         ],
+        faq: [
+            { q: "When should I get help for anxiety?", a: "Everyone feels anxious sometimes. It becomes a problem when the worry is hard to switch off and starts to shape your days, for example affecting your sleep, concentration or relationships, or leading you to avoid places, people or situations." },
+            { q: "Can counselling help with anxiety?", a: "Talking therapy is usually the first thing the NHS recommends for ongoing anxiety, before medication. In counselling we look at when your anxiety shows up, what it is linked to and what you have started avoiding, because understanding that pattern is often what loosens it." },
+            { q: "Where can I get counselling for anxiety in Leamington Spa?", a: "Andrew Boyton offers counselling for anxiety in person at 19 Binswood Street, Leamington Spa, and online across the UK. Sessions are typically 60 minutes, and the first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue." },
+        ],
     },
 
     'identity-and-self-worth': {
@@ -78,6 +83,11 @@ export const SPECIALISM_GUIDES = {
             { label: 'NHS: Raising low self-esteem', url: 'https://www.nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/' },
             NHS_COUNSELLING,
             MIND_THERAPY,
+        ],
+        faq: [
+            { q: "What causes low self-esteem?", a: "According to the NHS, low self-esteem often grows out of difficult experiences, other people's expectations, or impossibly high standards we set for ourselves." },
+            { q: "How can counselling help with self-worth?", a: "Avoiding challenges can feel safer but tends to keep low self-esteem going. Counselling is a place where that cycle can be looked at kindly and changed. The aim is not a set of affirmations, but a steadier sense of who you are." },
+            { q: "Where can I get counselling for low self-esteem in Leamington Spa?", a: "Andrew Boyton offers counselling for low self-esteem in person at 19 Binswood Street, Leamington Spa, and online across the UK. Sessions are typically 60 minutes, and the first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue." },
         ],
     },
 
@@ -109,6 +119,11 @@ export const SPECIALISM_GUIDES = {
             { label: 'NHS: Addiction: what is it?', url: 'https://www.nhs.uk/live-well/addiction-support/addiction-what-is-it/' },
             { label: 'NHS: Alcohol-use disorder', url: 'https://www.nhs.uk/conditions/alcohol-use-disorder/' },
             MIND_THERAPY,
+        ],
+        faq: [
+            { q: "Is addiction only about drugs and alcohol?", a: "No. The NHS defines addiction as losing control over doing, taking or using something to the point where it could harm you. It is most often linked with alcohol, drugs, gambling and smoking, but it can also involve work, the internet or shopping." },
+            { q: "Can counselling help with addiction?", a: "Counselling sits alongside practical and medical support rather than replacing it. Its part is to understand what the addiction has been doing for you, working with compassion rather than shame, so that recovery has something steadier to stand on." },
+            { q: "Is it safe to stop drinking suddenly?", a: "If you are physically dependent on alcohol, stopping suddenly can be dangerous. Speak to your GP or a local alcohol service before you stop, so it can be done safely." },
         ],
     },
 
@@ -145,6 +160,11 @@ export const SPECIALISM_GUIDES = {
             { label: 'NHS: Getting help for domestic violence and abuse', url: 'https://www.nhs.uk/live-well/getting-help-for-domestic-violence/' },
             { label: 'Mind: Support for abuse', url: 'https://www.mind.org.uk/information-support/guides-to-support-and-services/abuse/about-this-resource' },
         ],
+        faq: [
+            { q: "What is coercive control?", a: "Coercive control is a pattern rather than a single incident. It can include putting you down, checking your phone or movements, controlling your money, cutting you off from friends and family, and leaving you doubting your own memory or judgement." },
+            { q: "Can counselling help after an abusive relationship?", a: "Once you are safer, counselling can help you make sense of what happened, rebuild trust in your own judgement and set boundaries in new relationships. If you are still in an abusive situation, your safety comes first and specialist services are the right starting point." },
+            { q: "Is couples counselling suitable if there is abuse in the relationship?", a: "Couples counselling is not usually advised where abuse is happening in the relationship; individual support and specialist services come first. The National Domestic Abuse Helpline is free and open 24 hours on 0808 2000 247." },
+        ],
     },
 
     'grief-and-loss': {
@@ -176,6 +196,11 @@ export const SPECIALISM_GUIDES = {
             { label: 'NHS: Grief after bereavement or loss', url: 'https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/' },
             { label: 'Mind: Bereavement and grief', url: 'https://www.mind.org.uk/information-support/guides-to-support-and-services/bereavement/' },
             NHS_COUNSELLING,
+        ],
+        faq: [
+            { q: "Is grief only about someone dying?", a: "No. Grief can also follow the end of a relationship, a diagnosis, a miscarriage, the loss of a job or the future you had pictured." },
+            { q: "Is what I am feeling after a loss normal?", a: "There is no right way to grieve. The NHS lists shock or numbness, deep sadness that comes in waves, tiredness, anger and guilt among the common ways grief shows up." },
+            { q: "Can counselling help with grief?", a: "The NHS includes bereavement among the life events counselling can help people cope with. Counselling gives grief room without hurry, especially when the people around you expect you to have moved on." },
         ],
     },
 
@@ -210,6 +235,11 @@ export const SPECIALISM_GUIDES = {
             { label: 'Mind: How to cope with trauma', url: 'https://www.mind.org.uk/information-support/types-of-mental-health-problems/trauma/coping-with-trauma/' },
             NHS_TALKING_THERAPIES,
         ],
+        faq: [
+            { q: "Is it too late to get help for trauma?", a: "No. The NHS is clear that trauma can be treated successfully, even many years after the event." },
+            { q: "What are the signs of post-traumatic stress?", a: "They can include flashbacks or nightmares, avoiding reminders of what happened, feeling on edge or easily startled, trouble sleeping or concentrating, and feeling numb, guilty or disconnected. If symptoms are still troubling you about four weeks after an event, the NHS advises seeing your GP." },
+            { q: "What does the NHS recommend for PTSD?", a: "The NHS recommends trauma-focused CBT and EMDR for post-traumatic stress disorder. You can refer yourself to NHS Talking Therapies, or ask your GP." },
+        ],
     },
 
     'leadership-and-organisational-culture': {
@@ -240,6 +270,11 @@ export const SPECIALISM_GUIDES = {
             { label: 'Mind: Getting support at work', url: 'https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/getting-support-at-work/' },
             NHS_COUNSELLING,
         ],
+        faq: [
+            { q: "Can counselling help with work-related stress?", a: "Yes. The NHS lists work-related stress among the difficult life events counselling can help with. Individual counselling offers a confidential place, away from the organisation, to think about how work is affecting you." },
+            { q: "What can I work on in counselling as a leader?", a: "Patterns in your working relationships, how your own history shows up in how you lead, boundaries that protect your wellbeing, and clearer choices about what you want from work." },
+            { q: "Where can I get counselling for work-related stress in Leamington Spa?", a: "Andrew Boyton offers counselling for work-related stress in person at 19 Binswood Street, Leamington Spa, and online across the UK. Sessions are typically 60 minutes, and the first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue." },
+        ],
     },
 
     'psychological-safety': {
@@ -268,6 +303,11 @@ export const SPECIALISM_GUIDES = {
         sources: [
             MIND_THERAPY,
             { label: 'Mind: Getting support at work', url: 'https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/getting-support-at-work/' },
+        ],
+        faq: [
+            { q: "What is psychological safety?", a: "Psychological safety is the sense that it is possible to speak openly without fear of humiliation or reprisal." },
+            { q: "What are the signs that I don't feel psychologically safe?", a: "You might rehearse what you will say and replay conversations afterwards, avoid raising problems or mistakes for fear of the reaction, feel unheard or on edge with certain people, or find it hard to trust a team, a manager or a partner." },
+            { q: "How can counselling help with psychological safety?", a: "Counselling is itself a space built on safety: confidential, unhurried and without judgement. We can explore experiences that have taught you it is not safe to speak, and practise saying what you think and need." },
         ],
     },
 
@@ -299,6 +339,11 @@ export const SPECIALISM_GUIDES = {
             NHS_COUNSELLING,
             { label: 'NHS: 5 steps to mental wellbeing', url: 'https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/' },
         ],
+        faq: [
+            { q: "Why can even positive change feel hard?", a: "Even welcome change, such as a new role or becoming a parent, can bring a sense of loss for what you are leaving behind, uncertainty about who you are now, anxiety about getting the next step wrong, or feeling flat when you expected to feel relieved." },
+            { q: "Can counselling help with a major life change?", a: "Mind lists major life changes, such as becoming a parent or retiring, and difficult events such as losing a job, among the things therapy can help with. Counselling gives you room to think about what the change means, what it has cost, and what you want from what comes next." },
+            { q: "Where can I get counselling for life and career transitions in Leamington Spa?", a: "Andrew Boyton offers counselling for life and career transitions in person at 19 Binswood Street, Leamington Spa, and online across the UK. Sessions are typically 60 minutes, and the first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue." },
+        ],
     },
 
     'neurodivergence-autism-adhd': {
@@ -329,6 +374,11 @@ export const SPECIALISM_GUIDES = {
         sources: [
             { label: 'NHS: Signs of autism in adults', url: 'https://www.nhs.uk/conditions/autism/signs-in-adults/' },
             { label: 'NHS: ADHD in adults', url: 'https://www.nhs.uk/conditions/adhd-adults/' },
+        ],
+        faq: [
+            { q: "Do I need an autism or ADHD diagnosis to have counselling?", a: "No. Some people come while waiting for an assessment, some after diagnosis, and some simply because they recognise themselves in the description." },
+            { q: "Will counselling try to change who I am?", a: "No. The work is neurodiversity-affirming: it is about understanding how your mind works and building a life that fits it, not about trying to make you more like everyone else." },
+            { q: "Is there an autism and ADHD group in Leamington Spa?", a: "Yes. The Autism, ADHD and Anxiety Group meets every Wednesday, 7–9pm, at 19 Binswood Street, Leamington Spa. It costs £50 per two-hour session, in person." },
         ],
     },
 };

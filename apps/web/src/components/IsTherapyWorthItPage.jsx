@@ -13,6 +13,11 @@ export const ARTICLE = {
 	minutes: 5,
 	hero: '/is-therapy-worth-it-hero.webp',
 	heroAlt: 'An open notebook, a pen and a cup of tea on a wooden kitchen table in soft daylight.',
+	faq: [
+		{ q: "Is counselling worth the money?", a: "There is no answer that fits everyone, but there is good evidence that psychological therapies can help with a range of difficulties, and NICE recommends them for conditions such as depression, anxiety, PTSD and OCD. What matters is whether the process offers something meaningful to you." },
+		{ q: "How many therapy sessions will I need?", a: "It depends on you, your circumstances, the therapeutic approach and what you hope to explore. Some people benefit from a relatively short period of therapy; others need, or choose, to work over a longer period." },
+		{ q: "What is the first step with Andrew Boyton, and is it free?", a: "Yes, the first step is free: a free initial conversation, which is a short phone call followed by a 30-minute session, face to face in Leamington Spa or online. There is no obligation to continue, and current fees are on the fees page." },
+	],
 };
 
 const ext = (href, label) => (
@@ -41,6 +46,7 @@ const IsTherapyWorthItPage = () => (
 		hero={ARTICLE.hero}
 		heroAlt={ARTICLE.heroAlt}
 		sections={SECTIONS}
+		faq={ARTICLE.faq}
 		inviteHeading="Is therapy right for you?"
 		inviteBody={
 			<>
