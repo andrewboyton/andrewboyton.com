@@ -6,7 +6,7 @@ The website for Andrew Boyton's counselling and psychotherapy practice in Leamin
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| Website | React Router 7 (server-rendered React), Tailwind CSS, served by Express | `apps/web` |
+| Website | React Router 8 (server-rendered React), Tailwind CSS, served by Express | `apps/web` |
 | Forms | Two Google Forms in Andrew's Google Workspace receive every submission (see below) | `apps/web/src/config/forms.ts` |
 | Books and audiobooks | Google Sheet "Recommended books - andrewboyton.com" (tab `Books`), read every 5 minutes; falls back to the snapshot in `src/content/books.json`. Covers live in `public/books/` | `apps/web/src/config/books.ts`, `apps/web/src/lib/books.server.ts` |
 
