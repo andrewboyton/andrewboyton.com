@@ -21,7 +21,7 @@ const FAQ_GROUPS = [
             },
             {
                 q: 'Who do you work with?',
-                a: 'I work with individual adults, couples, families and groups, and with leaders and organisations. Sessions are available in person in Leamington Spa and online, so you can choose what feels most comfortable.',
+                a: 'I work with individual adults, couples, families and groups. Sessions are available in person in Leamington Spa and online, so you can choose what feels most comfortable.',
             },
             {
                 q: 'What can counselling help with?',
