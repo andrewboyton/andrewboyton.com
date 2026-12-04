@@ -397,3 +397,10 @@ html:has(.eggshells) { scroll-behavior: smooth; }
 	.eggshells-body .blog-html blockquote { @apply my-8 border-l-2 border-accent/60 pl-5 font-serif italic text-primary text-2xl leading-snug; }
 	.eggshells-body .blog-html img { @apply my-10 w-full h-auto; }
 }
+
+/* Self-check callout used in editorial articles (Emotional contagion, Dec 2026). */
+@layer components {
+	.eggshells-checkin { @apply my-8 bg-secondary border-l-4 border-accent px-6 py-7 sm:px-8; }
+	.eggshells-checkin-title { @apply text-[12px] font-medium uppercase tracking-[0.22em] text-primary; }
+	.eggshells-checkin .eggshells-olist { @apply mt-5 mb-0 space-y-5; }
+}

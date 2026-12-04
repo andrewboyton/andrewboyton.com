@@ -21,6 +21,7 @@ const STATIC_PATHS = [
 	'/insights/touch-boundaries-and-contracts',
 	'/insights/key-things-to-include-when-disclosing-infidelity',
 	'/insights/walking-on-eggshells-in-a-relationship',
+	'/insights/emotional-contagion-relationships-leamington-spa',
 	'/about',
 	'/faq',
 	'/modalities',

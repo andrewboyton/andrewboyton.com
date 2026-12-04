@@ -41,6 +41,16 @@ export type BlogPostMeta = BlogListing & {
  */
 export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
+		slug: 'emotional-contagion-relationships-leamington-spa',
+		to: '/insights/emotional-contagion-relationships-leamington-spa',
+		title: 'Emotional contagion: are you carrying someone else’s mood?',
+		summary: 'How moods travel through couples and families, a three-question self-check, and how to put down the moods that aren’t yours.',
+		date: '2026-12-04',
+		topic: 'Couples and families',
+		image: '/emotional-contagion-hero-800w.webp',
+		imageAlt: 'A man in a coat and rucksack walks into a kitchen where his partner leans on the counter looking tired.',
+	},
+	{
 		slug: 'walking-on-eggshells-in-a-relationship',
 		to: '/insights/walking-on-eggshells-in-a-relationship',
 		title: 'Walking on eggshells in a relationship',
