@@ -1,6 +1,7 @@
 import type { Route } from './+types/about';
 import { seo } from '@/lib/seo';
 import AboutPage from '@/components/AboutPage';
+import { getReviews } from '@/lib/reviews.server';
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
@@ -10,6 +11,11 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	});
 }
 
-export default function About() {
-	return <AboutPage />;
+/** Approved reviews from Andrew's Google Sheet, rendered on the server. */
+export async function loader() {
+	return { reviews: await getReviews() };
+}
+
+export default function About({ loaderData }: Route.ComponentProps) {
+	return <AboutPage reviews={loaderData.reviews} />;
 }

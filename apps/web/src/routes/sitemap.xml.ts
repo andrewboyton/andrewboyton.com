@@ -1,6 +1,7 @@
 import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { SPECIALISMS } from '@/data';
+import { getPublishedPosts } from '@/lib/blog.server';
 
 type SitemapEntry = {
 	path: string;
@@ -19,6 +20,8 @@ const STATIC_PATHS = [
 	'/insights/is-therapy-worth-the-investment',
 	'/insights/touch-boundaries-and-contracts',
 	'/insights/key-things-to-include-when-disclosing-infidelity',
+	'/insights/walking-on-eggshells-in-a-relationship',
+	'/insights/emotional-contagion-relationships-leamington-spa',
 	'/about',
 	'/faq',
 	'/modalities',
@@ -74,7 +77,12 @@ function serializeSitemap(origin: string, entries: SitemapEntry[]): string {
  * again in the same change that removes the collection.
  */
 async function getDynamicEntries(): Promise<SitemapEntry[]> {
-	return SPECIALISMS.map((s) => ({ path: `/specialisms/${s.slug}` }));
+	const posts = await getPublishedPosts();
+
+	return [
+		...SPECIALISMS.map((s) => ({ path: `/specialisms/${s.slug}` })),
+		...posts.map(post => ({ path: post.to, ...(post.date ? { lastmod: post.date } : {}) })),
+	];
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, Clock, ShieldCheck, MessageCircle, CalendarCheck } from 'lucide-react';
-import pocketbaseClient from '@/lib/pocketbase-client';
+import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 const ROOM_IMG = '/individual-therapy-room.webp';
 const CHALLENGES = [{
   label: 'Anxiety',
@@ -83,14 +84,13 @@ const IndividualTherapyPage = () => {
     setStatus('loading');
     setError('');
     try {
-      await pocketbaseClient.collection('bookings').create({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-        service: 'Counselling',
-        audience: 'Individual',
-        status: 'new'
+      await submitForm({
+        kind: 'enquiry',
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: form.message,
+        service: 'Counselling'
       });
       setStatus('done');
       trackLead('Individual therapy enquiry', 'Counselling', 'Individual');
@@ -170,18 +170,18 @@ const IndividualTherapyPage = () => {
                         <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">Confidential counselling and psychotherapy, in person in Leamington Spa or online. A safe place to start from wherever you are.</p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <a href="#contact" className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors">
-                                Book a free chat
+                                Book a free initial conversation
                             </a>
                             <Link to="/contact" className="inline-flex items-center gap-2 border border-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
                                 Ask a question
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
-                        <p className="mt-7 text-sm text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shield-check text-accent"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Registered</span><span className="text-border">/</span><span>Individual Member of BACP</span></p>
+                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
+                        <p className="mt-7 text-sm text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shield-check text-accent"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Individual Member of BACP</span></p>
                     </div>
                     <div className="overflow-hidden">
                         {/* eslint-disable-next-line react/no-unknown-property */}
-                        <img src={ROOM_IMG} width="1200" height="686" alt="A quiet therapy armchair in warm afternoon light, the kind of room used for individual therapy in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
+                        <Img src={ROOM_IMG} width="1200" height="686" alt="A quiet therapy armchair in warm afternoon light, the kind of room used for individual therapy in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
                     </div>
                 </div>
             </section>
@@ -297,7 +297,7 @@ const IndividualTherapyPage = () => {
                         </Link>
                     </div>
                     <div className="overflow-hidden">
-                        <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
+                        <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </section>
@@ -356,7 +356,7 @@ const IndividualTherapyPage = () => {
                             A first conversation, when you are ready.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed max-w-md">
-                            Send a message and I will reply personally, usually within 24 hours. Or call if that
+                            Send a message and I will reply personally, usually within one working day. Or call if that
                             feels simpler. Nothing you write here is shared.
                         </p>
                         <a href={CONTACT.telHref} className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
@@ -371,7 +371,7 @@ const IndividualTherapyPage = () => {
                                 <CheckCircle2 size={44} className="text-accent" />
                                 <h3 className="font-serif text-2xl text-primary mt-5">Message received</h3>
                                 <p className="mt-3 text-sm text-foreground/70 max-w-sm">
-                                    Thank you. I will read what you have sent and reply personally, usually within 24 hours.
+                                    Thank you. I will read what you have sent and reply personally, usually within one working day.
                                 </p>
                             </div> : <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="space-y-2">

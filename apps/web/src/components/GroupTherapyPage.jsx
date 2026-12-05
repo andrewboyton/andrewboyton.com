@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
-import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, ShieldCheck, Users, HeartHandshake, Eye, MessageSquare, Sparkles } from 'lucide-react';
-import pocketbaseClient from '@/lib/pocketbase-client';
+import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, ShieldCheck, Users, HeartHandshake, Eye, MessageSquare, Sparkles, CalendarDays } from 'lucide-react';
+import { submitForm } from '@/lib/submit-form';
 import { trackLead } from '@/lib/trackLead';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 const IDEAL_FOR = [{
   icon: MessageSquare,
   title: 'Repeating relational patterns',
@@ -84,14 +85,13 @@ const GroupTherapyPage = () => {
     setStatus('loading');
     setError('');
     try {
-      await pocketbaseClient.collection('bookings').create({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-        service: 'Counselling',
-        audience: 'Group',
-        status: 'new'
+      await submitForm({
+        kind: 'enquiry',
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: form.message,
+        service: 'Group therapy'
       });
       setStatus('done');
       trackLead('Group therapy enquiry', 'Counselling', 'Group');
@@ -170,13 +170,13 @@ const GroupTherapyPage = () => {
                         <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">A small, facilitated group to understand how you relate and why. A space to notice your relational dynamics in real time and to meet others doing the same.</p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <a href="#enquire" className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors">
-                                Book a free chat
+                                Book a free initial conversation
                             </a>
                             <Link to="/contact" className="inline-flex items-center gap-2 border border-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
                                 Ask a question
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                         <p className="mt-7 text-sm text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shield-check text-accent"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Experienced Therapist Specialising in Group Therapy and Relational Patterns.</span><span className="inline-flex items-center gap-1.5"><span style={{
                 fontSize: "0.875rem",
                 color: "rgb(108, 122, 147)"
@@ -184,7 +184,7 @@ const GroupTherapyPage = () => {
                     </div>
                     <div className="overflow-hidden">
                         {/* eslint-disable-next-line react/no-unknown-property */}
-                        <img src={IMAGES.groupTherapy} width="1024" height="572" alt="Adults sitting together in a group therapy session in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
+                        <Img src={IMAGES.groupTherapy} width="1024" height="572" alt="Adults sitting together in a group therapy session in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
                     </div>
                 </div>
             </section>
@@ -298,15 +298,19 @@ const GroupTherapyPage = () => {
                         </Link>
                     </div>
                     <div className="overflow-hidden">
-                        <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
+                        <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" className="w-full aspect-[4/5] object-cover object-top" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </section>
 
             {/* Practical details */}
             <section className="bg-secondary/40 border-y border-border">
-                <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
                     {[{
+          icon: CalendarDays,
+          label: 'Current group',
+          value: 'Autism, ADHD and Anxiety Group: Wednesdays, 7–9pm, in person at Binswood Street. £50 per two-hour session.'
+        }, {
           icon: MapPin,
           label: 'In person',
           value: ADDRESS.lineWithRoom
@@ -360,7 +364,7 @@ const GroupTherapyPage = () => {
                             Enquire about joining a group.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed max-w-md">
-                            Send a message and I will reply personally, usually within 24 hours, to arrange a private
+                            Send a message and I will reply personally, usually within one working day, to arrange a private
                             conversation about what you are looking for and what is currently forming. Nothing you write
                             here is shared.
                         </p>
@@ -376,7 +380,7 @@ const GroupTherapyPage = () => {
                                 <CheckCircle2 size={44} className="text-accent" />
                                 <h3 className="font-serif text-2xl text-primary mt-5">Message received</h3>
                                 <p className="mt-3 text-sm text-foreground/70 max-w-sm">
-                                    Thank you. I will read what you have sent and reply personally, usually within 24 hours, to arrange a conversation.
+                                    Thank you. I will read what you have sent and reply personally, usually within one working day, to arrange a conversation.
                                 </p>
                             </div> : <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="space-y-2">

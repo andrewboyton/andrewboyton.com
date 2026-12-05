@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, HelpCircle } from 'lucide-react';
@@ -9,6 +9,7 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion';
 import { CONTACT } from '@/config/site';
+import { faqId, faqSchema } from '@/lib/faq';
 
 const FAQ_GROUPS = [
     {
@@ -20,7 +21,7 @@ const FAQ_GROUPS = [
             },
             {
                 q: 'Who do you work with?',
-                a: 'I work with individual adults, couples, leaders and organisations. Sessions are available in person in Leamington Spa and online, so you can choose what feels most comfortable.',
+                a: 'I work with individual adults, couples, families and groups. Sessions are available in person in Leamington Spa and online, so you can choose what feels most comfortable.',
             },
             {
                 q: 'What can counselling help with?',
@@ -49,11 +50,11 @@ const FAQ_GROUPS = [
         items: [
             {
                 q: 'How much does a session cost?',
-                a: 'Fees vary depending on the type of therapy and whether it is for an individual or a couple. I will share my current fees when we first get in touch, and I keep some lower-fee spaces available for those on limited incomes.',
+                a: 'An individual session is £75 for 60 minutes. A couples session is £120 on a weekday and £150 at the weekend. The Wednesday Autism, ADHD and Anxiety Group is £50 for a two-hour session. The free initial conversation costs nothing. Full details are on the fees page.',
             },
             {
                 q: 'How long are sessions?',
-                a: 'One-to-one sessions are typically 60 minutes. Couple sessions may be a little longer. We will agree what works best for you at the outset.',
+                a: 'Individual and couples sessions last 60 minutes. Group sessions last two hours, and the Mental Health MOT is a single two-hour session.',
             },
             {
                 q: 'How often will I see you?',
@@ -90,23 +91,23 @@ const FAQ_GROUPS = [
             },
             {
                 q: 'How do I know you are properly qualified?',
-                a: (<>I am an Individual Member of the BACP and hold a Postgraduate Certificate in Counselling and Development (PGCD) and an MSc. I am committed to ongoing learning, ethical conduct and good practice.</>),
+                a: 'I am an Individual Member of the BACP (British Association for Counselling and Psychotherapy) and work within its Ethical Framework, with regular clinical supervision. I hold a Post Graduate Clinical Diploma and an MSc from Middlesex University, trained in Transactional Analysis at The Berne Institute, and have been in practice since 2005.',
             },
             {
                 q: 'Is what I share confidential?',
                 a: 'Yes. Everything you share is kept confidential, and I will let you know about the legal and ethical limits to that confidentiality. Your information is never shared without your consent.',
             },
             {
-                q: 'What is the free introductory session?',
-                a: 'A free, no-obligation 30-minute conversation to explore what is bringing you here and whether working together feels like the right fit. There is no pressure to continue afterwards.',
+                q: 'What is the free initial conversation?',
+                a: 'It has two parts: a 15-minute call to say hello and find a time, then a 30-minute session, in person or online, to explore what is bringing you here and whether working together feels like the right fit. Both are free, and there is no pressure to continue afterwards.',
             },
             {
                 q: 'What is the 15-minute call for?',
-                a: 'The 15-minute call is a brief, no-pressure conversation to arrange your free introductory session and answer any practical questions you have before we meet. You can request it through the contact form or by phone.',
+                a: 'The 15-minute call is the first part of your free initial conversation: a brief, no-pressure chat to arrange the 30-minute session and answer any practical questions you have before we meet. You can request it through the contact form or by phone.',
             },
             {
-                q: 'Can my introductory session be in person or online?',
-                a: 'Yes. Free introductory sessions are available in person at 19 Binswood Street, Leamington Spa, or online across the UK — whichever feels most comfortable for you.',
+                q: 'Can my free initial conversation be in person or online?',
+                a: 'Yes. Free initial conversations are available in person at 19 Binswood Street, Leamington Spa, or online across the UK — whichever feels most comfortable for you.',
             },
         ],
     },
@@ -129,19 +130,29 @@ const FAQ_GROUPS = [
     },
 ];
 
-const FAQ_SCHEMA = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_GROUPS.flatMap((g) =>
-        g.items.map((i) => ({
-            '@type': 'Question',
-            name: i.q,
-            acceptedAnswer: { '@type': 'Answer', text: i.a },
-        }))
-    ),
-};
+const FAQ_SCHEMA = faqSchema(
+    FAQ_GROUPS.flatMap((g) => g.items),
+    'https://andrewboyton.com/faq'
+);
 
 const FaqPage = () => {
+    // Which question is open in each group. A link to /faq#<question-id>
+    // opens that answer and scrolls to it.
+    const [open, setOpen] = useState({});
+    useEffect(() => {
+        const openFromHash = () => {
+            const id = decodeURIComponent(window.location.hash.slice(1));
+            if (!id) return;
+            const group = FAQ_GROUPS.find((g) => g.items.some((i) => faqId(i.q) === id));
+            if (!group) return;
+            setOpen((prev) => ({ ...prev, [group.heading]: id }));
+            requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+        };
+        openFromHash();
+        window.addEventListener('hashchange', openFromHash);
+        return () => window.removeEventListener('hashchange', openFromHash);
+    }, []);
+
     return (
         <div>
             <JsonLd>
@@ -151,7 +162,7 @@ const FaqPage = () => {
             {/* Header */}
             <section className="border-b border-border/60 bg-secondary/40">
                 <div className="mx-auto max-w-[56rem] px-5 sm:px-8 py-20 text-center">
-                    <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.28em] text-accent mb-5">
+                    <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.28em] text-accent-text mb-5">
                         <HelpCircle size={15} /> Frequently asked questions
                     </span>
                     <h1 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1]">
@@ -171,11 +182,17 @@ const FaqPage = () => {
                     {FAQ_GROUPS.map((group) => (
                         <div key={group.heading}>
                             <h2 className="font-serif text-2xl sm:text-3xl text-primary mb-6">{group.heading}</h2>
-                            <Accordion type="single" collapsible className="w-full">
-                                {group.items.map((item, idx) => {
-                                    const value = `${group.heading}-${idx}`;
+                            <Accordion
+                                type="single"
+                                collapsible
+                                className="w-full"
+                                value={open[group.heading] ?? ''}
+                                onValueChange={(v) => setOpen((prev) => ({ ...prev, [group.heading]: v }))}
+                            >
+                                {group.items.map((item) => {
+                                    const value = faqId(item.q);
                                     return (
-                                        <AccordionItem key={value} value={value} className="border-b border-border/70">
+                                        <AccordionItem key={value} value={value} id={value} className="border-b border-border/70 scroll-mt-28">
                                             <AccordionTrigger className="text-left font-serif text-lg text-primary hover:no-underline py-5">
                                                 {item.q}
                                             </AccordionTrigger>
@@ -200,11 +217,11 @@ const FaqPage = () => {
                     </h2>
                     <p className="mt-5 text-foreground/75 leading-relaxed max-w-md mx-auto">
                         If your question isn't answered here, send me a message. I'll get back to you
-                        within 24 hours to arrange a free, confidential initial conversation.
+                        within one working day to arrange a free, confidential initial conversation.
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                            Book a free chat <ArrowRight size={18} />
+                            Book a free initial conversation <ArrowRight size={18} />
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-primary hover:bg-background transition-colors">
                             Email me
