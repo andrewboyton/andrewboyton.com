@@ -3,7 +3,7 @@ import { articleMeta } from '@/lib/article-meta';
 import TouchBoundariesPage, { ARTICLE } from '@/components/TouchBoundariesPage';
 
 export function meta({ matches, location }: Route.MetaArgs) {
-	return articleMeta({ matches, location }, ARTICLE, 'Touch, Boundaries and Contracts in Therapy | Andrew Boyton');
+	return articleMeta({ matches, location }, ARTICLE, 'Can Your Counsellor Hug You? Touch and Boundaries in Therapy');
 }
 
 export default function TouchBoundariesAndContracts() {
