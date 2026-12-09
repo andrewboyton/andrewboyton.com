@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import JsonLd from '@/components/JsonLd';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import BookIntroSection from '@/components/BookIntroSection';
 import { Phone, Mail, MessageCircle, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { submitForm } from '@/lib/submit-form';
-import { trackLead } from '@/lib/trackLead';
+import { goToThankYou } from '@/lib/lead-handoff';
 import { CONTACT, ADDRESS } from '@/config/site';
 
 const FIELD = 'w-full border border-input bg-card px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-accent/50';
@@ -19,6 +19,7 @@ const ADDRESS_LINE = ADDRESS.line;
 const MAP_QUERY = ADDRESS.line;
 
 const ContactPage = () => {
+    const navigate = useNavigate();
     const [form, setForm] = useState({
         name: '',
         email: '',
@@ -39,8 +40,7 @@ const ContactPage = () => {
         setError('');
         try {
             await submitForm({ kind: 'enquiry', ...form });
-            setStatus('done');
-            trackLead('Contact enquiry', form.service);
+            goToThankYou(navigate, { formName: 'Contact enquiry', kind: 'enquiry', service: form.service });
         } catch (err) {
             setError(`Something went wrong sending your enquiry. Please try again or email ${CONTACT.email}.`);
             setStatus('idle');

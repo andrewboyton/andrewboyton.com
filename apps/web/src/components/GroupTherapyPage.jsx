@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, ShieldCheck, Users, HeartHandshake, Eye, MessageSquare, Sparkles, CalendarDays } from 'lucide-react';
 import { submitForm } from '@/lib/submit-form';
-import { trackLead } from '@/lib/trackLead';
+import { goToThankYou } from '@/lib/lead-handoff';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
 import Img from '@/components/Img';
@@ -67,6 +67,7 @@ const FAQS = [{
   a: 'Send a confidential message using the form below, or call. We will have a private conversation about what you are looking for, whether a group is the right fit, and what is currently forming. There is no charge for that first conversation, and no obligation.'
 }];
 const GroupTherapyPage = () => {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -93,8 +94,7 @@ const GroupTherapyPage = () => {
         message: form.message,
         service: 'Group therapy'
       });
-      setStatus('done');
-      trackLead('Group therapy enquiry', 'Counselling', 'Group');
+      goToThankYou(navigate, { formName: 'Group therapy enquiry', kind: 'enquiry', service: 'Counselling', audience: 'Group' });
     } catch {
       setError(`Something went wrong sending your message. Please try again, or call ${CONTACT.phoneDisplay}.`);
       setStatus('idle');

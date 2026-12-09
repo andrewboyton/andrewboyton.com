@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ArrowRight, Shield, MessageSquare, Leaf, Users, Mail, Phone, MapPin, Send, CheckCircle, Calendar, Loader2, AlertCircle } from 'lucide-react';
 import { IMAGES, SERVICES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { submitForm } from '@/lib/submit-form';
-import { trackLead } from '@/lib/trackLead';
+import { goToThankYou } from '@/lib/lead-handoff';
 import BookIntroBanner from '@/components/BookIntroBanner';
 import ClientReviews from '@/components/ClientReviews';
 import { CONTACT, ADDRESS, POSTAL_ADDRESS } from '@/config/site';
@@ -26,6 +26,7 @@ const APPROACH_PILLARS = [{
   desc: 'Real change that fits your life and your values.'
 }];
 const ContactSection = () => {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -53,8 +54,7 @@ const ContactSection = () => {
         message: form.message,
         service: 'General enquiry'
       });
-      setSubmitted(true);
-      trackLead('Homepage enquiry', 'General Enquiry');
+      goToThankYou(navigate, { formName: 'Homepage enquiry', kind: 'enquiry', service: 'General Enquiry' });
     } catch (err) {
       setError(`Something went wrong sending your message. Please try again, or email ${CONTACT.email} directly.`);
     } finally {

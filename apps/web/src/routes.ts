@@ -45,6 +45,7 @@ export default [
 	route('brand-guidelines', 'routes/brand-guidelines.tsx'),
 	route('image-library', 'routes/image-library.tsx'),
 	route('privacy', 'routes/privacy.tsx'),
+	route('thank-you', 'routes/thank-you.tsx'),
 	route('sitemap', 'routes/sitemap.tsx'),
 	route('*', 'routes/not-found.tsx'),
 	route('sitemap.xml', 'routes/sitemap.xml.ts'),

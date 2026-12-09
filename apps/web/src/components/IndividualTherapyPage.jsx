@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, Clock, ShieldCheck, MessageCircle, CalendarCheck } from 'lucide-react';
 import { submitForm } from '@/lib/submit-form';
-import { trackLead } from '@/lib/trackLead';
+import { goToThankYou } from '@/lib/lead-handoff';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
 import Img from '@/components/Img';
@@ -66,6 +66,7 @@ const FAQS = [{
   a: 'Yes. What you say stays in the room, except where there is a serious risk of harm to you or someone else, or where the law requires otherwise. I am an Individual Member of the BACP and work to its ethical framework, including regular supervision.'
 }];
 const IndividualTherapyPage = () => {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -92,8 +93,7 @@ const IndividualTherapyPage = () => {
         message: form.message,
         service: 'Counselling'
       });
-      setStatus('done');
-      trackLead('Individual therapy enquiry', 'Counselling', 'Individual');
+      goToThankYou(navigate, { formName: 'Individual therapy enquiry', kind: 'enquiry', service: 'Counselling', audience: 'Individual' });
     } catch {
       setError(`Something went wrong sending your message. Please try again, or call ${CONTACT.phoneDisplay}.`);
       setStatus('idle');
