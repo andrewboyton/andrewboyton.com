@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ArrowRight, CheckCircle2, Mail, MessageCircle, Phone } from 'lucide-react';
+import Img from '@/components/Img';
 import { CONTACT } from '@/config/site';
 import { takePendingLead } from '@/lib/lead-handoff';
 import { trackLead } from '@/lib/trackLead';
@@ -43,7 +44,8 @@ const ThankYouPage = () => {
     return (
         <div>
             <section className="bg-primary text-primary-foreground">
-                <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20 sm:py-28">
+                <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-16 sm:py-24 grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] items-center">
+                    <div>
                     <CheckCircle2 size={44} className="text-accent" aria-hidden="true" />
                     <p className="mt-6 text-[11px] uppercase tracking-[0.32em] text-accent">
                         {isMasterclass ? 'Interest registered' : 'Message received'}
@@ -57,6 +59,22 @@ const ThankYouPage = () => {
                             ? 'Your interest in From Dating to Relating has been registered. Andrew will be in touch personally with the confirmed dates and details as soon as they are ready.'
                             : 'Your enquiry has arrived safely. Reaching out is often the hardest part, and you have done it.'}
                     </p>
+                    </div>
+                    <figure className="w-full max-w-sm md:max-w-none mx-auto md:mx-0">
+                        <Img
+                            src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp"
+                            alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa"
+                            width={1200}
+                            height={1200}
+                            sizes="(min-width: 1024px) 28rem, (min-width: 768px) 24rem, 24rem"
+                            fetchPriority="high"
+                            decoding="async"
+                            className="aspect-square w-full object-cover object-[center_30%] grayscale"
+                        />
+                        <figcaption className="mt-3 text-[11px] uppercase tracking-[0.24em] text-primary-foreground/60">
+                            Andrew Boyton, Counsellor and Psychotherapist
+                        </figcaption>
+                    </figure>
                 </div>
             </section>
 
