@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import {
     ArrowRight,
@@ -17,7 +17,7 @@ import {
     Lock,
 } from 'lucide-react';
 import { submitForm } from '@/lib/submit-form';
-import { trackLead } from '@/lib/trackLead';
+import { goToThankYou } from '@/lib/lead-handoff';
 import { IMAGES } from '@/data';
 import { CONTACT } from '@/config/site';
 import Img from '@/components/Img';
@@ -118,6 +118,7 @@ const initialForm = {
 };
 
 const FromDatingToRelatingPage = () => {
+    const navigate = useNavigate();
     const [form, setForm] = useState(initialForm);
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
@@ -175,8 +176,7 @@ const FromDatingToRelatingPage = () => {
                 question: form.question,
                 marketingConsent: !!form.marketing_consent,
             });
-            setStatus('done');
-            trackLead('Masterclass interest registration');
+            goToThankYou(navigate, { formName: 'Masterclass interest registration', kind: 'masterclass' });
         } catch {
             setError(`Something went wrong registering your interest. Please try again, or call ${CONTACT.phoneDisplay}.`);
             setStatus('idle');
