@@ -14,6 +14,7 @@ export default [
 	route('insights/key-things-to-include-when-disclosing-infidelity', 'routes/key-things-to-include-when-disclosing-infidelity.tsx'),
 	route('insights/emotional-contagion-relationships-leamington-spa', 'routes/emotional-contagion-relationships-leamington-spa.tsx'),
 	route('insights/walking-on-eggshells-in-a-relationship', 'routes/walking-on-eggshells-in-a-relationship.tsx'),
+	route('insights/the-most-complex-thing-two-people-ever-build', 'routes/the-most-complex-thing-two-people-ever-build.tsx'),
 	route('insights/:slug', 'routes/insights.$slug.tsx'),
 	route('about', 'routes/about.tsx'),
 	route('specialisms/:slug', 'routes/specialisms.$slug.tsx'),

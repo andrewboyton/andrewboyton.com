@@ -41,6 +41,16 @@ export type BlogPostMeta = BlogListing & {
  */
 export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
+		slug: 'the-most-complex-thing-two-people-ever-build',
+		to: '/insights/the-most-complex-thing-two-people-ever-build',
+		title: 'The most complex thing two people ever build',
+		summary: 'Why love is harder than it looks, why that isn’t your fault, and how understanding what you build together can help.',
+		date: '2026-12-12',
+		topic: 'Couples',
+		image: '',
+		imageAlt: '',
+	},
+	{
 		slug: 'emotional-contagion-relationships-leamington-spa',
 		to: '/insights/emotional-contagion-relationships-leamington-spa',
 		title: 'Emotional contagion: are you carrying someone else’s mood?',
