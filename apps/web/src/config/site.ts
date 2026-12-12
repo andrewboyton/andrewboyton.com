@@ -27,6 +27,14 @@ export const CONTACT = {
 	/** Public enquiries address, used on the site and in structured data. */
 	email: EMAIL,
 	mailtoHref: mailtoHref({ email: EMAIL }),
+	/**
+	 * WhatsApp chat with the practice mobile, with a short opening message
+	 * filled in. The text says nothing about why someone wants help, so
+	 * nothing personal is put in the link.
+	 */
+	whatsappHref: `https://wa.me/${PHONE.replace('+', '')}?text=${encodeURIComponent(
+		"Hello Andrew, I'd like to arrange a free initial conversation.",
+	)}`,
 } as const;
 
 const STREET = '19 Binswood Street';

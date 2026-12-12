@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ArrowRight, Shield, MessageSquare, Leaf, Users, Mail, Phone, MapPin, Send, CheckCircle, Calendar, Loader2, AlertCircle } from 'lucide-react';
 import { IMAGES, SERVICES, QUALIFICATIONS, SPECIALISMS } from '@/data';
-import pocketbaseClient from '@/lib/pocketbase-client';
-import { trackLead } from '@/lib/trackLead';
+import { submitForm } from '@/lib/submit-form';
+import { goToThankYou } from '@/lib/lead-handoff';
 import BookIntroBanner from '@/components/BookIntroBanner';
 import ClientReviews from '@/components/ClientReviews';
 import { CONTACT, ADDRESS, POSTAL_ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 const APPROACH_PILLARS = [{
   icon: Shield,
   title: 'Safe & Confidential',
@@ -25,6 +26,7 @@ const APPROACH_PILLARS = [{
   desc: 'Real change that fits your life and your values.'
 }];
 const ContactSection = () => {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -44,16 +46,15 @@ const ContactSection = () => {
     setLoading(true);
     setError('');
     try {
-      await pocketbaseClient.collection('bookings').create({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-        service: 'General Enquiry',
-        status: 'new'
+      await submitForm({
+        kind: 'enquiry',
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: form.message,
+        service: 'General enquiry'
       });
-      setSubmitted(true);
-      trackLead('Homepage enquiry', 'General Enquiry');
+      goToThankYou(navigate, { formName: 'Homepage enquiry', kind: 'enquiry', service: 'General Enquiry' });
     } catch (err) {
       setError(`Something went wrong sending your message. Please try again, or email ${CONTACT.email} directly.`);
     } finally {
@@ -66,7 +67,7 @@ const ContactSection = () => {
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-5">Get in touch</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.05]">Ready to take the next step?</h2>
                     <p className="mt-5 text-foreground/65 leading-relaxed max-w-md">
-                        The hardest part is reaching out. Send me a message and I'll get back to you within 24 hours to arrange a free, confidential initial conversation.
+                        The hardest part is reaching out. Send me a message and I'll get back to you within one working day to arrange a free, confidential initial conversation.
                     </p>
                     <ul className="mt-10 space-y-5">
                         {[{
@@ -107,7 +108,7 @@ const ContactSection = () => {
                     {submitted ? <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
                             <CheckCircle size={48} className="text-accent" />
                             <h3 className="font-serif text-2xl text-primary">Message received</h3>
-                            <p className="text-foreground/65 max-w-xs">Thank you for getting in touch. I'll respond within 24 hours.</p>
+                            <p className="text-foreground/65 max-w-xs">Thank you for getting in touch. I'll respond within one working day.</p>
                         </div> : <form onSubmit={handleSubmit} className="space-y-5">
                             {[{
             id: 'name',
@@ -135,7 +136,7 @@ const ContactSection = () => {
                                 <label className="block text-[12px] uppercase tracking-widest text-muted-foreground mb-1.5" htmlFor="message">How can I help?</label>
                                 <textarea id="message" name="message" value={form.message} onChange={handleChange} required rows={4} placeholder="Tell me a little about what's bringing you here..." className="w-full border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-accent/50 transition resize-none" />
                             </div>
-                            <p className="text-xs text-muted-foreground">All messages are confidential. I aim to respond within 24 hours.</p>
+                            <p className="text-xs text-muted-foreground">All messages are confidential. I aim to respond within one working day.</p>
                             {error && <p className="text-sm text-destructive flex items-start gap-2"><AlertCircle size={15} className="mt-0.5 shrink-0" /> {error}</p>}
                             <button type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
                                 {loading ? <><Loader2 size={14} className="animate-spin" /> Sending…</> : <><Send size={14} /> Send Message</>}
@@ -224,7 +225,8 @@ const LOCAL_SCHEMA = {
   },
   "knowsAbout": SPECIALISMS.map(s => s.title)
 };
-const HomePage = () => {
+/** @param {{ reviews?: import('@/config/reviews').Review[] }} props */
+const HomePage = ({ reviews }) => {
   return <div>
 
             {/* HERO — dark navy left + chair image right */}
@@ -232,7 +234,7 @@ const HomePage = () => {
                 {/* Chair image on right half */}
                 <div className="absolute inset-y-0 right-0 w-full md:w-[52%]">
                     {/* eslint-disable-next-line react/no-unknown-property */}
-                    <img src="/hero-therapy-room.webp" width="1280" height="832" alt="A calm therapy room with a comfortable armchair in warm light, in Leamington Spa" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+                    <Img src="/hero-therapy-room.webp" width="1280" height="832" alt="A calm therapy room with a comfortable armchair in warm light, in Leamington Spa" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/60 to-transparent md:from-primary/80 md:via-primary/20 md:to-transparent" />
                 </div>
 
@@ -247,12 +249,12 @@ const HomePage = () => {
                         <p className="text-primary-foreground/70 leading-relaxed max-w-md">For adults and couples seeking a safe, confidential space to navigate anxiety, trauma, relationship patterns or life transitions with an experienced <strong>Individual Member of BACP</strong>. Face-to-face sessions are available in Leamington Spa, with online options also available.</p>
                         <div className="mt-9 flex flex-wrap gap-4">
                             <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
-                                Book a free chat
+                                Book a free initial conversation
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                         <div className="mt-8">
-                            <p className="text-[11px] uppercase tracking-[0.22em] text-primary-foreground/45 mb-3">Or explore what's bringing you here</p>
+                            <p className="text-[11px] uppercase tracking-[0.22em] text-primary-foreground/60 mb-3">Or explore what's bringing you here</p>
                             <div className="flex flex-wrap gap-x-6 gap-y-2">
                                 <Link to="/specialisms/anxiety" className="inline-flex items-center gap-1.5 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors">
                                     Anxiety <ArrowRight size={13} />
@@ -273,7 +275,7 @@ const HomePage = () => {
             <section className="bg-background">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24 grid gap-14 md:grid-cols-2 items-center">
                     <div className="overflow-hidden">
-                        <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" loading="lazy" decoding="async" className="w-full object-cover" style={{
+                        <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" loading="lazy" decoding="async" className="w-full object-cover" style={{
             maxHeight: '600px',
             objectPosition: 'top'
           }} />
@@ -322,7 +324,7 @@ const HomePage = () => {
                     <div className="grid gap-8 md:grid-cols-3">
                         {SERVICES.map(s => <div key={s.slug} className="bg-card border border-border/60 overflow-hidden">
                                 <div className="h-64 overflow-hidden">
-                                    <img src={s.image} width="1200" height="670" alt={s.imageAlt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                                    <Img src={s.image} width="1200" height="670" alt={s.imageAlt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                 </div>
                                 <div className="p-8">
                                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-3">{s.who}</p>
@@ -389,7 +391,7 @@ const HomePage = () => {
             </section>
 
             {/* WHAT CLIENTS SAY — Google review */}
-            <ClientReviews showRating />
+            <ClientReviews reviews={reviews} />
 
             {/* CTA STRIP */}
             <section className="bg-secondary border-b border-border/60">
@@ -398,12 +400,12 @@ const HomePage = () => {
                         <Calendar size={32} strokeWidth={1} className="text-accent shrink-0" />
                         <div>
                             <p className="font-serif text-xl text-primary">Ready to take the next step?</p>
-                            <p className="text-sm text-foreground/60">Book a confidential counselling session.</p>
+                            <p className="text-sm text-foreground/70">Book a confidential counselling session.</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-5">
                         <Link to="/contact" className="bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <Link to="/contact" className="inline-flex items-center gap-1.5 text-sm text-primary hover:gap-2.5 transition-all">
                             Ask a question <ArrowRight size={15} />

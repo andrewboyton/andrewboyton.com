@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 const HERO_IMG = '/mental-health-mot-hero.webp';
@@ -142,8 +143,8 @@ const FAQS = [
         a: 'Yes. Many people want space to reflect on how their therapy is going, or a second opinion on whether it is moving in the right direction. I will not undermine your current therapist or the work you are doing together.',
     },
     {
-        q: 'How is this different from the free initial consultation?',
-        a: 'The free initial consultation is a short chat to see whether we are a good fit and what kind of support might help. The MOT is the full two-hour session — a proper look under the bonnet, not just a glance at the dashboard.',
+        q: 'How is this different from the free initial conversation?',
+        a: 'The free initial conversation is a short chat to see whether we are a good fit and what kind of support might help. The MOT is the full two-hour session — a proper look under the bonnet, not just a glance at the dashboard.',
     },
     {
         q: 'Do I have to book more sessions afterwards?',
@@ -202,7 +203,7 @@ const MentalHealthMotPage = () => {
                                 to="/contact"
                                 className="inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors"
                             >
-                                Book a free chat
+                                Book a free initial conversation
                             </Link>
                             <Link
                                 to="/contact"
@@ -211,10 +212,10 @@ const MentalHealthMotPage = () => {
                                 Ask a question <ArrowRight size={14} />
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-foreground/60 leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-foreground/70 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     </div>
                     <div className="overflow-hidden rounded-sm border border-border/70 shadow-sm">
-                        <img
+                        <Img
                             src={HERO_IMG}
                             width="1024"
                             height="1024"
@@ -368,7 +369,7 @@ const MentalHealthMotPage = () => {
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-12 items-start">
                 <div className="md:col-span-5">
                     <div className="overflow-hidden rounded-sm border border-border/70">
-                        <img
+                        <Img
                             src={IMAGES.portrait}
                             width="1200"
                             height="1200"
@@ -471,17 +472,17 @@ const MentalHealthMotPage = () => {
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 text-center">
                     <p className="text-xs uppercase tracking-[0.28em] text-accent mb-5">Ready when you are</p>
                     <h2 className="font-serif text-3xl sm:text-4xl max-w-2xl mx-auto leading-tight">
-                        Book a free chat.
+                        Book a free initial conversation.
                     </h2>
                     <p className="mt-5 text-primary-foreground/70 max-w-xl mx-auto leading-relaxed">
-                        Two hours, no pass, no fail. If you would rather start with a shorter chat first, the free initial consultation is always there too.
+                        Two hours, no pass, no fail. If you would rather start with a shorter chat first, the free initial conversation is always there too.
                     </p>
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link
                             to="/contact"
                             className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
                         >
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <Link
                             to="/contact"
@@ -517,7 +518,7 @@ const MentalHealthMotPage = () => {
                     to="/contact"
                     className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
                 >
-                    Book a free chat <ArrowRight size={16} />
+                    Book a free initial conversation <ArrowRight size={16} />
                 </Link>
             </div>
         </div>

@@ -5,6 +5,7 @@ import ClientReviews from '@/components/ClientReviews';
 import { ArrowRight } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { CONTACT, POSTAL_ADDRESS, SITE } from '@/config/site';
+import Img from '@/components/Img';
 
 const VALUES = [
     { t: 'Relational', d: 'I believe our difficulties and our growth both live inside relationships. That belief shapes everything I do.' },
@@ -12,7 +13,8 @@ const VALUES = [
     { t: 'Depth with direction', d: 'I combine psychological depth with practical, honest movement forward.' },
 ];
 
-const AboutPage = () => {
+/** @param {{ reviews?: import('@/config/reviews').Review[] }} props */
+const AboutPage = ({ reviews }) => {
     return (
         <div>
             <JsonLd>
@@ -47,7 +49,7 @@ const AboutPage = () => {
                         <a href={CONTACT.telHref} className="mt-3 inline-flex text-sm text-foreground/70 hover:text-primary transition-colors">{CONTACT.phoneDisplay}</a>
                         <div className="mt-8 rounded-2xl overflow-hidden">
                             {/* eslint-disable-next-line react/no-unknown-property */}
-                            <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" fetchPriority="high" decoding="async" className="w-full object-cover" />
+                            <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors" fetchPriority="high" decoding="async" className="w-full object-cover" />
                         </div>
                     </div>
                     <div className="max-w-3xl text-foreground/75 leading-relaxed">
@@ -96,7 +98,7 @@ const AboutPage = () => {
                     </div>
                     <div className="grid gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 py-8">
                         <h2 className="font-serif text-2xl text-primary">Memberships</h2>
-                        <p className="text-foreground/75 leading-relaxed max-w-3xl">Individual Member of the British Association for Counselling and Psychotherapy (<strong>Individual Member of BACP</strong>).</p>
+                        <p className="text-foreground/75 leading-relaxed max-w-3xl">I am an Individual Member of the British Association for Counselling and Psychotherapy (BACP), membership number 00618074, and work within the BACP Ethical Framework for the Counselling Professions.</p>
                     </div>
                     <div className="grid gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 py-8">
                         <h2 className="font-serif text-2xl text-primary">Training</h2>
@@ -137,14 +139,14 @@ const AboutPage = () => {
                 </div>
             </section>
 
-            <ClientReviews showRating />
+            <ClientReviews reviews={reviews} />
 
             <section className="mx-auto max-w-[56rem] px-5 sm:px-8 pb-24">
                 <div className="bg-primary text-primary-foreground p-10 sm:p-14 text-center">
                     <h2 className="font-serif text-3xl">Let's talk about what you need.</h2>
                     <p className="mt-4 text-primary-foreground/80 max-w-lg mx-auto">A first conversation is free and confidential: a chance to see whether we're the right fit.</p>
                     <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                        Book a free chat <ArrowRight size={16} />
+                        Book a free initial conversation <ArrowRight size={16} />
                     </Link>
                 </div>
             </section>

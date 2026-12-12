@@ -5,6 +5,7 @@ import BookIntroBanner from '@/components/BookIntroBanner';
 import { ArrowRight, Phone, Mail, Calendar, MapPin, Video, Shield, Clock, Brain, Scale, HeartHandshake, Compass } from 'lucide-react';
 import { QUALIFICATIONS } from '@/data';
 import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -146,7 +147,7 @@ const FAQS = [
     },
     {
         q: 'How long is a session and what does it cost?',
-        a: 'Couples sessions are 60 minutes, at £120 on weekdays and £150 at weekends, held in person in Leamington Spa or online. Concession and flexible terms are available, so please do ask if cost is a concern. A free 15-minute call, then a free 30-minute session, helps us explore whether this feels like the right fit.'
+        a: 'Couples sessions are 60 minutes, at £120 on weekdays and £150 at weekends, held in person in Leamington Spa or online. Concession and flexible terms are available, so please do ask if cost is a concern. A free initial conversation (a 15-minute call, then a 30-minute session) helps us explore whether this feels like the right fit.'
     },
     {
         q: 'Is couples counselling the same as couples therapy or marriage counselling?',
@@ -176,7 +177,7 @@ const CouplesTherapyPage = () => (
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
             <div className="absolute inset-0">
                 {/* eslint-disable-next-line react/no-unknown-property */}
-                <img src={HERO_IMG} width="1200" height="675" alt="A calm, warmly lit therapy room where a counsellor sits with a couple in comfortable armchairs" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+                <Img src={HERO_IMG} width="1200" height="675" alt="A calm, warmly lit therapy room where a counsellor sits with a couple in comfortable armchairs" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/40" />
             </div>
             <div className="relative mx-auto max-w-[90rem] px-6 sm:px-10 py-24 w-full">
@@ -194,14 +195,14 @@ const CouplesTherapyPage = () => (
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
-                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
-                    <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within 24 hours.</p>
+                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
+                    <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
                 </div>
             </div>
         </section>
@@ -277,7 +278,7 @@ const CouplesTherapyPage = () => (
                     Couples counselling does not promise a particular outcome. It gives you both a fair, structured space to understand what is happening and decide what you want.{' '}
                     <Link to="/fees" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">See fees</Link>{' '}
                     or{' '}
-                    <Link to="/contact" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">Book a free 15-minute call</Link>.
+                    <Link to="/contact" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">Book a free initial conversation</Link>.
                 </p>
             </div>
         </section>
@@ -377,7 +378,7 @@ const CouplesTherapyPage = () => (
                 <p className="mt-8 text-sm text-muted-foreground">
                     If you are unsure whether couples counselling or{' '}
                     <Link to="/services" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">individual therapy</Link>
-                    {' '}is the better fit, we can talk it through in a free initial consultation and decide together.
+                    {' '}is the better fit, we can talk it through in a free initial conversation and decide together.
                 </p>
             </div>
         </section>
@@ -401,7 +402,7 @@ const CouplesTherapyPage = () => (
                     </p>
                     <p className="mt-4 text-foreground/65 leading-relaxed">
                         Concession and flexible terms are available, so please do ask if cost is a concern. A free
-                        15-minute call, then a free 30-minute session, helps us explore whether this feels like the right fit,
+                        initial conversation (a 15-minute call, then a 30-minute session) helps us explore whether this feels like the right fit,
                         and you are not locked into a fixed package.
                     </p>
                 </div>
@@ -552,7 +553,7 @@ const CouplesTherapyPage = () => (
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-[1.1] mb-4">Fees for couples counselling</h2>
                     <p className="text-foreground/65 leading-relaxed max-w-2xl">
                         Couples sessions are <span className="font-medium text-primary">£120 for 60 minutes</span>.
-                        The initial consultation is free, and there is no obligation to continue. Concession and
+                        The initial conversation is free, and there is no obligation to continue. Concession and
                         flexible terms are available. Current fees, session length, payment and cancellation details
                         are on the fees page.
                     </p>
@@ -582,16 +583,16 @@ const CouplesTherapyPage = () => (
                 <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
-                        Book a free chat
+                        Book a free initial conversation
                     </h2>
                     <p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
                         Reaching out during a crisis is difficult. A first conversation is free and confidential: a
                         chance to talk about what brings you and see whether working together feels like the right
-                        fit. Send a message and Andrew will reply personally, usually within 24 hours.
+                        fit. Send a message and Andrew will reply personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <Calendar size={14} /> Book a free chat
+                            <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me

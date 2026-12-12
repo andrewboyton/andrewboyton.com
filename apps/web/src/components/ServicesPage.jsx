@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import { Check, ArrowRight, MapPin, Monitor } from 'lucide-react';
 import { IMAGES, SPECIALISMS } from '@/data';
 import BookIntroBanner from '@/components/BookIntroBanner';
+import Img from '@/components/Img';
 
 const CLINICAL_SPECIALISMS = [
     'anxiety',
@@ -42,14 +43,14 @@ const ServicesPage = () => {
                     Based in Leamington Spa, I offer counselling and psychotherapy for individuals and couples,
                     built on relationship, depth and care. Explore the option that fits you.
                 </p>
-                <p className="mt-4 text-sm text-muted-foreground">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                <p className="mt-4 text-sm text-muted-foreground">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
             </section>
 
             {/* Counselling & Psychotherapy */}
             <section id="counselling" aria-labelledby="counselling-heading" className="scroll-mt-24">
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-2 items-center">
                     <div className="rounded-2xl overflow-hidden">
-                        <img src={IMAGES.individuals} width="1200" height="670" alt="A therapist talking with a woman during an individual counselling session" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
+                        <Img src={IMAGES.individuals} width="1200" height="670" alt="A therapist talking with a woman during an individual counselling session" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
                     </div>
                     <div>
                         <p className="text-xs uppercase tracking-widest text-accent">Individual counselling &amp; psychotherapy</p>
@@ -77,7 +78,7 @@ const ServicesPage = () => {
                             <span className="inline-flex items-center gap-2"><MapPin size={15} className="text-accent shrink-0" /> Face-to-face sessions at 19 Binswood Street, Leamington Spa</span>
                             <span className="inline-flex items-center gap-2"><Monitor size={15} className="text-accent shrink-0" /> Online therapy, wherever you feel most at ease</span>
                         </div>
-                        <h3 className="mt-8 text-xs uppercase tracking-[0.22em] text-foreground/60">Areas I work with</h3>
+                        <h3 className="mt-8 text-xs uppercase tracking-[0.22em] text-foreground/70">Areas I work with</h3>
                         <div className="mt-3 flex flex-wrap gap-2">
                             {CLINICAL_SPECIALISMS.map((slug) => {
                                 const s = specialismBySlug(slug);
@@ -91,7 +92,7 @@ const ServicesPage = () => {
                         </div>
                         <div className="mt-7 flex flex-wrap items-center gap-4">
                             <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                                Book a free chat <ArrowRight size={16} />
+                                Book a free initial conversation <ArrowRight size={16} />
                             </Link>
                             <Link to="/individual-therapy" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">Individual therapy</Link>
                             <Link to="/modalities" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">How I work</Link>
@@ -110,16 +111,15 @@ const ServicesPage = () => {
                         <p className="mt-4 max-w-2xl text-foreground/75 leading-relaxed">A conversation outdoors can offer space to think more freely, ease some of the pressure of stress and explore the choices ahead at your own pace.</p>
                         <Link to="/walk-and-talk-therapy" className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent">Explore walk and talk therapy <ArrowRight size={16} /></Link>
                     </div>
-                    <img src="/walk-and-talk-therapy-walking-in-park.webp" srcSet="/walk-and-talk-therapy-walking-in-park.webp 1200w" sizes="(min-width: 768px) 35vw, 100vw" width="1200" height="670" alt="Two people talking while walking along a leafy park path" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+                    <Img src="/walk-and-talk-therapy-walking-in-park.webp" srcSet="/walk-and-talk-therapy-walking-in-park.webp 1200w" sizes="(min-width: 768px) 35vw, 100vw" width="1200" height="670" alt="Two people talking while walking along a leafy park path" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
                 </div>
             </section>
 
             {/* Couples counselling */}
             <section id="couples" aria-labelledby="couples-heading" className="scroll-mt-24">
-                <span id="consulting" className="scroll-mt-24" aria-hidden="true" />
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-2 items-center">
                     <div className="rounded-2xl overflow-hidden">
-                        <img src={IMAGES.couples} width="1200" height="670" alt="A couple walking and talking with a therapist on a wooded path" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
+                        <Img src={IMAGES.couples} width="1200" height="670" alt="A couple walking and talking with a therapist on a wooded path" loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
                     </div>
                     <div>
                         <p className="text-xs uppercase tracking-widest text-accent">Couples counselling</p>
@@ -143,7 +143,7 @@ const ServicesPage = () => {
                         </ul>
                         <div className="mt-7 flex flex-wrap items-center gap-4">
                             <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                                Book a free chat <ArrowRight size={16} />
+                                Book a free initial conversation <ArrowRight size={16} />
                             </Link>
                             <Link to="/couples-counselling" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">More about couples counselling</Link>
                             <Link to="/approach" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">My approach</Link>
@@ -161,7 +161,7 @@ const ServicesPage = () => {
                     </p>
                     <div className="mt-7 flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <Link to="/contact" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors">
                             How getting started works

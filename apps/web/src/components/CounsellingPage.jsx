@@ -11,6 +11,8 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion';
 import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
+import { faqId, faqSchema } from '@/lib/faq';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -106,11 +108,12 @@ const FAQS = [
     },
     {
         q: 'Should I choose counselling or psychotherapy?',
-        a: 'If you are unsure, that is completely normal. We can talk it through in your free initial consultation and decide together.'
+        a: 'If you are unsure, that is completely normal. We can talk it through in your free initial conversation and decide together.'
     },
     {
         q: 'Can I have counselling online?',
-        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online counselling</Link> is available by video across the UK.</>)
+        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online counselling</Link> is available by video across the UK.</>),
+        text: 'Yes. Online counselling is available by video across the UK.'
     }
 ];
 
@@ -119,6 +122,7 @@ const CounsellingPage = () => (
         <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
+            <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/counselling'))}</script>
         </JsonLd>
 
         {/* HERO — Option C: portrait always on the right, side-by-side from md */}
@@ -137,7 +141,7 @@ const CounsellingPage = () => (
                     </p>
                     <div className="mt-9 flex flex-col sm:flex-row gap-4">
                         <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium w-full md:w-auto">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="inline-flex items-center justify-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium w-full md:w-auto">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
@@ -147,8 +151,8 @@ const CounsellingPage = () => (
             </div>
             {/* Portrait column — right side at every breakpoint */}
             <div className="absolute inset-y-0 right-0 w-[65%] md:relative md:inset-auto md:w-[42%] md:order-2">
-                <img
-                    src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.jpg"
+                <Img
+                    src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp"
                     alt="Andrew Boyton, BACP counsellor in Leamington Spa, Warwickshire"
                     width={1600}
                     height={1600}
@@ -194,7 +198,7 @@ const CounsellingPage = () => (
                         If you would like to explore longer-standing patterns in more depth,{' '}
                         <Link to="/psychotherapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">psychotherapy</Link>
                         {' '}may suit you better. Many people are unsure which they need, and that is fine. We can decide
-                        together in a free initial consultation.
+                        together in a free initial conversation.
                     </p>
                 </div>
                 <div className="border border-border/70 bg-card p-8 sm:p-10">
@@ -349,7 +353,7 @@ const CounsellingPage = () => (
                 </div>
                 <div className="space-y-8">
                     <div className="overflow-hidden border border-border/70">
-                        <img
+                        <Img
                             src={ROOM_IMG}
                             width="1200"
                             height="686"
@@ -398,7 +402,7 @@ const CounsellingPage = () => (
                     </Link>
                 </div>
                 <div className="order-1 lg:order-2 overflow-hidden">
-                    <img
+                    <Img
                         src="/hero-therapy-room.webp"
                         width="1280"
                         height="832"
@@ -424,7 +428,7 @@ const CounsellingPage = () => (
                     {FAQS.map((item, idx) => {
                         const value = `counselling-faq-${idx}`;
                         return (
-                            <AccordionItem key={value} value={value} className="border-b border-border/70">
+                            <AccordionItem key={value} value={value} id={faqId(item.q)} className="border-b border-border/70 scroll-mt-28">
                                 <AccordionTrigger className="text-left font-serif text-lg text-primary hover:no-underline py-5">
                                     {item.q}
                                 </AccordionTrigger>
@@ -453,7 +457,7 @@ const CounsellingPage = () => (
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-[1.1] mb-4">Fees for counselling</h2>
                     <p className="text-foreground/65 leading-relaxed max-w-2xl">
                         <span className="font-medium text-primary">Individual counselling sessions are £75 per hour</span>. The initial
-                        consultation is free, and there is no obligation to continue. Current fees, payment and cancellation
+                        conversation is free, and there is no obligation to continue. Current fees, payment and cancellation
                         details are on the fees page. For couples, see{' '}
                         <Link to="/couples-counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">couples counselling</Link>.
                     </p>
@@ -470,16 +474,16 @@ const CounsellingPage = () => (
                 <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
-                        Book a free chat
+                        Book a free initial conversation
                     </h2>
                     <p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
                         A first conversation is free and confidential: a chance to talk about what brings you and
                         see whether working together feels like the right fit. Send a message and I will reply
-                        personally, usually within 24 hours.
+                        personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <Calendar size={14} /> Book a free chat
+                            <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me

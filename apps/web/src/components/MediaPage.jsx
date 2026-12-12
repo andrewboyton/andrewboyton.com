@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Mail, Phone, ArrowRight } from 'lucide-react';
 import { IMAGES } from '@/data';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 const PHONE_DISPLAY = CONTACT.phoneDisplay;
 const PHONE_TEL = CONTACT.phone;
@@ -83,7 +84,7 @@ const MediaPage = () => {
                             </div>
                             <div className="rounded-2xl overflow-hidden">
                                 {/* eslint-disable-next-line react/no-unknown-property */}
-                                <img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa" fetchPriority="high" decoding="async" className="w-full object-cover" />
+                                <Img src={IMAGES.portrait} width="1200" height="1200" alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa" fetchPriority="high" decoding="async" className="w-full object-cover" />
                             </div>
                         </div>
                         <div className="max-w-3xl text-foreground/75 leading-relaxed">
@@ -199,7 +200,7 @@ const MediaPage = () => {
                 <div className="mx-auto max-w-[56rem] px-5 sm:px-8 py-16 text-center">
                     <h2 className="font-serif text-3xl">Looking for therapy rather than media comment?</h2>
                     <p className="mt-4 text-primary-foreground/80 leading-relaxed max-w-lg mx-auto">
-                        If you are getting in touch about counselling or psychotherapy for yourself, your relationship or your family, please use the contact page instead. The first steps are a free phone call and a free initial session, with no obligation to continue.
+                        If you are getting in touch about counselling or psychotherapy for yourself, your relationship or your family, please use the contact page instead. The first step is a free initial conversation (a 15-minute phone call, then a 30-minute session), with no obligation to continue.
                     </p>
                     <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors">
                         Go to the contact page <ArrowRight size={16} />

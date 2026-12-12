@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import JsonLd from '@/components/JsonLd';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import BookIntroSection from '@/components/BookIntroSection';
-import { Phone, Mail, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
-import pocketbaseClient from '@/lib/pocketbase-client';
-import { trackLead } from '@/lib/trackLead';
+import { Phone, Mail, MessageCircle, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { submitForm } from '@/lib/submit-form';
+import { goToThankYou } from '@/lib/lead-handoff';
 import { CONTACT, ADDRESS } from '@/config/site';
 
 const FIELD = 'w-full border border-input bg-card px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-accent/50';
@@ -19,13 +19,15 @@ const ADDRESS_LINE = ADDRESS.line;
 const MAP_QUERY = ADDRESS.line;
 
 const ContactPage = () => {
+    const navigate = useNavigate();
     const [form, setForm] = useState({
         name: '',
         email: '',
         phone: '',
         service: '',
         format: '',
-        message: ''
+        message: '',
+        source: ''
     });
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
@@ -37,12 +39,8 @@ const ContactPage = () => {
         setStatus('loading');
         setError('');
         try {
-            await pocketbaseClient.collection('bookings').create({
-                ...form,
-                status: 'new'
-            });
-            setStatus('done');
-            trackLead('Contact enquiry', form.service);
+            await submitForm({ kind: 'enquiry', ...form });
+            goToThankYou(navigate, { formName: 'Contact enquiry', kind: 'enquiry', service: form.service });
         } catch (err) {
             setError(`Something went wrong sending your enquiry. Please try again or email ${CONTACT.email}.`);
             setStatus('idle');
@@ -56,7 +54,7 @@ const ContactPage = () => {
                     {JSON.stringify({
                         '@context': 'https://schema.org',
                         '@type': 'ContactPage',
-                        name: 'Book a Free Introductory Session',
+                        name: 'Book a Free Initial Conversation',
                         url: 'https://andrewboyton.com/contact',
                         telephone: PHONE_TEL,
                         email: EMAIL
@@ -67,17 +65,17 @@ const ContactPage = () => {
             {/* Hero */}
             <section className="bg-primary text-primary-foreground">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20 sm:py-28">
-                    <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Book a free chat</p>
+                    <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Book a free initial conversation</p>
                     <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-primary-foreground max-w-3xl">
-                        Book a free chat
+                        Book a free initial conversation
                     </h1>
                     <div className="w-12 h-px bg-accent my-7" />
                     <p className="text-primary-foreground/75 leading-relaxed max-w-xl">
-                        Getting in touch is the first step, and it doesn&rsquo;t commit you to anything. A
-                        free 30-minute introductory session is a chance to talk about what&rsquo;s bringing
+                        Getting in touch is the first step, and it doesn&rsquo;t commit you to anything. Your
+                        free initial conversation is a chance to talk about what&rsquo;s bringing
                         you here, ask questions, and decide together whether working with me feels right.
                     </p>
-                    <p className="mt-4 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                    <p className="mt-4 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                 </div>
             </section>
 
@@ -90,9 +88,9 @@ const ContactPage = () => {
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-4">Other ways to reach me</p>
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Prefer to get straight in touch?</h2>
                     <p className="mt-4 text-foreground/70 leading-relaxed max-w-xl">
-                        You&rsquo;re welcome to call, email or send an enquiry using the form below.
+                        You&rsquo;re welcome to call, message me on WhatsApp, email, or send an enquiry using the form below.
                     </p>
-                    <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                    <div className="mt-10 grid gap-4 sm:grid-cols-2 max-w-4xl">
                         <a href={`tel:${PHONE_TEL}`} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <Phone size={20} />
@@ -100,6 +98,15 @@ const ContactPage = () => {
                             <span>
                                 <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">Call</span>
                                 <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors">{PHONE}</span>
+                            </span>
+                        </a>
+                        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                            <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
+                                <MessageCircle size={20} />
+                            </span>
+                            <span>
+                                <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">WhatsApp</span>
+                                <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors">Message on WhatsApp</span>
                             </span>
                         </a>
                         <a href={`mailto:${EMAIL}`} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
@@ -131,7 +138,7 @@ const ContactPage = () => {
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Send an enquiry</h2>
                     <p className="mt-4 text-foreground/70 leading-relaxed max-w-xl">
                         Share a few details and I&rsquo;ll be in touch personally to arrange your free
-                        introductory session.
+                        initial conversation.
                     </p>
 
                     <div className="mt-10 rounded-2xl border border-border/70 bg-card p-7 sm:p-9">
@@ -141,45 +148,49 @@ const ContactPage = () => {
                                 <h3 className="font-serif text-2xl text-primary mt-5">Thank you for reaching out.</h3>
                                 <p className="mt-3 text-foreground/70 max-w-sm">
                                     Your enquiry has been received. I&rsquo;ll be in touch personally very soon to
-                                    arrange your free introductory session.
+                                    arrange your free initial conversation.
                                 </p>
                             </div>
                         ) : (
                             <form onSubmit={submit} className="space-y-5">
                                 <div className="grid gap-5 sm:grid-cols-2">
                                     <div>
-                                        <label className={LABEL}>Name</label>
-                                        <input className={FIELD} required value={form.name} onChange={update('name')} autoComplete="name" />
+                                        <label htmlFor="contact-name" className={LABEL}>Name</label>
+                                        <input id="contact-name" name="name" className={FIELD} required value={form.name} onChange={update('name')} autoComplete="name" />
                                     </div>
                                     <div>
-                                        <label className={LABEL}>Email</label>
-                                        <input type="email" className={FIELD} required value={form.email} onChange={update('email')} autoComplete="email" />
+                                        <label htmlFor="contact-email" className={LABEL}>Email</label>
+                                        <input id="contact-email" name="email" type="email" className={FIELD} required value={form.email} onChange={update('email')} autoComplete="email" />
                                     </div>
                                 </div>
                                 <div className="grid gap-5 sm:grid-cols-2">
                                     <div>
-                                        <label className={LABEL}>Phone <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
-                                        <input className={FIELD} value={form.phone} onChange={update('phone')} autoComplete="tel" />
+                                        <label htmlFor="contact-phone" className={LABEL}>Phone <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                        <input id="contact-phone" name="phone" type="tel" className={FIELD} value={form.phone} onChange={update('phone')} autoComplete="tel" />
                                     </div>
                                     <div>
-                                        <label className={LABEL}>Are you interested in&hellip;</label>
-                                        <select className={FIELD} required value={form.service} onChange={update('service')}>
+                                        <label htmlFor="contact-service" className={LABEL}>Are you interested in&hellip;</label>
+                                        <select id="contact-service" name="service" className={FIELD} required value={form.service} onChange={update('service')}>
                                             <option value="">Select&hellip;</option>
                                             {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
                                         </select>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className={LABEL}>In person or online?</label>
-                                    <select className={FIELD} value={form.format} onChange={update('format')}>
+                                    <label htmlFor="contact-format" className={LABEL}>In person or online?</label>
+                                    <select id="contact-format" name="format" className={FIELD} value={form.format} onChange={update('format')}>
                                         <option value="">Select&hellip;</option>
                                         {FORMATS.map((f) => <option key={f} value={f}>{f}</option>)}
                                     </select>
                                 </div>
                                 <div>
-                                    <label className={LABEL}>Message <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
-                                    <textarea rows={4} className={FIELD} value={form.message} onChange={update('message')} />
+                                    <label htmlFor="contact-message" className={LABEL}>Message <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                    <textarea id="contact-message" name="message" rows={4} className={FIELD} value={form.message} onChange={update('message')} />
                                     <p className="mt-2 text-xs text-muted-foreground">Share as much or as little as you like.</p>
+                                </div>
+                                <div>
+                                    <label htmlFor="contact-source" className={LABEL}>How did you hear about me? <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                    <input id="contact-source" name="source" className={FIELD} value={form.source} onChange={update('source')} />
                                 </div>
                                 {error && <p className="text-sm text-destructive">{error}</p>}
                                 <button type="submit" disabled={status === 'loading'} className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
@@ -212,17 +223,17 @@ const ContactPage = () => {
                             {
                                 n: '1',
                                 title: 'I reply',
-                                body: <>I&rsquo;ll reply personally, usually within 24 hours, to acknowledge your enquiry.</>
+                                body: <>I&rsquo;ll reply personally, usually within one working day, to acknowledge your enquiry.</>
                             },
                             {
                                 n: '2',
                                 title: 'We meet briefly',
-                                body: <>We&rsquo;ll arrange a free 15-minute call by phone or video to talk through what you&rsquo;re looking for.</>
+                                body: <>We&rsquo;ll start your free initial conversation with a 15-minute call by phone or video to talk through what you&rsquo;re looking for.</>
                             },
                             {
                                 n: '3',
                                 title: 'We begin',
-                                body: <>If it feels right for both of us, we&rsquo;ll book your free 30-minute introductory session and take it from there.</>
+                                body: <>If it feels right for both of us, we&rsquo;ll book the 30-minute session and take it from there.</>
                             }
                         ].map((step) => (
                             <div key={step.n} className="border-t border-border/70 pt-6">
@@ -278,7 +289,7 @@ const ContactPage = () => {
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-4">Fees</p>
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Fees</h2>
                     <p className="mt-6 text-foreground/70 leading-relaxed max-w-xl mx-auto">
-                        The introductory session is free. For ongoing session fees, length, payment,
+                        The initial conversation is free. For ongoing session fees, length, payment,
                         cancellations and availability, see the{' '}
                         <Link to="/fees" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">
                             fees and practical information
@@ -293,7 +304,7 @@ const ContactPage = () => {
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-16 flex flex-wrap items-center gap-6 justify-between">
                     <div>
                         <p className="font-serif text-2xl text-primary-foreground">Ready to take the first step?</p>
-                        <p className="text-sm text-primary-foreground/60 mt-1">Book your free introductory session today.</p>
+                        <p className="text-sm text-primary-foreground/60 mt-1">Book your free initial conversation today.</p>
                     </div>
                     <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                         {PHONE} <ArrowRight size={15} />

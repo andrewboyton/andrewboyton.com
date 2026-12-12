@@ -3,10 +3,11 @@ import { seo } from '@/lib/seo';
 import { IMAGES, SPECIALISMS } from '@/data';
 import HomePage from '@/components/HomePage';
 import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
+import { getReviews } from '@/lib/reviews.server';
 
 const LOCAL_SCHEMA = {
 	'@context': 'https://schema.org',
-	'@type': ['LocalBusiness', 'MedicalBusiness', 'ProfessionalService'],
+	'@type': ['LocalBusiness', 'ProfessionalService'],
 	'@id': 'https://andrewboyton.com/#business',
 	name: 'Andrew Boyton',
 	description:
@@ -66,13 +67,18 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
 		title: 'Counsellor & Psychotherapist | Andrew Boyton',
 		description:
-			'Counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. Book a free initial consultation.',
+			'Counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. Book a free initial conversation.',
 		path: '/',
 		image: IMAGES.portrait,
 		jsonLd: [LOCAL_SCHEMA, WEBSITE_SCHEMA],
 	});
 }
 
-export default function Home() {
-	return <HomePage />;
+/** Approved reviews from Andrew's Google Sheet, rendered on the server. */
+export async function loader() {
+	return { reviews: await getReviews() };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+	return <HomePage reviews={loaderData.reviews} />;
 }

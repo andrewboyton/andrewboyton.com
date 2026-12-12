@@ -15,6 +15,8 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
+import { faqSchema } from '@/lib/faq';
 
 const HERO_IMG = '/family-therapy-hero.webp';
 const FAMILY_IMG = '/family-therapy-secondary.webp';
@@ -122,7 +124,7 @@ const FAQS = [
     },
     {
         q: 'Can we come just once to see how it feels?',
-        a: 'Yes. An initial conversation or longer consultation can stand alone. You leave with insight and a clearer sense of direction, then decide together whether ongoing work feels right.',
+        a: 'Yes. A free initial conversation or a longer consultation can stand alone. You leave with insight and a clearer sense of direction, then decide together whether ongoing work feels right.',
     },
     {
         q: 'What if one of us is not sure about coming?',
@@ -157,6 +159,7 @@ const FamilyTherapyPage = () => {
                     areaServed: { '@type': 'City', name: 'Leamington Spa' },
                     url: 'https://andrewboyton.com/family-therapy'
                 })}</script>
+                <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/family-therapy'))}</script>
             </JsonLd>
 
             {/* Hero */}
@@ -183,13 +186,13 @@ const FamilyTherapyPage = () => {
                                 to="/contact"
                                 className="inline-flex items-center gap-2 border border-primary/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors"
                             >
-                                Book a free chat
+                                Book a free initial conversation
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     </div>
                     <div className="overflow-hidden rounded-sm border border-border/70 shadow-sm">
-                        <img
+                        <Img
                             src={HERO_IMG}
                             width="1200"
                             height="686"
@@ -203,7 +206,7 @@ const FamilyTherapyPage = () => {
             {/* Opening story */}
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-12 items-center">
                 <div className="md:col-span-5 overflow-hidden rounded-sm border border-border/70">
-                    <img
+                    <Img
                         src={FAMILY_IMG}
                         width="1200"
                         height="884"
@@ -242,7 +245,7 @@ const FamilyTherapyPage = () => {
                                     <p className="font-serif text-lg leading-snug text-primary-foreground">
                                         {item.title}
                                     </p>
-                                    <p className="text-[11px] uppercase tracking-widest text-primary-foreground/45 mt-auto">
+                                    <p className="text-[11px] uppercase tracking-widest text-primary-foreground/60 mt-auto">
                                         {item.label}
                                     </p>
                                 </div>
@@ -325,7 +328,7 @@ const FamilyTherapyPage = () => {
                     </Link>
                 </div>
                 <div className="overflow-hidden rounded-sm border border-border/70 lg:sticky lg:top-28">
-                    <img
+                    <Img
                         src={HERO_IMG}
                         width="1200"
                         height="686"
@@ -401,22 +404,22 @@ const FamilyTherapyPage = () => {
                                         onClick={() => setOpenFaq(open ? null : i)}
                                         className="w-full flex items-center justify-between gap-4 py-5 text-left group"
                                         aria-expanded={open}
+                                        aria-controls={`family-faq-${i}`}
                                     >
                                         <span className="font-serif text-lg text-primary group-hover:text-accent transition-colors pr-4">
                                             {item.q}
                                         </span>
                                         <ChevronDown
                                             size={18}
-                                            className={`shrink-0 text-foreground/40 transition-transform ${
+                                            className={`shrink-0 text-foreground/70 transition-transform ${
                                                 open ? 'rotate-180 text-accent' : ''
                                             }`}
                                         />
                                     </button>
-                                    {open && (
-                                        <p className="pb-5 text-foreground/70 leading-relaxed max-w-2xl -mt-1">
-                                            {item.a}
-                                        </p>
-                                    )}
+                                    {/* Always rendered so the answer is in the page HTML for search; hidden while closed. */}
+                                    <p id={`family-faq-${i}`} hidden={!open} className="pb-5 text-foreground/70 leading-relaxed max-w-2xl -mt-1">
+                                        {item.a}
+                                    </p>
                                 </div>
                             );
                         })}
@@ -440,7 +443,7 @@ const FamilyTherapyPage = () => {
                             to="/contact"
                             className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
                         >
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <a
                             href={CONTACT.mailtoHref}
