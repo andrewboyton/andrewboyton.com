@@ -12,8 +12,8 @@ export const ARTICLE = {
 		'Wondering whether counselling is helping? A therapist on why progress is hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.',
 	date: '2026-12-23',
 	minutes: 7,
-	hero: '/is-therapy-working-2026-hero.webp',
-	heroAlt: 'A woman in a wool coat walks along a Regency street in Leamington Spa towards her car after an appointment, looking thoughtfully down the road.',
+	hero: '/is-therapy-working-bw-hero.webp',
+	heroAlt: 'Black-and-white photograph of a woman in a dark wool coat, seen from behind, pausing in an open doorway with her keys in her hand as she leaves.',
 	faq: [
 		{
 			q: 'How do I know if my therapy is working?',
