@@ -95,6 +95,13 @@ export const ArticleFaq = ({ items }) => (
 	</section>
 );
 
+/** Full class names, written out so the CSS build keeps them. */
+const OPENING_CLASS = {
+	cinematic: 'mag-opening--cinematic',
+	intellectual: 'mag-opening--intellectual',
+	reflective: 'mag-opening--reflective',
+};
+
 /** Puts `accent` (a phrase inside the title) in italic serif, for the magazine headline. */
 const accentTitle = (title, accent) => {
 	if (!accent || !title.includes(accent)) return title;
@@ -109,12 +116,17 @@ const accentTitle = (title, accent) => {
 };
 
 /**
- * Magazine opening (style guide section 12): full-bleed black-and-white photo
- * with a navy overlay and oversized ivory headline on large screens; on phones
- * the photo sits above the headline so nothing is hard to read.
+ * Magazine openings (style guide section 12). Three treatments:
+ * - cinematic: full-bleed black-and-white photo, navy overlay, ivory headline
+ *   (relationships, affairs, intimacy, conflict, personal stories);
+ * - intellectual: split screen, headline beside the photo on ivory
+ *   (psychology, work, leadership, complex ideas);
+ * - reflective: centred headline on parchment with a wide photo beneath
+ *   (personal growth, emotional wellbeing, life transitions).
+ * On phones the headline is never hidden behind the photo.
  */
-const MagazineOpening = ({ title, titleAccent, subtitle, kicker, series, minutes, date, dateLabel, topic, hero, heroAlt }) => (
-	<header className="mag-opening">
+const MagazineOpening = ({ opening = 'cinematic', title, titleAccent, subtitle, kicker, series, minutes, date, dateLabel, topic, hero, heroAlt }) => (
+	<header className={`mag-opening ${OPENING_CLASS[opening] || OPENING_CLASS.cinematic}`}>
 		<nav aria-label="Breadcrumb" className="mag-breadcrumb">
 			<ol>
 				<li><Link to="/">Home</Link></li>
@@ -202,6 +214,7 @@ const EditorialArticle = ({
 	notice,
 	faq,
 	variant = 'standard',
+	opening = 'cinematic',
 	series,
 	titleAccent,
 	reflectQuestion,
@@ -214,11 +227,12 @@ const EditorialArticle = ({
 	const magazine = variant === 'magazine';
 
 	return (
-		<div className={`eggshells bg-background ${magazine ? 'mag' : ''}`}>
+		<div className={`eggshells ${magazine ? 'mag' : 'bg-background'}`}>
 			{notice}
 
 			{magazine ? (
 				<MagazineOpening
+					opening={opening}
 					title={title}
 					titleAccent={titleAccent}
 					subtitle={subtitle}

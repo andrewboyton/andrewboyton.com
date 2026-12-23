@@ -39,7 +39,11 @@ const IsTherapyWorthItPage = () => (
 	<EditorialArticle
 		title={ARTICLE.title}
 		subtitle={ARTICLE.subtitle}
-		kicker="Therapy notes"
+		variant="magazine"
+		opening="intellectual"
+		titleAccent="worth the investment?"
+		kicker="Psychology"
+		series="From the Consulting Room"
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'Getting started' }}
