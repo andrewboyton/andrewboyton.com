@@ -27,6 +27,12 @@ export type BlogListing = {
 	topic: string;
 	image: string;
 	imageAlt: string;
+	/** Magazine section on /insights (style guide section 12). */
+	section?: string;
+	/** Editorial series, e.g. Relationship Notes. */
+	series?: string;
+	/** Reading time in minutes. */
+	minutes?: number;
 };
 
 export type BlogPostMeta = BlogListing & {
@@ -42,6 +48,9 @@ export type BlogPostMeta = BlogListing & {
 export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
 		slug: 'the-most-complex-thing-two-people-ever-build',
+		section: 'Relationships',
+		series: 'Modern Relationships',
+		minutes: 9,
 		to: '/insights/the-most-complex-thing-two-people-ever-build',
 		title: 'The most complex thing two people ever build',
 		summary: 'Why love is harder than it looks, why that isn’t your fault, and how understanding what you build together can help.',
@@ -52,6 +61,9 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'emotional-contagion-relationships-leamington-spa',
+		section: 'Emotional Wellbeing',
+		series: 'The Emotional Landscape',
+		minutes: 8,
 		to: '/insights/emotional-contagion-relationships-leamington-spa',
 		title: 'Emotional contagion: are you carrying someone else’s mood?',
 		summary: 'How moods travel through couples and families, a three-question self-check, and how to put down the moods that aren’t yours.',
@@ -62,6 +74,9 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'walking-on-eggshells-in-a-relationship',
+		section: 'Relationships',
+		series: 'Relationship Notes',
+		minutes: 10,
 		to: '/insights/walking-on-eggshells-in-a-relationship',
 		title: 'Walking on eggshells in a relationship',
 		summary: 'When keeping the peace means losing yourself: why it happens, how it affects you, and how individual or couples therapy can help.',
@@ -72,6 +87,9 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'key-things-to-include-when-disclosing-infidelity',
+		section: 'Relationships',
+		series: 'Relationship Notes',
+		minutes: 7,
 		to: '/insights/key-things-to-include-when-disclosing-infidelity',
 		title: 'Disclosing an affair: what to include',
 		summary: "A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
@@ -82,6 +100,9 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'is-therapy-worth-the-investment',
+		section: 'Psychology',
+		series: 'From the Consulting Room',
+		minutes: 5,
 		to: '/insights/is-therapy-worth-the-investment',
 		title: 'Is therapy worth the investment?',
 		summary: 'An honest look at the evidence, the value and the cost of counselling and psychotherapy.',
@@ -92,6 +113,9 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'touch-boundaries-and-contracts',
+		section: 'Psychology',
+		series: 'From the Consulting Room',
+		minutes: 14,
 		to: '/insights/touch-boundaries-and-contracts',
 		title: 'Touch, boundaries and contracts in therapy',
 		summary: 'How touch, handshakes and boundaries are agreed in counselling, and why every form of contact is contracted.',
@@ -102,6 +126,9 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'is-therapy-working',
+		section: 'Psychology',
+		series: 'From the Consulting Room',
+		minutes: 7,
 		to: '/insights/is-therapy-working',
 		title: 'Is my therapy working?',
 		summary: 'Why progress is so hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.',

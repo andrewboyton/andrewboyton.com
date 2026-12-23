@@ -2,138 +2,282 @@ import React from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, BookOpen, HelpCircle, Layers } from 'lucide-react';
-import { formatDate } from '@/lib/format-date';
 import Img from '@/components/Img';
+
+/**
+ * Insights as a publication (style guide section 12, 23 Dec 2026): a masthead
+ * with its own positioning, magazine sections, a cover story, a varied grid,
+ * editorial series and hand-picked reading. Styles: .ins-* in index.css.
+ */
 
 const SITE_URL = 'https://andrewboyton.com';
 
+/** The magazine's sections, in the order readers see them. */
+export const SECTIONS = ['Relationships', 'Psychology', 'Emotional Wellbeing', 'Work and Performance', 'Personal Growth', 'Life Transitions'];
+
+/** The cover story: chosen by hand, not by date. */
+const COVER_STORY = 'key-things-to-include-when-disclosing-infidelity';
+
+/** Editor's picks, chosen by hand, with a line on why each is worth reading. */
+const EDITORS_PICKS = [
+	{ slug: 'the-most-complex-thing-two-people-ever-build', why: 'The essay the rest of this publication grows out of.' },
+	{ slug: 'walking-on-eggshells-in-a-relationship', why: 'For anyone who rehearses what they say at home.' },
+	{ slug: 'is-therapy-working', why: 'What progress looks like when it doesn\u2019t feel like progress.' },
+];
+
+/** Series shown as collections on the front page. */
+const COLLECTIONS = [
+	{ series: 'Relationship Notes', blurb: 'Honest writing on what happens between two people, and what it takes to repair it.' },
+	{ series: 'From the Consulting Room', blurb: 'How therapy really works: the questions people ask before, during and after.' },
+];
+
 const MORE_RESOURCES = [
-    {
-        to: '/recommended-books',
-        title: 'Recommended books',
-        description: 'Books and audiobooks Andrew recommends to counselling and psychotherapy clients.',
-        icon: BookOpen,
-    },
-    {
-        to: '/modalities',
-        title: 'Types of therapy',
-        description: 'The therapeutic approaches Andrew draws on, explained in plain English.',
-        icon: Layers,
-    },
-    {
-        to: '/faq',
-        title: 'FAQs',
-        description: 'Common questions about counselling and getting started.',
-        icon: HelpCircle,
-    },
+	{ to: '/recommended-books', title: 'Recommended books', description: 'Books and audiobooks Andrew recommends to counselling and psychotherapy clients.', icon: BookOpen },
+	{ to: '/modalities', title: 'Types of therapy', description: 'The therapeutic approaches Andrew draws on, explained in plain English.', icon: Layers },
+	{ to: '/faq', title: 'FAQs', description: 'Common questions about counselling and getting started.', icon: HelpCircle },
 ];
 
 const BREADCRUMB_SCHEMA = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE_URL },
-        { '@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': `${SITE_URL}/insights` }
-    ]
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+		{ '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE_URL}/insights` },
+	],
 };
 
-/** @param {{ posts?: import('@/config/blog').BlogListing[] }} props */
-const InsightsPage = ({ posts = [] }) => (
-    <div>
-        <JsonLd>
-            <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
-        </JsonLd>
+const sectionHref = s => `/insights?section=${encodeURIComponent(s)}#stories`;
 
-        {/* HERO */}
-        <section className="bg-primary text-primary-foreground">
-            <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20 sm:py-28">
-                <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Writing on therapy and relationships</p>
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-primary-foreground max-w-3xl">
-                    Blog
-                </h1>
-                <div className="w-12 h-px bg-accent my-7" />
-                <p className="text-primary-foreground/75 leading-relaxed max-w-xl">
-                    Articles by Andrew Boyton to help you understand therapy and relationships, and decide on your next step.
-                </p>
-            </div>
-        </section>
-
-        {/* POSTS */}
-        <section className="bg-background">
-            <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20">
-                <h2 className="sr-only">Articles</h2>
-                <ul className="grid gap-6 md:grid-cols-2">
-                    {posts.map(post => (
-                        <li key={post.to}>
-                            <Link
-                                to={post.to}
-                                className="group flex h-full flex-col border border-border/60 bg-card p-8 no-underline hover:border-accent/60 transition-colors"
-                            >
-                                {post.image && (
-                                    <Img src={post.image} alt={post.imageAlt} width={800} height={450} loading="lazy" className="mb-6 aspect-[16/9] w-full object-cover" />
-                                )}
-                                <p className="text-[11px] uppercase tracking-[0.22em] text-foreground/70 mb-3">
-                                    {[post.topic, formatDate(post.date)].filter(Boolean).join(' · ') || 'Article'}
-                                </p>
-                                <h3 className="font-serif text-2xl text-primary group-hover:text-accent transition-colors">{post.title}</h3>
-                                {post.summary && <p className="mt-4 text-sm text-foreground/75 leading-relaxed flex-1">{post.summary}</p>}
-                                <span className="mt-6 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-primary">
-                                    Read the article <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                                </span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        </section>
-
-        {/* MORE RESOURCES */}
-        <section className="bg-secondary/40 border-t border-border/60">
-            <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-16">
-                <h2 className="font-serif text-3xl text-primary mb-8">More resources</h2>
-                <div className="grid gap-6 md:grid-cols-3">
-                    {MORE_RESOURCES.map(({ to, title, description, icon: Icon }) => (
-                        <Link key={to} to={to} className="group flex gap-4 border border-border/60 bg-card p-6 no-underline hover:border-accent/60 transition-colors">
-                            <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-accent/50 text-accent">
-                                <Icon size={20} strokeWidth={1} />
-                            </span>
-                            <span>
-                                <span className="block font-serif text-xl text-primary group-hover:text-accent transition-colors">{title}</span>
-                                <span className="mt-1 block text-sm text-foreground/75 leading-relaxed">{description}</span>
-                            </span>
-                        </Link>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        {/* AREAS OF SUPPORT — contextual links to specialism pages */}
-        <section className="bg-background border-t border-border/60">
-            <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20">
-                <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-5">Areas of support</p>
-                <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-[1.1] mb-6 max-w-2xl">Explore specific areas of support</h2>
-                <p className="text-foreground/65 leading-relaxed max-w-2xl">
-                    These articles sit alongside Andrew's specialist areas of support. If you're navigating <Link to="/specialisms/anxiety" className="text-primary font-medium transition-colors">anxiety</Link>, working through <Link to="/specialisms/addiction-and-recovery" className="text-primary font-medium transition-colors">addiction and recovery</Link>, or facing <Link to="/specialisms/personal-and-professional-transitions" className="text-primary font-medium transition-colors">personal and professional transitions</Link>, you can read more about how Andrew approaches each one.
-                </p>
-            </div>
-        </section>
-
-        {/* CTA */}
-        <section className="bg-secondary border-t border-border/60">
-            <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-12 flex flex-wrap items-center gap-6 justify-between">
-                <div>
-                    <p className="font-serif text-2xl text-primary">Ready to take the next step?</p>
-                    <p className="text-sm text-foreground/75 mt-1">Start with a free initial conversation, in person or online.</p>
-                </div>
-                <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
-                >
-                    Book a free initial conversation <ArrowRight size={15} />
-                </Link>
-            </div>
-        </section>
-    </div>
+const Meta = ({ post, light }) => (
+	<p className={`ins-meta ${light ? 'ins-meta--light' : ''}`}>
+		{[post.section || post.topic, post.minutes ? `${post.minutes} min read` : null].filter(Boolean).join(' \u00b7 ')}
+	</p>
 );
+
+/** One story card. `shape` sets the image proportion so the grid never repeats itself. */
+const StoryCard = ({ post, shape = 'landscape', size = 'md' }) => (
+	<Link to={post.to} className={`ins-card ins-card--${size} no-underline group`}>
+		{post.image && (
+			<span className={`ins-card-frame ins-shape--${shape}`}>
+				<Img src={post.image} alt={post.imageAlt} width="800" height="400" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" className="ins-card-img" />
+			</span>
+		)}
+		<Meta post={post} />
+		<span className="ins-card-title">{post.title}</span>
+		{post.summary && <span className="ins-card-summary">{post.summary}</span>}
+		{post.series && <span className="ins-card-series">{post.series}</span>}
+	</Link>
+);
+
+/** Grid rhythm: wide, tall, then threes with varied proportions. */
+const GRID = [
+	{ shape: 'landscape', size: 'lg', span: 'ins-span-2' },
+	{ shape: 'portrait', size: 'md', span: '' },
+	{ shape: 'square', size: 'sm', span: '' },
+	{ shape: 'landscape', size: 'sm', span: '' },
+	{ shape: 'portrait', size: 'sm', span: '' },
+];
+
+const Stories = ({ posts }) => (
+	<ul className="ins-grid">
+		{posts.map((post, i) => {
+			const g = GRID[i % GRID.length];
+			return (
+				<li key={post.to} className={g.span}>
+					<StoryCard post={post} shape={g.shape} size={g.size} />
+				</li>
+			);
+		})}
+	</ul>
+);
+
+/** @param {{ posts?: (import('@/config/blog').BlogListing)[], section?: string | null }} props */
+const InsightsPage = ({ posts = [], section = null }) => {
+	const cover = !section && posts.find(p => p.slug === COVER_STORY);
+	const filtered = section ? posts.filter(p => p.section === section) : posts.filter(p => p !== cover);
+	const sectionsWithStories = SECTIONS.filter(s => posts.some(p => p.section === s));
+	const picks = EDITORS_PICKS.map(({ slug, why }) => {
+		const p = posts.find(x => x.slug === slug);
+		return p ? { ...p, why } : null;
+	}).filter(Boolean);
+
+	return (
+		<div className="mag ins">
+			<JsonLd>
+				<script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
+			</JsonLd>
+
+			{/* MASTHEAD */}
+			<header className="ins-masthead">
+				<div className="ins-wrap">
+					<p className="ins-masthead-top">
+						<span>Andrew Boyton</span>
+						<span aria-hidden="true" className="ins-dot" />
+						<span>Counselling and psychotherapy</span>
+					</p>
+					<h1 className="ins-masthead-title">Insights</h1>
+					<p className="ins-masthead-line">
+						An intelligent perspective on the <em>complexities of being human</em>.
+					</p>
+					<p className="ins-masthead-strap">Relationships. Wellbeing. Work. Life.</p>
+				</div>
+			</header>
+
+			{/* SECTIONS */}
+			<nav className="ins-sections" aria-label="Insights sections">
+				<ul className="ins-wrap">
+					<li>
+						<Link to="/insights#stories" aria-current={!section ? 'page' : undefined} className="no-underline">All stories</Link>
+					</li>
+					{sectionsWithStories.map(s => (
+						<li key={s}>
+							<Link to={sectionHref(s)} aria-current={section === s ? 'page' : undefined} className="no-underline">{s}</Link>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			{/* COVER STORY */}
+			{cover && (
+				<section className="ins-cover" aria-labelledby="cover-title">
+					<Link to={cover.to} className="ins-cover-link no-underline group">
+						<Img src={cover.image} alt={cover.imageAlt} width="1600" height="800" fetchPriority="high" decoding="async" sizes="100vw" className="ins-cover-img" />
+						<span className="ins-cover-text ins-wrap">
+							<span className="mag-labels">
+								<span>Cover story</span>
+								{cover.series && (
+									<>
+										<span aria-hidden="true" className="mag-labels-rule" />
+										<span>{cover.series}</span>
+									</>
+								)}
+							</span>
+							<span id="cover-title" className="ins-cover-title">{cover.title}</span>
+							<span className="ins-cover-summary">{cover.summary}</span>
+							<span className="ins-cover-more">
+								{cover.minutes ? `${cover.minutes} min read` : 'Read the story'}
+								<span aria-hidden="true" className="ins-dot" />
+								Read the story <ArrowRight size={14} aria-hidden="true" />
+							</span>
+						</span>
+					</Link>
+				</section>
+			)}
+
+			{/* STORIES */}
+			<section id="stories" className="ins-stories" aria-labelledby="stories-heading">
+				<div className="ins-wrap">
+					<div className="ins-section-head">
+						<p className="mag-panel-label">{section ? 'Section' : 'Latest'}</p>
+						<h2 id="stories-heading" className="ins-h2">{section || 'Recent stories'}</h2>
+					</div>
+					{filtered.length ? <Stories posts={filtered} /> : <p className="ins-empty">New writing for this section is on its way.</p>}
+				</div>
+			</section>
+
+			{/* COLLECTIONS AND PICKS (front page only) */}
+			{!section && (
+				<>
+					<section className="ins-collections" aria-labelledby="series-heading">
+						<div className="ins-wrap">
+							<p className="mag-panel-label">Editorial series</p>
+							<h2 id="series-heading" className="ins-h2 ins-h2--light">Read by series</h2>
+							<div className="ins-collections-grid">
+								{COLLECTIONS.map(({ series, blurb }) => {
+									const items = posts.filter(p => p.series === series);
+									if (!items.length) return null;
+									return (
+										<div key={series} className="ins-collection">
+											<h3 className="ins-collection-title">{series}</h3>
+											<p className="ins-collection-blurb">{blurb}</p>
+											<ol>
+												{items.map(p => (
+													<li key={p.to}>
+														<Link to={p.to} className="no-underline">
+															<span className="ins-collection-item">{p.title}</span>
+															{p.minutes && <span className="ins-collection-min">{p.minutes} min</span>}
+														</Link>
+													</li>
+												))}
+											</ol>
+										</div>
+									);
+								})}
+							</div>
+						</div>
+					</section>
+
+					{picks.length > 0 && (
+						<section className="ins-picks" aria-labelledby="picks-heading">
+							<div className="ins-wrap">
+								<p className="mag-panel-label">Essential reading</p>
+								<h2 id="picks-heading" className="ins-h2">Editor&rsquo;s picks</h2>
+								<ol className="ins-picks-list">
+									{picks.map((p, i) => (
+										<li key={p.to}>
+											<Link to={p.to} className="no-underline group">
+												<span className="ins-picks-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+												<span>
+													<span className="ins-picks-title">{p.title}</span>
+													<span className="ins-picks-why">{p.why}</span>
+												</span>
+											</Link>
+										</li>
+									))}
+								</ol>
+							</div>
+						</section>
+					)}
+				</>
+			)}
+
+			{/* MORE RESOURCES */}
+			<section className="ins-resources">
+				<div className="ins-wrap">
+					<h2 className="ins-h2">More resources</h2>
+					<div className="mt-8 grid gap-6 md:grid-cols-3">
+						{MORE_RESOURCES.map(({ to, title, description, icon: Icon }) => (
+							<Link key={to} to={to} className="group flex gap-4 border border-[#C8BFB2] bg-[#F2EEE6] p-6 no-underline hover:border-[#B69A61] transition-colors">
+								<span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#B69A61] text-[#76602F]">
+									<Icon size={20} strokeWidth={1} />
+								</span>
+								<span>
+									<span className="block font-serif text-xl text-[#202B3C]">{title}</span>
+									<span className="mt-1 block text-sm leading-relaxed text-[#343434]/80">{description}</span>
+								</span>
+							</Link>
+						))}
+					</div>
+				</div>
+			</section>
+
+			{/* AREAS OF SUPPORT: contextual links to specialism pages */}
+			<section className="ins-support">
+				<div className="ins-wrap">
+					<p className="mag-panel-label">Areas of support</p>
+					<h2 className="ins-h2 mt-4 max-w-2xl">Explore specific areas of support</h2>
+					<p className="mt-6 max-w-2xl leading-relaxed text-[#343434]/85">
+						These articles sit alongside Andrew&apos;s specialist areas of support. If you&apos;re navigating <Link to="/specialisms/anxiety" className="font-medium text-[#202B3C]">anxiety</Link>, working through{' '}
+						<Link to="/specialisms/addiction-and-recovery" className="font-medium text-[#202B3C]">addiction and recovery</Link>, or facing{' '}
+						<Link to="/specialisms/personal-and-professional-transitions" className="font-medium text-[#202B3C]">personal and professional transitions</Link>, you can read more about how Andrew approaches each one.
+					</p>
+				</div>
+			</section>
+
+			{/* CTA */}
+			<section className="ins-cta">
+				<div className="ins-wrap flex flex-wrap items-center justify-between gap-6">
+					<div>
+						<p className="font-serif text-3xl text-[#F2EEE6]">Ready to take the next step?</p>
+						<p className="mt-1 text-sm text-[#F2EEE6]/80">Start with a free initial conversation, in person or online.</p>
+					</div>
+					<Link to="/contact" className="inline-flex items-center gap-2 bg-[#B69A61] px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-[#202B3C] no-underline transition-colors hover:bg-[#c7ad77]">
+						Book a free initial conversation <ArrowRight size={15} aria-hidden="true" />
+					</Link>
+				</div>
+			</section>
+		</div>
+	);
+};
 
 export default InsightsPage;

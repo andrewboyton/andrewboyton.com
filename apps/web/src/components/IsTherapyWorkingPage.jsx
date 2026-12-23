@@ -47,7 +47,11 @@ const IsTherapyWorkingPage = () => (
 	<EditorialArticle
 		title={ARTICLE.title}
 		subtitle={ARTICLE.subtitle}
-		kicker="Therapy notes"
+		variant="magazine"
+		opening="reflective"
+		titleAccent="working?"
+		kicker="Psychology"
+		series="From the Consulting Room"
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'How therapy works', to: '/individual-therapy' }}

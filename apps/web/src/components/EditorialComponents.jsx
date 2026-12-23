@@ -22,7 +22,7 @@ export const PullQuote = ({ children, cite }) => (
 );
 
 /** One important psychological idea, in a navy panel. */
-export const KeyInsight = ({ title = 'Key insight', children }) => (
+export const KeyInsight = ({ title = 'The key insight', children }) => (
 	<aside className="mag-panel mag-panel--insight" aria-label={title}>
 		<p className="mag-panel-label">{title}</p>
 		<div className="mag-panel-body">{children}</div>

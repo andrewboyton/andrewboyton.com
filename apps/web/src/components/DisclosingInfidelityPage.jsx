@@ -43,6 +43,7 @@ const DisclosingInfidelityPage = () => (
 		title={ARTICLE.title}
 		subtitle={ARTICLE.subtitle}
 		variant="magazine"
+		opening="cinematic"
 		kicker="Relationships"
 		series="Relationship Notes"
 		titleAccent="an affair"
