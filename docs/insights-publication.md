@@ -120,3 +120,10 @@ Posts tab: new columns J "Category", K "Opening", L "Portrait". Filled for the t
 - Andrew's text, edited for clarity (Doc 1ZesFz192kB-SNy_KFgwc3REge_gTftJawqW4BglWObg). Grammarly score 98; accepted 3 suggestions (give/receive wording, closing line "every time they meet", heading comma); kept 7 as deliberate voice (two heading full stops, "actually", "There is something fascinating", "given ourselves permission", two "exactly").
 - Hero from the Gemini Gem in house black-and-white style; merge 8fcba83. No phone portrait crop: no 4:5 crop keeps both people in frame.
 - Sheet row 6: Relationships, reflective, Show Yes.
+
+## New article: Relationships under threat (23 Dec 2026, Andrew's yes at 17:49)
+
+- Adapted from chapter 1 of Andrew's 2027 book. Doc 1lebD9rZv26FRTtprJa1G-AQvbJyiPijpRq8I79dV0cU. Sheet row 7: Relationships, intellectual.
+- Quotes checked: Perel corrected to "Love is at once an affirmation and a transcendence of who we are." (Mating in Captivity), "Dr" dropped; Johnson replaced with verified Hold Me Tight line; de Botton "spiral" quote not found, idea kept unattributed in Andrew's words; Gottman "every relationship is a cross-cultural experience" kept (Gottman Institute source). Same fixes needed in the book manuscript.
+- Grammarly 96; accepted 2 (sentence fragment; "continuing to learn it"), kept 6 optional rewordings as voice.
+- Hero from the Gemini Gem; merge d02484a.

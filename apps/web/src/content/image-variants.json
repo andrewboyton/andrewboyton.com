@@ -326,5 +326,13 @@
    1600
   ],
   "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/relational-intelligence-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
  }
 }
