@@ -200,7 +200,7 @@ const EmotionalContagionPage = () => (
 				you need from each other.
 			</li>
 			<li>
-				In <Link to="/family-therapy" className={articleLinkClass}>family therapy</Link>, we can look at the family weather system together, so that nobody has to be the permanent forecaster or the permanent storm.
+				In <Link to="/individual-therapy" className={articleLinkClass}>individual therapy</Link>, we can look at the family weather system you live in, so that you don&rsquo;t have to be the permanent forecaster or the permanent storm.
 			</li>
 		</ul>
 		<p>Counselling cannot promise that nobody at home will ever have a bad day again. What it can offer is more understanding, more choice, and a little more room to breathe.</p>

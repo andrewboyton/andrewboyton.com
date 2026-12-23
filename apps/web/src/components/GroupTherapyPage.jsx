@@ -287,9 +287,7 @@ const GroupTherapyPage = () => {
                         <p className="mt-4 text-foreground/75 leading-relaxed">
                             Groups sit alongside the other ways we can work. If the difficulty is shared with a partner,
                             <Link to="/couples-counselling" className="underline decoration-accent/70 underline-offset-4 hover:text-accent"> couples counselling</Link>
-                            {' '}may fit better; with a family,{' '}
-                            <Link to="/family-therapy" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">family therapy</Link>.
-                            For a private one-to-one space,{' '}
+                            {' '}may fit better. For a private one-to-one space,{' '}
                             <Link to="/individual-therapy" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">individual therapy</Link>
                             {' '}is the starting point.
                         </p>

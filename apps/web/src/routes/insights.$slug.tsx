@@ -1,6 +1,7 @@
 import type { Route } from './+types/insights.$slug';
 import { isRouteErrorResponse } from 'react-router';
 import { seo } from '@/lib/seo';
+import { pageTitle, clampDescription } from '@/lib/seo-text';
 import { getPost } from '@/lib/blog.server';
 import { SITE } from '@/config/site';
 import BlogPostPage from '@/components/BlogPostPage';
@@ -28,8 +29,10 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 	const image = post.image ? (post.image.startsWith('/') ? `${SITE.url}${post.image}` : post.image) : undefined;
 
 	return seo({ matches, location }, {
-		title: `${post.title} | Andrew Boyton`,
-		description: post.summary || `${post.title}: an article by Andrew Boyton, counsellor and psychotherapist in Leamington Spa.`,
+		title: pageTitle(post),
+		description: clampDescription(
+			post.metaDescription || post.summary || `${post.title}: an article by Andrew Boyton, counsellor and psychotherapist in Leamington Spa.`,
+		),
 		type: 'article',
 		image,
 		noindex: post.preview,

@@ -51,13 +51,13 @@ const FAQS = [{
   a: 'Individual therapy is for adults who want a private, one-to-one space. People come with anxiety, low mood, grief, trauma, relationship patterns, addiction, questions of identity, or a sense that something in life is not working. You do not need a diagnosis, and you do not need to be in crisis.'
 }, {
   q: 'How is this different from couples or family work?',
-  a: 'Individual therapy is just you and me. The focus is your inner life, your history and the patterns that show up in relationships and work. If the difficulty sits mainly between you and a partner or family, couples counselling or family therapy may be a better fit, and we can talk that through.'
+  a: 'Individual therapy is just you and me. The focus is your inner life, your history and the patterns that show up in relationships and work. If the difficulty sits mainly between you and a partner, couples counselling may be a better fit, and we can talk that through.'
 }, {
   q: 'Where do sessions take place?',
   a: 'Face-to-face sessions are held in the therapy room on the top floor of 19 Binswood Street, Leamington Spa, CV32 5RW. Online sessions are available across the UK if meeting from home feels easier, or if you live further afield.'
 }, {
   q: 'How long are sessions, and what do they cost?',
-  a: 'One-to-one sessions are typically 60 minutes. Fees depend on the type of work. I share current fees when we first get in touch, and I keep some lower-fee spaces for people on limited incomes. There is no charge for the initial conversation.'
+  a: 'One-to-one sessions are 60 minutes and cost £75. Full details are on the fees page. I keep some lower-fee spaces for people on limited incomes. There is no charge for the initial conversation.'
 }, {
   q: 'How many sessions will I need?',
   a: 'Therapy can be short or longer term. It is unusual for the work to last fewer than six sessions, and some people continue for much longer. We review as we go, and you decide the pace. You are not locked into a package.'
@@ -285,8 +285,6 @@ const IndividualTherapyPage = () => {
                         <p className="mt-4 text-foreground/75 leading-relaxed">
                             The same practice also offers{' '}
                             <Link to="/couples-counselling" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">couples counselling</Link>
-                            {' '}and{' '}
-                            <Link to="/family-therapy" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">family therapy</Link>
                             {' '}when the difficulty is shared, and{' '}
                             <Link to="/leamington-spa-counselling" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">counselling in Leamington Spa</Link>
                             {' '}for people looking locally. If you would prefer to meet outdoors, you can also explore{' '}

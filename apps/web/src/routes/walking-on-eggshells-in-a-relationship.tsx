@@ -3,7 +3,7 @@ import { articleMeta } from '@/lib/article-meta';
 import WalkingOnEggshellsPage, { EGGSHELLS } from '@/components/WalkingOnEggshellsPage';
 
 export function meta({ matches, location }: Route.MetaArgs) {
-	return articleMeta({ matches, location }, EGGSHELLS, 'Walking on Eggshells in a Relationship | Andrew Boyton');
+	return articleMeta({ matches, location }, EGGSHELLS, 'Walking on Eggshells in a Relationship: Why It Happens');
 }
 
 export default function WalkingOnEggshellsInARelationship() {

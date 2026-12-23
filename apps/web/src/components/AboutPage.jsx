@@ -24,12 +24,12 @@ const AboutPage = ({ reviews }) => {
                     '@id': 'https://andrewboyton.com/about#person',
                     name: 'Andrew Boyton',
                     jobTitle: 'Counsellor and Psychotherapist',
-                    description: 'Individual Member of BACP psychotherapist based in Leamington Spa. Offers counselling and psychotherapy in person and online for individuals, couples and families.',
+                    description: 'Individual Member of BACP psychotherapist based in Leamington Spa. Offers counselling and psychotherapy in person and online for individuals, couples and groups.',
                     url: 'https://andrewboyton.com/about',
                     image: `${SITE.url}${IMAGES.portrait}`,
                     telephone: CONTACT.phone,
                     email: CONTACT.email,
-                    knowsAbout: ['Counselling', 'Psychotherapy', 'Couples Counselling', 'Family Therapy', 'Trauma', 'Post-traumatic growth', 'Addiction', 'Recovery', 'Abuse and coercive dynamics', 'Grief and loss', 'Anxiety', 'Identity and self-worth', 'Life transitions'],
+                    knowsAbout: ['Counselling', 'Psychotherapy', 'Couples Counselling', 'Group Therapy', 'Trauma', 'Post-traumatic growth', 'Addiction', 'Recovery', 'Abuse and coercive dynamics', 'Grief and loss', 'Anxiety', 'Identity and self-worth', 'Life transitions'],
                     address: POSTAL_ADDRESS,
                     areaServed: 'Leamington Spa, Warwickshire and online across the United Kingdom',
                     affiliation: { '@type': 'Organization', 'name': 'British Association for Counselling and Psychotherapy (BACP)' },
@@ -144,7 +144,7 @@ const AboutPage = ({ reviews }) => {
             <section className="mx-auto max-w-[56rem] px-5 sm:px-8 pb-24">
                 <div className="bg-primary text-primary-foreground p-10 sm:p-14 text-center">
                     <h2 className="font-serif text-3xl">Let's talk about what you need.</h2>
-                    <p className="mt-4 text-primary-foreground/80 max-w-lg mx-auto">A first conversation is free and confidential: a chance to see whether we're the right fit.</p>
+                    <p className="mt-4 text-primary-foreground/80 max-w-lg mx-auto">It starts with a free 15-minute call on WhatsApp, then a free 30-minute session in Leamington Spa or on WhatsApp. No obligation to continue.</p>
                     <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
                         Book a free initial conversation <ArrowRight size={16} />
                     </Link>

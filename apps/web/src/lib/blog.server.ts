@@ -116,6 +116,8 @@ export function rowsToPosts(rows: string[][]): BlogPostMeta[] {
 			portrait: /^https:\/\//.test(cell(row, 'portrait')) || cell(row, 'portrait').startsWith('/') ? cell(row, 'portrait') : undefined,
 			docId,
 			preview: show === 'preview',
+			seoTitle: cell(row, 'seo title') || undefined,
+			metaDescription: cell(row, 'meta description') || undefined,
 		});
 	}
 

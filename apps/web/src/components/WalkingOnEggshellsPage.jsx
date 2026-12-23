@@ -18,7 +18,7 @@ export const EGGSHELLS = {
 	title: 'Walking on eggshells in a relationship',
 	subtitle: 'When keeping the peace means losing yourself',
 	description:
-		'Are you walking on eggshells in your relationship? Explore why it happens, how it affects you and how individual or couples therapy can help.',
+		'Walking on eggshells with your partner? Why it happens, when it becomes a pattern, and how individual or couples counselling in Leamington Spa can help.',
 	date: '2026-12-02',
 	minutes: 10,
 	hero: '/walking-on-eggshells-bw-hero.webp',

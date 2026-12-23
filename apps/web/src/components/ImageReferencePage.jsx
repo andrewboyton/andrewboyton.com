@@ -78,8 +78,8 @@ const SECTIONS = [
         ],
     },
     {
-        title: 'Couples & family',
-        description: 'Imagery for the couples counselling and family therapy pages.',
+        title: 'Couples',
+        description: 'Imagery for the couples counselling page.',
         images: [
             {
                 src: 'https://horizons-cdn.hostinger.com/13c8f953-b0a4-4938-b72c-3984f39f6554/8254145db41ef78b315058d07dbf3cf9.png',
@@ -90,16 +90,6 @@ const SECTIONS = [
                 src: 'https://horizons-cdn.hostinger.com/13c8f953-b0a4-4938-b72c-3984f39f6554/de2c0668885955104840b289a9e89f24.png',
                 alt: 'Couples counselling secondary image',
                 used: 'Couples Counselling page secondary image',
-            },
-            {
-                src: 'https://images.hostinger.com/42f8994b-635b-4c6f-86d1-7a10bb318dab.png',
-                alt: 'Family therapy hero',
-                used: 'Family Therapy hero',
-            },
-            {
-                src: 'https://images.hostinger.com/a3b7fd3d-6150-4e83-b796-f5032075a593.png',
-                alt: 'Family therapy secondary image',
-                used: 'Family Therapy page secondary image',
             },
         ],
     },

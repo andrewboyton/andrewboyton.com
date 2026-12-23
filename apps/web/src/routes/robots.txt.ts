@@ -59,7 +59,6 @@ const AI_ANSWER_AGENTS = [
 const AI_TRAINING_AGENTS = [
 	'GPTBot',
 	'ClaudeBot',
-	'Google-Extended',
 	'Applebot-Extended',
 	'meta-externalagent',
 	'Amazonbot',

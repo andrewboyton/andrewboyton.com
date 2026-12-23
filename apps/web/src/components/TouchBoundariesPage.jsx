@@ -8,7 +8,7 @@ export const ARTICLE = {
 	path: '/insights/touch-boundaries-and-contracts',
 	title: 'Touch, boundaries and contracts in counselling and psychotherapy',
 	subtitle: 'What UK guidance and research say, and how touch is agreed in my work',
-	description: 'Is touch allowed in counselling? How hugs, handshakes and boundaries are agreed in UK therapy, what guidance says, and how I work in Leamington Spa.',
+	description: 'Can your therapist hug you? How hugs, handshakes and touch are agreed in UK counselling, what the guidance says, and how I work in Leamington Spa.',
 	date: '2026-11-05',
 	minutes: 14,
 	hero: '/touch-boundaries-bw-hero.webp',

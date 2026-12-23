@@ -151,7 +151,7 @@ const LOCAL_SCHEMA = {
   "@type": ["LocalBusiness", "ProfessionalService"],
   "@id": "https://andrewboyton.com/#business",
   "name": "Andrew Boyton",
-  "description": "Professional counselling and psychotherapy for individuals, couples and families. Individual Member of BACP psychotherapist based in Leamington Spa, with sessions available in person and online.",
+  "description": "Professional counselling and psychotherapy for individuals, couples and groups. Individual Member of BACP psychotherapist based in Leamington Spa, with sessions available in person and online.",
   "url": "https://andrewboyton.com/",
   "telephone": CONTACT.phone,
   "email": CONTACT.email,
@@ -206,13 +206,6 @@ const LOCAL_SCHEMA = {
         "@type": "Service",
         "name": "Couples Counselling",
         "description": "Counselling for couples seeking to repair, reconnect or end well."
-      }
-    }, {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Family Therapy",
-        "description": "Therapy for families working through conflict, change and communication."
       }
     }, {
       "@type": "Offer",
@@ -289,7 +282,7 @@ const HomePage = ({ reviews }) => {
                             Experience. Insight. Humanity.
                         </h2>
                         <p className="mt-6 text-foreground/65 leading-relaxed">
-                            I am a qualified counsellor and psychotherapist with over two decades of experience helping people navigate life's challenges, relationships and personal growth.
+                            I am a qualified counsellor and psychotherapist, in practice since 2005, helping people navigate life's challenges, relationships and personal growth.
                         </p>
                         <p className="mt-4 text-foreground/65 leading-relaxed">
                             My approach is warm, collaborative and grounded in deep psychological understanding. Together we explore what's really going on, and create the conditions for meaningful change.
