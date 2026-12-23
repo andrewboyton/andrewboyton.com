@@ -1,79 +1,47 @@
 import React from 'react';
-import EditorialArticle, { H2, QuotePanel } from '@/components/EditorialArticle';
+import { Link } from 'react-router';
+import EditorialArticle, { H2, QuotePanel, articleLinkClass } from '@/components/EditorialArticle';
 
-/** "Is my therapy working?" on the shared editorial layout (Dec 2026). Text unchanged. */
+/** "Is my therapy working?" rewritten to the Voice and Image Style Guide (Dec 2026). */
 
 export const ARTICLE = {
 	path: '/insights/is-therapy-working',
 	title: 'Is my therapy working?',
-	subtitle: 'How to know if you are on the right track',
-	description: 'Wondering whether counselling is helping? A practical guide to recognising progress, with ten signposts to tell if you are on the right track.',
-	date: '',
-	minutes: 5,
-	hero: '/is-therapy-working-hero.webp',
-	heroAlt: 'A calm, contemplative therapy room with a single armchair near a window',
+	subtitle: 'Why progress is so hard to see from the inside, and what to look for instead',
+	description:
+		'Wondering whether counselling is helping? A therapist on why progress is hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.',
+	date: '2026-12-23',
+	minutes: 7,
+	hero: '/is-therapy-working-2026-hero.webp',
+	heroAlt: 'A woman in a wool coat walks along a Regency street in Leamington Spa towards her car after an appointment, looking thoughtfully down the road.',
 	faq: [
-		{ q: "How do I know if my therapy is working?", a: "Look for small shifts rather than dramatic change: noticing unhelpful thoughts sooner, handling feelings with a little more ease, or setting boundaries you would not have set before. Revisiting the goals you started with can also show how far you have come." },
-		{ q: "Is it normal to feel worse before feeling better in therapy?", a: "It can be. Therapy can bring difficult feelings to the surface, and setbacks are often part of moving forward rather than a sign of going backwards. What matters is the overall direction over time." },
-		{ q: "What should I do if I feel therapy isn't helping?", a: "Talk to your therapist about it. Being open about how things are going makes it possible to reassess your goals or try a different way of working. Feeling understood, supported and safe with your therapist matters a great deal." },
+		{
+			q: 'How do I know if my therapy is working?',
+			a: 'Look for small, ordinary shifts rather than big breakthroughs: catching a familiar thought sooner, an argument ending sooner, saying no without the world falling in, or noticing your body tense before you react. Looking back at what brought you to therapy in the first place often shows more change than you can feel week to week.',
+		},
+		{
+			q: 'Is it normal to feel worse before feeling better in therapy?',
+			a: 'It can be. Therapy often brings up feelings you’ve kept at arm’s length for a long time, and that can feel worse for a while. What matters is whether you feel safe and understood while it happens. Feeling unsettled is common; feeling dismissed, judged or unsafe is not, and is worth raising straight away.',
+		},
+		{
+			q: 'What should I do if I feel therapy isn’t helping?',
+			a: 'Say so in your next session. A good therapist will welcome it, because your doubt is useful information about the work. Together you can look again at what you came for and how you are working. If, after an honest conversation, it still doesn’t fit, it is fine to try a different therapist.',
+		},
+		{
+			q: 'Does the relationship with my therapist matter?',
+			a: 'Yes. Decades of research suggest that the working relationship between client and therapist is one of the strongest predictors of whether therapy helps, across many different approaches. Feeling understood, able to disagree, and safe enough to be honest all matter.',
+		},
 	],
 };
 
-const SIGNPOSTS = [
-	{
-		id: 'reflect-on-progress',
-		title: 'Reflect on your progress, even the small bits',
-		body: "Think back to where you were when you first began. Progress rarely looks like a neatly edited montage. Sometimes it is simply noticing you kept your cool on the morning commute when you might not have before. Little wins are still wins. You may be more aware of your thoughts and feelings now, or able to spot life's curveballs coming a little earlier than you used to. Progress is often a slow burn beneath the surface rather than fireworks.",
-		prompts: ['What has been the most helpful part of therapy so far?', 'Are there any areas you have been side-stepping in sessions?', 'What is next on the list to work on?', 'What does moving forward look like for you?'],
-	},
-	{
-		id: 'revisit-goals',
-		title: 'Revisit your goals',
-		body: 'When you first came to therapy, you likely had a few goals in mind: easing anxiety, working on a relationship, or simply trying to make sense of what is going on in your head. It is worth revisiting those goals. Are they still the same, or have they shifted? Goals can be a little like flat-pack furniture: we often start with an ideal in mind and end up with something that looks a bit different, and that is completely fine. The key is feeling that things are moving in a meaningful direction.',
-	},
-	{
-		id: 'shifts-in-thinking',
-		title: 'Notice shifts in your thinking',
-		body: 'Therapy is not only about feeling better; it is about thinking differently. Have you caught yourself noticing unhelpful thought patterns more quickly than before? Are you questioning beliefs that once felt solid and immovable? Even if life still feels like a bit of a circus at times, noticing those small shifts in how you think is a sign that therapy is starting to do its work.',
-	},
-	{
-		id: 'your-emotions',
-		title: 'Pay attention to your emotions',
-		body: 'Therapy can stir up some heavy feelings and bring old emotions to the surface that you may not have felt brave enough to face for a while. It is common to wonder in the early phases, am I actually getting worse? Those intense feelings are often part of the process. What matters is the overall emotional landscape. Are there more moments of calm or clarity creeping in? Are you starting to handle your feelings with a little more ease? If so, you can take some comfort that you are on the right track.',
-	},
-	{
-		id: 'relationship-with-therapist',
-		title: 'Check the relationship with your therapist',
-		body: 'The relationship with your therapist matters a great deal. Do you feel understood, supported and safe during your sessions? Can you open up and say what is really on your mind without holding back or censoring yourself? A sound connection makes all the difference. If things feel a bit off, even if you are not sure why, it is worth talking about it together to get things back on track. Therapy is a partnership, not a one-way street.',
-	},
-	{
-		id: 'changes-in-behaviour',
-		title: 'Notice changes in your behaviour',
-		body: 'Changes in behaviour are where therapy gets real. Are you setting boundaries you would not have dared to before? Perhaps you have found healthier ways to cope with stressful situations. These small shifts are proof that what you are exploring in therapy is making its way into everyday life, and that is when you know it is working.',
-	},
-	{
-		id: 'trust-the-process',
-		title: 'Trust the process',
-		body: 'Therapy is not a quick fix, and sometimes it can feel as though nothing much is happening at all. This is completely normal. There is no fast-forward button. It is a bit like learning to bake: you will not be producing something remarkable after one session, but with patience you will get there. The key is to trust the process. Big changes often come after a few false starts.',
-	},
-	{
-		id: 'talk-to-your-therapist',
-		title: 'Talk to your therapist about it',
-		body: 'Still feeling a bit unsure? That is what your therapist is there for. Have a conversation about how things are going. They are there to help steer the ship, especially when the waters feel a bit choppy. Perhaps it is time to reassess your goals or try a different way of working. Being open about how you feel can help make the small tweaks that keep you moving forward.',
-	},
-	{
-		id: 'setbacks',
-		title: 'Understand that setbacks are part of the journey',
-		body: 'Setbacks do not mean you are going backwards. They are actually part of moving forward. It is a bit like giving your house a spring clean: it usually gets messier before it gets better. Revisiting tough emotions or old wounds can feel rough, but these moments are often where the real breakthroughs happen.',
-	},
-	{
-		id: 'celebrate-the-wins',
-		title: 'Celebrate the wins, no matter how small',
-		body: 'Last but not least, celebrate the little victories. Therapy is hard graft, and recognising the small steps forward matters. Maybe you managed to broach that difficult conversation you had been avoiding, or you took a moment to pause when you were feeling overwhelmed. Whatever it is, those little wins are proof that you are on the right track.',
-	},
+const SECTIONS = [
+	{ id: 'hard-to-see', label: 'Why progress is so hard to see from the inside' },
+	{ id: 'small-signs', label: 'What change usually looks like first' },
+	{ id: 'worse-before-better', label: 'When it feels worse before it feels better' },
+	{ id: 'the-relationship', label: 'The relationship in the room' },
+	{ id: 'why-you-came', label: 'Look back at why you came' },
+	{ id: 'say-it', label: 'Say it in the room' },
 ];
-
-const SECTIONS = [...SIGNPOSTS.map((s) => ({ id: s.id, label: s.title })), { id: 'every-little-step', label: 'Every little step counts' }];
 
 const IsTherapyWorkingPage = () => (
 	<EditorialArticle
@@ -82,51 +50,119 @@ const IsTherapyWorkingPage = () => (
 		kicker="Therapy notes"
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
-		topic={{ label: 'How therapy works' }}
+		topic={{ label: 'How therapy works', to: '/individual-therapy' }}
 		hero={ARTICLE.hero}
 		heroAlt={ARTICLE.heroAlt}
-		heroWidth={1024}
-		heroHeight={1024}
-		heroPosition="object-center"
 		sections={SECTIONS}
 		faq={ARTICLE.faq}
-		inviteHeading="A first conversation is enough to begin"
+		inviteHeading="If you’re wondering about therapy"
 		inviteBody={
 			<>
-				<p>If you are thinking about starting counselling, or wondering whether the work you are already doing is on track, get in touch. We can take it from there, at a pace that feels right.</p>
+				<p>
+					Whether you’re thinking about starting therapy, or unsure about the therapy you’re already in, you’re welcome to get in touch. I offer <Link to="/individual-therapy" className={articleLinkClass}>individual counselling</Link> and{' '}
+					<Link to="/couples-counselling" className={articleLinkClass}>couples counselling</Link> in Leamington Spa and online.
+				</p>
+				<p>No pressure and no script. Just a conversation about what’s going on, and whether working together might help.</p>
 			</>
 		}
+		closing="You don’t have to feel better every week for something to be getting better."
 	>
 		<div className="eggshells-opening">
-			<p>Therapy is rarely a straight line.</p>
+			<p>You’re walking back to the car after your sixth session, and a small, awkward question arrives before you’ve found your keys. Is this actually doing anything?</p>
 		</div>
-		<p>It is more like a two-step, a shuffle and a stumble forward. Here is how to reflect, reset and trust the process, because even the smallest wins mean you are moving in the right direction.</p>
 		<p>
-			Started therapy? That is a meaningful step, and it is worth acknowledging. But after a few sessions, it is very normal to start wondering whether this is actually doing anything for you. Therapy does not always move in a straight line.
-			Sometimes it is two steps forward, one step back, and a bit of an awkward shuffle to the side. That is OK. So let us take a look at how to know whether therapy, in person or online, is getting you where you want to go.
+			You talked for fifty minutes. It felt useful at the time, mostly. But last weekend’s argument at home went the way it always goes. The 3 am worry still turns up on schedule. And you’re paying for this. So somewhere between the car park and the
+			kettle, you start rehearsing whether to cancel next week.
+		</p>
+		<p>
+			If that sounds familiar, you’re in good company. Most people wonder this at some point, and it’s a fair question to ask. It isn’t disloyal to your therapist, and it isn’t a sign that you’re doing therapy wrong.{' '}
+			<strong>It’s usually a sign that you’re taking it seriously.</strong>
+		</p>
+		<p>The trouble is that therapy is one of the hardest places to judge your own progress, for reasons that have very little to do with whether it’s working.</p>
+
+		<H2 id="hard-to-see">Why progress is so hard to see from the inside</H2>
+		<p>
+			Anyone with children will know this one. You see them every day, so you never quite see them grow. Then an aunt who hasn’t visited since the summer walks in at Christmas and says, before her coat is off, “Haven’t you shot up?” She isn’t
+			cleverer than you. She just wasn’t standing quite so close.
+		</p>
+		<p>
+			Change in therapy tends to work the same way. We live inside our own heads all week, so the shifts are small, gradual and easy to miss. We also tend to measure ourselves on our worst days rather than our ordinary ones, and we remember the argument far
+			more vividly than the three evenings that didn’t turn into one.
+		</p>
+		<p>So rather than asking “Do I feel better?”, which can change by the hour, it often helps to step back the way the aunt does, and ask a slightly different question: what am I doing now that I wasn’t doing when I started?</p>
+
+		<QuotePanel>You don’t always see yourself grow. Other people often do first.</QuotePanel>
+
+		<H2 id="small-signs">What change usually looks like first</H2>
+		<p>Real change is rarely dramatic. It tends to show up in small, ordinary moments, often before we have the words for it. You might notice that:</p>
+		<ul className="eggshells-list">
+			<li>you catch a familiar thought sooner, and recognise it as a pattern rather than the truth;</li>
+			<li>an argument still happens, but it ends sooner, or someone comes back to repair it;</li>
+			<li>you say no to something, and the sky doesn’t fall in;</li>
+			<li>you notice your shoulders rising or your jaw tightening before you react, rather than afterwards;</li>
+			<li>you talk in a session about something you have never said out loud to anyone;</li>
+			<li>someone close to you says, almost in passing, that you seem a bit different.</li>
+		</ul>
+		<p>Each one looks small on its own. Together, they are usually what change looks like while it is still happening.</p>
+
+		<H2 id="worse-before-better">When it feels worse before it feels better</H2>
+		<p>
+			Here is the part that catches many people out. Sometimes therapy feels worse for a while. Feelings you’ve kept at arm’s length for years start to come closer. Memories surface. You might leave a session more unsettled than when you arrived.
+		</p>
+		<p>
+			That can be a sign the work is reaching something that matters, not a sign that it’s failing. But there is an important difference worth holding on to. Feeling unsettled is common. Feeling dismissed, judged, ashamed or unsafe is not. If therapy is
+			leaving you feeling smaller rather than more understood, that is something to raise straight away.
+		</p>
+		<p>
+			And if at any point you feel unable to keep yourself safe, please don’t wait for your next session. Call 999 in an emergency, NHS 111, or Samaritans on 116 123, any time, day or night.
 		</p>
 
-		<QuotePanel>Little wins are still wins.</QuotePanel>
-
-		{SIGNPOSTS.map((item) => (
-			<React.Fragment key={item.id}>
-				<H2 id={item.id}>{item.title}</H2>
-				<p>{item.body}</p>
-				{item.prompts && (
-					<ul className="eggshells-prompts">
-						{item.prompts.map((p) => (
-							<li key={p}>{p}</li>
-						))}
-					</ul>
-				)}
-			</React.Fragment>
-		))}
-
-		<H2 id="every-little-step">Every little step counts</H2>
+		<H2 id="the-relationship">The relationship in the room</H2>
 		<p>
-			Therapy is a journey, and it is completely normal to wonder whether it is working, especially when progress feels slower than you were hoping. By reflecting on the journey, revisiting your goals and keeping the lines of communication open with your
-			therapist, it becomes easier to see the changes happening, even when they are small. Whether online or in person, the work is about the ups, the downs and everything in between. And every little step counts.
+			Of everything that shapes whether therapy helps, one of the most consistent is the relationship itself. Decades of research across many different approaches suggest that the working relationship between client and therapist is one of the strongest
+			predictors of a good outcome. The method matters. The person you’re sitting with, and how it feels to sit with them, matters at least as much.
 		</p>
+		<p>A few honest questions can tell you a lot:</p>
+		<ul className="eggshells-list">
+			<li>Do I feel understood here, even when I’m not explaining myself well?</li>
+			<li>Could I disagree with my therapist, and would it be all right if I did?</li>
+			<li>Am I editing what I say, and if so, what am I leaving out?</li>
+		</ul>
+		<p>
+			Every relationship has its moments of misunderstanding, and the therapy relationship is no different. What matters is whether those moments can be talked about and repaired. In my experience, some of the most useful work happens in exactly those
+			conversations.
+		</p>
+
+		<H2 id="why-you-came">Look back at why you came</H2>
+		<p>
+			Most people arrive in therapy with something specific: anxiety that won’t settle, a relationship in trouble, a loss, a decision, or simply a sense that something isn’t right. It’s worth looking back at that now. Is it still the thing you want help
+			with, or has it changed shape?
+		</p>
+		<p>
+			In Transactional Analysis, the approach I trained in, this is called a contract: a clear, shared agreement about what you want from therapy and how you’ll know when you’ve got there. It isn’t a legal document. It’s more like a map you draw
+			together and keep checking against the ground. Goals often shift as the work goes on, and that’s fine. What matters is that you both know what you are working towards now.
+		</p>
+
+		<H2 id="say-it">Say it in the room</H2>
+		<p>
+			If you’re unsure whether therapy is helping, the most useful thing you can do is say so, in the session, to your therapist. That can feel rude, or risky, as though you’re criticising someone who is trying to help. It isn’t. It’s some of the most
+			useful information a therapist can be given, and a good one will welcome it.
+		</p>
+		<p>
+			I would always rather know. It gives us the chance to look again at what you came for, what’s working, what isn’t, and whether we need to work differently. And if, after an honest conversation, it still doesn’t feel right, it is completely fine
+			to try a different therapist. Finding the right fit is part of the work, not a failure of it.
+		</p>
+
+		<aside className="eggshells-checkin" aria-labelledby="checkin-heading">
+			<p id="checkin-heading" className="eggshells-checkin-title">Some questions to sit with before your next session</p>
+			<ol className="eggshells-olist">
+				<li>What am I doing now that I wasn’t doing when I started?</li>
+				<li>What have I been side-stepping in sessions, and why?</li>
+				<li>What would I like to be different three months from now?</li>
+				<li>Is there something I haven’t yet said to my therapist about how this is going?</li>
+			</ol>
+		</aside>
+		<p>You don’t need tidy answers. Bringing even one of these questions into the room is often enough to move things on.</p>
 	</EditorialArticle>
 );
 
