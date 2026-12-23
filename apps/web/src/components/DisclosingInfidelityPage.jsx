@@ -9,7 +9,7 @@ export const ARTICLE = {
 	title: 'Telling your partner about an affair',
 	subtitle: 'What to include, and how to prepare',
 	description: "Thinking of telling your partner about an affair? A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
-	date: '',
+	date: '2026-11-19',
 	minutes: 7,
 	hero: '/disclosing-an-affair-bw-hero.webp',
 	heroAlt: 'Black-and-white photograph of a couple at a kitchen table in lamplight, seen from behind, their hands close together on the wood.',
