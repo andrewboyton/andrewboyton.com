@@ -105,3 +105,18 @@ Undo: git revert -m 1 <merge-commit> && git push origin HEAD:forms/google-forms
 ## Blog Sheet columns added, 23 Dec 2026 (Andrew's yes at 16:54)
 
 Posts tab: new columns J "Category", K "Opening", L "Portrait". Filled for the two Sheet posts: what-his-mothers-fear-taught-him-about-love (Emotional Wellbeing, reflective) and couples-therapist-after-an-affair (Relationships, cinematic). The "How to add a post" tab explains them and now says "Insights page" instead of "Blog page". The site reads columns by heading, so the new columns change nothing until the code reads them (next build step).
+
+## Release 2 published, 23 Dec 2026 (Andrew's yes at 17:08)
+
+- Merge commit: 78b193c. Undo: `git revert -m 1 78b193c && git push origin HEAD:forms/google-forms`
+- Moved to the magazine layout: walking-on-eggshells (cinematic), the-most-complex-thing, emotional-contagion, touch-boundaries (intellectual). Signature components wrap existing text only. QuotePanel replaced by PullQuote on the two therapy articles too.
+- Sections per brief v2 table: emotional contagion now Psychology; is-therapy-working now Personal Growth.
+- Sheet posts read Category, Opening, Portrait (blank opening = reflective). Verified live: what-his-mothers-fear shows the Emotional Wellbeing label from the Sheet.
+- Tests before release: typecheck, lint, build pass; word-for-word comparison with the 23 Dec baseline found no changed article sentence; axe 0 violations at 390 and 1440 on six articles and /insights; one H1, no overflow.
+- New one-line "why" texts in Further reading are the only new wording.
+
+## New article: Falling in love is one thing (23 Dec 2026, Andrew's yes at 17:08)
+
+- Andrew's text, edited for clarity (Doc 1ZesFz192kB-SNy_KFgwc3REge_gTftJawqW4BglWObg). Grammarly score 98; accepted 3 suggestions (give/receive wording, closing line "every time they meet", heading comma); kept 7 as deliberate voice (two heading full stops, "actually", "There is something fascinating", "given ourselves permission", two "exactly").
+- Hero from the Gemini Gem in house black-and-white style; merge 8fcba83. No phone portrait crop: no 4:5 crop keeps both people in frame.
+- Sheet row 6: Relationships, reflective, Show Yes.
