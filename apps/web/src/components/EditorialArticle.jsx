@@ -5,6 +5,7 @@ import Img from '@/components/Img';
 import { CONTACT } from '@/config/site';
 import { formatDate } from '@/lib/format-date';
 import { faqId } from '@/lib/faq';
+import { FurtherReading } from '@/components/EditorialComponents';
 
 /**
  * The shared editorial layout for every blog article (Dec 2026), first built
@@ -94,6 +95,71 @@ export const ArticleFaq = ({ items }) => (
 	</section>
 );
 
+/** Puts `accent` (a phrase inside the title) in italic serif, for the magazine headline. */
+const accentTitle = (title, accent) => {
+	if (!accent || !title.includes(accent)) return title;
+	const [before, after] = title.split(accent);
+	return (
+		<>
+			{before}
+			<em className="mag-title-accent">{accent}</em>
+			{after}
+		</>
+	);
+};
+
+/**
+ * Magazine opening (style guide section 12): full-bleed black-and-white photo
+ * with a navy overlay and oversized ivory headline on large screens; on phones
+ * the photo sits above the headline so nothing is hard to read.
+ */
+const MagazineOpening = ({ title, titleAccent, subtitle, kicker, series, minutes, date, dateLabel, topic, hero, heroAlt }) => (
+	<header className="mag-opening">
+		<nav aria-label="Breadcrumb" className="mag-breadcrumb">
+			<ol>
+				<li><Link to="/">Home</Link></li>
+				<li aria-hidden="true">/</li>
+				<li><Link to="/insights">Insights</Link></li>
+				{topic && (
+					<>
+						<li aria-hidden="true">/</li>
+						<li>{topic.to ? <Link to={topic.to}>{topic.label}</Link> : topic.label}</li>
+					</>
+				)}
+			</ol>
+		</nav>
+		<div className="mag-opening-frame">
+			{hero && (
+				<Img src={hero} alt={heroAlt} width="1600" height="800" fetchPriority="high" decoding="async" sizes="100vw" className="mag-opening-img" />
+			)}
+			<div className="mag-opening-text">
+				<p className="mag-labels">
+					<span>{kicker}</span>
+					{series && (
+						<>
+							<span aria-hidden="true" className="mag-labels-rule" />
+							<span>{series}</span>
+						</>
+					)}
+				</p>
+				<h1 className="mag-title">{accentTitle(title, titleAccent)}</h1>
+				{subtitle && <p className="mag-standfirst">{subtitle}</p>}
+				<p className="mag-byline">
+					By <Link to="/about">Andrew Boyton</Link>
+					<span aria-hidden="true"> · </span>
+					{minutes} min read
+					{dateLabel && (
+						<>
+							<span aria-hidden="true"> · </span>
+							<time dateTime={date}>{dateLabel}</time>
+						</>
+					)}
+				</p>
+			</div>
+		</div>
+	</header>
+);
+
 const DEFAULT_INVITE_BODY = (
 	<>
 		<p>If something in this article feels familiar, therapy can offer a calm, confidential place to begin understanding what is happening, on your own or together with your partner.</p>
@@ -135,16 +201,37 @@ const EditorialArticle = ({
 	closing,
 	notice,
 	faq,
+	variant = 'standard',
+	series,
+	titleAccent,
+	reflectQuestion,
+	further,
 	children,
 }) => {
 	const dateLabel = formatDate(date);
 	if (faq?.length) sections = [...sections, { id: 'common-questions', label: 'Common questions' }];
 	const hasContents = sections.length > 1;
+	const magazine = variant === 'magazine';
 
 	return (
-		<div className="eggshells bg-background">
+		<div className={`eggshells bg-background ${magazine ? 'mag' : ''}`}>
 			{notice}
 
+			{magazine ? (
+				<MagazineOpening
+					title={title}
+					titleAccent={titleAccent}
+					subtitle={subtitle}
+					kicker={kicker}
+					series={series}
+					minutes={minutes}
+					date={date}
+					dateLabel={dateLabel}
+					topic={topic}
+					hero={hero}
+					heroAlt={heroAlt}
+				/>
+			) : (
 			<header className="border-t border-accent/50">
 				<div className="mx-auto max-w-[60rem] px-5 sm:px-8 pt-8 sm:pt-12">
 					<nav aria-label="Breadcrumb">
@@ -212,6 +299,7 @@ const EditorialArticle = ({
 					</figure>
 				)}
 			</header>
+			)}
 
 			<div
 				className={`mx-auto max-w-[66rem] px-5 sm:px-8 py-12 sm:py-16 ${hasContents ? 'lg:grid lg:grid-cols-[minmax(0,700px)_220px] lg:justify-between lg:gap-16' : 'max-w-[48rem]'}`}
@@ -232,6 +320,16 @@ const EditorialArticle = ({
 					{children}
 
 					{faq?.length ? <ArticleFaq items={faq} /> : null}
+
+					{magazine && closing && (
+						<div className="mag-conclusion">
+							<p className="mag-panel-label">A closing thought</p>
+							<p className="mag-conclusion-text">{closing}</p>
+							{reflectQuestion && <p className="mag-conclusion-question">{reflectQuestion}</p>}
+						</div>
+					)}
+
+					{magazine && further?.length ? <FurtherReading items={further} /> : null}
 
 					<section className="eggshells-invite" aria-labelledby="invite-heading">
 						<h2 id="invite-heading" className="font-serif text-3xl sm:text-4xl leading-tight text-primary">
@@ -255,7 +353,7 @@ const EditorialArticle = ({
 						</p>
 					</section>
 
-					{closing && <p className="eggshells-closing">{closing}</p>}
+					{!magazine && closing && <p className="eggshells-closing">{closing}</p>}
 
 					<footer className="eggshells-author" aria-label="About the author">
 						<Img

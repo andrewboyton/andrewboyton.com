@@ -365,7 +365,110 @@ li.text-accent.uppercase {
 
 	.eggshells a:focus-visible, .eggshells summary:focus-visible { @apply outline outline-2 outline-offset-4 outline-primary; }
 }
+/*
+  Editorial magazine layer (style guide section 12, 23 Dec 2026).
+  Opt in with <EditorialArticle variant="magazine">. Navy #101928 anchor,
+  warmer gold #BE892D (text on light #7D591C, on navy #E3B866), ivory
+  #F8F6F2, parchment #EFE7D8, taupe #CFC4B3. Photos stay black and white.
+*/
+@layer components {
+	.mag { --mag-navy: #101928; --mag-ivory: #F8F6F2; --mag-parchment: #EFE7D8; --mag-taupe: #CFC4B3; --mag-gold: #BE892D; --mag-gold-text: #7D591C; --mag-gold-on-navy: #E3B866; }
+
+	/* Opening */
+	.mag-opening { background: var(--mag-navy); color: var(--mag-ivory); }
+	.mag-breadcrumb { @apply mx-auto max-w-[75rem] px-5 sm:px-8 py-4; }
+	.mag-breadcrumb ol { @apply flex flex-wrap items-center gap-2 text-[13px]; color: rgb(248 246 242 / 0.75); }
+	.mag-breadcrumb a { @apply underline-offset-4 hover:underline; color: inherit; }
+	.mag-opening-frame { position: relative; }
+	.mag-opening-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 45%; }
+	.mag-opening-text { @apply mx-auto max-w-[75rem] px-5 sm:px-8 pt-8 pb-12; }
+	.mag-labels { @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.2em] sm:tracking-[0.28em]; color: var(--mag-gold-on-navy); }
+	.mag-labels-rule { display: inline-block; width: 0.35rem; height: 0.35rem; border-radius: 9999px; background: var(--mag-gold); }
+	@media (min-width: 640px) { .mag-labels-rule { width: 2.25rem; height: 1px; border-radius: 0; } }
+	.mag-title { @apply mt-5 font-serif; font-weight: 500; font-size: clamp(2.6rem, 9vw, 3.4rem); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; max-width: 18ch; color: var(--mag-ivory); }
+	.mag-title-accent { font-style: italic; color: var(--mag-gold-on-navy); }
+	.mag-standfirst { @apply mt-5 font-serif italic; font-size: clamp(1.375rem, 4.5vw, 2rem); line-height: 1.3; max-width: 34rem; color: rgb(248 246 242 / 0.88); text-wrap: balance; }
+	.mag-byline { @apply mt-6 text-[13px] tracking-[0.04em]; color: rgb(248 246 242 / 0.8); }
+	.mag-byline a { @apply underline underline-offset-4; color: var(--mag-ivory); text-decoration-color: var(--mag-gold); }
+	@media (min-width: 1024px) {
+		.mag-opening-frame { min-height: min(82vh, 760px); display: flex; align-items: flex-end; }
+		.mag-opening-img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 60% 40%; }
+		.mag-opening-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(16 25 40 / 0.94) 0%, rgb(16 25 40 / 0.82) 38%, rgb(16 25 40 / 0.25) 72%, rgb(16 25 40 / 0.1) 100%); }
+		.mag-opening-text { position: relative; z-index: 1; width: 100%; padding-top: 8rem; padding-bottom: 4.5rem; }
+		.mag-title { font-size: clamp(4.25rem, 6.4vw, 6.75rem); max-width: 12ch; }
+	}
+
+	/* Shared panel label */
+	.mag-panel-label { @apply text-[12px] font-medium uppercase tracking-[0.26em]; color: var(--mag-gold-text); }
+
+	/* Pull quote: full width of the reading column and beyond on desktop */
+	.mag-pull { @apply my-16 py-12 sm:py-16 border-y; border-color: var(--mag-gold); }
+	@media (min-width: 1024px) { .mag-pull { margin-left: -5rem; margin-right: -5rem; padding-left: 5rem; padding-right: 5rem; } }
+	.mag-pull blockquote p { @apply font-serif italic text-primary; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.1; text-wrap: balance; }
+	.mag-pull blockquote p::before { content: '\201C'; display: block; font-size: 1.6em; line-height: 0.6; color: var(--mag-gold); font-style: normal; margin-bottom: 0.15em; }
+	.mag-pull figcaption { @apply mt-6 text-[12px] font-medium uppercase tracking-[0.26em]; color: var(--mag-gold-text); }
+
+	/* Panels */
+	.mag-panel { @apply my-12 px-6 py-8 sm:px-10 sm:py-10; }
+	.mag-panel-body { @apply mt-4; }
+	.mag-panel-body p + p { @apply mt-4; }
+	.mag-panel--insight { background: var(--mag-navy); }
+	.mag-panel--insight .mag-panel-label { color: var(--mag-gold-on-navy); }
+	.mag-panel--insight .mag-panel-body p { @apply font-serif; font-size: clamp(1.5rem, 4vw, 1.875rem); line-height: 1.35; color: var(--mag-ivory); }
+	.mag-panel--insight .mag-panel-body strong { color: var(--mag-gold-on-navy); font-weight: 600; }
+	.mag-panel--practice { background: var(--mag-parchment); border-left: 3px solid var(--mag-gold); }
+	.mag-panel--expert { background: transparent; border: 1px solid var(--mag-taupe); }
+
+	/* Important distinction */
+	.mag-distinction { @apply my-12; }
+	.mag-distinction dl { @apply mt-4 grid gap-px sm:grid-cols-2; background: var(--mag-taupe); }
+	.mag-distinction dl > div { @apply px-6 py-7 sm:px-8; background: var(--mag-parchment); }
+	.mag-distinction dl > div + div { background: var(--mag-ivory); }
+	.mag-distinction dt { @apply font-serif italic text-primary; font-size: clamp(1.75rem, 4.5vw, 2.25rem); line-height: 1.1; }
+	.mag-distinction dd { @apply mt-3 text-[1.0625rem] leading-relaxed text-foreground/85; }
+
+	/* Reflection */
+	.mag-reflection { @apply my-14 text-center px-4 sm:px-10; }
+	.mag-reflection-text { @apply mt-5 font-serif italic text-primary; font-size: clamp(1.625rem, 4.6vw, 2.25rem); line-height: 1.25; text-wrap: balance; }
+	.mag-reflection::before { content: ''; display: block; width: 3rem; height: 1px; margin: 0 auto 1.5rem; background: var(--mag-gold); }
+
+	/* Numbered framework */
+	.mag-framework { @apply my-10 space-y-0 pl-0; list-style: none; }
+	.mag-framework li { @apply grid gap-4 py-7 border-t; grid-template-columns: 4.5rem minmax(0, 1fr); border-color: var(--mag-taupe); }
+	.mag-framework li:last-child { @apply border-b; }
+	.mag-framework-num { @apply font-serif leading-none; font-size: 3.5rem; color: var(--mag-gold); font-variant-numeric: lining-nums; }
+	.mag-framework-title { @apply font-serif text-primary text-[1.625rem] leading-snug; }
+	.mag-framework-body { @apply mt-2; }
+	@media (min-width: 640px) { .mag-framework li { grid-template-columns: 6rem minmax(0, 1fr); } .mag-framework-num { font-size: 4.5rem; } }
+
+	/* Conclusion */
+	.mag-conclusion { @apply mt-20 pt-12 border-t text-center; border-color: var(--mag-gold); }
+	.mag-conclusion-text { @apply mt-5 font-serif italic text-primary; font-size: clamp(1.875rem, 5.5vw, 2.75rem); line-height: 1.18; text-wrap: balance; }
+	.mag-conclusion-question { @apply mt-6 text-[1.0625rem] leading-relaxed text-foreground/80; }
+
+	/* Further reading */
+	.mag-further { @apply mt-20; }
+	.mag-further-heading { @apply font-serif text-primary text-[2rem] sm:text-[2.5rem] leading-tight; }
+	.mag-further ul { @apply mt-8 grid gap-10 sm:grid-cols-2; list-style: none; padding: 0; }
+	.mag-further-lead { grid-column: 1 / -1; }
+	.mag-further-card { @apply flex flex-col; text-decoration: none; }
+	.mag-further-card, .mag-further-card * { text-decoration-line: none; }
+	.mag-further-img { @apply w-full object-cover transition-transform duration-500; aspect-ratio: 4 / 3; }
+	.mag-further-lead .mag-further-img { aspect-ratio: 2 / 1; }
+	.mag-further-card:hover .mag-further-img { transform: scale(1.02); }
+	.mag-further-card { overflow: hidden; }
+	.mag-further-topic { @apply mt-4 text-[11px] font-medium uppercase tracking-[0.26em]; color: var(--mag-gold-text); }
+	.mag-further-title { @apply mt-2 font-serif text-primary text-[1.625rem] leading-snug; }
+	.mag-further-lead .mag-further-title { font-size: clamp(1.875rem, 4vw, 2.5rem); }
+	.mag-further-why { @apply mt-2 text-[1rem] leading-relaxed text-foreground/80; }
+	.mag-further-more { @apply mt-3 inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.16em] text-primary; }
+	.mag-further-card:hover .mag-further-title, .mag-further-card:focus-visible .mag-further-title { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--mag-gold); }
+
+	.mag a:focus-visible { @apply outline outline-2 outline-offset-4; outline-color: var(--mag-gold); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+	.mag-further-img { transition: none; }
 	.eggshells-chevron { transition: none; }
 	html:has(.eggshells) { scroll-behavior: auto !important; }
 }
