@@ -103,12 +103,12 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
 		slug: 'is-therapy-working',
 		to: '/insights/is-therapy-working',
-		title: 'Is therapy working?',
-		summary: 'How to tell whether therapy is helping you move in the right direction.',
-		date: '',
+		title: 'Is my therapy working?',
+		summary: 'Why progress is so hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.',
+		date: '2026-12-23',
 		topic: 'How therapy works',
-		image: '/is-therapy-working-hero-800w.webp',
-		imageAlt: 'A calm therapy room with a single armchair near a window.',
+		image: '/is-therapy-working-2026-hero-800w.webp',
+		imageAlt: 'A woman in a wool coat walks along a Regency street in Leamington Spa towards her car, looking thoughtfully down the road.',
 	},
 ];
 
