@@ -7,7 +7,7 @@ import { goToThankYou } from '@/lib/lead-handoff';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
 import Img from '@/components/Img';
-const ROOM_IMG = '/individual-therapy-room.webp';
+const ROOM_IMG = '/individual-therapy-room-bw.webp';
 const CHALLENGES = [{
   label: 'Anxiety',
   to: '/specialisms/anxiety'
@@ -36,34 +36,34 @@ const CHALLENGES = [{
 const STEPS = [{
   n: '01',
   title: 'Get in touch',
-  body: 'Send a confidential message or call. You do not need to have the right words ready. A short note about what is bringing you is enough.'
+  body: 'Drop me a message or ring. Half-formed is fine. Plenty of first emails say some version of “I’m not sure where to begin”.'
 }, {
   n: '02',
   title: 'A first conversation',
-  body: 'We start with a free initial conversation so you can get a sense of how I work, and whether it feels like a good fit, before any commitment.'
+  body: 'First, a free 15-minute call, then a free 30-minute session, with no obligation to continue. You get a feel for me, and I get a sense of what you’re carrying.'
 }, {
   n: '03',
   title: 'Agree a rhythm',
-  body: 'If we decide to work together, we agree a regular time, in person at 19 Binswood Street or online. You can come weekly, or at a pace that suits you. There is no lock-in contract.'
+  body: 'If it feels right, we agree a regular slot, in person at 19 Binswood Street or online. Weekly suits most people. Some prefer a slower rhythm. There’s no contract tying you in.'
 }];
 const FAQS = [{
   q: 'Who is individual therapy for?',
-  a: 'Individual therapy is for adults who want a private, one-to-one space. People come with anxiety, low mood, grief, trauma, relationship patterns, addiction, questions of identity, or a sense that something in life is not working. You do not need a diagnosis, and you do not need to be in crisis.'
+  a: 'Adults who want a private place to think out loud. People bring anxiety, low mood, grief, trauma, addiction, questions about identity, or a pattern in their relationships they’re tired of repeating. Some can’t name it at all yet. You don’t need a diagnosis, and you don’t have to be in crisis to come.'
 }, {
   q: 'How is this different from couples or family work?',
-  a: 'Individual therapy is just you and me. The focus is your inner life, your history and the patterns that show up in relationships and work. If the difficulty sits mainly between you and a partner or family, couples counselling or family therapy may be a better fit, and we can talk that through.'
+  a: 'Here it’s just you and me, and the focus is your story: where you’ve come from, what goes on inside, and how that shows up at home and at work. If the trouble really lives between you and a partner, or within your family, couples counselling or family therapy might be the better route. We can work that out together.'
 }, {
   q: 'Where do sessions take place?',
-  a: 'Face-to-face sessions are held in the therapy room on the top floor of 19 Binswood Street, Leamington Spa, CV32 5RW. Online sessions are available across the UK if meeting from home feels easier, or if you live further afield.'
+  a: 'Face-to-face sessions are held in the therapy room on the top floor of 19 Binswood Street, Leamington Spa, CV32 5RW. Online sessions are available across the UK, if meeting from home feels easier or you live further afield.'
 }, {
   q: 'How long are sessions, and what do they cost?',
-  a: 'One-to-one sessions are typically 60 minutes. Fees depend on the type of work. I share current fees when we first get in touch, and I keep some lower-fee spaces for people on limited incomes. There is no charge for the initial conversation.'
+  a: 'One-to-one sessions are typically 60 minutes. Fees depend on the type of work. I share current fees when we first get in touch, and I keep some lower-fee spaces for people on limited incomes. The first 15-minute call and 30-minute session are free.'
 }, {
   q: 'How many sessions will I need?',
-  a: 'Therapy can be short or longer term. It is unusual for the work to last fewer than six sessions, and some people continue for much longer. We review as we go, and you decide the pace. You are not locked into a package.'
+  a: 'Honestly, it depends. Some people come for a few months, some for much longer. It’s unusual for the work to last fewer than six sessions. We check in on how it’s going along the way, and the pace is yours. There’s no package to sign up to.'
 }, {
   q: 'Are sessions confidential?',
-  a: 'Yes. What you say stays in the room, except where there is a serious risk of harm to you or someone else, or where the law requires otherwise. I am an Individual Member of the BACP and work to its ethical framework, including regular supervision.'
+  a: 'Yes. What you say stays in the room, except where there is a serious risk of harm to you or someone else, or where the law requires otherwise. I’m an Individual Member of BACP and work to its Ethical Framework, which includes regular supervision.'
 }];
 const IndividualTherapyPage = () => {
   const navigate = useNavigate();
@@ -167,7 +167,7 @@ const IndividualTherapyPage = () => {
                             Therapy, for you · Leamington Spa
                         </p>
                         <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.4rem] leading-[0.95] text-primary">Individual Therapy</h1>
-                        <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">Confidential counselling and psychotherapy, in person in Leamington Spa or online. A safe place to start from wherever you are.</p>
+                        <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">There’s rarely one reason people get in touch. A marriage has gone quiet. Sleep has gone. Or nothing dramatic has happened at all, and that’s the trouble. Individual therapy gives you an hour that’s yours, to talk properly, in Leamington Spa or online.</p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <a href="#contact" className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors">
                                 Book a free initial conversation
@@ -176,12 +176,12 @@ const IndividualTherapyPage = () => {
                                 Ask a question
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
-                        <p className="mt-7 text-sm text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shield-check text-accent"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Individual Member of BACP</span></p>
+                        <p className="mt-5 text-sm text-muted-foreground leading-relaxed max-w-md">Your first step: a free 15-minute call, then a free 30-minute session, with no obligation to continue.</p>
+                        <p className="mt-7 text-sm text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1"><span className="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shield-check text-accent"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Individual Member of BACP</span><span aria-hidden="true">·</span><span>In practice since 2005</span></p>
                     </div>
                     <div className="overflow-hidden">
                         {/* eslint-disable-next-line react/no-unknown-property */}
-                        <Img src={ROOM_IMG} width="1200" height="686" alt="A quiet therapy armchair in warm afternoon light, the kind of room used for individual therapy in Leamington Spa" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
+                        <Img src={ROOM_IMG} width="1200" height="825" alt="Black-and-white photograph of a quiet counselling room on a winter afternoon: a client seen from behind in an armchair by a tall sash window, with an empty chair facing them" className="w-full aspect-[16/11] object-cover" fetchPriority="high" decoding="async" />
                     </div>
                 </div>
             </section>
@@ -189,7 +189,7 @@ const IndividualTherapyPage = () => {
             <section className="bg-accent text-accent-foreground">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <p className="font-serif text-xl sm:text-2xl">
-                        Not sure yet? Start with a free initial conversation.
+                        Not sure yet? Start with a free 15-minute call.
                     </p>
                     <a href="#contact" className="inline-flex items-center justify-center bg-primary px-5 py-3 text-[12px] tracking-[0.16em] uppercase text-primary-foreground shrink-0">
                         Ask a question
@@ -206,11 +206,11 @@ const IndividualTherapyPage = () => {
                         {[{
             icon: MessageCircle,
             title: 'One practitioner',
-            body: 'You work with me throughout, not a rota of therapists. The relationship is the work, and it has time to deepen.'
+            body: 'You see me. Same chair, same person, every week. That matters more than most people expect, because so much of the work happens in the relationship itself.'
           }, {
             icon: ShieldCheck,
             title: 'Confidential by design',
-            body: 'Sessions are private, held to BACP ethical standards, and supported by regular clinical supervision.'
+            body: 'What’s said in the room stays there. I follow the BACP Ethical Framework, and I take my own work to supervision regularly.'
           }, {
             icon: CalendarCheck,
             title: 'In the room, or at home',
@@ -235,9 +235,9 @@ const IndividualTherapyPage = () => {
                             Here for the ordinary and the overwhelming.
                         </h2>
                         <p className="mt-5 text-foreground/70 leading-relaxed">
-                            Mental health is not a fixed state. Most of us move up and down it across a lifetime.
-                            Individual therapy is a place to think about what is happening now, and what keeps
-                            repeating, without having to perform being fine.
+                            Nobody stays on an even keel for a whole life. I certainly haven’t. There are months
+                            when we manage, and months when we really don’t. This is somewhere to look at what’s
+                            going on now, and at whatever keeps coming back round, without the effort of seeming fine.
                         </p>
                     </div>
                     <div className="mt-10 flex flex-wrap gap-3">
@@ -256,8 +256,8 @@ const IndividualTherapyPage = () => {
                     <div className="max-w-xl">
                         <h2 className="font-serif text-4xl sm:text-5xl leading-[1.05]">How it works</h2>
                         <p className="mt-4 text-primary-foreground/70 leading-relaxed">
-                            Come once to see if it fits, or come every week. There is no contract locking you in.
-                            Wherever you are starting from, we begin there.
+                            Try a session and see. No contract, and no bundle of sessions to pay for up front.
+                            You start where you are, which is the only place anyone can start.
                         </p>
                     </div>
                     <ol className="mt-12 grid gap-px bg-white/10 md:grid-cols-3 border border-white/10">
@@ -278,9 +278,11 @@ const IndividualTherapyPage = () => {
                             An integrative approach, shaped around you.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed">
-                            I draw on psychodynamic, humanistic, existential and relational thinking, including
-                            the R-Model, rather than fitting you to a single method. Some sessions are mostly
-                            conversation. Others use a specific reflection when it would help. You set the pace.
+                            I trained in Transactional Analysis at the Berne Institute and have been in practice
+                            since 2005. Along the way I’ve borrowed from psychodynamic, humanistic and existential
+                            work, and built a relational framework of my own, the R-Model. In practice, that means
+                            there’s no script. Some weeks we just talk. Now and then I’ll suggest an exercise if it
+                            might help. You decide how fast we go.
                         </p>
                         <p className="mt-4 text-foreground/75 leading-relaxed">
                             The same practice also offers{' '}
@@ -289,7 +291,7 @@ const IndividualTherapyPage = () => {
                             <Link to="/family-therapy" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">family therapy</Link>
                             {' '}when the difficulty is shared, and{' '}
                             <Link to="/leamington-spa-counselling" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">counselling in Leamington Spa</Link>
-                            {' '}for people looking locally. If you would prefer to meet outdoors, you can also explore{' '}
+                            {' '}for people looking locally. If you’d prefer to meet outdoors, you can also explore{' '}
                             <Link to="/walk-and-talk-therapy" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">walk and talk therapy</Link>.
                         </p>
                         <Link to="/modalities" className="mt-7 inline-flex items-center gap-2 text-[12px] tracking-[0.16em] uppercase text-primary hover:text-accent">
@@ -353,11 +355,11 @@ const IndividualTherapyPage = () => {
                     <div>
                         <p className="text-[11px] uppercase tracking-[0.28em] text-accent mb-4">Let&apos;s begin</p>
                         <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.05]">
-                            A first conversation, when you are ready.
+                            A first conversation, when you’re ready.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed max-w-md">
-                            Send a message and I will reply personally, usually within one working day. Or call if that
-                            feels simpler. Nothing you write here is shared.
+                            Write a few lines and I’ll answer them myself, normally within one working day. Or pick
+                            up the phone if that’s easier. Whatever you send stays private.
                         </p>
                         <a href={CONTACT.telHref} className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
                             <Phone size={15} className="text-accent" /> {CONTACT.phoneDisplay}

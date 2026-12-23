@@ -350,5 +350,13 @@
    1600
   ],
   "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/individual-therapy-room-bw.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 656px"
  }
 }
