@@ -107,8 +107,8 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		summary: 'Why progress is so hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.',
 		date: '2026-12-23',
 		topic: 'How therapy works',
-		image: '/is-therapy-working-2026-hero-800w.webp',
-		imageAlt: 'A woman in a wool coat walks along a Regency street in Leamington Spa towards her car, looking thoughtfully down the road.',
+		image: '/is-therapy-working-bw-hero-800w.webp',
+		imageAlt: 'Black-and-white photograph of a woman in a dark coat, seen from behind, pausing in a doorway with her keys in her hand.',
 	},
 ];
 
