@@ -72,16 +72,22 @@ export const ImportantDistinction = ({ title = 'An important distinction', left,
 );
 
 /** Pause & Reflect: one question in empty space, with an optional small photograph. */
-export const Reflection = ({ title = 'Pause & Reflect', image, imageAlt = '', children }) => (
-	<aside className="mag-reflection" aria-label={title}>
-		{image && <Img src={image} alt={imageAlt} width="480" height="600" loading="lazy" decoding="async" sizes="160px" className="mag-reflection-img" />}
-		<Label>{title}</Label>
-		<p className="mag-reflection-text">{children}</p>
-	</aside>
-);
+export const Reflection = ({ title = 'Pause & Reflect', image, imageAlt = '', block = false, children }) => {
+	// block: children are their own elements (several questions, or a list).
+	const Body = block ? 'div' : 'p';
+	return (
+		<aside className="mag-reflection" aria-label={title}>
+			{image && <Img src={image} alt={imageAlt} width="480" height="600" loading="lazy" decoding="async" sizes="160px" className="mag-reflection-img" />}
+			<Label>{title}</Label>
+			<Body className={`mag-reflection-text${block ? ' mag-reflection-text--block' : ''}`}>{children}</Body>
+		</aside>
+	);
+};
 
 /** Large numbered steps. Each item: { title, body }. */
-export const NumberedFramework = ({ items }) => (
+export const NumberedFramework = ({ items, title }) => (
+	<>
+	{title && <Label>{title}</Label>}
 	<ol className="mag-framework">
 		{items.map((item, i) => (
 			<li key={item.title}>
@@ -95,6 +101,7 @@ export const NumberedFramework = ({ items }) => (
 			</li>
 		))}
 	</ol>
+	</>
 );
 
 /** A list set as a ruled checklist. Pass the article's own <li> items as children. */

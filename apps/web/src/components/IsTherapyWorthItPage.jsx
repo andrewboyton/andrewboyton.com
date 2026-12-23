@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
-import EditorialArticle, { H2, QuotePanel, articleLinkClass } from '@/components/EditorialArticle';
+import EditorialArticle, { H2, articleLinkClass } from '@/components/EditorialArticle';
+import { PullQuote } from '@/components/EditorialComponents';
 
 /** "Is therapy worth the investment?" on the shared editorial layout (Dec 2026). Text unchanged. */
 
@@ -122,7 +123,7 @@ const IsTherapyWorthItPage = () => (
 			helping, you may find <Link to="/insights/is-therapy-working" className={articleLinkClass}>Is Therapy Working?</Link> useful.
 		</p>
 
-		<QuotePanel>What matters is whether the process offers something meaningful to you.</QuotePanel>
+		<PullQuote>What matters is whether the process offers something meaningful to you.</PullQuote>
 
 		<H2 id="realistic-offer">What can therapy realistically offer?</H2>
 		<p>Therapy is not a magic fix, and no ethical therapist should promise guaranteed results.</p>

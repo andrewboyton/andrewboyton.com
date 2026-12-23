@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router';
 import Img from '@/components/Img';
-import EditorialArticle, { H2, QuotePanel, SafetyPanel, articleLinkClass } from '@/components/EditorialArticle';
+import EditorialArticle, { H2, SafetyPanel, articleLinkClass } from '@/components/EditorialArticle';
+import { PullQuote, KeyInsight, ImportantDistinction, Reflection, Checklist } from '@/components/EditorialComponents';
 
 /**
  * "Walking on eggshells in a relationship": an editorial, magazine-style
@@ -48,7 +49,16 @@ const WalkingOnEggshellsPage = () => (
 	<EditorialArticle
 		title={EGGSHELLS.title}
 		subtitle={EGGSHELLS.subtitle}
-		kicker="Relationship notes"
+		variant="magazine"
+		opening="cinematic"
+		kicker="Relationships"
+		series="Relationship Notes"
+		titleAccent="eggshells"
+		further={[
+			{ slug: 'the-most-complex-thing-two-people-ever-build', why: 'Why two decent people can still end up stuck in the same argument.' },
+			{ slug: 'emotional-contagion-relationships-leamington-spa', why: 'If you can feel the mood in the house change before anyone speaks.' },
+			{ slug: 'key-things-to-include-when-disclosing-infidelity', why: 'On telling the whole truth when honesty feels like a risk.' },
+		]}
 		minutes={EGGSHELLS.minutes}
 		date={EGGSHELLS.date}
 		topic={{ label: 'Couples', to: '/couples-counselling' }}
@@ -79,7 +89,7 @@ const WalkingOnEggshellsPage = () => (
 			<p>It is an expression we use quite casually, but the experience behind it can be anything but casual. It can be lonely, exhausting and confusing, particularly when the person you are trying not to upset is someone you love.</p>
 			<p>Because here is the difficult thing about relationships: <strong>we can love someone very much and still feel frightened of their reactions.</strong></p>
 
-			<QuotePanel>A relationship should be somewhere you can breathe.</QuotePanel>
+			<PullQuote>A relationship should be somewhere you can breathe.</PullQuote>
 
 			<H2 id="what-it-means">What does walking on eggshells mean?</H2>
 			<p>When we fall in love, we generally hope to find someone with whom we can be ourselves. We want to be known. We want to be understood. We want to be able to say what we think, share what we feel and have the occasional disagreement without wondering whether the relationship is about to fall apart.</p>
@@ -87,16 +97,10 @@ const WalkingOnEggshellsPage = () => (
 			<p>We watch our partner’s mood. We listen for a change in their voice. We notice whether they seem distant, irritated or preoccupied. We become rather good at predicting what might upset them.</p>
 			<p>At first, this might seem like being thoughtful. We tell ourselves that we are being considerate, that we know our partner well, that we are choosing our battles. And sometimes we are.</p>
 			<p>There is nothing wrong with being sensitive to another person’s feelings. In fact, it is one of the things that makes relationships possible. But there is a difference between being considerate and feeling responsible for keeping another person emotionally settled.</p>
-			<dl className="eggshells-contrast">
-				<div>
-					<dt>Consideration says</dt>
-					<dd>“I care about how this affects you.”</dd>
-				</div>
-				<div>
-					<dt>Walking on eggshells says</dt>
-					<dd>“I am afraid of what will happen if I get this wrong.”</dd>
-				</div>
-			</dl>
+			<ImportantDistinction
+				left={{ term: 'Consideration says', text: '“I care about how this affects you.”' }}
+				right={{ term: 'Walking on eggshells says', text: '“I am afraid of what will happen if I get this wrong.”' }}
+			/>
 			<p>That is a very different experience.</p>
 
 			<H2 id="how-did-we-get-here">How did we get here?</H2>
@@ -111,11 +115,11 @@ const WalkingOnEggshellsPage = () => (
 			<p>And the pattern can become more powerful than either of us.</p>
 
 			<H2 id="when-it-becomes-a-problem">When does being careful become a problem?</H2>
-			<ul className="eggshells-list">
+			<Checklist>
 				<li>Perhaps you have stopped telling your partner when you are disappointed.</li>
 				<li>Perhaps you have learnt to say “it’s fine” when it isn’t.</li>
 				<li>Perhaps you have become very good at apologising, even when you are not sure what you have done.</li>
-			</ul>
+			</Checklist>
 			<p>You might notice that you feel a sense of relief when your partner is in a good mood. You can relax a little. You can be yourself, at least for a while.</p>
 			<p>Then something changes. A look. A comment. A silence. And you find yourself wondering what you have done.</p>
 
@@ -134,10 +138,10 @@ const WalkingOnEggshellsPage = () => (
 
 			<p>Over time, this can affect the way you see yourself. You may become less confident in your own judgement. You may find it difficult to know what you want. You may begin to question whether your feelings are reasonable, whether your needs are too much, or whether you are simply too sensitive.</p>
 			<p>Sometimes the person walking on eggshells becomes so focused on the other person’s feelings that they lose touch with their own. It is worth asking yourself:</p>
-			<div className="eggshells-reflect">
+			<Reflection block>
 				<p>What have I stopped saying because I am afraid of the response?</p>
 				<p>What parts of myself have I learnt to hide in order to keep this relationship peaceful?</p>
-			</div>
+			</Reflection>
 			<p>These are not questions about blame. They are questions about what is happening to you.</p>
 
 			<H2 id="if-it-is-you">What if I am the person people walk on eggshells around?</H2>
@@ -165,7 +169,9 @@ const WalkingOnEggshellsPage = () => (
 			<p>We can begin to recognise the difference between expressing a need and making a demand, between taking space and withdrawing affection, between being hurt and making someone else responsible for repairing that hurt.</p>
 			<p>And we can practise something that sounds simple but can be surprisingly difficult: <strong>listening to another person without immediately preparing our defence.</strong></p>
 			<p>Therapy can help couples develop a greater understanding of themselves and one another. It can help them recognise recurring patterns, communicate more honestly, establish boundaries and find ways of repairing the relationship after conflict.</p>
-			<p>The aim is not to make you agree about everything. Nor is it to make one person responsible for keeping the other happy. The aim is to create enough emotional safety for both people to be themselves, while remaining connected.</p>
+			<KeyInsight>
+				<p>The aim is not to make you agree about everything. Nor is it to make one person responsible for keeping the other happy. The aim is to create enough emotional safety for both people to be themselves, while remaining connected.</p>
+			</KeyInsight>
 			<p>Sometimes this makes it possible to begin again. Sometimes it helps a couple recognise that they have reached the end of their relationship, and find a way of ending it with greater understanding and care.</p>
 			<p>Therapy is not about persuading you to stay together at any cost. It is about helping you understand what is happening and what is possible.</p>
 

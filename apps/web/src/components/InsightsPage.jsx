@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import Img from '@/components/Img';
+import { INSIGHTS_SECTIONS } from '@/config/blog';
 
 /**
  * Insights as a publication (style guide section 12, 23 Dec 2026): a masthead
@@ -12,7 +13,7 @@ import Img from '@/components/Img';
 const SITE_URL = 'https://andrewboyton.com';
 
 /** The magazine's sections, in the order readers see them. */
-export const SECTIONS = ['Relationships', 'Psychology', 'Emotional Wellbeing', 'Work and Performance', 'Personal Growth', 'Life Transitions'];
+export const SECTIONS = INSIGHTS_SECTIONS;
 
 /** The cover story: chosen by hand, not by date. */
 const COVER_STORY = 'key-things-to-include-when-disclosing-infidelity';

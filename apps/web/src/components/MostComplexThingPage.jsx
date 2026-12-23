@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
-import EditorialArticle, { H2, H3, QuotePanel, articleLinkClass } from '@/components/EditorialArticle';
+import EditorialArticle, { H2, H3, articleLinkClass } from '@/components/EditorialArticle';
+import { PullQuote, KeyInsight, InPractice, Reflection, NumberedFramework } from '@/components/EditorialComponents';
 
 /** "The most complex thing two people ever build" (Dec 2026) on the shared editorial layout. */
 
@@ -48,7 +49,16 @@ const MostComplexThingPage = () => (
 	<EditorialArticle
 		title={ARTICLE.title}
 		subtitle={ARTICLE.subtitle}
-		kicker="Relationship notes"
+		variant="magazine"
+		opening="intellectual"
+		kicker="Relationships"
+		series="Modern Relationships"
+		titleAccent="two people ever build"
+		further={[
+			{ slug: 'walking-on-eggshells-in-a-relationship', why: 'When the pattern between you has started to feel frightening rather than frustrating.' },
+			{ slug: 'emotional-contagion-relationships-leamington-spa', why: 'How one person’s mood can quietly become everyone’s.' },
+			{ slug: 'is-therapy-working', why: 'What change looks like once you start working on it.' },
+		]}
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'Couples', to: '/couples-counselling' }}
@@ -80,7 +90,7 @@ const MostComplexThingPage = () => (
 			we&rsquo;ve chosen badly. It&rsquo;s a cruel story, and it leaves a great many decent people feeling like failures.
 		</p>
 
-		<QuotePanel>A relationship isn&rsquo;t something you have. It&rsquo;s something you build together, every day.</QuotePanel>
+		<PullQuote>A relationship isn&rsquo;t something you have. It&rsquo;s something you build together, every day.</PullQuote>
 
 		<H2 id="belongs-to-neither">The relationship belongs to neither of you</H2>
 		<p>
@@ -126,14 +136,18 @@ const MostComplexThingPage = () => (
 			differently.
 		</p>
 		<H3>Ruptures are normal. Repair is what matters.</H3>
-		<p>
-			We often imagine that a good relationship is one without arguments. It isn&rsquo;t. Every relationship has ruptures: the misread text, the forgotten promise, the comment that came out wrong. What seems to matter far more is whether we can come
-			back afterwards and repair.
-		</p>
-		<p>
-			Repair doesn&rsquo;t need to be grand. It can be as simple as: &ldquo;I was sharp with you earlier. I think I was worried about something else. I&rsquo;m sorry.&rdquo; Saying it costs us a little pride. Not saying it tends to cost the
-			relationship a great deal more.
-		</p>
+		<KeyInsight>
+			<p>
+				We often imagine that a good relationship is one without arguments. It isn&rsquo;t. Every relationship has ruptures: the misread text, the forgotten promise, the comment that came out wrong. What seems to matter far more is whether we can come
+				back afterwards and repair.
+			</p>
+		</KeyInsight>
+		<InPractice>
+			<p>
+				Repair doesn&rsquo;t need to be grand. It can be as simple as: &ldquo;I was sharp with you earlier. I think I was worried about something else. I&rsquo;m sorry.&rdquo; Saying it costs us a little pride. Not saying it tends to cost the
+				relationship a great deal more.
+			</p>
+		</InPractice>
 
 		<H2 id="life-support">A relationship is a life support system</H2>
 		<p>We tend to treat relationships as a pleasant extra, the thing we fit around work and bills. But they&rsquo;re more fundamental than that.</p>
@@ -148,17 +162,13 @@ const MostComplexThingPage = () => (
 
 		<H2 id="self-other-relationship">Self, Other and the Relationship between</H2>
 		<p>In my work I use a framework I developed called the R-Model. In plain terms, it asks you to look at any relationship in three ways:</p>
-		<ul className="eggshells-list">
-			<li>
-				<strong>Self:</strong> what you bring with you. Your history, your needs, and the ways you&rsquo;ve learnt to protect yourself.
-			</li>
-			<li>
-				<strong>Other:</strong> how you see the other person, and how they see you, which may be quite different from how either of you sees yourselves.
-			</li>
-			<li>
-				<strong>Relationship:</strong> the space between you, with a life of its own, built from trust, give and take, and the patterns you create together without quite meaning to.
-			</li>
-		</ul>
+		<NumberedFramework
+			items={[
+				{ title: 'Self:', body: 'what you bring with you. Your history, your needs, and the ways you’ve learnt to protect yourself.' },
+				{ title: 'Other:', body: 'how you see the other person, and how they see you, which may be quite different from how either of you sees yourselves.' },
+				{ title: 'Relationship:', body: 'the space between you, with a life of its own, built from trust, give and take, and the patterns you create together without quite meaning to.' },
+			]}
+		/>
 		<p>
 			Looking through all three can take the heat out of things. Instead of &ldquo;Whose fault is this?&rdquo; the question becomes &ldquo;What are we making together, and is it what we want?&rdquo; You can read more about the R-Model at{' '}
 			<a href="https://therelationshiplab.co" className={articleLinkClass} rel="noopener">
@@ -171,15 +181,14 @@ const MostComplexThingPage = () => (
 			A good relationship doesn&rsquo;t ask either person to disappear. I call this symphysis, or connected autonomy: two people who remain fully themselves while growing something shared and alive between them. Neither swallowed up nor kept at
 			arm&rsquo;s length.
 		</p>
-		<aside className="eggshells-checkin" aria-labelledby="checkin-heading">
-			<p id="checkin-heading" className="eggshells-checkin-title">Some questions to sit with</p>
-			<ol className="eggshells-olist">
+		<Reflection title="Some questions to sit with" block>
+			<ol>
 				<li>What did I learn about love before I ever met this person?</li>
 				<li>When I react strongly, how old do I feel?</li>
 				<li>What might my partner be experiencing that I haven&rsquo;t asked about?</li>
 				<li>What are we building together, day by day, without quite meaning to?</li>
 			</ol>
-		</aside>
+		</Reflection>
 		<p>These aren&rsquo;t questions about blame. They&rsquo;re questions about understanding, and understanding is usually where change begins.</p>
 
 		<H2 id="couples-counselling">How couples counselling can help</H2>

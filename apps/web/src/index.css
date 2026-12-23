@@ -474,6 +474,10 @@ li.text-accent.uppercase {
 	.mag-reflection::before { content: ''; display: block; width: 3rem; height: 1px; margin: 0 auto 1.5rem; background: var(--mag-gold); }
 
 	/* Numbered framework */
+	.mag-reflection-text--block > * + * { margin-top: 0.9em; }
+	.mag-reflection-text--block ol { list-style: decimal; padding-left: 1.4em; }
+	.mag-reflection-text--block li + li { margin-top: 0.6em; }
+	.mag-label + .mag-framework { margin-top: 1rem; }
 	.mag-framework { @apply my-10 space-y-0 pl-0; list-style: none; }
 	.mag-framework li { @apply grid gap-4 py-7 border-t; grid-template-columns: 4.5rem minmax(0, 1fr); border-color: var(--mag-taupe); }
 	.mag-framework li:last-child { @apply border-b; }

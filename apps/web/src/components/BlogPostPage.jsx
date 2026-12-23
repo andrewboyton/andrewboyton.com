@@ -39,7 +39,10 @@ const BlogPostPage = ({ post, html, words }) => {
 		<EditorialArticle
 			title={post.title}
 			subtitle={post.summary}
-			kicker={post.topic || 'Insights'}
+			variant="magazine"
+			opening={post.opening || 'reflective'}
+			portrait={post.portrait}
+			kicker={post.section || post.topic || 'Insights'}
 			minutes={minutes}
 			date={post.date}
 			topic={post.topic ? { label: post.topic } : undefined}

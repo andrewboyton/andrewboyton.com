@@ -12,8 +12,11 @@ import {
 	BLOG_REFRESH_SECONDS,
 	BLOG_SHEET_ID,
 	BLOG_SHEET_TAB,
+	INSIGHTS_OPENINGS,
+	INSIGHTS_SECTIONS,
 	RESERVED_SLUGS,
 	type BlogPostMeta,
+	type InsightsOpening,
 } from '@/config/blog';
 import snapshot from '@/content/blog-posts.json';
 import { cleanDocHtml, type CleanPost } from '@/lib/blog-html.server';
@@ -63,6 +66,18 @@ export function isoDate(value: string): string {
 	return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== `${y}-${m}-${d}` ? '' : `${y}-${m}-${d}`;
 }
 
+/** The Sheet's optional Category, matched to an Insights section whatever its capitals; '' if it isn't one. */
+export function sectionFrom(value: string): string {
+	const v = value.trim().toLowerCase();
+	return INSIGHTS_SECTIONS.find(s => s.toLowerCase() === v) ?? '';
+}
+
+/** The Sheet's optional Opening; blank or unknown means reflective (brief v2). */
+export function openingFrom(value: string): InsightsOpening {
+	const v = value.trim().toLowerCase() as InsightsOpening;
+	return INSIGHTS_OPENINGS.includes(v) ? v : 'reflective';
+}
+
 /** Turns the Sheet's rows into posts. Rows marked No, or missing a title or Doc, are skipped. */
 export function rowsToPosts(rows: string[][]): BlogPostMeta[] {
 	const [header = [], ...body] = rows;
@@ -96,6 +111,9 @@ export function rowsToPosts(rows: string[][]): BlogPostMeta[] {
 			topic: cell(row, 'topic'),
 			image: /^https:\/\//.test(cell(row, 'image url')) || cell(row, 'image url').startsWith('/') ? cell(row, 'image url') : '',
 			imageAlt: cell(row, 'image description'),
+			section: sectionFrom(cell(row, 'category')) || undefined,
+			opening: openingFrom(cell(row, 'opening')),
+			portrait: /^https:\/\//.test(cell(row, 'portrait')) || cell(row, 'portrait').startsWith('/') ? cell(row, 'portrait') : undefined,
 			docId,
 			preview: show === 'preview',
 		});

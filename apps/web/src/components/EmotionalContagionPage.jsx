@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
-import EditorialArticle, { H2, H3, QuotePanel, articleLinkClass } from '@/components/EditorialArticle';
+import EditorialArticle, { H2, H3, articleLinkClass } from '@/components/EditorialArticle';
+import { PullQuote, KeyInsight, InPractice, NumberedFramework, Checklist } from '@/components/EditorialComponents';
 
 /** "Emotional contagion" (Dec 2026) on the shared editorial layout. */
 
@@ -36,7 +37,16 @@ const EmotionalContagionPage = () => (
 	<EditorialArticle
 		title={ARTICLE.title}
 		subtitle={ARTICLE.subtitle}
-		kicker="Relationship notes"
+		variant="magazine"
+		opening="intellectual"
+		kicker="Psychology"
+		series="The Emotional Landscape"
+		titleAccent="someone else’s mood?"
+		further={[
+			{ slug: 'walking-on-eggshells-in-a-relationship', why: 'When managing someone’s mood has turned into managing their reactions.' },
+			{ slug: 'the-most-complex-thing-two-people-ever-build', why: 'Why the space between two people has a life of its own.' },
+			{ slug: 'is-therapy-worth-the-investment', why: 'If you are wondering whether counselling is worth the time and money.' },
+		]}
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'Couples and families', to: '/couples-counselling' }}
@@ -70,7 +80,7 @@ const EmotionalContagionPage = () => (
 			There is a name for this, and it is not &ldquo;being oversensitive&rdquo;. It is called <strong>emotional contagion</strong>, and it is one of the most ordinary, most human and most overlooked things that happen in relationships and families.
 		</p>
 
-		<QuotePanel>Not every mood you feel is yours to carry.</QuotePanel>
+		<PullQuote>Not every mood you feel is yours to carry.</PullQuote>
 
 		<H2 id="what-is-emotional-contagion">What is emotional contagion?</H2>
 		<p>
@@ -118,40 +128,37 @@ const EmotionalContagionPage = () => (
 			boots inside.
 		</p>
 		<p>Emotional contagion can feel like that. You may be carrying something that is not yours if you notice that:</p>
-		<ul className="eggshells-list">
+		<Checklist>
 			<li>your mood changes noticeably depending on who is in the room</li>
 			<li>you feel tense or on edge before you have even worked out why</li>
 			<li>you find it hard to relax until a particular person seems settled</li>
 			<li>you take on responsibility for fixing other people&rsquo;s bad days</li>
 			<li>you feel drained after time with someone, even when nothing went wrong</li>
 			<li>you struggle to tell where their feelings end and yours begin.</li>
-		</ul>
+		</Checklist>
 		<p>Some people describe themselves as an &ldquo;emotional sponge&rdquo;. Sponges are useful. But a sponge that never gets wrung out gets heavy.</p>
 
 		<H2 id="self-check">A quick self-check</H2>
 		<p>Make yourself a cup of tea, find a quiet five minutes, and be honest with yourself. There are no right answers here, only useful ones.</p>
-		<aside className="eggshells-checkin" aria-labelledby="checkin-heading">
-			<p id="checkin-heading" className="eggshells-checkin-title">Three questions to ask yourself</p>
-			<ol className="eggshells-olist">
-				<li>
-					<strong>Whose mood am I in right now?</strong> If you feel tense, low or irritable, pause and ask: did this start with me, or did I pick it up from someone else today?
-				</li>
-				<li>
-					<strong>What is it costing me?</strong> Is someone else&rsquo;s stress, irritability or low mood spilling into your sleep, your appetite, your work, or your ability to enjoy your own time?
-				</li>
-				<li>
-					<strong>What would I feel if they felt better?</strong> If your sense of calm depends almost entirely on how someone else is doing, that is worth noticing, with kindness rather than judgement.
-				</li>
-			</ol>
-		</aside>
+		<NumberedFramework
+			title="Three questions to ask yourself"
+			items={[
+				{ title: 'Whose mood am I in right now?', body: 'If you feel tense, low or irritable, pause and ask: did this start with me, or did I pick it up from someone else today?' },
+				{ title: 'What is it costing me?', body: 'Is someone else’s stress, irritability or low mood spilling into your sleep, your appetite, your work, or your ability to enjoy your own time?' },
+				{ title: 'What would I feel if they felt better?', body: 'If your sense of calm depends almost entirely on how someone else is doing, that is worth noticing, with kindness rather than judgement.' },
+			]}
+		/>
 		<p>If your answers surprised you, that is not a failing. It is information. And information is where change usually begins.</p>
 
 		<H2 id="emotional-boundaries">Emotional boundaries in families</H2>
+		<KeyInsight>
 		<p>
 			An emotional boundary is not a wall. It does not mean caring less or shutting people out. It is more like the difference between sitting with someone in the rain and lying down in the puddle with them. You can be close, warm and supportive,
 			and still keep hold of your own sense of calm.
 		</p>
+		</KeyInsight>
 		<p>A few things that can help:</p>
+		<InPractice>
 		<ul className="eggshells-list">
 			<li>
 				<strong>Name it, gently.</strong> &ldquo;I think I&rsquo;ve picked up some of your stress&rdquo; is very different from &ldquo;you&rsquo;ve put me in a bad mood&rdquo;. One invites connection; the other invites an argument.
@@ -166,6 +173,7 @@ const EmotionalContagionPage = () => (
 			</li>
 			<li><strong>Check in with yourself, not just with them.</strong> Ask how you are doing, and wait long enough to hear the answer.</li>
 		</ul>
+		</InPractice>
 
 		<H2 id="more-than-a-mood">When it is more than a passing mood</H2>
 		<p>
