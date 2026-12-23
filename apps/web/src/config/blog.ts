@@ -75,7 +75,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		to: '/insights/key-things-to-include-when-disclosing-infidelity',
 		title: 'Disclosing an affair: what to include',
 		summary: "A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
-		date: '',
+		date: '2026-11-19',
 		topic: 'Couples',
 		image: '/disclosing-an-affair-bw-hero-800w.webp',
 		imageAlt: 'Black-and-white photograph of a couple at a kitchen table in lamplight, seen from behind, their hands close together on the wood.',
