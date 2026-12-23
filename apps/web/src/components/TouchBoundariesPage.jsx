@@ -10,8 +10,8 @@ export const ARTICLE = {
 	description: 'Is touch allowed in counselling? How hugs, handshakes and boundaries are agreed in UK therapy, what guidance says, and how I work in Leamington Spa.',
 	date: '2026-11-05',
 	minutes: 14,
-	hero: '/touch-boundaries-hero.webp',
-	heroAlt: 'Two armchairs face each other at a comfortable distance in a calm, softly lit counselling room.',
+	hero: '/touch-boundaries-bw-hero.webp',
+	heroAlt: 'Black-and-white photograph of a counselling room: a therapist, seen from behind, sits in an armchair facing a client across the room by the window.',
 	faq: [
 		{ q: "Will my therapist touch me during counselling?", a: "Not without agreement. In Andrew Boyton's work all touch is contracted and he never initiates it: from a greeting at the door onwards, nothing physical is assumed, and anything that happens is agreed together." },
 		{ q: "Is touch allowed in counselling and psychotherapy in the UK?", a: "Touch in therapy is neither forbidden nor routine. UK professional guidance asks therapists to discuss touch with the client, ask permission, and explore its purpose and meaning." },
@@ -49,21 +49,21 @@ const TouchBoundariesPage = () => (
 		heroAlt={ARTICLE.heroAlt}
 		sections={SECTIONS}
 		faq={ARTICLE.faq}
+		closing="Every kind of contact in therapy, including none at all, is something we agree together."
 		inviteHeading="Ready to take the next step?"
 		inviteBody={
 			<>
-				<p>If you have questions about how I work, including boundaries, contact and touch, you are welcome to ask them in a free initial conversation, in person or online, before deciding anything.</p>
+				<p>If you have questions about how I work, including boundaries, contact and touch, you’re welcome to ask them in a free initial conversation, in person or online, before deciding anything.</p>
 			</>
 		}
 	>
 		<div className="eggshells-opening">
 		<p>Touch in therapy is neither forbidden nor routine.</p>
 		</div>
-		<p>It is something to be agreed, openly and in advance, like every other part of how we work together.</p>
+		<p>It’s something to be agreed, openly and in advance, like every other part of how we work together.</p>
 		<H2 id="why-touch-is-worth-talking-about">Why touch is worth talking about</H2>
 		<p>
-			Many people arriving for a first session wonder, quietly, whether the therapist will shake their hand, offer a hug, or keep a careful distance. Few ask. This post sets out what UK professional guidance says, what the research shows, and how a contract-based way of working keeps touch, and its absence, safe and meaningful.
-		</p>
+			You arrive for a first session and hover for a moment in the doorway. Do you shake hands? Will they? Is it odd if you don’t? Most people wonder about this, and very few ask. This post sets out what UK professional guidance says, what the research shows, and how a contract-based way of working keeps touch, and its absence, safe and meaningful.</p>
 		{/* What UK professional bodies say */}
 		<H2 id="what-uk-professional-bodies-say">What UK professional bodies say</H2>
 		<p>
@@ -137,7 +137,7 @@ const TouchBoundariesPage = () => (
 			Attachment style shaped the experience. People higher in avoidant attachment rated touch less positively. People higher in anxious attachment wanted touch more, yet were also more likely to find it inappropriate.
 		</p>
 		<p>
-			The authors are clear that wanting touch does not mean it should be offered. They also point out that choosing not to touch carries its own meaning in the relationship.
+			The authors are clear that wanting touch doesn’t mean it should be offered. They also point out that choosing not to touch carries its own meaning in the relationship.
 		</p>
 		<p>
 			Earlier work points the same way. In {ext('https://www.paulineroseclance.com/pdf/PR/touchinpsychotherapy.pdf', 'Horton et al. (1995)')}, most of 159 clients said touch deepened their sense of connection. The few negative accounts mostly involved sensing the therapist&rsquo;s discomfort, or feeling the touch did not meet the client&rsquo;s needs. Other research (Geib, 1998) found some clients felt touch served the therapist more than them, or reduced their sense of control.
@@ -186,12 +186,12 @@ const TouchBoundariesPage = () => (
 			This post uses the word &ldquo;agreed&rdquo; a lot. Between therapist and client, something counts as agreed only when all of the following are true:
 		</p>
 		<ul className="eggshells-list">
-			<li><strong>Explicit.</strong> It has been put into words. Not objecting, going along with something, or a therapist&rsquo;s assumption is not agreement.</li>
+			<li><strong>Explicit.</strong> It has been put into words. Not objecting, going along with something, or a therapist&rsquo;s assumption isn’t agreement.</li>
 			<li><strong>Informed.</strong> The client knows what is being proposed, why, and what it might stir up.</li>
 			<li><strong>Freely given.</strong> The client can say no, or not yet, without any cost to the relationship or the work.</li>
 			<li><strong>Mutual.</strong> Both people choose it. A therapist can decline too, if something would not serve the work.</li>
-			<li><strong>Made when thinking clearly.</strong> Ideally it is agreed calmly and in advance, not in the middle of acute distress. In TA terms, from the Adult rather than from a wish to please.</li>
-			<li><strong>Specific.</strong> It is clear what kind of contact, when, and for how long.</li>
+			<li><strong>Made when thinking clearly.</strong> Ideally it’s agreed calmly and in advance, not in the middle of acute distress. In TA terms, from the Adult rather than from a wish to please.</li>
+			<li><strong>Specific.</strong> It’s clear what kind of contact, when, and for how long.</li>
 			<li><strong>Revisable.</strong> Either person can change or withdraw it at any time, and checking in again is normal, not a sign something is wrong.</li>
 		</ul>
 		<p>
@@ -199,7 +199,7 @@ const TouchBoundariesPage = () => (
 		</p>
 		<H3>What a contract is: Berne</H3>
 		<p>
-			Eric Berne defined a contract as &ldquo;an explicit bilateral commitment to a well defined course of action&rdquo; (<em>Principles of Group Treatment</em>, 1966). Explicit means it is spoken, not assumed. Bilateral means both people commit. Well defined means both know what they are agreeing to.
+			Eric Berne defined a contract as &ldquo;an explicit bilateral commitment to a well defined course of action&rdquo; (<em>Principles of Group Treatment</em>, 1966). Explicit means it’s spoken, not assumed. Bilateral means both people commit. Well defined means both know what they are agreeing to.
 		</p>
 		<p>
 			Berne wanted to move away from the idea of the therapist as expert and the client as passive patient. He asked people what they saw as the problem and what they wanted from him, then agreed together whether and how he could help.
@@ -245,7 +245,7 @@ const TouchBoundariesPage = () => (
 		<ol className="eggshells-olist">
 			<li><strong>Mutual consent</strong> &mdash; both people genuinely agree. For touch, either can say no without consequence.</li>
 			<li><strong>Valid consideration</strong> &mdash; something of value is exchanged, usually time and skill for a fee. Touch is never part of that exchange: not a reward, a payment or a favour.</li>
-			<li><strong>Competency</strong> &mdash; both are able to make the agreement. A yes given in the middle of acute distress is not the same as a yes agreed calmly beforehand.</li>
+			<li><strong>Competency</strong> &mdash; both are able to make the agreement. A yes given in the middle of acute distress isn’t the same as a yes agreed calmly beforehand.</li>
 			<li><strong>Lawful object</strong> &mdash; the agreement is legal and ethical. Sexual or sensual touch fails this test and can never be contracted.</li>
 		</ol>
 		<H3>Holding contracts flexibly: Sills</H3>
@@ -301,7 +301,7 @@ const TouchBoundariesPage = () => (
 				<thead>
 					<tr>
 						<th>Touch practice</th>
-						<th>Where it is agreed</th>
+						<th>Where it’s agreed</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -339,7 +339,7 @@ const TouchBoundariesPage = () => (
 		{/* Adrienne Lee's process contract */}
 		<H2 id="adrienne-lees-process-contract">Adrienne Lee&rsquo;s process contract</H2>
 		<p>
-			A single agreement at the start is not enough for touch. Adrienne Lee&rsquo;s process contracts treat consent as something renewed, moment by moment, as the work unfolds.
+			A single agreement at the start isn’t enough for touch. Adrienne Lee&rsquo;s process contracts treat consent as something renewed, moment by moment, as the work unfolds.
 		</p>
 		<p>
 			Lee wrote the chapter on process contracts in Sills&rsquo; <em>Contracts in Counselling and Psychotherapy</em> (2006). As {ext('https://cdn.ahpweb.org/AHPb/self-and-society/34_04/RSEL_A_11083936_O.pdf', 'summarised in Self & Society')}, she describes contracting as a sequence:
@@ -356,7 +356,7 @@ const TouchBoundariesPage = () => (
 		<p>Applied to touch, this approach suggests:</p>
 		<ul className="eggshells-list">
 			<li><strong>Ask, don&rsquo;t reach.</strong> In a moment of distress, the therapist asks what would help now, rather than deciding on the client&rsquo;s behalf.</li>
-			<li><strong>Yes once is not yes always.</strong> A handshake agreed in week one can be revisited in week ten. Either person can change their mind.</li>
+			<li><strong>Yes once isn’t yes always.</strong> A handshake agreed in week one can be revisited in week ten. Either person can change their mind.</li>
 			<li><strong>The question is the intervention.</strong> Being asked &ldquo;What do you want now?&rdquo; can matter more than the touch itself, because it returns choice to the client.</li>
 			<li><strong>Endings need contracting too.</strong> How to say goodbye, including whether a final handshake or hug is wanted, belongs in the completion contract rather than being improvised at the door.</li>
 		</ul>
@@ -367,9 +367,9 @@ const TouchBoundariesPage = () => (
 			All touch in my work is contracted, and I never initiate it. I use contracting for contact and touch with every client: from a greeting at the door to any form of touch, nothing physical between us is assumed, and anything that happens is agreed together in the sense described above.
 		</p>
 		<ul className="eggshells-list">
-			<li><strong>Handshakes.</strong> I won&rsquo;t offer my hand first. If you&rsquo;d like to shake hands, you&rsquo;re welcome to say so; if you&rsquo;d rather not, that is completely fine and needs no explanation.</li>
+			<li><strong>Handshakes.</strong> I won&rsquo;t offer my hand first. If you&rsquo;d like to shake hands, you&rsquo;re welcome to say so; if you&rsquo;d rather not, that’s completely fine and needs no explanation.</li>
 			<li><strong>In our first session.</strong> We agree how we will work together, including boundaries around contact and touch, contact between sessions, and confidentiality.</li>
-			<li><strong>During the work.</strong> If you are distressed, I won&rsquo;t reach out to you. I&rsquo;ll ask what would help, and we can talk about it together.</li>
+			<li><strong>During the work.</strong> If you’re distressed, I won&rsquo;t reach out to you. I&rsquo;ll ask what would help, and we can talk about it together.</li>
 			<li><strong>Changing your mind.</strong> Anything we agree can be revisited at any time, by either of us.</li>
 			<li><strong>Endings.</strong> We&rsquo;ll agree together how we say goodbye.</li>
 			<li><strong>Online sessions.</strong> Touch doesn&rsquo;t arise, but the same principle applies to any grounding or body-based exercises: they are offered, explained and always optional.</li>
@@ -393,7 +393,7 @@ const TouchBoundariesPage = () => (
 			<li>Which professional body do you belong to, and how could I raise a concern?</li>
 		</ul>
 		<p>
-			If something in therapy ever felt wrong to you, it is worth raising with the therapist directly. BACP also runs a {ext('https://www.bacp.co.uk/about-us/protecting-the-public/professional-conduct/what-complaints-tell-us/boundaries/', 'Get help with counselling concerns')} service for clients.
+			If something in therapy ever felt wrong to you, it’s worth raising with the therapist directly. BACP also runs a {ext('https://www.bacp.co.uk/about-us/protecting-the-public/professional-conduct/what-complaints-tell-us/boundaries/', 'Get help with counselling concerns')} service for clients.
 		</p>
 		{/* References */}
 		<H2 id="references">References</H2>

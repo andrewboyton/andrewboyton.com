@@ -12,8 +12,8 @@ export const ARTICLE = {
 		'Why do relationships feel so hard, even when both people are trying? A counsellor on why a relationship may be the most complex thing two people create, and how couples counselling can help.',
 	date: '2026-12-12',
 	minutes: 9,
-	hero: '/the-most-complex-thing-two-people-ever-build-hero.webp',
-	heroAlt: 'A family of six sit around a kitchen table for Sunday lunch in a sage-green kitchen: two parents, three children and a grandmother, some talking, some listening.',
+	hero: '/the-most-complex-thing-two-people-ever-build-bw-hero.webp',
+	heroAlt: 'Black-and-white photograph of a woman sitting on the arm of a sofa in a quiet living room while her partner stands in the doorway behind her, his back turned.',
 	faq: [
 		{
 			q: 'Why are relationships so hard, even when both people are trying?',

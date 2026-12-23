@@ -20,11 +20,10 @@ export const EGGSHELLS = {
 		'Are you walking on eggshells in your relationship? Explore why it happens, how it affects you and how individual or couples therapy can help.',
 	date: '2026-12-02',
 	minutes: 10,
-	hero: '/walking-on-eggshells-hero.webp',
-	heroAlt:
-		'A woman sits on a sofa in a softly lit living room, looking away towards the window, while her partner sits quietly in an armchair behind her.',
+	hero: '/walking-on-eggshells-bw-hero.webp',
+	heroAlt: 'Black-and-white photograph of a woman on a sofa glancing towards the doorway, where her partner leans against the frame and looks away.',
 	reflect: '/walking-on-eggshells-reflection.webp',
-	reflectAlt: 'A woman sits beside a window holding a mug of tea, looking out thoughtfully.',
+	reflectAlt: 'Black-and-white photograph of a woman sitting beside a window holding a mug of tea, looking out thoughtfully.',
 	faq: [
 		{ q: "What does walking on eggshells mean in a relationship?", a: "It means feeling that you have to watch what you say and do so that you don't upset your partner: rehearsing conversations, softening what you need, or saying “it's fine” when it isn't. Over time it can leave you less sure of your own feelings and judgement." },
 		{ q: "Is walking on eggshells a sign of emotional abuse?", a: "Not always. It can grow out of a pattern that both partners are caught in. But if your partner frightens, threatens, humiliates or controls you, or punishes you for disagreeing, that is not simply a communication problem. It can be emotional abuse or coercive control, and your safety comes first." },
