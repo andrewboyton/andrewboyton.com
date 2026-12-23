@@ -115,10 +115,6 @@ const SECTIONS = [
                         that agreement with you.
                     </li>
                 </ul>
-                <p className="mt-4">
-                    [IF YOU RELY ON A DIFFERENT OR ADDITIONAL LAWFUL BASIS, SUCH AS LEGAL OBLIGATION OR VITAL
-                    INTERESTS, INSERT IT HERE.]
-                </p>
             </>
         ),
     },
@@ -134,8 +130,8 @@ const SECTIONS = [
                     below.
                 </p>
                 <p className="mt-4">
-                    [IF WE WORK TOGETHER, INSERT THE RETENTION PERIOD FOR CLIENT RECORDS, e.g. records are kept for
-                    6 years after our final session.]
+                    If we work together, how long I keep each type of record is set out in the Notes,
+                    Communication and Data Retention Policy below.
                 </p>
             </>
         ),
@@ -156,8 +152,7 @@ const SECTIONS = [
                 </p>
                 <p className="mt-4">
                     I do not sell your information, and I do not share it with any other organisation for their own
-                    purposes. [IF YOU USE A SUPERVISOR, NOTE-TAKING SOFTWARE OR A PRACTICE MANAGEMENT SYSTEM, INSERT
-                    DETAILS HERE.]
+                    purposes.
                 </p>
             </>
         ),
@@ -210,9 +205,6 @@ const SECTIONS = [
                     <li>Phone: 0303 123 1113</li>
                     <li>Post: Information Commissioner&rsquo;s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF</li>
                 </ul>
-                <p className="mt-4">
-                    [ICO REGISTRATION NUMBER IF APPLICABLE]
-                </p>
             </>
         ),
     },
@@ -266,7 +258,7 @@ const PrivacyPage = () => {
                     </div>
 
                     <p className="mt-16 text-xs text-muted-foreground">
-                        This privacy notice may be updated from time to time. [DATE OF LAST REVIEW TO BE INSERTED.]
+                        This privacy notice may be updated from time to time. Last reviewed: December 2026.
                     </p>
                 </div>
             </section>

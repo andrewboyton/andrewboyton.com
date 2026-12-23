@@ -26,7 +26,6 @@ const SECTIONS = [
         heading: 'Counselling',
         links: [
             { to: '/contact', label: 'Getting Started', desc: 'Book a free initial conversation and find out what happens next.' },
-            { to: '/family-therapy', label: 'Family Therapy', desc: 'Therapy for families working through conflict, change and communication.' },
             { to: '/individual-therapy', label: 'Individual Therapy', desc: 'Confidential one-to-one counselling and psychotherapy in Leamington Spa and online.' },
             { to: '/walk-and-talk-therapy', label: 'Walk and Talk Therapy', desc: 'Outdoor counselling in Leamington Spa, with space to talk, reflect and explore what comes next.' },
             { to: '/psychotherapy', label: 'Psychotherapy', desc: 'Longer-term, depth-oriented psychotherapy in Leamington Spa and online, drawing on psychodynamic, humanistic and relational approaches.' },

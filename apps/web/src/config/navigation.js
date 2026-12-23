@@ -27,7 +27,6 @@ export const SERVICES_MENU = {
 					links: [
 						{ to: '/individual-therapy', label: 'Individual therapy' },
 						{ to: '/couples-counselling', label: 'Couples counselling' },
-						{ to: '/family-therapy', label: 'Family therapy' },
 						{ to: '/group-therapy', label: 'Group therapy' },
 					],
 				},

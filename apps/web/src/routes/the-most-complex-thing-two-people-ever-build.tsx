@@ -3,7 +3,7 @@ import { articleMeta } from '@/lib/article-meta';
 import MostComplexThingPage, { ARTICLE } from '@/components/MostComplexThingPage';
 
 export function meta({ matches, location }: Route.MetaArgs) {
-	return articleMeta({ matches, location }, ARTICLE, 'Why Relationships Are So Hard | Couples Counselling Leamington Spa');
+	return articleMeta({ matches, location }, ARTICLE, 'Why Relationships Are So Hard | Andrew Boyton');
 }
 
 export default function TheMostComplexThingTwoPeopleEverBuild() {

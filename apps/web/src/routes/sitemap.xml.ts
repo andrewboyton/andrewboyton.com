@@ -26,7 +26,6 @@ const STATIC_PATHS = [
 	'/about',
 	'/faq',
 	'/modalities',
-	'/family-therapy',
 	'/individual-therapy',
 	'/walk-and-talk-therapy',
 	'/group-therapy',

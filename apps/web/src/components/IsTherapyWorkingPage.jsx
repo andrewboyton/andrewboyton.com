@@ -10,7 +10,7 @@ export const ARTICLE = {
 	title: 'Is my therapy working?',
 	subtitle: 'Why progress is so hard to see from the inside, and what to look for instead',
 	description:
-		'Wondering whether counselling is helping? A therapist on why progress is hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.',
+		'Wondering whether counselling is helping? Why progress is hard to see from the inside, the small signs of change, and what to do if it isn’t.',
 	date: '2026-12-23',
 	minutes: 7,
 	hero: '/is-therapy-working-bw-hero.webp',

@@ -228,7 +228,7 @@ const ContactPage = () => {
                             {
                                 n: '2',
                                 title: 'We meet briefly',
-                                body: <>We&rsquo;ll start your free initial conversation with a 15-minute call by phone or video to talk through what you&rsquo;re looking for.</>
+                                body: <>We&rsquo;ll start your free initial conversation with a free 15-minute call on WhatsApp to talk through what you&rsquo;re looking for.</>
                             },
                             {
                                 n: '3',

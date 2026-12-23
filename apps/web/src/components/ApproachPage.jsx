@@ -180,7 +180,7 @@ const ApproachPage = () => {
                 <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-16 text-center">
                     <h2 className="font-serif text-3xl text-primary">Curious whether this way of working fits?</h2>
                     <p className="mt-4 text-foreground/65 max-w-lg mx-auto leading-relaxed">
-                        A first conversation is free and confidential: a chance to see whether we are the right fit.
+                        It starts with a free 15-minute call on WhatsApp, then a free 30-minute session in Leamington Spa or on WhatsApp. No obligation to continue.
                     </p>
                     <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
                         Book a free initial conversation <ArrowRight size={16} />
