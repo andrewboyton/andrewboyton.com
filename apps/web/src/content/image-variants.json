@@ -334,5 +334,13 @@
    1600
   ],
   "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/before-a-relationship-can-begin-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
  }
 }
