@@ -1,8 +1,13 @@
 import React from 'react';
-import EditorialArticle, { H2, QuotePanel, SafetyPanel, articleLinkClass } from '@/components/EditorialArticle';
+import EditorialArticle, { H2, SafetyPanel, articleLinkClass } from '@/components/EditorialArticle';
+import { PullQuote, KeyInsight, InPractice, ImportantDistinction, Reflection, NumberedFramework } from '@/components/EditorialComponents';
 import { Link } from 'react-router';
 
-/** "Telling your partner about an affair" on the shared editorial layout (Dec 2026). Text unchanged. */
+/**
+ * "Telling your partner about an affair": the first article on the magazine
+ * layout (style guide section 12, 23 Dec 2026). The article's words are
+ * unchanged; passages are set in editorial components instead of plain text.
+ */
 
 export const ARTICLE = {
 	path: '/insights/key-things-to-include-when-disclosing-infidelity',
@@ -37,7 +42,16 @@ const DisclosingInfidelityPage = () => (
 	<EditorialArticle
 		title={ARTICLE.title}
 		subtitle={ARTICLE.subtitle}
-		kicker="Relationship notes"
+		variant="magazine"
+		kicker="Relationships"
+		series="Relationship Notes"
+		titleAccent="an affair"
+		reflectQuestion="What would it take to tell the whole truth once, and then stay for what follows?"
+		further={[
+			{ slug: 'walking-on-eggshells-in-a-relationship', why: 'Read this if being honest at home has started to feel risky.' },
+			{ slug: 'the-most-complex-thing-two-people-ever-build', why: 'Why relationships are so hard to repair, even when both people are trying.' },
+			{ slug: 'is-therapy-working', why: 'What progress in therapy looks like when it doesn’t feel like progress.' },
+		]}
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'Couples', to: '/couples-counselling' }}
@@ -73,26 +87,26 @@ const DisclosingInfidelityPage = () => (
 		<p>If you&rsquo;re unsure, talking it through with a counsellor first can help you get clear about what you want to do, and why.</p>
 
 		<H2 id="disclosure-not-discovery">Why disclosure is different from discovery</H2>
-		<p>
-			When someone discovers an affair, they lose two things at once: the truth about what happened, and their belief that you would have told them. A disclosure you choose, and prepare for, doesn&rsquo;t take the pain away. It does give the relationship
-			a different starting point, one where you&rsquo;re beginning to act in a trustworthy way again.
-		</p>
+		<ImportantDistinction
+			left={{ term: 'Discovery', text: 'When someone discovers an affair, they lose two things at once: the truth about what happened, and their belief that you would have told them.' }}
+			right={{ term: 'Disclosure', text: 'A disclosure you choose, and prepare for, doesn’t take the pain away. It does give the relationship a different starting point, one where you’re beginning to act in a trustworthy way again.' }}
+		/>
 		<p>
 			The guidance below applies to a physical or emotional affair, online relationships, and other serious betrayals such as hidden spending. Where the behaviour has been long-standing or compulsive, it&rsquo;s wise to have professional support in place
 			before disclosing.
 		</p>
 
-		<QuotePanel>Choosing to tell is often the first honest step after a long stretch of hiding.</QuotePanel>
+		<PullQuote>Choosing to tell is often the first honest step after a long stretch of hiding.</PullQuote>
 
 		<H2 id="whole-story">Tell the whole story, once</H2>
-		<p>
-			The most common mistake is telling part of the truth now and the rest later, or only when it&rsquo;s found out. This is sometimes called &ldquo;trickle truth&rdquo;. Each new piece of information lands as a fresh shock and resets the clock on
-			rebuilding trust.
-		</p>
-		<p>
-			People usually hold things back to protect their partner, or themselves. In practice, partial honesty almost always costs more in the long run. Before you speak, ask yourself: is there anything I&rsquo;m planning to leave out that they would later
-			feel they had a right to know?
-		</p>
+		<KeyInsight>
+			<p>
+				The most common mistake is telling part of the truth now and the rest later, or only when it&rsquo;s found out. This is sometimes called <strong>&ldquo;trickle truth&rdquo;</strong>. Each new piece of information lands as a fresh shock and resets the
+				clock on rebuilding trust.
+			</p>
+		</KeyInsight>
+		<p>People usually hold things back to protect their partner, or themselves. In practice, partial honesty almost always costs more in the long run.</p>
+		<Reflection title="Before you speak, ask yourself">Is there anything I&rsquo;m planning to leave out that they would later feel they had a right to know?</Reflection>
 
 		<H2 id="what-to-include">What a full disclosure usually covers</H2>
 		<ul className="eggshells-list">
@@ -111,10 +125,12 @@ const DisclosingInfidelityPage = () => (
 
 		<H2 id="what-to-leave-out">What to leave out</H2>
 		<p>Be clear and honest, but not graphic. Sexual or sensory detail tends to create images that are very hard to let go of, and it rarely helps the person hearing it.</p>
-		<p>
-			Avoid two opposite traps. Vague euphemisms (&ldquo;we got close&rdquo;) leave your partner guessing and can feel like more concealment. Minimising (&ldquo;it didn&rsquo;t mean anything&rdquo;) tells them how to feel about something that&rsquo;s
-			theirs to make sense of. Plain, accurate language is kindest.
-		</p>
+		<InPractice>
+			<p>
+				Avoid two opposite traps. Vague euphemisms (&ldquo;we got close&rdquo;) leave your partner guessing and can feel like more concealment. Minimising (&ldquo;it didn&rsquo;t mean anything&rdquo;) tells them how to feel about something that&rsquo;s
+				theirs to make sense of. <strong>Plain, accurate language is kindest.</strong>
+			</p>
+		</InPractice>
 		<p>If your partner asks for details you hadn&rsquo;t planned to share, answer truthfully. It can help to check gently whether a particular detail will help them, and then respect their choice.</p>
 
 		<H2 id="preparing-yourself">Preparing yourself</H2>
@@ -134,18 +150,23 @@ const DisclosingInfidelityPage = () => (
 		<SafetyPanel />
 
 		<H2 id="telling-them">When you&rsquo;re telling them</H2>
-		<p><strong>Lead with the truth.</strong> A long preamble or explanation can feel like stalling, or like you&rsquo;re building a defence.</p>
-		<p>
-			<strong>Take responsibility.</strong> Say &ldquo;I did this&rdquo;, not &ldquo;it just happened&rdquo; or &ldquo;things had been difficult between us&rdquo;. There may well be context worth exploring later, ideally in counselling. At the moment of
-			disclosure, it tends to sound like blame.
-		</p>
-		<p>
-			<strong>Apologise, without asking for forgiveness.</strong> A sincere apology acknowledges the hurt you&rsquo;ve caused. Forgiveness, if it comes, belongs to your partner and can&rsquo;t be requested on a timetable.
-		</p>
-		<p>
-			<strong>Expect strong reactions.</strong> Shock, anger, tears, numbness, wanting you to leave, wanting to know everything at once. These are normal responses to a serious hurt, not overreactions. Your part is to stay, listen, and not defend
-			yourself.
-		</p>
+		<NumberedFramework
+			items={[
+				{ title: 'Lead with the truth.', body: 'A long preamble or explanation can feel like stalling, or like you’re building a defence.' },
+				{
+					title: 'Take responsibility.',
+					body: 'Say “I did this”, not “it just happened” or “things had been difficult between us”. There may well be context worth exploring later, ideally in counselling. At the moment of disclosure, it tends to sound like blame.',
+				},
+				{
+					title: 'Apologise, without asking for forgiveness.',
+					body: 'A sincere apology acknowledges the hurt you’ve caused. Forgiveness, if it comes, belongs to your partner and can’t be requested on a timetable.',
+				},
+				{
+					title: 'Expect strong reactions.',
+					body: 'Shock, anger, tears, numbness, wanting you to leave, wanting to know everything at once. These are normal responses to a serious hurt, not overreactions. Your part is to stay, listen, and not defend yourself.',
+				},
+			]}
+		/>
 
 		<H2 id="afterwards">What helps afterwards</H2>
 		<ul className="eggshells-list">
