@@ -99,7 +99,7 @@ export const RESOURCES_MENU = {
 	to: '/insights',
 	label: 'Resources',
 	links: [
-		{ to: '/insights', label: 'Blog' },
+		{ to: '/insights', label: 'Insights' },
 		{ to: '/recommended-books', label: 'Recommended books' },
 		{ to: '/faq', label: 'FAQs' },
 	],

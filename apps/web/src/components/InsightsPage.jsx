@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
-import { ArrowRight, BookOpen, HelpCircle, Layers } from 'lucide-react';
 import Img from '@/components/Img';
 
 /**
@@ -38,9 +37,9 @@ const COLLECTIONS = [
 ];
 
 const MORE_RESOURCES = [
-	{ to: '/recommended-books', title: 'Recommended books', description: 'Books and audiobooks Andrew recommends to counselling and psychotherapy clients.', icon: BookOpen },
-	{ to: '/modalities', title: 'Types of therapy', description: 'The therapeutic approaches Andrew draws on, explained in plain English.', icon: Layers },
-	{ to: '/faq', title: 'FAQs', description: 'Common questions about counselling and getting started.', icon: HelpCircle },
+	{ to: '/recommended-books', title: 'Recommended books', description: 'Books and audiobooks Andrew recommends to counselling and psychotherapy clients.' },
+	{ to: '/modalities', title: 'Types of therapy', description: 'The therapeutic approaches Andrew draws on, explained in plain English.' },
+	{ to: '/faq', title: 'FAQs', description: 'Common questions about counselling and getting started.' },
 ];
 
 const BREADCRUMB_SCHEMA = {
@@ -203,7 +202,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 							<span className="ins-cover-more">
 								{cover.minutes ? `${cover.minutes} min read` : 'Read the story'}
 								<span aria-hidden="true" className="ins-dot" />
-								Read the story <ArrowRight size={14} aria-hidden="true" />
+								Read the story
 							</span>
 						</span>
 					</Link>
@@ -319,11 +318,8 @@ const InsightsPage = ({ posts = [], section = null }) => {
 				<div className="ins-wrap">
 					<h2 className="ins-h2">More resources</h2>
 					<div className="mt-8 grid gap-6 md:grid-cols-3">
-						{MORE_RESOURCES.map(({ to, title, description, icon: Icon }) => (
-							<Link key={to} to={to} className="group flex gap-4 border border-[#C8BFB2] bg-[#F2EEE6] p-6 no-underline hover:border-[#B69A61] transition-colors">
-								<span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#B69A61] text-[#76602F]">
-									<Icon size={20} strokeWidth={1} />
-								</span>
+						{MORE_RESOURCES.map(({ to, title, description }) => (
+							<Link key={to} to={to} className="group block border-t border-[#202B3C] pt-5 no-underline">
 								<span>
 									<span className="block font-serif text-xl text-[#202B3C]">{title}</span>
 									<span className="mt-1 block text-sm leading-relaxed text-[#343434]/80">{description}</span>
@@ -355,7 +351,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 						<p className="mt-1 text-sm text-[#F2EEE6]/80">Start with a free initial conversation, in person or online.</p>
 					</div>
 					<Link to="/contact" className="inline-flex items-center gap-2 bg-[#B69A61] px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-[#202B3C] no-underline transition-colors hover:bg-[#c7ad77]">
-						Book a free initial conversation <ArrowRight size={15} aria-hidden="true" />
+						Book a free initial conversation
 					</Link>
 				</div>
 			</section>

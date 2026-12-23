@@ -1,6 +1,6 @@
 import React from 'react';
 import EditorialArticle, { H2, SafetyPanel, articleLinkClass } from '@/components/EditorialArticle';
-import { PullQuote, KeyInsight, InPractice, ImportantDistinction, Reflection, NumberedFramework } from '@/components/EditorialComponents';
+import { PullQuote, KeyInsight, InPractice, ImportantDistinction, Reflection, NumberedFramework, Checklist } from '@/components/EditorialComponents';
 import { Link } from 'react-router';
 
 /**
@@ -44,6 +44,7 @@ const DisclosingInfidelityPage = () => (
 		subtitle={ARTICLE.subtitle}
 		variant="magazine"
 		opening="cinematic"
+		portrait="/disclosing-an-affair-bw-portrait"
 		kicker="Relationships"
 		series="Relationship Notes"
 		titleAccent="an affair"
@@ -110,7 +111,7 @@ const DisclosingInfidelityPage = () => (
 		<Reflection title="Before you speak, ask yourself">Is there anything I&rsquo;m planning to leave out that they would later feel they had a right to know?</Reflection>
 
 		<H2 id="what-to-include">What a full disclosure usually covers</H2>
-		<ul className="eggshells-list">
+		<Checklist>
 			<li><strong>What happened.</strong> The nature and extent of it: emotional, physical, online, a single event or something ongoing.</li>
 			<li><strong>Who.</strong> Who the other person is and how you know them, especially if they&rsquo;re part of your shared life.</li>
 			<li><strong>When, and for how long.</strong> When it started, when it ended, and roughly how often you were in contact.</li>
@@ -122,7 +123,7 @@ const DisclosingInfidelityPage = () => (
 			<li><strong>Where things stand now.</strong> Whether it&rsquo;s over, whether you&rsquo;ve had contact since, and how it was ended.</li>
 			<li><strong>What might come next.</strong> Whether you&rsquo;re likely to see this person at work, socially or elsewhere. It&rsquo;s far better for your partner to hear this now than to be caught off guard later.</li>
 			<li><strong>Anything connected to it.</strong> Money spent, lies told to cover it, and anyone else who already knows.</li>
-		</ul>
+		</Checklist>
 
 		<H2 id="what-to-leave-out">What to leave out</H2>
 		<p>Be clear and honest, but not graphic. Sexual or sensory detail tends to create images that are very hard to let go of, and it rarely helps the person hearing it.</p>

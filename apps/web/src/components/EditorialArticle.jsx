@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import Img from '@/components/Img';
@@ -95,6 +95,34 @@ export const ArticleFaq = ({ items }) => (
 	</section>
 );
 
+/**
+ * Running head (brief v2, phase 3): once the reader is past the opening, a thin
+ * bar shows the title and roughly how many minutes are left. Purely visual;
+ * hidden from screen readers, which already have the page title.
+ */
+const RunningHead = ({ title, minutes }) => {
+	const [state, setState] = useState({ show: false, left: minutes });
+	useEffect(() => {
+		const body = document.querySelector('.eggshells-body');
+		if (!body) return undefined;
+		const onScroll = () => {
+			const r = body.getBoundingClientRect();
+			const total = r.height - window.innerHeight;
+			const done = Math.min(Math.max(-r.top / Math.max(total, 1), 0), 1);
+			setState({ show: r.top < 0 && done < 1, left: Math.max(1, Math.ceil(minutes * (1 - done))) });
+		};
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	}, [minutes]);
+	return (
+		<div className={`mag-running ${state.show ? 'is-visible' : ''}`} aria-hidden="true">
+			<span className="mag-running-title">{title}</span>
+			<span className="mag-running-left">{state.left} min left</span>
+		</div>
+	);
+};
+
 /** Full class names, written out so the CSS build keeps them. */
 const OPENING_CLASS = {
 	cinematic: 'mag-opening--cinematic',
@@ -125,7 +153,7 @@ const accentTitle = (title, accent) => {
  *   (personal growth, emotional wellbeing, life transitions).
  * On phones the headline is never hidden behind the photo.
  */
-const MagazineOpening = ({ opening = 'cinematic', title, titleAccent, subtitle, kicker, series, minutes, date, dateLabel, topic, hero, heroAlt }) => (
+const MagazineOpening = ({ opening = 'cinematic', portrait, title, titleAccent, subtitle, kicker, series, minutes, date, dateLabel, topic, hero, heroAlt }) => (
 	<header className={`mag-opening ${OPENING_CLASS[opening] || OPENING_CLASS.cinematic}`}>
 		<nav aria-label="Breadcrumb" className="mag-breadcrumb">
 			<ol>
@@ -141,9 +169,14 @@ const MagazineOpening = ({ opening = 'cinematic', title, titleAccent, subtitle, 
 			</ol>
 		</nav>
 		<div className="mag-opening-frame">
-			{hero && (
+			{hero && portrait ? (
+				<picture>
+					<source media="(max-width: 767px)" srcSet={`${portrait}-480w.webp 480w, ${portrait}-800w.webp 800w`} sizes="100vw" width="800" height="1000" />
+					<Img src={hero} alt={heroAlt} width="1600" height="800" fetchPriority="high" decoding="async" sizes="100vw" className="mag-opening-img mag-opening-img--portrait" />
+				</picture>
+			) : hero ? (
 				<Img src={hero} alt={heroAlt} width="1600" height="800" fetchPriority="high" decoding="async" sizes="100vw" className="mag-opening-img" />
-			)}
+			) : null}
 			<div className="mag-opening-text">
 				<p className="mag-labels">
 					<span>{kicker}</span>
@@ -198,7 +231,7 @@ const DEFAULT_INVITE_BODY = (
 const EditorialArticle = ({
 	title,
 	subtitle,
-	kicker = 'Blog',
+	kicker = 'Insights',
 	minutes,
 	date,
 	topic,
@@ -215,6 +248,7 @@ const EditorialArticle = ({
 	faq,
 	variant = 'standard',
 	opening = 'cinematic',
+	portrait,
 	series,
 	titleAccent,
 	reflectQuestion,
@@ -226,13 +260,44 @@ const EditorialArticle = ({
 	const hasContents = sections.length > 1;
 	const magazine = variant === 'magazine';
 
+	const authorBlock = (
+	<footer className="eggshells-author" aria-label="About the author">
+		<Img
+			src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp"
+			alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa"
+			width="1200"
+			height="1200"
+			loading="lazy"
+			decoding="async"
+			sizes="112px"
+			className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-full object-cover"
+		/>
+		<div>
+			<p className="font-serif text-2xl text-primary">Andrew Boyton</p>
+			<p className="mt-1 text-[12px] font-medium uppercase tracking-[0.22em] text-accent-text">Counsellor and Psychotherapist</p>
+			<p className="mt-3 text-[16px] leading-relaxed text-foreground/80">Helping individuals and couples find greater understanding, connection and wellbeing.</p>
+			<p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+				Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005.
+			</p>
+			<p className="mt-3 text-[15px]">
+				<Link to="/about" className={articleLinkClass}>About Andrew</Link>
+				<span aria-hidden="true"> · </span>
+				<Link to="/contact" className={articleLinkClass}>Contact Andrew</Link>
+			</p>
+		</div>
+	</footer>
+	);
+
 	return (
 		<div className={`eggshells ${magazine ? 'mag' : 'bg-background'}`}>
 			{notice}
 
+			{magazine && <RunningHead title={title} minutes={minutes} />}
+
 			{magazine ? (
 				<MagazineOpening
 					opening={opening}
+					portrait={portrait}
 					title={title}
 					titleAccent={titleAccent}
 					subtitle={subtitle}
@@ -252,7 +317,7 @@ const EditorialArticle = ({
 						<ol className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
 							<li><Link to="/" className="hover:text-accent-text hover:underline underline-offset-4">Home</Link></li>
 							<li aria-hidden="true">/</li>
-							<li><Link to="/insights" className="hover:text-accent-text hover:underline underline-offset-4">Blog</Link></li>
+							<li><Link to="/insights" className="hover:text-accent-text hover:underline underline-offset-4">Insights</Link></li>
 							{topic && (
 								<>
 									<li aria-hidden="true">/</li>
@@ -316,7 +381,11 @@ const EditorialArticle = ({
 			)}
 
 			<div
-				className={`mx-auto max-w-[66rem] px-5 sm:px-8 py-12 sm:py-16 ${hasContents ? 'lg:grid lg:grid-cols-[minmax(0,700px)_220px] lg:justify-between lg:gap-16' : 'max-w-[48rem]'}`}
+				className={
+					magazine
+						? 'mag-columns mx-auto max-w-[76rem] px-5 sm:px-8 py-12 sm:py-16'
+						: `mx-auto max-w-[66rem] px-5 sm:px-8 py-12 sm:py-16 ${hasContents ? 'lg:grid lg:grid-cols-[minmax(0,700px)_220px] lg:justify-between lg:gap-16' : 'max-w-[48rem]'}`
+				}
 			>
 				<article className="eggshells-body min-w-0">
 					{hasContents && (
@@ -345,6 +414,8 @@ const EditorialArticle = ({
 						</div>
 					)}
 
+					{magazine && authorBlock}
+
 					{magazine && further?.length ? <FurtherReading items={further} /> : null}
 
 					<section className="eggshells-invite" aria-labelledby="invite-heading">
@@ -357,7 +428,7 @@ const EditorialArticle = ({
 						</p>
 						<div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
 							<Link to="/services" className="eggshells-button">
-								Explore individual or couples therapy <ArrowRight size={16} aria-hidden="true" />
+								Explore individual or couples therapy {!magazine && <ArrowRight size={16} aria-hidden="true" />}
 							</Link>
 							<Link to="/contact" className="eggshells-button eggshells-button--secondary">
 								Get in touch
@@ -371,36 +442,12 @@ const EditorialArticle = ({
 
 					{!magazine && closing && <p className="eggshells-closing">{closing}</p>}
 
-					<footer className="eggshells-author" aria-label="About the author">
-						<Img
-							src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp"
-							alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa"
-							width="1200"
-							height="1200"
-							loading="lazy"
-							decoding="async"
-							sizes="112px"
-							className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-full object-cover"
-						/>
-						<div>
-							<p className="font-serif text-2xl text-primary">Andrew Boyton</p>
-							<p className="mt-1 text-[12px] font-medium uppercase tracking-[0.22em] text-accent-text">Counsellor and Psychotherapist</p>
-							<p className="mt-3 text-[16px] leading-relaxed text-foreground/80">Helping individuals and couples find greater understanding, connection and wellbeing.</p>
-							<p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
-								Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005.
-							</p>
-							<p className="mt-3 text-[15px]">
-								<Link to="/about" className={articleLinkClass}>About Andrew</Link>
-								<span aria-hidden="true"> · </span>
-								<Link to="/contact" className={articleLinkClass}>Contact Andrew</Link>
-							</p>
-						</div>
-					</footer>
+					{!magazine && authorBlock}
 				</article>
 
 				{hasContents && (
-					<aside className="hidden lg:block" aria-labelledby="contents-heading">
-						<nav className="sticky top-28 bg-secondary/70 px-6 py-7" aria-labelledby="contents-heading">
+					<aside className={`hidden lg:block ${magazine ? 'mag-notes' : ''}`} aria-labelledby="contents-heading">
+						<nav className={magazine ? 'sticky top-32' : 'sticky top-28 bg-secondary/70 px-6 py-7'} aria-labelledby="contents-heading">
 							<p id="contents-heading" className="mb-5 text-[12px] font-medium uppercase tracking-[0.24em] text-primary">
 								In this article
 							</p>

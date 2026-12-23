@@ -43,7 +43,7 @@ export function articleMeta(args: Parameters<typeof seo>[0], article: ArticleInf
 				'@type': 'BreadcrumbList',
 				itemListElement: [
 					{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-					{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/insights` },
+					{ '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE.url}/insights` },
 					{ '@type': 'ListItem', position: 3, name: article.title, item: url },
 				],
 			},
