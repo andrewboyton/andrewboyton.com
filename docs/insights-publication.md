@@ -31,14 +31,18 @@ the seven built-in articles, taken from the live commit e462bd6. The Sheet post
 (what-his-mothers-fear-taught-him-about-love) renders only where the Google
 Sheet is reachable; capture it from the live site at comparison time.
 
-## Decisions waiting for Andrew
+## Decisions made by Andrew (23 Dec 2026)
 
-1. Colours site-wide: Insights already uses navy #202B3C and gold #B69A61; the rest of the site still uses #101928 and #BE892D. Recommended: move the whole site in one go, and update the style guide and Canva kit the same day.
-2. Name: menu and breadcrumbs say "Blog"; the /insights heading already says "Insights" (changed 23 Dec without a specific yes). Recommended: "Insights" everywhere. Note: in Dec 2026 Andrew chose "Blog"; this reverses that, so it needs his yes.
+- Mock-ups: build from the written brief alone; Andrew judges from screenshots.
+- New wording already live (editor's letter, series blurbs, editor's picks lines, further-reading lines, the affair article's closing question): keep it live, approved as it stands.
+- Colours: Insights only. The rest of the site keeps #101928 and #BE892D.
+- Name: "Insights" everywhere (menu, breadcrumbs, page heading). Reverses the earlier "Blog" choice.
+
+## Decisions waiting for Andrew (still open)
+
 3. Photo tone: ease black-and-white photos towards navy and ivory at export, keeping the originals.
 4. Affair article: card says "Disclosing an affair: what to include", page heading says "Telling your partner about an affair". Which on the card?
 5. Categories and openings: the brief's table (below) differs from what is live.
-6. New wording already live without approval: the editor's letter, the full-width quote placement, the series blurbs, the editor's-picks lines, the further-reading lines and the closing question on the affair article. Approve, edit or remove.
 7. Sheet columns: may Claude add optional `category`, `opening` and `portrait` columns to "Blog posts - andrewboyton.com"?
 
 ## Categories and openings: brief v2 proposal vs live today
