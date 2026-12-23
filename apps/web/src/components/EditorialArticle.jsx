@@ -157,7 +157,7 @@ const MagazineOpening = ({ opening = 'cinematic', title, titleAccent, subtitle, 
 				<h1 className="mag-title">{accentTitle(title, titleAccent)}</h1>
 				{subtitle && <p className="mag-standfirst">{subtitle}</p>}
 				<p className="mag-byline">
-					By <Link to="/about">Andrew Boyton</Link>
+					Words by <Link to="/about">Andrew Boyton</Link>
 					<span aria-hidden="true"> · </span>
 					{minutes} min read
 					{dateLabel && (
@@ -332,6 +332,8 @@ const EditorialArticle = ({
 					)}
 
 					{children}
+
+					{magazine && <span className="mag-endmark" aria-hidden="true" />}
 
 					{faq?.length ? <ArticleFaq items={faq} /> : null}
 

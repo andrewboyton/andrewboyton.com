@@ -25,6 +25,12 @@ const EDITORS_PICKS = [
 	{ slug: 'is-therapy-working', why: 'What progress looks like when it doesn\u2019t feel like progress.' },
 ];
 
+/** A line lifted word for word from an article, set as a full-width interruption. */
+const INTERSTITIAL = { quote: 'You don\u2019t have to feel better every week for something to be getting better.', slug: 'is-therapy-working' };
+
+/** The publication's edition line (Monocle / The Gentlewoman style folio). */
+const EDITION = 'Edition 01 \u00b7 Winter 2026';
+
 /** Series shown as collections on the front page. */
 const COLLECTIONS = [
 	{ series: 'Relationship Notes', blurb: 'Honest writing on what happens between two people, and what it takes to repair it.' },
@@ -78,10 +84,10 @@ const GRID = [
 	{ shape: 'portrait', size: 'sm', span: '' },
 ];
 
-const Stories = ({ posts }) => (
+const Stories = ({ posts, offset = 0 }) => (
 	<ul className="ins-grid">
 		{posts.map((post, i) => {
-			const g = GRID[i % GRID.length];
+			const g = GRID[(i + offset) % GRID.length];
 			return (
 				<li key={post.to} className={g.span}>
 					<StoryCard post={post} shape={g.shape} size={g.size} />
@@ -89,6 +95,38 @@ const Stories = ({ posts }) => (
 			);
 		})}
 	</ul>
+);
+
+/** A Psychologies-style full-width quote between rows of stories. */
+const Interstitial = ({ posts }) => {
+	const source = posts.find(p => p.slug === INTERSTITIAL.slug);
+	if (!source) return null;
+	return (
+		<figure className="ins-interstitial">
+			<blockquote>
+				<p>{INTERSTITIAL.quote}</p>
+			</blockquote>
+			<figcaption>
+				From <Link to={source.to}>{source.title}</Link>
+			</figcaption>
+		</figure>
+	);
+};
+
+/** Monocle-style contents index: every story, numbered, with its section. */
+const Contents = ({ posts }) => (
+	<ol className="ins-contents-list">
+		{posts.map((p, i) => (
+			<li key={p.to}>
+				<Link to={p.to} className="no-underline">
+					<span className="ins-contents-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+					<span className="ins-contents-sec">{p.section || p.topic}</span>
+					<span className="ins-contents-title">{p.title}</span>
+					{p.minutes ? <span className="ins-contents-min">{p.minutes} min</span> : <span />}
+				</Link>
+			</li>
+		))}
+	</ol>
 );
 
 /** @param {{ posts?: (import('@/config/blog').BlogListing)[], section?: string | null }} props */
@@ -109,6 +147,11 @@ const InsightsPage = ({ posts = [], section = null }) => {
 
 			{/* MASTHEAD */}
 			<header className="ins-masthead">
+				<div className="ins-folio ins-wrap" aria-hidden="true">
+					<span>Insights</span>
+					<span>{EDITION}</span>
+					<span>andrewboyton.com</span>
+				</div>
 				<div className="ins-wrap">
 					<p className="ins-masthead-top">
 						<span>Andrew Boyton</span>
@@ -129,9 +172,12 @@ const InsightsPage = ({ posts = [], section = null }) => {
 					<li>
 						<Link to="/insights#stories" aria-current={!section ? 'page' : undefined} className="no-underline">All stories</Link>
 					</li>
-					{sectionsWithStories.map(s => (
+					{sectionsWithStories.map((s, i) => (
 						<li key={s}>
-							<Link to={sectionHref(s)} aria-current={section === s ? 'page' : undefined} className="no-underline">{s}</Link>
+							<Link to={sectionHref(s)} aria-current={section === s ? 'page' : undefined} className="no-underline">
+								<span className="ins-sections-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+								{s}
+							</Link>
 						</li>
 					))}
 				</ul>
@@ -164,14 +210,51 @@ const InsightsPage = ({ posts = [], section = null }) => {
 				</section>
 			)}
 
+			{/* FROM THE EDITOR + CONTENTS (front page only) */}
+			{!section && (
+				<section className="ins-letter" aria-labelledby="letter-heading">
+					<div className="ins-wrap ins-letter-grid">
+						<div className="ins-letter-body">
+							<p className="mag-panel-label">From the editor</p>
+							<h2 id="letter-heading" className="ins-letter-title">A note before you read</h2>
+							<p className="ins-letter-lede">
+								Most of what I write here starts in the consulting room, though none of it is about anyone in particular.
+							</p>
+							<p>
+								It comes from the questions people bring again and again: why love is harder than it looks, why honesty can feel so dangerous, and why change is so hard to see from the inside.
+							</p>
+							<p>
+								Insights is where I try to answer those questions properly. Slowly, without promises, and as honestly as I can. Some pieces are practical, and some are more reflective. They&rsquo;re not a substitute for talking to someone, but I hope they make that conversation a little easier to start.
+							</p>
+							<p className="ins-letter-sign">
+								Andrew Boyton
+								<span>Counsellor and psychotherapist, Leamington Spa</span>
+							</p>
+						</div>
+						<nav className="ins-contents" aria-labelledby="contents-heading">
+							<p className="mag-panel-label" id="contents-heading">In this edition</p>
+							<Contents posts={posts} />
+						</nav>
+					</div>
+				</section>
+			)}
+
 			{/* STORIES */}
 			<section id="stories" className="ins-stories" aria-labelledby="stories-heading">
 				<div className="ins-wrap">
 					<div className="ins-section-head">
-						<p className="mag-panel-label">{section ? 'Section' : 'Latest'}</p>
+						<p className="mag-panel-label">{section ? 'Section' : '01 \u00b7 Latest'}</p>
 						<h2 id="stories-heading" className="ins-h2">{section || 'Recent stories'}</h2>
 					</div>
-					{filtered.length ? <Stories posts={filtered} /> : <p className="ins-empty">New writing for this section is on its way.</p>}
+					{!filtered.length && <p className="ins-empty">New writing for this section is on its way.</p>}
+					{filtered.length > 0 && section && <Stories posts={filtered} />}
+					{filtered.length > 0 && !section && (
+						<>
+							<Stories posts={filtered.slice(0, 2)} />
+							<Interstitial posts={posts} />
+							<Stories posts={filtered.slice(2)} offset={2} />
+						</>
+					)}
 				</div>
 			</section>
 
@@ -180,7 +263,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 				<>
 					<section className="ins-collections" aria-labelledby="series-heading">
 						<div className="ins-wrap">
-							<p className="mag-panel-label">Editorial series</p>
+							<p className="mag-panel-label">02 · Editorial series</p>
 							<h2 id="series-heading" className="ins-h2 ins-h2--light">Read by series</h2>
 							<div className="ins-collections-grid">
 								{COLLECTIONS.map(({ series, blurb }) => {
@@ -210,7 +293,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 					{picks.length > 0 && (
 						<section className="ins-picks" aria-labelledby="picks-heading">
 							<div className="ins-wrap">
-								<p className="mag-panel-label">Essential reading</p>
+								<p className="mag-panel-label">03 · Essential reading</p>
 								<h2 id="picks-heading" className="ins-h2">Editor&rsquo;s picks</h2>
 								<ol className="ins-picks-list">
 									{picks.map((p, i) => (
