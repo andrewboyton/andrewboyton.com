@@ -77,3 +77,19 @@ The brief sets rules the current build (live since 23 Dec) does not yet meet:
 ## Accountability log (copy into claude/00-claude-operating-rules.md)
 
 - 23 Dec 2026, rule breach: Claude published Insights design changes straight to the live branch (commits 0307b15 to 71735a2, merges up to e462bd6) on broad requests ("implement this too", "update all blog posts") without a yes for each specific release. New wording went live unapproved, including an editor's letter signed "Andrew Boyton". Fix: from 23 Dec all Insights work is on `feature/insights-publication`; releases only after a specific yes, with screenshots, Grammarly and an undo command.
+
+## Release candidate 1 (phases 1 to 3, affair article) on feature/insights-publication, 23 Dec 2026
+
+Changes: "Blog" renamed "Insights" in the menu, breadcrumbs, sitemap page and breadcrumb data; components restyled to brief v2 (labels in tight Inter SemiBold without spaced capitals, content under rules, The Key Insight on a gold field, Pause & Reflect in empty space, icons removed from Insights); new MarginNote, Checklist and Caption components; long-form three-column layout (notes, 660 px text, margin), running head with minutes left, ending order conclusion, author, further reading, invitation; affair article uses the Checklist for "What to include" and a portrait crop on phones (480 and 800 px, 24 KB and 57 KB).
+
+Test results (local production build):
+- Build, typecheck and lint: pass (0 warnings, 0 errors).
+- scripts/check-site.sh against localhost: every page, redirect and 404 passes; the "test host sends noindex" check fails only because the local copy is not configured as a test host.
+- Text and SEO comparison with the baseline: no article sentence changed. Expected differences only: "Blog" to "Insights" in breadcrumbs and BreadcrumbList data, the running head (hidden from screen readers), the author block moved up, the label "The Key Insight", section names on further-reading cards, the "Read the article" link labels removed.
+- axe (WCAG 2.0 to 2.2 A and AA) on /insights and one article per opening at 390 and 1440 px: 0 violations; one H1 each; no sideways scroll.
+- Lighthouse mobile, before (live build) and after: performance 84 to 89 before, 85 to 88 after; accessibility 100; best practice 96; SEO 92 both (robots.txt errors on the local copy only); CLS 0 to 0.017. LCP 3.0 to 3.7 s both before and after, above the 2.5 s target; needs measuring on the live server.
+- Not checked: real phones, the Google Doc preview post (the Sheet is unreachable from the build machine), 200% zoom by hand.
+- Not built yet: phase 4 landing page Design A (portrait spread, still page, self-check, Thinking about therapy, config file), ItemList data, portrait crops for the other articles, breadcrumb trimmed to Home, Insights, article.
+
+Release: merge feature/insights-publication into forms/google-forms after Andrew's yes.
+Undo: git revert -m 1 <merge-commit> && git push origin HEAD:forms/google-forms

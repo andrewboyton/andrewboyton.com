@@ -51,7 +51,7 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 				'@type': 'BreadcrumbList',
 				itemListElement: [
 					{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-					{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/insights` },
+					{ '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE.url}/insights` },
 					{ '@type': 'ListItem', position: 3, name: post.title, item: url },
 				],
 			},

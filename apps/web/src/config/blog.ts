@@ -1,7 +1,7 @@
 /**
  * The blog: articles written as Google Docs and listed in a Google Sheet
  * ("Blog posts - andrewboyton.com", tab "Posts"), plus the articles that are
- * built into the site. Both appear on /insights, which the menu calls "Blog".
+ * built into the site. Both appear on /insights, which the menu calls "Insights".
  *
  * Sheet columns (by heading): Show (Yes / Preview / No), Date, Title,
  * Web address, Summary, Google Doc link, Topic, Image URL, Image description.

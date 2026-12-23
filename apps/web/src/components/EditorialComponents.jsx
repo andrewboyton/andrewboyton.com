@@ -1,17 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { ArrowRight } from 'lucide-react';
 import Img from '@/components/Img';
 import { BUILT_IN_ARTICLES } from '@/config/blog';
 
 /**
- * Editorial magazine components for blog articles (style guide section 12,
- * 23 Dec 2026). Use them selectively: never every component in one article.
- * Styles: .mag-* in index.css. Each component keeps the article's own words;
- * the design gives them weight, it never rewrites them.
+ * Editorial components for Insights (style guide sections 12 and 13; brief
+ * docs/insights-implementation-brief-v2.md). Rules for every component:
+ * - content sits under rules, never in boxes; no shadows, icons or spaced capitals;
+ * - labels are text (not headings), set in tight Inter SemiBold, sentence case;
+ * - gold is used as a whole field with navy text, never as small text on light;
+ * - a component may restyle a passage already in the article. It never adds,
+ *   cuts or rewords. New wording needs Andrew's approval first.
+ * Use them selectively: never every component in one article.
+ * Styles: .mag-* in index.css.
  */
 
-/** Large, full-width pull quote: a typographic interruption, not decoration. */
+const Label = ({ children }) => <p className="mag-label">{children}</p>;
+
+/** Large pull quote across the page. */
 export const PullQuote = ({ children, cite }) => (
 	<figure className="mag-pull">
 		<blockquote>
@@ -21,34 +27,37 @@ export const PullQuote = ({ children, cite }) => (
 	</figure>
 );
 
-/** One important psychological idea, in a navy panel. */
-export const KeyInsight = ({ title = 'The key insight', children }) => (
-	<aside className="mag-panel mag-panel--insight" aria-label={title}>
-		<p className="mag-panel-label">{title}</p>
-		<div className="mag-panel-body">{children}</div>
+/** The Key Insight: one idea on a whole gold field, beside a photograph when given. */
+export const KeyInsight = ({ title = 'The Key Insight', image, imageAlt = '', children }) => (
+	<aside className={`mag-insight ${image ? 'mag-insight--photo' : ''}`} aria-label={title}>
+		<div className="mag-insight-field">
+			<Label>{title}</Label>
+			<div className="mag-insight-body">{children}</div>
+		</div>
+		{image && <Img src={image} alt={imageAlt} width="800" height="1000" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 320px" className="mag-insight-img" />}
 	</aside>
 );
 
-/** How the thinking applies in everyday situations. */
+/** Practical application, under a rule. */
 export const InPractice = ({ title = 'In practice', children }) => (
-	<aside className="mag-panel mag-panel--practice" aria-label={title}>
-		<p className="mag-panel-label">{title}</p>
-		<div className="mag-panel-body">{children}</div>
+	<aside className="mag-ruled" aria-label={title}>
+		<Label>{title}</Label>
+		<div className="mag-ruled-body">{children}</div>
 	</aside>
 );
 
-/** Added professional context or explanation. */
+/** Added professional context, under a rule. */
 export const ExpertPerspective = ({ title = 'Expert perspective', children }) => (
-	<aside className="mag-panel mag-panel--expert" aria-label={title}>
-		<p className="mag-panel-label">{title}</p>
-		<div className="mag-panel-body">{children}</div>
+	<aside className="mag-ruled mag-ruled--quiet" aria-label={title}>
+		<Label>{title}</Label>
+		<div className="mag-ruled-body">{children}</div>
 	</aside>
 );
 
-/** Two ideas side by side that are often confused. */
+/** Two ideas that are often confused, side by side under rules. */
 export const ImportantDistinction = ({ title = 'An important distinction', left, right }) => (
 	<aside className="mag-distinction" aria-label={title}>
-		<p className="mag-panel-label">{title}</p>
+		<Label>{title}</Label>
 		<dl>
 			<div>
 				<dt>{left.term}</dt>
@@ -62,15 +71,16 @@ export const ImportantDistinction = ({ title = 'An important distinction', left,
 	</aside>
 );
 
-/** A short prompt that invites the reader to pause. */
-export const Reflection = ({ title = 'A moment to reflect', children }) => (
+/** Pause & Reflect: one question in empty space, with an optional small photograph. */
+export const Reflection = ({ title = 'Pause & Reflect', image, imageAlt = '', children }) => (
 	<aside className="mag-reflection" aria-label={title}>
-		<p className="mag-panel-label">{title}</p>
+		{image && <Img src={image} alt={imageAlt} width="480" height="600" loading="lazy" decoding="async" sizes="160px" className="mag-reflection-img" />}
+		<Label>{title}</Label>
 		<p className="mag-reflection-text">{children}</p>
 	</aside>
 );
 
-/** Large numbered steps or principles. Each item: { title, body }. */
+/** Large numbered steps. Each item: { title, body }. */
 export const NumberedFramework = ({ items }) => (
 	<ol className="mag-framework">
 		{items.map((item, i) => (
@@ -87,10 +97,34 @@ export const NumberedFramework = ({ items }) => (
 	</ol>
 );
 
+/** A list set as a ruled checklist. Pass the article's own <li> items as children. */
+export const Checklist = ({ title, children }) => (
+	<div className="mag-checklist">
+		{title && <Label>{title}</Label>}
+		<ul>{children}</ul>
+	</div>
+);
+
 /**
- * Hand-picked next reading with images. Each item: { slug, why } where slug
- * is a built-in article and `why` is one line on why it is worth reading.
+ * Margin note: a term and one line. Sits in the right margin on wide screens
+ * and between two rules in the text on phones.
  */
+export const MarginNote = ({ term, children }) => (
+	<aside className="mag-margin" aria-label={term}>
+		<p className="mag-margin-term">{term}</p>
+		<p className="mag-margin-text">{children}</p>
+	</aside>
+);
+
+/** A captioned picture. */
+export const Caption = ({ src, alt, children, width = 800, height = 1000 }) => (
+	<figure className="mag-caption">
+		<Img src={src} alt={alt} width={String(width)} height={String(height)} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 320px" className="mag-caption-img" />
+		{children && <figcaption>{children}</figcaption>}
+	</figure>
+);
+
+/** Further reading: three hand-picked articles, each { slug, why }. */
 export const FurtherReading = ({ items, heading = 'Further reading' }) => {
 	const picks = items
 		.map(({ slug, why }) => {
@@ -111,12 +145,9 @@ export const FurtherReading = ({ items, heading = 'Further reading' }) => {
 					<li key={a.slug} className={i === 0 ? 'mag-further-lead' : ''}>
 						<Link to={a.to} className="mag-further-card no-underline group">
 							<Img src={a.image} alt={a.imageAlt} width="800" height="400" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 400px" className="mag-further-img" />
-							<span className="mag-further-topic">{a.topic}</span>
+							<span className="mag-further-topic">{a.section || a.topic}</span>
 							<span className="mag-further-title">{a.title}</span>
 							<span className="mag-further-why">{a.why}</span>
-							<span className="mag-further-more">
-								Read the article <ArrowRight size={14} aria-hidden="true" />
-							</span>
 						</Link>
 					</li>
 				))}
