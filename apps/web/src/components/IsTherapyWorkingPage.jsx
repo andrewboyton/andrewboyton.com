@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
-import EditorialArticle, { H2, QuotePanel, articleLinkClass } from '@/components/EditorialArticle';
+import EditorialArticle, { H2, articleLinkClass } from '@/components/EditorialArticle';
+import { PullQuote } from '@/components/EditorialComponents';
 
 /** "Is my therapy working?" rewritten to the Voice and Image Style Guide (Dec 2026). */
 
@@ -50,7 +51,7 @@ const IsTherapyWorkingPage = () => (
 		variant="magazine"
 		opening="reflective"
 		titleAccent="working?"
-		kicker="Psychology"
+		kicker="Personal Growth"
 		series="From the Consulting Room"
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
@@ -95,7 +96,7 @@ const IsTherapyWorkingPage = () => (
 		</p>
 		<p>So rather than asking “Do I feel better?”, which can change by the hour, it often helps to step back the way the aunt does, and ask a slightly different question: what am I doing now that I wasn’t doing when I started?</p>
 
-		<QuotePanel>You don’t always see yourself grow. Other people often do first.</QuotePanel>
+		<PullQuote>You don’t always see yourself grow. Other people often do first.</PullQuote>
 
 		<H2 id="small-signs">What change usually looks like first</H2>
 		<p>Real change is rarely dramatic. It tends to show up in small, ordinary moments, often before we have the words for it. You might notice that:</p>

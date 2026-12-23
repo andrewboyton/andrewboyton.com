@@ -1,5 +1,6 @@
 import React from 'react';
-import EditorialArticle, { H2, H3, QuotePanel, articleLinkClass } from '@/components/EditorialArticle';
+import EditorialArticle, { H2, H3, articleLinkClass } from '@/components/EditorialArticle';
+import { PullQuote, KeyInsight, InPractice, Checklist } from '@/components/EditorialComponents';
 
 /** "Touch, boundaries and contracts" on the shared editorial layout (Dec 2026). Text unchanged. */
 
@@ -41,7 +42,16 @@ const TouchBoundariesPage = () => (
 	<EditorialArticle
 		title={ARTICLE.title}
 		subtitle={ARTICLE.subtitle}
-		kicker="Therapy notes"
+		variant="magazine"
+		opening="intellectual"
+		kicker="Psychology"
+		series="From the Consulting Room"
+		titleAccent="contracts"
+		further={[
+			{ slug: 'is-therapy-worth-the-investment', why: 'What you are paying for, and how to tell if it is helping.' },
+			{ slug: 'is-therapy-working', why: 'How to notice progress when it doesn’t feel like progress.' },
+			{ slug: 'the-most-complex-thing-two-people-ever-build', why: 'Why the relationship in the room matters so much.' },
+		]}
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'How therapy works' }}
@@ -185,7 +195,7 @@ const TouchBoundariesPage = () => (
 		<p>
 			This post uses the word &ldquo;agreed&rdquo; a lot. Between therapist and client, something counts as agreed only when all of the following are true:
 		</p>
-		<ul className="eggshells-list">
+		<Checklist>
 			<li><strong>Explicit.</strong> It has been put into words. Not objecting, going along with something, or a therapist&rsquo;s assumption isn’t agreement.</li>
 			<li><strong>Informed.</strong> The client knows what is being proposed, why, and what it might stir up.</li>
 			<li><strong>Freely given.</strong> The client can say no, or not yet, without any cost to the relationship or the work.</li>
@@ -193,7 +203,7 @@ const TouchBoundariesPage = () => (
 			<li><strong>Made when thinking clearly.</strong> Ideally it’s agreed calmly and in advance, not in the middle of acute distress. In TA terms, from the Adult rather than from a wish to please.</li>
 			<li><strong>Specific.</strong> It’s clear what kind of contact, when, and for how long.</li>
 			<li><strong>Revisable.</strong> Either person can change or withdraw it at any time, and checking in again is normal, not a sign something is wrong.</li>
-		</ul>
+		</Checklist>
 		<p>
 			If any of these is missing, the honest answer is that it has not yet been agreed.
 		</p>
@@ -338,9 +348,11 @@ const TouchBoundariesPage = () => (
 		</div>
 		{/* Adrienne Lee's process contract */}
 		<H2 id="adrienne-lees-process-contract">Adrienne Lee&rsquo;s process contract</H2>
-		<p>
-			A single agreement at the start isn’t enough for touch. Adrienne Lee&rsquo;s process contracts treat consent as something renewed, moment by moment, as the work unfolds.
-		</p>
+		<KeyInsight>
+			<p>
+				A single agreement at the start isn’t enough for touch. Adrienne Lee&rsquo;s process contracts treat consent as something renewed, moment by moment, as the work unfolds.
+			</p>
+		</KeyInsight>
 		<p>
 			Lee wrote the chapter on process contracts in Sills&rsquo; <em>Contracts in Counselling and Psychotherapy</em> (2006). As {ext('https://cdn.ahpweb.org/AHPb/self-and-society/34_04/RSEL_A_11083936_O.pdf', 'summarised in Self & Society')}, she describes contracting as a sequence:
 		</p>
@@ -354,14 +366,16 @@ const TouchBoundariesPage = () => (
 			Lee emphasises that change is co-created by client and therapist, not done by one to the other.
 		</p>
 		<p>Applied to touch, this approach suggests:</p>
+		<InPractice>
 		<ul className="eggshells-list">
 			<li><strong>Ask, don&rsquo;t reach.</strong> In a moment of distress, the therapist asks what would help now, rather than deciding on the client&rsquo;s behalf.</li>
 			<li><strong>Yes once isn’t yes always.</strong> A handshake agreed in week one can be revisited in week ten. Either person can change their mind.</li>
 			<li><strong>The question is the intervention.</strong> Being asked &ldquo;What do you want now?&rdquo; can matter more than the touch itself, because it returns choice to the client.</li>
 			<li><strong>Endings need contracting too.</strong> How to say goodbye, including whether a final handshake or hug is wanted, belongs in the completion contract rather than being improvised at the door.</li>
 		</ul>
+		</InPractice>
 		{/* How I work with touch */}
-		<QuotePanel>All touch in my work is contracted, and I never initiate it.</QuotePanel>
+		<PullQuote>All touch in my work is contracted, and I never initiate it.</PullQuote>
 		<H2 id="how-i-work-with-touch">How I work with touch</H2>
 		<p>
 			All touch in my work is contracted, and I never initiate it. I use contracting for contact and touch with every client: from a greeting at the door to any form of touch, nothing physical between us is assumed, and anything that happens is agreed together in the sense described above.

@@ -171,7 +171,7 @@ const MagazineOpening = ({ opening = 'cinematic', portrait, title, titleAccent, 
 		<div className="mag-opening-frame">
 			{hero && portrait ? (
 				<picture>
-					<source media="(max-width: 767px)" srcSet={`${portrait}-480w.webp 480w, ${portrait}-800w.webp 800w`} sizes="100vw" width="800" height="1000" />
+					<source media="(max-width: 767px)" srcSet={/\.(webp|avif|jpe?g|png)$/i.test(portrait) ? portrait : `${portrait}-480w.webp 480w, ${portrait}-800w.webp 800w`} sizes="100vw" width="800" height="1000" />
 					<Img src={hero} alt={heroAlt} width="1600" height="800" fetchPriority="high" decoding="async" sizes="100vw" className="mag-opening-img mag-opening-img--portrait" />
 				</picture>
 			) : hero ? (

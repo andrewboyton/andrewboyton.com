@@ -17,6 +17,12 @@ export const BLOG_REFRESH_SECONDS = 300;
 /** The blog's base path. Posts live at /insights/<web address>. */
 export const BLOG_PATH = '/insights';
 
+/** Insights sections, in the order they appear on /insights. */
+export const INSIGHTS_SECTIONS = ['Relationships', 'Psychology', 'Emotional Wellbeing', 'Work and Performance', 'Personal Growth', 'Life Transitions'];
+
+export const INSIGHTS_OPENINGS = ['cinematic', 'intellectual', 'reflective'] as const;
+export type InsightsOpening = (typeof INSIGHTS_OPENINGS)[number];
+
 export type BlogListing = {
 	slug: string;
 	to: string;
@@ -31,6 +37,10 @@ export type BlogListing = {
 	section?: string;
 	/** Editorial series, e.g. Relationship Notes. */
 	series?: string;
+	/** Article opening (brief v2): cinematic, intellectual or reflective. */
+	opening?: InsightsOpening;
+	/** Tall 4:5 crop for phones: a base path (adds -480w/-800w.webp) or a full image address. */
+	portrait?: string;
 	/** Reading time in minutes. */
 	minutes?: number;
 };
@@ -61,7 +71,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'emotional-contagion-relationships-leamington-spa',
-		section: 'Emotional Wellbeing',
+		section: 'Psychology',
 		series: 'The Emotional Landscape',
 		minutes: 8,
 		to: '/insights/emotional-contagion-relationships-leamington-spa',
@@ -126,7 +136,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'is-therapy-working',
-		section: 'Psychology',
+		section: 'Personal Growth',
 		series: 'From the Consulting Room',
 		minutes: 7,
 		to: '/insights/is-therapy-working',
