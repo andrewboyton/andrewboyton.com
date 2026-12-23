@@ -151,14 +151,6 @@
   ],
   "sizes": "100vw"
  },
- "/walking-on-eggshells-hero.webp": {
-  "widths": [
-   480,
-   800,
-   1600
-  ],
-  "sizes": "(max-width: 1200px) 100vw, 1200px"
- },
  "/walking-on-eggshells-reflection.webp": {
   "widths": [
    480,
@@ -166,30 +158,6 @@
    1200
   ],
   "sizes": "(max-width: 767px) 100vw, 700px"
- },
- "/touch-boundaries-hero.webp": {
-  "widths": [
-   480,
-   800,
-   1600
-  ],
-  "sizes": "(max-width: 1200px) 100vw, 1200px"
- },
- "/is-therapy-worth-it-hero.webp": {
-  "widths": [
-   480,
-   800,
-   1600
-  ],
-  "sizes": "(max-width: 1200px) 100vw, 1200px"
- },
- "/disclosing-an-affair-hero.webp": {
-  "widths": [
-   480,
-   800,
-   1600
-  ],
-  "sizes": "(max-width: 1200px) 100vw, 1200px"
  },
  "/specialism-anxiety-hero.webp": {
   "widths": [
@@ -271,23 +239,55 @@
   ],
   "sizes": "(min-width: 75rem) 75rem, 100vw"
  },
- "/emotional-contagion-hero.webp": {
-  "widths": [
-   480,
-   800,
-   1600
-  ],
-  "sizes": "(max-width: 1200px) 100vw, 1200px"
- },
- "/the-most-complex-thing-two-people-ever-build-hero.webp": {
-  "widths": [
-   480,
-   800,
-   1600
-  ],
-  "sizes": "(max-width: 1200px) 100vw, 1200px"
- },
  "/is-therapy-working-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/the-most-complex-thing-two-people-ever-build-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/walking-on-eggshells-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/emotional-contagion-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/disclosing-an-affair-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/is-therapy-worth-it-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/touch-boundaries-bw-hero.webp": {
   "widths": [
    480,
    800,

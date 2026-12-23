@@ -11,8 +11,8 @@ export const ARTICLE = {
 	description: 'Is counselling or psychotherapy worth the cost? Explore the evidence, benefits and value of therapy with Andrew Boyton in Leamington Spa.',
 	date: '2026-11-05',
 	minutes: 5,
-	hero: '/is-therapy-worth-it-hero.webp',
-	heroAlt: 'An open notebook, a pen and a cup of tea on a wooden kitchen table in soft daylight.',
+	hero: '/is-therapy-worth-it-bw-hero.webp',
+	heroAlt: 'Black-and-white photograph of a man in an armchair by a window, a notebook open on his knee, looking out.',
 	faq: [
 		{ q: "Is counselling worth the money?", a: "There is no answer that fits everyone, but there is good evidence that psychological therapies can help with a range of difficulties, and NICE recommends them for conditions such as depression, anxiety, PTSD and OCD. What matters is whether the process offers something meaningful to you." },
 		{ q: "How many therapy sessions will I need?", a: "It depends on you, your circumstances, the therapeutic approach and what you hope to explore. Some people benefit from a relatively short period of therapy; others need, or choose, to work over a longer period." },
@@ -47,24 +47,23 @@ const IsTherapyWorthItPage = () => (
 		heroAlt={ARTICLE.heroAlt}
 		sections={SECTIONS}
 		faq={ARTICLE.faq}
+		closing="Therapy is an investment in yourself. It’s worth taking the time to choose it well."
 		inviteHeading="Is therapy right for you?"
 		inviteBody={
 			<>
 				<p>
-					Deciding whether to begin therapy is a personal decision. It is reasonable to consider the financial commitment, ask questions and take your time. If you would like to explore whether{' '}
-					<Link to="/leamington-spa-counselling" className={articleLinkClass}>counselling in Leamington Spa</Link> or online might be helpful, you are welcome to get in touch. We can discuss what brings you to therapy, the approach I offer and the practical arrangements, including fees.
+					Deciding whether to begin therapy is a personal decision. It’s reasonable to consider the financial commitment, ask questions and take your time. If you would like to explore whether{' '}
+					<Link to="/leamington-spa-counselling" className={articleLinkClass}>counselling in Leamington Spa</Link> or online might be helpful, you’re welcome to get in touch. We can discuss what brings you to therapy, the approach I offer and the practical arrangements, including fees.
 				</p>
 				<p>There is no obligation to begin therapy simply because you make an enquiry.</p>
 			</>
 		}
 	>
 		<div className="eggshells-opening">
-			<p>Is counselling worth the money? Is psychotherapy worth it?</p>
+			<p>You’ve found a therapist you like the sound of. You’ve read their About page twice. Then you reach the fees page, and a more awkward question arrives: is this actually worth the money?</p>
 		</div>
-		<p>These are fair questions, especially when the cost of living is a genuine concern for so many people.</p>
-		<p>Counselling and psychotherapy can represent a significant financial commitment. It is reasonable to want to understand what you might gain from the experience before deciding whether it is right for you.</p>
-		<p>There is no simple answer that applies to everyone. However, there is good evidence that psychological therapies can help people experiencing a range of emotional and psychological difficulties.</p>
-		<p>Understanding what therapy offers, what the research tells us and what to expect from the process can help you make a more informed decision.</p>
+		<p>It’s a fair question, and an honest one, especially when the cost of living is weighing on so many of us. Therapy is a real financial commitment, and it’s reasonable to want some idea of what you might get from it before you decide.</p>
+		<p>There isn’t one answer that fits everyone. But there is good evidence that talking therapies help many people with a wide range of difficulties, and it’s worth knowing what that evidence says, what it doesn’t, and what to expect from the work itself.</p>
 
 		<H2 id="evidence">What does the evidence tell us?</H2>
 		<p>The National Institute for Health and Care Excellence (NICE) publishes evidence-based guidance on the treatment and management of a range of mental health difficulties in England.</p>
@@ -73,21 +72,21 @@ const IsTherapyWorthItPage = () => (
 			{ext('https://www.nice.org.uk/guidance/ng116', 'post-traumatic stress disorder (PTSD)')} and {ext('https://www.nice.org.uk/guidance/cg31', 'obsessive-compulsive disorder (OCD)')}.
 		</p>
 		<p>
-			These recommendations are based on clinical research into the effectiveness of different treatments. Importantly, NICE does not recommend the same therapy, or the same number of sessions, for every condition. Each guideline sets out specific
+			These recommendations are based on clinical research into the effectiveness of different treatments. Importantly, NICE doesn’t recommend the same therapy, or the same number of sessions, for every condition. Each guideline sets out specific
 			approaches for specific difficulties. For example, the {ext('https://www.nice.org.uk/guidance/ng222', 'NICE guideline on depression in adults')} lists a range of treatment options, including cognitive behavioural therapy, behavioural activation,
 			interpersonal psychotherapy, counselling and short-term psychodynamic psychotherapy, and emphasises matching treatment to the person&rsquo;s needs and preferences.
 		</p>
 		<p>
-			It is also worth being clear that research into a particular therapy for a particular condition is not the same as a promise about any one person&rsquo;s experience of counselling or psychotherapy. Research describes what tends to help groups of
-			people; it cannot guarantee an individual outcome.
+			It’s also worth being clear that research into a particular therapy for a particular condition isn’t the same as a promise about any one person&rsquo;s experience of counselling or psychotherapy. Research describes what tends to help groups of
+			people; it can’t guarantee an individual outcome.
 		</p>
 		<p>
-			Psychological therapy is not simply a nice idea. For many people, it can provide an effective and structured way of understanding difficulties, developing new ways of responding and improving emotional wellbeing. The right approach depends on
+			Psychological therapy isn’t simply a nice idea. For many people, it can provide an effective and structured way of understanding difficulties, developing new ways of responding and improving emotional wellbeing. The right approach depends on
 			the individual, their circumstances and the nature of their difficulties.
 		</p>
 
 		<H2 id="cost-of-not-addressing">What is the cost of not addressing difficulties?</H2>
-		<p>It is also worth considering the impact that unresolved emotional and psychological difficulties can have on everyday life.</p>
+		<p>It’s also worth considering the impact that unresolved emotional and psychological difficulties can have on everyday life.</p>
 		<p>Anxiety, depression and other mental health difficulties can affect:</p>
 		<ul className="eggshells-list">
 			<li>our ability to concentrate and function at work</li>
@@ -98,7 +97,7 @@ const IsTherapyWorthItPage = () => (
 		</ul>
 		<p>For some people, these difficulties can become harder to manage without support.</p>
 		<p>
-			This does not mean that everyone needs therapy, or that choosing not to begin therapy is a failure. It simply recognises that emotional difficulties can have a real impact on our lives, and that seeking support can be a worthwhile step.
+			This doesn’t mean that everyone needs therapy, or that choosing not to begin therapy is a failure. It simply recognises that emotional difficulties can have a real impact on our lives, and that seeking support can be a worthwhile step.
 		</p>
 
 		<H2 id="worthwhile-investment">Is therapy a worthwhile investment?</H2>
@@ -115,7 +114,7 @@ const IsTherapyWorthItPage = () => (
 			couples who would like a more defined structure, I also offer an <Link to="/packages" className={articleLinkClass}>eight-session couples programme</Link>.
 		</p>
 		<p>
-			The value of therapy is not simply measured by the number of sessions completed. It may also be reflected in the understanding, awareness and changes that emerge through the process. If you are already in therapy and wondering whether it is
+			The value of therapy isn’t simply measured by the number of sessions completed. It may also be reflected in the understanding, awareness and changes that emerge through the process. If you’re already in therapy and wondering whether it is
 			helping, you may find <Link to="/insights/is-therapy-working" className={articleLinkClass}>Is Therapy Working?</Link> useful.
 		</p>
 
@@ -137,12 +136,12 @@ const IsTherapyWorthItPage = () => (
 		<p>For many people, the opportunity to explore their experiences with care, curiosity and compassion represents genuine value.</p>
 
 		<H2 id="the-cost">What about the cost?</H2>
-		<p>It is important to acknowledge that therapy is not financially accessible to everyone.</p>
+		<p>It’s important to acknowledge that therapy isn’t financially accessible to everyone.</p>
 		<p>
 			The cost of living, family commitments and other financial responsibilities are genuine considerations. Choosing to begin therapy should not mean placing yourself or your family under financial pressure.
 		</p>
 		<p>
-			If you are considering counselling or psychotherapy, it can help to talk through the fees, session arrangements and possible duration of therapy before making any decision. You can also ask about the therapeutic approach and whether it feels
+			If you’re considering counselling or psychotherapy, it can help to talk through the fees, session arrangements and possible duration of therapy before making any decision. You can also ask about the therapeutic approach and whether it feels
 			appropriate for your circumstances.
 		</p>
 		<p>
@@ -154,7 +153,7 @@ const IsTherapyWorthItPage = () => (
 
 		<H2 id="understanding-yourself">An investment in understanding yourself and your relationships</H2>
 		<p>For some people, therapy is an opportunity to address a particular difficulty.</p>
-		<p>For others, it is a space to explore their experiences, understand themselves more deeply or develop a different relationship with the people around them.</p>
+		<p>For others, it’s a space to explore their experiences, understand themselves more deeply or develop a different relationship with the people around them.</p>
 		<p>There is no single reason to seek therapy, and there is no single measure of its value. What matters is whether the process offers something meaningful to you.</p>
 	</EditorialArticle>
 );
