@@ -47,8 +47,8 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		summary: 'Why love is harder than it looks, why that isn’t your fault, and how understanding what you build together can help.',
 		date: '2026-12-12',
 		topic: 'Couples',
-		image: '',
-		imageAlt: '',
+		image: '/the-most-complex-thing-two-people-ever-build-hero-800w.webp',
+		imageAlt: 'A family of six sit around a kitchen table for Sunday lunch, some talking, some listening.',
 	},
 	{
 		slug: 'emotional-contagion-relationships-leamington-spa',
