@@ -93,3 +93,15 @@ Test results (local production build):
 
 Release: merge feature/insights-publication into forms/google-forms after Andrew's yes.
 Undo: git revert -m 1 <merge-commit> && git push origin HEAD:forms/google-forms
+
+## Release 1 published, 23 Dec 2026 (Andrew's yes at 16:52)
+
+- Merge commit on the live branch: 1c9e941 ("Merge feature/insights-publication into live").
+- Undo: `git revert -m 1 1c9e941 && git push origin HEAD:forms/google-forms`
+- Checked live: the affair article shows the breadcrumb "Home / Insights / Couples", the label "The Key Insight", the running head ("7 min left"), the ending in the order conclusion, author, further reading, and the "What to include" checklist with its original wording. The Sheet post (what-his-mothers-fear-taught-him-about-love) still renders.
+- PageSpeed Insights, mobile, live server: affair article performance 80, accessibility 100, best practices 100, SEO 100; FCP 2.8 s, LCP 4.1 s, TBT 30 ms, CLS 0, Speed Index 3.9 s. LCP breakdown: TTFB 310 ms, resource load delay 450 ms, load 970 ms (the 800 px portrait, 58 KB), render delay 10 ms. Comparison article on the standard layout (walking-on-eggshells-in-a-relationship): performance 90, FCP 2.9 s, LCP 2.9 s, CLS 0.
+- Brief target (LCP under 2.5 s) not met. About 2.9 s is site-wide (render-blocking CSS and a chain of five Cormorant web fonts); the magazine opening adds about 1.2 s because the hero is found late. Proposed fix, needs Andrew's yes: preload the opening photo (with the portrait for phones), preload the two fonts used above the fold, longer cache lifetimes for images, and serve the 480 px portrait on phones.
+
+## Blog Sheet columns added, 23 Dec 2026 (Andrew's yes at 16:54)
+
+Posts tab: new columns J "Category", K "Opening", L "Portrait". Filled for the two Sheet posts: what-his-mothers-fear-taught-him-about-love (Emotional Wellbeing, reflective) and couples-therapist-after-an-affair (Relationships, cinematic). The "How to add a post" tab explains them and now says "Insights page" instead of "Blog page". The site reads columns by heading, so the new columns change nothing until the code reads them (next build step).
