@@ -64,10 +64,10 @@ const EmotionalContagionPage = () => (
 			your mood.
 		</p>
 		<p>
-			Or perhaps it works the other way round. You have had a grim crawl home on the M40, you come through the door tense and tired, and within half an hour the children are bickering, the dog is restless and everyone is snapping at everyone else.
+			Or perhaps it works the other way round. You have had a grim crawl home on the M40. You come through the door tense and tired, and within half an hour the children are bickering, the dog is restless and everyone is snapping at everyone else.
 		</p>
 		<p>
-			There is a name for this, and it is not &ldquo;being oversensitive&rdquo;. It is called <strong>emotional contagion</strong>, and it is one of the most ordinary, most human and most overlooked things that happens in relationships and families.
+			There is a name for this, and it is not &ldquo;being oversensitive&rdquo;. It is called <strong>emotional contagion</strong>, and it is one of the most ordinary, most human and most overlooked things that happen in relationships and families.
 		</p>
 
 		<QuotePanel>Not every mood you feel is yours to carry.</QuotePanel>
@@ -98,7 +98,7 @@ const EmotionalContagionPage = () => (
 		<H2 id="how-it-shows-up">How it shows up at home</H2>
 		<H3>In couples</H3>
 		<p>
-			One partner comes home flat, the other tries to cheer them up, fails, and ends up flat too. Or one partner is anxious, the other becomes anxious about the anxiety, and the whole evening becomes a quiet competition over who is having the harder
+			One partner comes home flat. The other tries to cheer them up, fails, and ends up flat too. Or one partner is anxious, the other becomes anxious about the anxiety, and the whole evening becomes a quiet competition over who is having the harder
 			time. Sometimes it looks like irritability bouncing back and forth across the kitchen until neither of you can remember who started it.
 		</p>
 		<H3>Between parents and children</H3>
@@ -162,7 +162,7 @@ const EmotionalContagionPage = () => (
 				think.
 			</li>
 			<li>
-				<strong>Offer support without taking ownership.</strong> &ldquo;That sounds really hard, how can I help?&rdquo; is caring. Feeling that you must make the bad mood go away is a much heavier job.
+				<strong>Offer support without taking ownership.</strong> &ldquo;That sounds really hard. How can I help?&rdquo; is caring. Feeling that you must make the bad mood go away is a much heavier job.
 			</li>
 			<li><strong>Check in with yourself, not just with them.</strong> Ask how you are doing, and wait long enough to hear the answer.</li>
 		</ul>
