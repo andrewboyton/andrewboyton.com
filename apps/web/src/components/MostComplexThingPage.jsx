@@ -12,6 +12,8 @@ export const ARTICLE = {
 		'Why do relationships feel so hard, even when both people are trying? A counsellor on why a relationship may be the most complex thing two people create, and how couples counselling can help.',
 	date: '2026-12-12',
 	minutes: 9,
+	hero: '/the-most-complex-thing-two-people-ever-build-hero.webp',
+	heroAlt: 'A family of six sit around a kitchen table for Sunday lunch in a sage-green kitchen: two parents, three children and a grandmother, some talking, some listening.',
 	faq: [
 		{
 			q: 'Why are relationships so hard, even when both people are trying?',
@@ -50,6 +52,8 @@ const MostComplexThingPage = () => (
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'Couples', to: '/couples-counselling' }}
+		hero={ARTICLE.hero}
+		heroAlt={ARTICLE.heroAlt}
 		sections={SECTIONS}
 		faq={ARTICLE.faq}
 		inviteHeading="If you recognise yourself in this"
