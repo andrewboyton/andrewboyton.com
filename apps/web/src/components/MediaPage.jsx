@@ -60,7 +60,7 @@ const MediaPage = () => {
                         Journalists, producers, researchers and podcast hosts are very welcome to get in touch.
                     </p>
                     <p className="mt-4 text-primary-foreground/75 leading-relaxed max-w-xl">
-                        I am a counsellor and psychotherapist based in Leamington Spa, working with individuals, couples and families face to face and online. I am happy to offer considered, accessible comment on relationships, emotional wellbeing and the realities of therapy.
+                        I am a counsellor and psychotherapist based in Leamington Spa, working with individuals, couples and groups face to face and online. I am happy to offer considered, accessible comment on relationships, emotional wellbeing and the realities of therapy.
                     </p>
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                         <a href={MAILTO} className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
