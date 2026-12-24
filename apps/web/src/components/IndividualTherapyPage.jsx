@@ -36,31 +36,31 @@ const CHALLENGES = [{
 const STEPS = [{
   n: '01',
   title: 'Get in touch',
-  body: 'Drop me a message or ring. Half-formed is fine. Plenty of first emails say some version of “I’m not sure where to begin”.'
+  body: 'Send me a message, or call.'
 }, {
   n: '02',
   title: 'A first conversation',
-  body: 'First, a free 15-minute call, then a free 30-minute session, with no obligation to continue. You get a feel for me, and I get a sense of what you’re carrying.'
+  body: 'A free 15-minute call, then a free 30-minute session, with no obligation to continue.'
 }, {
   n: '03',
   title: 'Agree a rhythm',
-  body: 'If it feels right, we agree a regular slot, in person at 19 Binswood Street or online. Weekly suits most people. Some prefer a slower rhythm. There’s no contract tying you in.'
+  body: 'If we decide to carry on, we’ll agree a regular time, at 19 Binswood Street or online. There’s no lock-in.'
 }];
 const FAQS = [{
   q: 'Who is individual therapy for?',
-  a: 'Adults who want a private place to think out loud. People bring anxiety, low mood, grief, trauma, addiction, questions about identity, or a pattern in their relationships they’re tired of repeating. Some can’t name it at all yet. You don’t need a diagnosis, and you don’t have to be in crisis to come.'
+  a: 'Adults, really, who want one-to-one counselling or psychotherapy. You don’t need a diagnosis, and you don’t need to be in crisis.'
 }, {
   q: 'How is this different from couples or family work?',
-  a: 'Here it’s just you and me, and the focus is your story: where you’ve come from, what goes on inside, and how that shows up at home and at work. If the trouble really lives between you and a partner, or within your family, couples counselling or family therapy might be the better route. We can work that out together.'
+  a: 'It’s just you and me. If the difficulty is mainly between you and a partner or family, couples counselling or family therapy may suit you better. We can talk that through.'
 }, {
   q: 'Where do sessions take place?',
-  a: 'Face-to-face sessions are held in the therapy room on the top floor of 19 Binswood Street, Leamington Spa, CV32 5RW. Online sessions are available across the UK, if meeting from home feels easier or you live further afield.'
+  a: 'Face to face, I’m in the therapy room on the top floor of 19 Binswood Street, Leamington Spa, CV32 5RW. If coming in isn’t easy, or you’re further afield, we can meet online, anywhere in the UK.'
 }, {
   q: 'How long are sessions, and what do they cost?',
-  a: 'One-to-one sessions are typically 60 minutes. Fees depend on the type of work. I share current fees when we first get in touch, and I keep some lower-fee spaces for people on limited incomes. The first 15-minute call and 30-minute session are free.'
+  a: 'Sessions are usually 60 minutes. Fees vary depending on the kind of work, so I’ll share them with you when you first get in touch. I do keep some lower-fee spaces for people on limited incomes. The first 15-minute call and 30-minute session are free.'
 }, {
   q: 'How many sessions will I need?',
-  a: 'Honestly, it depends. Some people come for a few months, some for much longer. It’s unusual for the work to last fewer than six sessions. We check in on how it’s going along the way, and the pace is yours. There’s no package to sign up to.'
+  a: 'Honestly, it varies from person to person. It’s unusual for it to be fewer than six sessions, and some people stay a lot longer. We’ll review as we go, and there’s no package.'
 }, {
   q: 'Are sessions confidential?',
   a: 'Yes. What you say stays in the room, except where there is a serious risk of harm to you or someone else, or where the law requires otherwise. I’m an Individual Member of BACP and work to its Ethical Framework, which includes regular supervision.'
@@ -167,7 +167,7 @@ const IndividualTherapyPage = () => {
                             Therapy, for you · Leamington Spa
                         </p>
                         <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.4rem] leading-[0.95] text-primary">Individual Therapy</h1>
-                        <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">There’s rarely one reason people get in touch. A marriage has gone quiet. Sleep has gone. Or nothing dramatic has happened at all, and that’s the trouble. Individual therapy gives you an hour that’s yours, to talk properly, in Leamington Spa or online.</p>
+                        <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">It’s a brave move, reaching out and starting counselling or psychotherapy for the first time. I’ve been there myself, and I realise how difficult it is. I think the hardest step is the first one: acknowledging that there is a problem and reaching out. In person in Leamington Spa, or online.</p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <a href="#contact" className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors">
                                 Book a free initial conversation
@@ -206,11 +206,11 @@ const IndividualTherapyPage = () => {
                         {[{
             icon: MessageCircle,
             title: 'One practitioner',
-            body: 'You see me. Same chair, same person, every week. That matters more than most people expect, because so much of the work happens in the relationship itself.'
+            body: 'Just me, every session. Never a rota.'
           }, {
             icon: ShieldCheck,
             title: 'Confidential by design',
-            body: 'What’s said in the room stays there. I follow the BACP Ethical Framework, and I take my own work to supervision regularly.'
+            body: 'BACP Ethical Framework. Regular clinical supervision.'
           }, {
             icon: CalendarCheck,
             title: 'In the room, or at home',
@@ -234,11 +234,6 @@ const IndividualTherapyPage = () => {
                         <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.05]">
                             Here for the ordinary and the overwhelming.
                         </h2>
-                        <p className="mt-5 text-foreground/70 leading-relaxed">
-                            Nobody stays on an even keel for a whole life. I certainly haven’t. There are months
-                            when we manage, and months when we really don’t. This is somewhere to look at what’s
-                            going on now, and at whatever keeps coming back round, without the effort of seeming fine.
-                        </p>
                     </div>
                     <div className="mt-10 flex flex-wrap gap-3">
                         {CHALLENGES.map(c => <Link key={c.label} to={c.to} className="rounded-full border border-border bg-card px-4 py-2.5 text-sm text-foreground/80 hover:border-accent hover:text-accent transition-colors">
@@ -256,8 +251,17 @@ const IndividualTherapyPage = () => {
                     <div className="max-w-xl">
                         <h2 className="font-serif text-4xl sm:text-5xl leading-[1.05]">How it works</h2>
                         <p className="mt-4 text-primary-foreground/70 leading-relaxed">
-                            Try a session and see. No contract, and no bundle of sessions to pay for up front.
-                            You start where you are, which is the only place anyone can start.
+                            I allow people to arrive and take their time, and I explain how the process will work.
+                            I invite you to tell me a little bit more about what’s been going on for you, and what
+                            may have triggered you to reach out. I give you space and time to explain what’s been
+                            happening, and what you hope for from therapy. I’ll explore your relationship with
+                            food, with alcohol and with technology, for example, social media and doomscrolling.
+                            I’ll ask about non-prescribed recreational drugs and any history there, and ultimately
+                            how you sleep. Have you been to see your GP recently about anything you’re mentioning to
+                            me? Are you under the care of your GP? I may also ask if you’ve had counselling or
+                            psychotherapy in the past, with a view to understanding the nature of risk. For
+                            example, have you had, or are you having, any suicidal thoughts? That’s how it goes at
+                            the beginning.
                         </p>
                     </div>
                     <ol className="mt-12 grid gap-px bg-white/10 md:grid-cols-3 border border-white/10">
@@ -278,11 +282,13 @@ const IndividualTherapyPage = () => {
                             An integrative approach, shaped around you.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed">
-                            I trained in Transactional Analysis at the Berne Institute and have been in practice
-                            since 2005. Along the way I’ve borrowed from psychodynamic, humanistic and existential
-                            work, and built a relational framework of my own, the R-Model. In practice, that means
-                            there’s no script. Some weeks we just talk. Now and then I’ll suggest an exercise if it
-                            might help. You decide how fast we go.
+                            My approach is relational first, using my psychotherapy and counselling training in
+                            Transactional Analysis, so we call it psychodynamic. I work in an existential way as
+                            well, looking at the full cradle-to-grave experience, living life to the end. The
+                            R-Model gives me a sense of how you are relating to me, and me to you as well. What may
+                            be missing? I’m looking at your ability to be emotionally literate, so how you are
+                            expressing emotions and feelings. I work with the somatic as well, so sensations in the
+                            body, posture and so on.
                         </p>
                         <p className="mt-4 text-foreground/75 leading-relaxed">
                             The same practice also offers{' '}
@@ -358,14 +364,21 @@ const IndividualTherapyPage = () => {
                             A first conversation, when you’re ready.
                         </h2>
                         <p className="mt-5 text-foreground/75 leading-relaxed max-w-md">
-                            Write a few lines and I’ll answer them myself, normally within one working day. Or pick
-                            up the phone if that’s easier. Whatever you send stays private.
+                            There will be times in therapy that are uncomfortable. My role is to prepare you for
+                            those parts of the journey, explain where the discomfort may be coming from, and
+                            support you through it so you don’t become overwhelmed. We work in a structured,
+                            contractual way, and there are lots of grounding tools we can use as we work through
+                            the emotions, feelings and sensations together. Send a message and I’ll reply
+                            personally, usually within one working day. Nothing you write here is shared.
                         </p>
                         <a href={CONTACT.telHref} className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-accent">
                             <Phone size={15} className="text-accent" /> {CONTACT.phoneDisplay}
                         </a>
                         <p className="mt-5 text-sm text-muted-foreground">
                             See current <Link to="/fees" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">fees and practical information</Link>.
+                        </p>
+                        <p className="mt-5 text-sm text-muted-foreground max-w-md">
+                            If you are in crisis or at risk right now, please call 999, contact NHS 111, or call Samaritans free on 116 123.
                         </p>
                     </div>
                     <div className="bg-card border border-border p-7 sm:p-9">
