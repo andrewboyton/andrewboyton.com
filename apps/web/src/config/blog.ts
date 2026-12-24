@@ -20,7 +20,7 @@ export const BLOG_PATH = '/insights';
 /** Insights sections, in the order they appear on /insights. */
 export const INSIGHTS_SECTIONS = ['Relationships', 'Psychology', 'Emotional Wellbeing', 'Work and Performance', 'Personal Growth', 'Life Transitions'];
 
-export const INSIGHTS_OPENINGS = ['cinematic', 'intellectual', 'reflective'] as const;
+export const INSIGHTS_OPENINGS = ['cinematic', 'intellectual', 'reflective', 'immersive'] as const;
 export type InsightsOpening = (typeof INSIGHTS_OPENINGS)[number];
 
 export type BlogListing = {
