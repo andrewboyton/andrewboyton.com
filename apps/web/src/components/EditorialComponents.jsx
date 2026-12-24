@@ -123,6 +123,27 @@ export const MarginNote = ({ term, children }) => (
 	</aside>
 );
 
+/**
+ * Quote over a photograph (mock-up of 24 Dec 2026): a line already in the
+ * article, set large in ivory serif on a dark black-and-white photo.
+ */
+export const PhotoQuote = ({ image, alt = '', children }) => (
+	<figure className="mag-photoquote">
+		<Img src={image} alt={alt} width="1600" height="1000" loading="lazy" decoding="async" sizes="(max-width: 1023px) 100vw, 1100px" className="mag-photoquote-img" />
+		<blockquote className="mag-photoquote-text">
+			<p>{children}</p>
+		</blockquote>
+	</figure>
+);
+
+/** A wide in-article photograph, with an optional caption. */
+export const InlineImage = ({ src, alt, children }) => (
+	<figure className="mag-inline-figure">
+		<Img src={src} alt={alt} width="1600" height="1067" loading="lazy" decoding="async" sizes="(max-width: 1023px) 100vw, 900px" className="mag-inline-img" />
+		{children && <figcaption>{children}</figcaption>}
+	</figure>
+);
+
 /** A captioned picture. */
 export const Caption = ({ src, alt, children, width = 800, height = 1000 }) => (
 	<figure className="mag-caption">

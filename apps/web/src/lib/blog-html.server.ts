@@ -170,7 +170,7 @@ export function cleanDocHtml(raw: string): CleanPost {
 	const text = sanitizeHtml(tidy, { allowedTags: [], allowedAttributes: {} });
 	const words = text.split(/\s+/).filter(Boolean).length;
 
-	return { html: tidy.replace(/&nbsp;/g, ' ').trim(), words };
+	return { html: withFigures(tidy.replace(/&nbsp;/g, ' ')).trim(), words };
 }
 
 function isAllowedImage(src: string | undefined): boolean {
@@ -185,4 +185,43 @@ function isAllowedImage(src: string | undefined): boolean {
 	} catch {
 		return false;
 	}
+}
+
+
+/**
+ * Picture shortcodes typed as their own paragraph in the Google Doc (mock-up of
+ * 24 Dec 2026):
+ *   [image: /file.webp | alt text | optional caption]
+ *   [photo quote: /file.webp | alt text | a line already in the article]
+ * The file must be one of the site's own images (a path starting with /) or a
+ * Google-hosted https image. Anything else is left as the text that was typed.
+ */
+const SHORTCODE = /<p>\s*\[(image|photo quote):\s*([^\]|]+?)\s*\|\s*([^\]|]*?)\s*(?:\|\s*([^\]]*?)\s*)?\]\s*<\/p>/gi;
+
+function figureSrc(src: string): string | null {
+	const clean = src.replace(/<[^>]+>/g, '').trim();
+	if (/^\/[a-z0-9][a-z0-9-]*\.(webp|jpe?g|png)$/i.test(clean)) return clean;
+	return isAllowedImage(clean) ? clean : null;
+}
+
+function attr(value: string): string {
+	return value.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim();
+}
+
+function srcset(src: string): string {
+	const m = /^(\/[a-z0-9-]+)\.webp$/i.exec(src);
+	return m ? ` srcset="${m[1]}-480w.webp 480w, ${m[1]}-800w.webp 800w, ${src} 1600w" sizes="(max-width: 1023px) 100vw, 1100px"` : '';
+}
+
+export function withFigures(html: string): string {
+	return html.replace(SHORTCODE, (whole, kind: string, rawSrc: string, alt: string, extra?: string) => {
+		const src = figureSrc(rawSrc);
+		if (!src) return whole;
+		const img = `<img src="${attr(src)}"${srcset(src)} alt="${attr(alt)}" loading="lazy" decoding="async"`;
+		if (kind.toLowerCase() === 'image') {
+			return `<figure class="mag-inline-figure">${img} width="1600" height="1067" class="mag-inline-img" />${extra ? `<figcaption>${extra}</figcaption>` : ''}</figure>`;
+		}
+		if (!extra) return whole;
+		return `<figure class="mag-photoquote">${img} width="1600" height="1000" class="mag-photoquote-img" /><blockquote class="mag-photoquote-text"><p>${extra}</p></blockquote></figure>`;
+	});
 }

@@ -128,6 +128,7 @@ const OPENING_CLASS = {
 	cinematic: 'mag-opening--cinematic',
 	intellectual: 'mag-opening--intellectual',
 	reflective: 'mag-opening--reflective',
+	immersive: 'mag-opening--cinematic mag-opening--immersive',
 };
 
 /** Puts `accent` (a phrase inside the title) in italic serif, for the magazine headline. */
