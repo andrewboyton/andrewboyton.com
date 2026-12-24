@@ -350,5 +350,13 @@
    1600
   ],
   "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/why-i-made-a-girl-who-doesnt-exist-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
  }
 }
