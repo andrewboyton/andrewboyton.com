@@ -20,7 +20,7 @@ export default [
 	route('specialisms/:slug', 'routes/specialisms.$slug.tsx'),
 	route('faq', 'routes/faq.tsx'),
 	route('modalities', 'routes/modalities.tsx'),
-	route('family-therapy', 'routes/family-therapy.tsx'),
+	route('family-therapy', 'routes/redirect.family-therapy.tsx'),
 	route('individual-therapy', 'routes/individual-therapy.tsx'),
 	route('walk-and-talk-therapy', 'routes/walk-and-talk-therapy.tsx'),
 	route('group-therapy', 'routes/group-therapy.tsx'),

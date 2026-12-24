@@ -21,7 +21,7 @@ const FAQ_GROUPS = [
             },
             {
                 q: 'Who do you work with?',
-                a: 'I work with individual adults, couples, families and groups. Sessions are available in person in Leamington Spa and online, so you can choose what feels most comfortable.',
+                a: 'I work with individual adults, couples and groups. Sessions are available in person in Leamington Spa and online, so you can choose what feels most comfortable.',
             },
             {
                 q: 'What can counselling help with?',
@@ -103,7 +103,7 @@ const FAQ_GROUPS = [
             },
             {
                 q: 'What is the 15-minute call for?',
-                a: 'The 15-minute call is the first part of your free initial conversation: a brief, no-pressure chat to arrange the 30-minute session and answer any practical questions you have before we meet. You can request it through the contact form or by phone.',
+                a: 'The 15-minute call is the first part of your free initial conversation: a brief, no-pressure chat to arrange the 30-minute session and answer any practical questions you have before we meet. You can request it by WhatsApp, phone or the contact form. The call itself is on WhatsApp.',
             },
             {
                 q: 'Can my free initial conversation be in person or online?',

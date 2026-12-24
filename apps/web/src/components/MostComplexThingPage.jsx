@@ -10,7 +10,7 @@ export const ARTICLE = {
 	title: 'The most complex thing two people ever build',
 	subtitle: 'On why love is harder than it looks, and why that isn’t your fault',
 	description:
-		'Why do relationships feel so hard, even when both people are trying? A counsellor on why a relationship may be the most complex thing two people create, and how couples counselling can help.',
+		'Why do relationships feel hard even when both people try? A counsellor on what couples build together, and how couples counselling can help.',
 	date: '2026-12-12',
 	minutes: 9,
 	hero: '/the-most-complex-thing-two-people-ever-build-bw-hero.webp',

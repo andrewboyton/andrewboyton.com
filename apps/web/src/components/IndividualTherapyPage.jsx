@@ -51,13 +51,13 @@ const FAQS = [{
   a: 'Adults, really, who want one-to-one counselling or psychotherapy. You don’t need a diagnosis, and you don’t need to be in crisis.'
 }, {
   q: 'How is this different from couples or family work?',
-  a: 'It’s just you and me. If the difficulty is mainly between you and a partner or family, couples counselling or family therapy may suit you better. We can talk that through.'
+  a: 'It’s just you and me. If the difficulty is mainly between you and a partner, couples counselling may suit you better. We can talk that through.'
 }, {
   q: 'Where do sessions take place?',
   a: 'Face to face, I’m in the therapy room on the top floor of 19 Binswood Street, Leamington Spa, CV32 5RW. If coming in isn’t easy, or you’re further afield, we can meet online, anywhere in the UK.'
 }, {
   q: 'How long are sessions, and what do they cost?',
-  a: 'Sessions are usually 60 minutes. Fees vary depending on the kind of work, so I’ll share them with you when you first get in touch. I do keep some lower-fee spaces for people on limited incomes. The first 15-minute call and 30-minute session are free.'
+  a: 'Sessions are 60 minutes and cost £75. Full details are on the fees page. I do keep some lower-fee spaces for people on limited incomes. The first 15-minute call and 30-minute session are free.'
 }, {
   q: 'How many sessions will I need?',
   a: 'Honestly, it varies from person to person. It’s unusual for it to be fewer than six sessions, and some people stay a lot longer. We’ll review as we go, and there’s no package.'
@@ -293,8 +293,6 @@ const IndividualTherapyPage = () => {
                         <p className="mt-4 text-foreground/75 leading-relaxed">
                             The same practice also offers{' '}
                             <Link to="/couples-counselling" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">couples counselling</Link>
-                            {' '}and{' '}
-                            <Link to="/family-therapy" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">family therapy</Link>
                             {' '}when the difficulty is shared, and{' '}
                             <Link to="/leamington-spa-counselling" className="underline decoration-accent/70 underline-offset-4 hover:text-accent">counselling in Leamington Spa</Link>
                             {' '}for people looking locally. If you’d prefer to meet outdoors, you can also explore{' '}

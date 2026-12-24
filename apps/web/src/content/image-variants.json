@@ -31,22 +31,6 @@
   ],
   "sizes": "(max-width: 767px) 100vw, 584px"
  },
- "/family-therapy-hero.webp": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "sizes": "(max-width: 767px) 100vw, 662px"
- },
- "/family-therapy-secondary.webp": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "sizes": "(max-width: 767px) 100vw, 477px"
- },
  "/group-therapy-session-leamington-spa.webp": {
   "widths": [
    480,

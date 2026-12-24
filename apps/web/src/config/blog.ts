@@ -49,6 +49,10 @@ export type BlogPostMeta = BlogListing & {
 	docId: string;
 	/** Preview posts are reachable by address but hidden from Google and the list. */
 	preview: boolean;
+	/** Optional Sheet "SEO title": the title Google shows, kept under ~60 characters. */
+	seoTitle?: string;
+	/** Optional Sheet "Meta description": what Google shows under the title; falls back to Summary. */
+	metaDescription?: string;
 };
 
 /**
