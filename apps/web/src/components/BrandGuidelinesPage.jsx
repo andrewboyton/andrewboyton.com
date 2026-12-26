@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { IMAGES } from '@/data';
+import Img from '@/components/Img';
 
 const COLOURS = [
     {
@@ -24,7 +25,7 @@ const COLOURS = [
         role: 'Accent text',
         hex: '#7D5A1C',
         swatch: 'bg-accent-text',
-        text: 'text-accent-foreground',
+        text: 'text-white',
         use: 'A deeper bronze-gold for gold-coloured text on light surfaces (eyebrow labels, inline links, small highlights and icon labels). It keeps at least 4.5:1 contrast on the cream background and banded sections. Never use the brighter #BE892D for body text on light backgrounds.'
     },
     {
@@ -150,7 +151,7 @@ const LAYOUT = [
 const HERO_GLOBAL_RULES = [
     'The hero must never fill the whole screen. The start of the next section must be visible without scrolling at 1440×900 desktop and 375×667 mobile. This shared rule applies to all three hero standards and supersedes any per-standard maximum-height wording below.',
     'One H1 per page, inside the hero.',
-    'One primary CTA: \u201CBook a free chat\u201D (navy text on gold). Optional secondary CTA: \u201CAsk a question\u201D or the tap-to-call phone number.',
+    'One primary CTA: \u201CBook a free initial conversation\u201D (navy text on gold). Optional secondary CTA: \u201CAsk a question\u201D or the tap-to-call phone number.',
     'At 375px mobile width, the H1, one line of supporting text and the primary CTA must all be visible without scrolling.',
     'No autoplay video, carousels or animated text. Any fade-in must respect prefers-reduced-motion.',
     'Hero images: WebP, under 200KB, explicit width and height, not lazy-loaded, preloaded on that page.',
@@ -164,7 +165,7 @@ const HERO_PAGE_MAP = [
 ];
 
 const Pill = ({ children }) => (
-    <span className="inline-flex items-center rounded-full border border-border/70 bg-card px-3 py-1 text-[12px] uppercase tracking-[0.18em] text-foreground/60">
+    <span className="inline-flex items-center rounded-full border border-border/70 bg-card px-3 py-1 text-[12px] uppercase tracking-[0.18em] text-foreground/70">
         {children}
     </span>
 );
@@ -187,12 +188,12 @@ const BrandGuidelinesPage = () => {
                     content consistent. They describe the established identity and the way Andrew
                     communicates, so that every page feels calm, professional and welcoming.
                 </p>
-                <p className="mt-4 max-w-2xl text-sm text-foreground/55 leading-relaxed">
+                <p className="mt-4 max-w-2xl text-sm text-foreground/70 leading-relaxed">
                     This is an internal reference page and is not indexed for search. Where a detail is
                     not yet defined, it is labelled as such rather than guessed. Consult this page for
                     consistency before any future site edit.
                 </p>
-                <p className="mt-4 max-w-2xl text-sm text-foreground/55 leading-relaxed">
+                <p className="mt-4 max-w-2xl text-sm text-foreground/70 leading-relaxed">
                     This page is also the source of truth for the practice's Canva Brand Kit. Every
                     asset should be entered into Canva exactly as documented here: the same brand name,
                     colour names and hex codes, font families and pairings, logo variations and tone of
@@ -242,7 +243,7 @@ const BrandGuidelinesPage = () => {
                         navy treatment on dark surfaces and the cream treatment on light surfaces. The tagline
                         is part of the documented wordmark and appears in the live site header and footer, both on the navy background.
                     </p>
-                    <p className="max-w-2xl text-sm text-foreground/55 leading-relaxed mb-10">
+                    <p className="max-w-2xl text-sm text-foreground/70 leading-relaxed mb-10">
                         Keep the name, rule and tagline vertically centred as a single block. The gold rule
                         sits between them at roughly three-quarters of the name width. Never recolour the rule,
                         swap the typeface, or set the tagline larger than the name.
@@ -269,7 +270,7 @@ const BrandGuidelinesPage = () => {
                             </div>
                             <figcaption className="p-5 bg-card">
                                 <p className="font-serif text-base text-primary">On navy</p>
-                                <p className="mt-1 text-xs text-foreground/60 leading-relaxed">
+                                <p className="mt-1 text-xs text-foreground/70 leading-relaxed">
                                     Cream name and tagline on the navy (<code className="font-mono text-foreground/80">--primary</code>) background. Use on dark sections, the header and the footer.
                                 </p>
                             </figcaption>
@@ -280,11 +281,11 @@ const BrandGuidelinesPage = () => {
                             <div className="bg-background px-8 py-14 flex flex-col items-center justify-center text-center">
                                 <span className="font-serif text-[18px] tracking-[0.22em] uppercase text-primary font-medium">Andrew Boyton</span>
                                 <span className="block h-px bg-accent my-[6px] w-3/4 opacity-90" aria-hidden="true" />
-                                <span className="text-[9px] tracking-[0.30em] uppercase text-foreground/55">Change Made Possible</span>
+                                <span className="text-[9px] tracking-[0.30em] uppercase text-foreground/70">Change Made Possible</span>
                             </div>
                             <figcaption className="p-5 bg-card">
                                 <p className="font-serif text-base text-primary">On cream</p>
-                                <p className="mt-1 text-xs text-foreground/60 leading-relaxed">
+                                <p className="mt-1 text-xs text-foreground/70 leading-relaxed">
                                     Navy name on the warm cream (<code className="font-mono text-foreground/80">--background</code>) background, with a muted tagline. Use on light surfaces and printed materials.
                                 </p>
                             </figcaption>
@@ -350,7 +351,7 @@ const BrandGuidelinesPage = () => {
                         <li className="flex gap-3">
                             <span className="mt-2.5 w-5 h-px shrink-0 bg-accent" aria-hidden="true" />
                             <span className="text-foreground/75 leading-relaxed">
-                                <span className="font-medium text-foreground/90">A gentle, free start:</span> a 15-minute phone call, then a free 30-minute session, with no obligation to continue.
+                                <span className="font-medium text-foreground/90">A gentle, free start:</span> a free initial conversation (a 15-minute phone call, then a 30-minute session), with no obligation to continue.
                             </span>
                         </li>
                         <li className="flex gap-3">
@@ -390,7 +391,7 @@ const BrandGuidelinesPage = () => {
                                     <span className="font-mono text-sm tracking-wide opacity-90">{c.hex}</span>
                                 </div>
                                 <div className="p-5">
-                                    <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">{c.role}</p>
+                                    <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">{c.role}</p>
                                     <p className="mt-2 text-sm text-foreground/70 leading-relaxed">{c.use}</p>
                                 </div>
                             </div>
@@ -439,7 +440,7 @@ const BrandGuidelinesPage = () => {
                                 </tbody>
                             </table>
                         </div>
-                        <p className="mt-3 text-xs text-foreground/55 leading-relaxed">
+                        <p className="mt-3 text-xs text-foreground/70 leading-relaxed">
                             Values are converted from the HSL theme tokens. Always prefer the theme tokens
                             in code; use these hex values only for external artwork and documents.
                         </p>
@@ -472,14 +473,14 @@ const BrandGuidelinesPage = () => {
                 <div className="grid gap-6 md:grid-cols-2">
                     {TYPE.map((t) => (
                         <div key={t.role} className="rounded-2xl border border-border/70 bg-card p-7">
-                            <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">{t.role}</p>
+                            <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">{t.role}</p>
                             <p className={`${t.className} mt-3 text-3xl text-primary`}>
                                 {t.role === 'Headings' ? 'Understanding first' : 'Change follows'}
                             </p>
                             <p className="mt-3 text-sm text-foreground/70 leading-relaxed">
                                 <span className="font-medium text-foreground/80">{t.family}.</span> {t.note}
                             </p>
-                            <p className="mt-3 text-[12px] uppercase tracking-[0.18em] text-foreground/55">Sizes</p>
+                            <p className="mt-3 text-[12px] uppercase tracking-[0.18em] text-foreground/70">Sizes</p>
                             <p className="mt-1 font-mono text-xs text-foreground/70 leading-relaxed">{t.sizes}</p>
                         </div>
                     ))}
@@ -500,8 +501,8 @@ const BrandGuidelinesPage = () => {
                             {TYPE_SCALE.map((t) => (
                                 <tr key={t.label}>
                                     <td className="px-5 py-4 align-top">
-                                        <p className="text-xs uppercase tracking-[0.14em] text-foreground/55">{t.label}</p>
-                                        <p className="mt-1 font-mono text-[12px] text-foreground/50">{t.size}</p>
+                                        <p className="text-xs uppercase tracking-[0.14em] text-foreground/70">{t.label}</p>
+                                        <p className="mt-1 font-mono text-[12px] text-foreground/70">{t.size}</p>
                                     </td>
                                     <td className="px-5 py-4 align-middle">
                                         <span className={`${t.family} ${t.className} text-primary leading-tight block`}>{t.sample}</span>
@@ -518,19 +519,19 @@ const BrandGuidelinesPage = () => {
 
                 <div className="mt-8 grid gap-6 md:grid-cols-3">
                     <div className="rounded-2xl border border-border/70 bg-card p-6">
-                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">Display</p>
+                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">Display</p>
                         <p className="font-serif text-4xl text-primary mt-2">Aa</p>
-                        <p className="mt-2 text-sm text-foreground/60">Cormorant Garamond · 51–72px · hero copy.</p>
+                        <p className="mt-2 text-sm text-foreground/70">Cormorant Garamond · 51–72px · hero copy.</p>
                     </div>
                     <div className="rounded-2xl border border-border/70 bg-card p-6">
-                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">Heading</p>
+                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">Heading</p>
                         <p className="font-serif text-2xl text-primary mt-2">Aa</p>
-                        <p className="mt-2 text-sm text-foreground/60">Cormorant Garamond · 22–48px · section titles.</p>
+                        <p className="mt-2 text-sm text-foreground/70">Cormorant Garamond · 22–48px · section titles.</p>
                     </div>
                     <div className="rounded-2xl border border-border/70 bg-card p-6">
-                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">Body</p>
+                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">Body</p>
                         <p className="font-sans text-base text-foreground/80 mt-2">Aa</p>
-                        <p className="mt-2 text-sm text-foreground/60">Inter · 14–16px · paragraphs and labels.</p>
+                        <p className="mt-2 text-sm text-foreground/70">Inter · 14–16px · paragraphs and labels.</p>
                     </div>
                 </div>
 
@@ -565,11 +566,11 @@ const BrandGuidelinesPage = () => {
                         {SAMPLE_IMAGES.map((img) => (
                             <figure key={img.src} className="rounded-2xl border border-border/70 bg-card overflow-hidden">
                                 <div className="aspect-[4/3] overflow-hidden bg-muted">
-                                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                                    <Img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                                 </div>
                                 <figcaption className="p-4">
                                     <p className="font-serif text-base text-primary">{img.label}</p>
-                                    <p className="mt-1 text-xs text-foreground/60 leading-relaxed">{img.used}</p>
+                                    <p className="mt-1 text-xs text-foreground/70 leading-relaxed">{img.used}</p>
                                 </figcaption>
                             </figure>
                         ))}
@@ -676,11 +677,11 @@ const BrandGuidelinesPage = () => {
                                     <p className="font-serif text-2xl leading-tight text-primary-foreground">Counselling and psychotherapy in Leamington Spa and online</p>
                                     <p className="mt-2 text-xs text-primary-foreground/80 leading-relaxed">Relational therapy for adults and couples.</p>
                                 </div>
-                                <span className="inline-flex self-start items-center bg-accent px-4 py-2 text-[12px] tracking-[0.12em] uppercase text-primary">Book a free chat</span>
+                                <span className="inline-flex self-start items-center bg-accent px-4 py-2 text-[12px] tracking-[0.12em] uppercase text-primary">Book a free initial conversation</span>
                             </div>
                             <figcaption className="p-4 bg-card">
                                 <p className="font-serif text-base text-primary">Standard A: Brand Hero</p>
-                                <p className="mt-1 text-xs text-foreground/60 leading-relaxed">Homepage only. Full-width navy, cream text, primary CTA.</p>
+                                <p className="mt-1 text-xs text-foreground/70 leading-relaxed">Homepage only. Full-width navy, cream text, primary CTA.</p>
                             </figcaption>
                         </figure>
 
@@ -688,7 +689,7 @@ const BrandGuidelinesPage = () => {
                         <figure className="rounded-2xl border border-border/70 overflow-hidden">
                             <div className="grid grid-cols-5 h-56">
                                 <div className="col-span-3 bg-background p-4 flex flex-col justify-between">
-                                    <p className="text-[10px] uppercase tracking-[0.18em] text-foreground/55">Home / Counselling</p>
+                                    <p className="text-[10px] uppercase tracking-[0.18em] text-foreground/70">Home / Counselling</p>
                                     <div>
                                         <p className="text-[10px] uppercase tracking-[0.22em] text-accent">Counselling · Leamington Spa</p>
                                         <p className="font-serif text-xl leading-tight text-primary mt-1">Counselling in Leamington Spa</p>
@@ -699,28 +700,28 @@ const BrandGuidelinesPage = () => {
                             </div>
                             <figcaption className="p-4 bg-card">
                                 <p className="font-serif text-base text-primary">Standard B: Service Hero</p>
-                                <p className="mt-1 text-xs text-foreground/60 leading-relaxed">Service, location, online and Ads pages. Cream split, text left.</p>
+                                <p className="mt-1 text-xs text-foreground/70 leading-relaxed">Service, location, online and Ads pages. Cream split, text left.</p>
                             </figcaption>
                         </figure>
 
                         {/* Standard C: Content Hero example */}
                         <figure className="rounded-2xl border border-border/70 overflow-hidden">
                             <div className="bg-secondary p-5 h-56 flex flex-col justify-center">
-                                <p className="text-[10px] uppercase tracking-[0.18em] text-foreground/55">Home / Fees</p>
+                                <p className="text-[10px] uppercase tracking-[0.18em] text-foreground/70">Home / Fees</p>
                                 <p className="text-[10px] uppercase tracking-[0.22em] text-accent mt-2">Fees</p>
                                 <p className="font-serif text-xl leading-tight text-primary mt-1">Fees and session information</p>
                                 <p className="mt-2 text-xs text-foreground/70 leading-relaxed">Clear rates and practical details for every session type.</p>
                             </div>
                             <figcaption className="p-4 bg-card">
                                 <p className="font-serif text-base text-primary">Standard C: Content Hero</p>
-                                <p className="mt-1 text-xs text-foreground/60 leading-relaxed">About, FAQs, fees, resources, articles, contact. Compact, text only.</p>
+                                <p className="mt-1 text-xs text-foreground/70 leading-relaxed">About, FAQs, fees, resources, articles, contact. Compact, text only.</p>
                             </figcaption>
                         </figure>
                     </div>
 
                     {/* Standard A */}
                     <div className="rounded-2xl border border-border/70 bg-card p-7 mb-6">
-                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">Standard A</p>
+                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">Standard A</p>
                         <h3 className="font-serif text-2xl text-primary mt-1">Brand Hero (homepage only)</h3>
                         <p className="mt-3 text-sm text-foreground/75 leading-relaxed">
                             <span className="font-medium text-foreground/90">Layout:</span> full-width section, navy background, optional calm photograph with a navy overlay of at least 75% opacity so cream text measures at least 4.5:1 contrast. Height is capped so the next section is visible without scrolling at 1440×900 desktop and 375×667 mobile (see the shared rule above); on mobile the image is cropped or removed so the text sits on solid navy.
@@ -733,8 +734,8 @@ const BrandGuidelinesPage = () => {
                             <li>H1 (Cormorant Garamond, cream): &ldquo;Counselling and psychotherapy in Leamington Spa and online&rdquo;</li>
                             <li>Supporting line (Inter 18px, cream): &ldquo;Relational therapy for adults and couples. In person at Binswood Street, Leamington Spa, or online across the UK.&rdquo;</li>
                             <li>Primary and secondary CTA.</li>
-                            <li>Reassurance line (Inter 14px, cream at reduced emphasis but still at least 4.5:1): &ldquo;Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.&rdquo;</li>
-                            <li>Trust strip below the hero on cream, a single row that wraps on mobile: &ldquo;Individual Member of BACP · In person in Leamington Spa · Online across the UK · Free chat&rdquo;</li>
+                            <li>Reassurance line (Inter 14px, cream at reduced emphasis but still at least 4.5:1): &ldquo;Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.&rdquo;</li>
+                            <li>Trust strip below the hero on cream, a single row that wraps on mobile: &ldquo;Individual Member of BACP · In person in Leamington Spa · Online across the UK · Free initial conversation&rdquo;</li>
                         </ol>
                         <p className="mt-3 text-sm text-foreground/75 leading-relaxed">
                             <span className="font-medium text-foreground/90">Background image alt text:</span> empty (<code className="font-mono text-foreground/80">alt=&quot;&quot;</code>).
@@ -743,7 +744,7 @@ const BrandGuidelinesPage = () => {
 
                     {/* Standard B */}
                     <div className="rounded-2xl border border-border/70 bg-card p-7 mb-6">
-                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">Standard B</p>
+                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">Standard B</p>
                         <h3 className="font-serif text-2xl text-primary mt-1">Service Hero (service, location and online pages, and Google Ads landing pages)</h3>
                         <p className="mt-3 text-sm text-foreground/75 leading-relaxed">
                             <span className="font-medium text-foreground/90">Layout:</span> cream background, split two columns on desktop (text left about 55%, photograph right about 45%). On mobile, text first, then the photograph below the CTA at reduced height.
@@ -766,7 +767,7 @@ const BrandGuidelinesPage = () => {
 
                     {/* Standard C */}
                     <div className="rounded-2xl border border-border/70 bg-card p-7 mb-10">
-                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">Standard C</p>
+                        <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">Standard C</p>
                         <h3 className="font-serif text-2xl text-primary mt-1">Content Hero (about, FAQs, fees, resources, articles, contact)</h3>
                         <p className="mt-3 text-sm text-foreground/75 leading-relaxed">
                             <span className="font-medium text-foreground/90">Layout:</span> compact, cream or #EEEAE2 background, text only, single column at the narrower editorial width. Height set by content, kept compact so the next section is visible without scrolling at 1440×900 desktop and 375×667 mobile (see the shared rule above).
@@ -904,8 +905,8 @@ const BrandGuidelinesPage = () => {
                     <h3 className="font-serif text-xl text-primary">Example phrasing</h3>
                     <div className="mt-4 space-y-4">
                         <div>
-                            <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/55">Instead of</p>
-                            <p className="mt-1 text-sm text-foreground/60 leading-relaxed line-through decoration-foreground/30">
+                            <p className="text-[12px] uppercase tracking-[0.18em] text-foreground/70">Instead of</p>
+                            <p className="mt-1 text-sm text-foreground/70 leading-relaxed line-through decoration-foreground/30">
                                 Are you suffering from anxiety? Book now and we will fix it.
                             </p>
                         </div>
@@ -944,7 +945,7 @@ const BrandGuidelinesPage = () => {
                         <div>
                             <h3 className="font-serif text-xl text-primary">1. Primary CTA</h3>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-                                The primary call to action everywhere is <strong>&ldquo;Book a free chat&rdquo;</strong>, linking to the contact/booking page. Use it on the header button, hero sections and the main CTA at the end of each page. Only one primary CTA appears per section.
+                                The primary call to action everywhere is <strong>&ldquo;Book a free initial conversation&rdquo;</strong>, linking to the contact/booking page. Use it on the header button, hero sections and the main CTA at the end of each page. Only one primary CTA appears per section.
                             </p>
                         </div>
                         <div>
@@ -956,13 +957,13 @@ const BrandGuidelinesPage = () => {
                         <div>
                             <h3 className="font-serif text-xl text-primary">3. Replace variants</h3>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-                                Replace any other wording, for example &ldquo;Book free introductory session&rdquo;, &ldquo;Get in touch&rdquo;, &ldquo;Book now&rdquo;, &ldquo;Book a session&rdquo; or &ldquo;Enquire about &hellip;&rdquo;, with the primary or secondary wording as appropriate. Do not introduce new CTA labels.
+                                Replace any other wording, for example &ldquo;Book a free chat&rdquo;, &ldquo;Book free introductory session&rdquo;, &ldquo;Get in touch&rdquo;, &ldquo;Book now&rdquo;, &ldquo;Book a session&rdquo; or &ldquo;Enquire about &hellip;&rdquo;, with the primary or secondary wording as appropriate. Do not introduce new CTA labels.
                             </p>
                         </div>
                         <div>
                             <h3 className="font-serif text-xl text-primary">4. The process line</h3>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-                                Directly beneath or beside the primary CTA on the homepage, the contact page and each service page, include this line in secondary text: <em>&ldquo;Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.&rdquo;</em> The first call is by phone; the 30-minute first session can be face to face in Leamington Spa or online via Google Meet; and there is no obligation to continue.
+                                Directly beneath or beside the primary CTA on the homepage, the contact page and each service page, include this line in secondary text: <em>&ldquo;Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.&rdquo;</em> The first call is by phone; the 30-minute first session can be face to face in Leamington Spa or online via Google Meet; and there is no obligation to continue.
                             </p>
                         </div>
                     </div>

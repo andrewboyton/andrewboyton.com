@@ -4,6 +4,8 @@ import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Video, Clock, Wifi, Shield, Phone, Calendar, Mail, MapPin } from 'lucide-react';
 import { IMAGES, QUALIFICATIONS, SPECIALISMS } from '@/data';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
+import { faqSchema } from '@/lib/faq';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -44,18 +46,46 @@ const BREADCRUMB_SCHEMA = {
     ]
 };
 
+const FAQS = [
+                        {
+                            q: 'Is online therapy as effective as meeting in person?',
+                            a: 'For most people and most difficulties, yes. The relationship and the conversation are the work, and those carry just as well over video. Some people find they actually settle more quickly when they are in their own space.',
+                        },
+                        {
+                            q: 'What will I need for an online session?',
+                            a: 'A quiet, private room where you will not be overheard, a device with a camera, and a stable internet connection. Before our first session I will send clear joining instructions so you know exactly what to expect.',
+                        },
+                        {
+                            q: 'Can I switch between online and in-person sessions?',
+                            a: 'Yes. Some people begin online and later meet in person in Leamington Spa, or move online when life makes travelling harder. We can talk about what works best for you as we go.',
+                        },
+                        {
+                            q: 'Is what I share online confidential?',
+                            a: 'Everything you share is held in confidence, just as it would be in person. My practice follows the BACP ethical framework, I use a secure platform, and sessions are not recorded.',
+                        },
+                        {
+                            q: 'Can I have online couples counselling too?',
+                            a: 'Yes. Couples counselling is available online as well as in person, so you and your partner can join from the same room or from separate locations.',
+                        },
+                        {
+                            q: 'How do I get started?',
+                            a: 'Send a confidential message or call. We begin with a free initial conversation to understand what is bringing you and whether online feels like the right fit, with no obligation to continue.',
+                        },
+                    ];
+
 const OnlineTherapyPage = () => (
     <div>
         <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
+            <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/online-therapy'))}</script>
         </JsonLd>
 
         {/* HERO */}
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
             <div className="absolute inset-0">
                 {/* eslint-disable-next-line react/no-unknown-property */}
-                <img src={IMAGES.counselling} width="1200" height="675" alt="A calm, private space for online therapy" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+                <Img src={IMAGES.counselling} width="1200" height="675" alt="A calm, private space for online therapy" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/40" />
             </div>
             <div className="relative mx-auto max-w-[90rem] px-6 sm:px-10 py-24 w-full">
@@ -70,14 +100,14 @@ const OnlineTherapyPage = () => (
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            Book a free chat
+                            Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
-                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
-                    <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within 24 hours.</p>
+                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
+                    <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
                 </div>
             </div>
         </section>
@@ -160,7 +190,7 @@ const OnlineTherapyPage = () => (
                     </div>
                 </div>
                 <p className="lg:col-span-2 text-primary-foreground/70 leading-relaxed max-w-2xl">
-                    There is no single right answer. In the free consultation we can talk through your circumstances and decide together whether online, face-to-face or a mix of the two would work best for you.
+                    There is no single right answer. In the free initial conversation we can talk through your circumstances and decide together whether online, face-to-face or a mix of the two would work best for you.
                 </p>
             </div>
         </section>
@@ -229,32 +259,7 @@ const OnlineTherapyPage = () => (
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1]">Questions about online therapy</h2>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
-                    {[
-                        {
-                            q: 'Is online therapy as effective as meeting in person?',
-                            a: 'For most people and most difficulties, yes. The relationship and the conversation are the work, and those carry just as well over video. Some people find they actually settle more quickly when they are in their own space.',
-                        },
-                        {
-                            q: 'What will I need for an online session?',
-                            a: 'A quiet, private room where you will not be overheard, a device with a camera, and a stable internet connection. Before our first session I will send clear joining instructions so you know exactly what to expect.',
-                        },
-                        {
-                            q: 'Can I switch between online and in-person sessions?',
-                            a: 'Yes. Some people begin online and later meet in person in Leamington Spa, or move online when life makes travelling harder. We can talk about what works best for you as we go.',
-                        },
-                        {
-                            q: 'Is what I share online confidential?',
-                            a: 'Everything you share is held in confidence, just as it would be in person. My practice follows the BACP ethical framework, I use a secure platform, and sessions are not recorded.',
-                        },
-                        {
-                            q: 'Can I have online couples counselling too?',
-                            a: 'Yes. Couples counselling is available online as well as in person, so you and your partner can join from the same room or from separate locations.',
-                        },
-                        {
-                            q: 'How do I get started?',
-                            a: 'Send a confidential message or call. We begin with a free initial conversation to understand what is bringing you and whether online feels like the right fit, with no obligation to continue.',
-                        },
-                    ].map((item) => (
+                    {FAQS.map((item) => (
                         <div key={item.q} className="border border-border/60 bg-card p-7">
                             <h3 className="font-serif text-xl text-primary leading-snug mb-3">{item.q}</h3>
                             <p className="text-sm text-foreground/70 leading-relaxed">{item.a}</p>
@@ -276,11 +281,11 @@ const OnlineTherapyPage = () => (
                         Ready to talk?
                     </h2>
                     <p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
-                        The hardest part is reaching out. Send a confidential message and I will get back to you, usually within 24 hours, to arrange a free initial conversation about online counselling or psychotherapy.
+                        The hardest part is reaching out. Send a confidential message and I will get back to you, usually within one working day, to arrange a free initial conversation about online counselling or psychotherapy.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <Calendar size={14} /> Book a free chat
+                            <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
                             <Mail size={14} /> Email Me

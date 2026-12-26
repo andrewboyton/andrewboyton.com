@@ -29,7 +29,7 @@ const ModalitiesPage = () => {
             {/* Quick jump */}
             <section className="border-y border-border/60 bg-secondary/40">
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-8">
-                    <p className="text-[10px] uppercase tracking-widest text-foreground/50 mb-4">Looking for something in particular?</p>
+                    <p className="text-[10px] uppercase tracking-widest text-foreground/70 mb-4">Looking for something in particular?</p>
                     <div className="flex flex-wrap gap-2.5">
                         {MODALITIES.map((m) => (
                             <a key={m.slug} href={`#${m.slug}`}
@@ -87,7 +87,7 @@ const ModalitiesPage = () => {
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link to="/contact"
                             className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <a href={CONTACT.mailtoHref}
                             className="inline-flex items-center gap-2 border border-white/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors">

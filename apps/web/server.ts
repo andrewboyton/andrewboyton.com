@@ -39,6 +39,7 @@ const SERVER_APP_RELOAD_DELAY_MS = 300;
 const REALTIME_PATH = '/ws';
 const VITE_HMR_PROTOCOLS = new Set(['vite-hmr', 'vite-ping']);
 const REQUEST_URL_BASE = 'http://localhost';
+const UNPUBLISHED_HOST_SUFFIXES = ['.app-preview.com', '.app-preview.io', '.hostingersite.com', '.hostingersite.dev'];
 
 type ServerApp = typeof import('./server/app');
 
@@ -58,7 +59,37 @@ app.use((_request, response, next) => {
 		response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 	}
 
+	// Keep preview and test copies of the site (e.g. the Hostinger test
+	// address) out of search results. robots.txt already blocks crawling on
+	// these hosts; this header also stops a page being indexed from a link.
+	// Keep this list in step with UNPUBLISHED_HOST_SUFFIXES in robots.txt.ts.
+	const hostname = (_request.hostname || '').toLowerCase();
+
+	if (UNPUBLISHED_HOST_SUFFIXES.some(suffix => hostname.endsWith(suffix))) {
+		response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+	}
+
 	next();
+});
+
+// andrewboyton.co.uk is parked on this website. Send every request on it
+// (pages, robots.txt, sitemap.xml, images) to the same address on the main
+// domain with a permanent redirect, so it never serves a duplicate site.
+// Only the path and query are taken from the request; the destination host
+// is fixed, so the redirect can't be pointed at another site.
+const REDIRECT_TO_MAIN_HOSTS = new Set(['andrewboyton.co.uk', 'www.andrewboyton.co.uk']);
+
+app.use((request, response, next) => {
+	const hostname = (request.hostname || '').toLowerCase();
+
+	if (!REDIRECT_TO_MAIN_HOSTS.has(hostname)) {
+		next();
+
+		return;
+	}
+
+	const path = `/${(request.originalUrl || '/').replace(/^\/+/, '')}`;
+	response.redirect(301, `https://andrewboyton.com${path}`);
 });
 app.use((request, response, next) => {
 	if (URL.canParse(request.url, REQUEST_URL_BASE)) {
@@ -261,7 +292,18 @@ const serveProduction = async () => {
 	return async () => {};
 };
 
-const closeDependencies = isDevelopment ? await serveDevelopment() : await serveProduction();
+// No top-level await: some hosts (Hostinger's LiteSpeed Node runner) load this
+// file with require(), which cannot load a module that awaits at the top level.
+let closeDependencies: () => Promise<void> = async () => {};
+
+const start = async () => {
+	closeDependencies = isDevelopment ? await serveDevelopment() : await serveProduction();
+};
+
+start().catch((error) => {
+	console.error('[server] failed to start', error);
+	process.exit(1);
+});
 
 const shutdown = async () => {
 	activeServerApp?.realtime.close({ reason: 'server stopping' });

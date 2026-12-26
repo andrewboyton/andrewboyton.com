@@ -3,14 +3,15 @@ import { seo } from '@/lib/seo';
 import { IMAGES, SPECIALISMS } from '@/data';
 import HomePage from '@/components/HomePage';
 import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
+import { getReviews } from '@/lib/reviews.server';
 
 const LOCAL_SCHEMA = {
 	'@context': 'https://schema.org',
-	'@type': ['LocalBusiness', 'MedicalBusiness', 'ProfessionalService'],
+	'@type': ['LocalBusiness', 'ProfessionalService'],
 	'@id': 'https://andrewboyton.com/#business',
 	name: 'Andrew Boyton',
 	description:
-		'Professional counselling and psychotherapy for individuals, couples and families. Individual Member of BACP psychotherapist based in Leamington Spa, with sessions available in person and online.',
+		'Professional counselling and psychotherapy for individuals, couples and groups. Individual Member of BACP psychotherapist based in Leamington Spa, with sessions available in person and online.',
 	url: 'https://andrewboyton.com/',
 	telephone: CONTACT.phone,
 	email: CONTACT.email,
@@ -46,7 +47,6 @@ const LOCAL_SCHEMA = {
 		itemListElement: [
 			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Counselling', description: 'Depth-oriented therapy for individuals navigating anxiety, depression, trauma, grief, addiction, abuse, relationships and life transitions.' } },
 			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Couples Counselling', description: 'Counselling for couples seeking to repair, reconnect or end well.' } },
-			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Family Therapy', description: 'Therapy for families working through conflict, change and communication.' } },
 			{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'MOT Check-in', description: 'Focused 50- or 90-minute review sessions for a mental and emotional check-up.' } },
 		],
 	},
@@ -66,13 +66,18 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
 		title: 'Counsellor & Psychotherapist | Andrew Boyton',
 		description:
-			'Counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. Book a free initial consultation.',
+			'Counselling and psychotherapy in Leamington Spa and online with Andrew Boyton, Individual Member of BACP. Book a free initial conversation.',
 		path: '/',
 		image: IMAGES.portrait,
 		jsonLd: [LOCAL_SCHEMA, WEBSITE_SCHEMA],
 	});
 }
 
-export default function Home() {
-	return <HomePage />;
+/** Approved reviews from Andrew's Google Sheet, rendered on the server. */
+export async function loader() {
+	return { reviews: await getReviews() };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+	return <HomePage reviews={loaderData.reviews} />;
 }

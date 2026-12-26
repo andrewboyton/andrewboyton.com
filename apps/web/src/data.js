@@ -212,14 +212,14 @@ export const SPECIALISMS = [
         description: 'Living with autism, ADHD or another form of neurodivergence shapes how you think, connect and experience the world. The same wiring that brings focus, creativity and depth can also make daily life, relationships and work feel overwhelming — especially if you\'ve spent years adapting to fit expectations that were never quite the right shape for you. There\'s nothing wrong with how your mind works. The aim here is understanding it, and finding ways of living and relating that actually work for you.',
         approach: 'I support individuals navigating personal and professional challenges related to neurodivergence, including autism and ADHD — whether you have a formal diagnosis, are exploring one, or simply recognise yourself in the description. The work is neurodiversity-affirming: building self-understanding, recognising your own patterns, setting boundaries and communicating your needs with confidence, rather than trying to change who you are. Sessions are available individually, in Leamington Spa or online.',
         understandingLabel: 'neurodivergence',
-        sessionsInfo: 'Individual sessions £75, or group sessions £50–£60. Typically 60 minutes for individuals, weekly or at a pace that suits you.',
+        sessionsInfo: 'Individual sessions £75 for 60 minutes, weekly or at a pace that suits you. Group sessions £50 for two hours.',
         groupDetails: {
             heading: 'Autism, ADHD and Anxiety Group',
             text: 'A weekly, neurodiversity-affirming group for adults, building Relational Intelligence together — understanding yourself and others, recognising patterns, setting boundaries and communicating your needs with confidence.',
             details: [
-                'Every Wednesday, 6:30–8:30pm',
+                'Every Wednesday, 7–9pm',
                 '19 Binswood Street, Leamington Spa',
-                '£50–£60 per session',
+                '£50 per two-hour session, in person',
             ],
         },
     },

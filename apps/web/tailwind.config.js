@@ -42,6 +42,8 @@ export default {
 				accentText: {
 					DEFAULT: 'hsl(var(--accent-text))',
 				},
+				// Darker gold for small text on light backgrounds (meets 4.5:1).
+				'accent-text': 'hsl(var(--accent-text))',
 				popover: {
 					DEFAULT: 'hsl(var(--popover))',
 					foreground: 'hsl(var(--popover-foreground))',

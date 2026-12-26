@@ -1,0 +1,394 @@
+{
+ "/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 656px"
+ },
+ "/counselling-room.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "100vw"
+ },
+ "/couples-counselling-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "100vw"
+ },
+ "/couples-counselling-walk-with-therapist.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 584px"
+ },
+ "/group-therapy-session-leamington-spa.webp": {
+  "widths": [
+   480,
+   800,
+   1024
+  ],
+  "sizes": "(max-width: 767px) 100vw, 656px"
+ },
+ "/hero-therapy-room.webp": {
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "sizes": "(max-width: 767px) 100vw, 832px"
+ },
+ "/individual-counselling-therapy-session.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 584px"
+ },
+ "/individual-therapy-room.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 656px"
+ },
+ "/is-therapy-working-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1024
+  ],
+  "sizes": "(max-width: 767px) 100vw, 734px"
+ },
+ "/mental-health-mot-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1024
+  ],
+  "sizes": "(max-width: 767px) 100vw, 662px"
+ },
+ "/walk-and-talk-therapy-outdoors-with-dog.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 288px"
+ },
+ "/walk-and-talk-therapy-park-conversation.webp": {
+  "widths": [
+   480,
+   800,
+   1024
+  ],
+  "sizes": "(max-width: 767px) 100vw, 483px"
+ },
+ "/walk-and-talk-therapy-park-with-dog.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 288px"
+ },
+ "/walk-and-talk-therapy-walking-in-park.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 474px"
+ },
+ "/walk-and-talk-therapy-woodland-conversation.webp": {
+  "widths": [
+   480,
+   800,
+   1024
+  ],
+  "sizes": "(max-width: 767px) 100vw, 518px"
+ },
+ "/walk-and-talk-therapy-woodland-group.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 288px"
+ },
+ "/couples-counselling-secondary.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "100vw"
+ },
+ "/walking-on-eggshells-reflection.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 700px"
+ },
+ "/specialism-anxiety-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-identity-and-self-worth-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-addiction-and-recovery-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-abuse-and-coercive-dynamics-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-grief-and-loss-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-trauma-and-post-traumatic-growth-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-leadership-and-organisational-culture-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-psychological-safety-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-personal-and-professional-transitions-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/specialism-neurodivergence-autism-adhd-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(min-width: 75rem) 75rem, 100vw"
+ },
+ "/is-therapy-working-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/the-most-complex-thing-two-people-ever-build-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/walking-on-eggshells-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/emotional-contagion-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/disclosing-an-affair-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/is-therapy-worth-it-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/touch-boundaries-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/what-his-mothers-fear-taught-him-about-love-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/couples-therapist-after-an-affair-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/falling-in-love-and-building-a-loving-relationship-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/relationships-under-threat-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/relational-intelligence-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/before-a-relationship-can-begin-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/thick-as-thieves-loyalty-in-relationships-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/individual-therapy-room-bw.webp": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "sizes": "(max-width: 767px) 100vw, 656px"
+ },
+ "/the-first-act-of-leadership-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/why-i-made-a-girl-who-doesnt-exist-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/rules-of-relationship-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/very-slowly-then-all-at-once-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/walk-and-talk-therapy-leamington-spa-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/the-chloroform-effect-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ }
+}

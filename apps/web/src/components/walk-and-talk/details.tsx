@@ -19,8 +19,8 @@ export function WalkAndTalkDetails() {
       </div>
       <div className="bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-[80rem] gap-8 px-6 py-12 sm:px-10 md:grid-cols-[1fr_auto] md:items-center">
-          <div><p className="mb-3 text-xs uppercase tracking-[0.25em] text-accent">A gentle first step</p><h2 className="font-serif text-3xl leading-tight sm:text-4xl">Let’s talk about what you need.</h2><p className="mt-3 max-w-2xl leading-relaxed text-primary-foreground/75">Get in touch for a free chat about walk and talk therapy, or ask any questions before deciding whether it feels right for you.</p></div>
-          <Link to="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-accent px-7 py-3 text-sm uppercase tracking-[0.1em] text-accent-foreground transition-colors hover:bg-accent/85">Book a free chat <ArrowRight size={16} /></Link>
+          <div><p className="mb-3 text-xs uppercase tracking-[0.25em] text-accent">A gentle first step</p><h2 className="font-serif text-3xl leading-tight sm:text-4xl">Let’s talk about what you need.</h2><p className="mt-3 max-w-2xl leading-relaxed text-primary-foreground/75">Get in touch for a free initial conversation about walk and talk therapy, or ask any questions before deciding whether it feels right for you.</p></div>
+          <Link to="/contact" className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-accent px-7 py-3 text-sm uppercase tracking-[0.1em] text-accent-foreground transition-colors hover:bg-accent/85">Book a free initial conversation <ArrowRight size={16} /></Link>
         </div>
       </div>
     </section>

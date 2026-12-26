@@ -1,25 +1,16 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { Menu, X, ChevronDown, Phone } from 'lucide-react';
-import { QUALIFICATIONS, SPECIALISMS } from '@/data';
+import { Menu, X, ChevronDown, Phone, MessageCircle } from 'lucide-react';
+import { QUALIFICATIONS } from '@/data';
 import { openCookiePreferences } from '@/lib/cookie-consent';
 import { CONTACT, ADDRESS } from '@/config/site';
-const NAV = [{
-  to: '/about',
-  label: 'About'
-}, {
-  to: '/services',
-  label: 'Counselling'
-}, {
-  to: '/services',
-  label: 'Approach'
-}, {
-  to: '/faq',
-  label: 'Insights'
-}, {
-  to: '/contact',
-  label: 'Contact'
-}];
+import { SERVICES_MENU, FEES_LINK, RESOURCES_MENU, ABOUT_MENU, trackNav } from '@/config/navigation';
+import Img from '@/components/Img';
+
+const topLinkClass = ({ isActive }) => `flex items-center gap-1 text-[14px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/85 hover:text-primary-foreground'}`;
+const mobileTopClass = ({ isActive }) => `block py-3.5 text-[15px] ${isActive ? 'text-accent' : 'text-primary-foreground/90'}`;
+const mobileSubClass = ({ isActive }) => `block py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/75'}`;
+const summaryClass = 'flex cursor-pointer list-none items-center justify-between py-3.5 text-[15px] text-primary-foreground/90 [&::-webkit-details-marker]:hidden';
 const Layout = ({
   children
 }) => {
@@ -27,13 +18,17 @@ const Layout = ({
   const {
     pathname
   } = useLocation();
+  const closeAndTrack = (menu, link) => {
+    setOpen(false);
+    trackNav(menu, link);
+  };
   return <div className="min-h-screen flex flex-col bg-background">
             <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:text-accent-foreground">
                 Skip to main content
             </a>
             {/* Sticky dark navy header */}
             <div className="sticky top-0 z-50">
-            <header className="bg-primary">
+            <header className="relative bg-primary">
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 flex items-center justify-between h-[68px]">
                     {/* Logo */}
                     <Link to="/" className="flex flex-col leading-none shrink-0" style={{
@@ -41,224 +36,109 @@ const Layout = ({
         }}><span className="font-serif text-[15px] tracking-[0.22em] uppercase text-primary-foreground font-medium">Andrew Boyton</span><span className="block h-px bg-accent my-[5px] w-full opacity-80"></span><span className="text-[8px] tracking-[0.30em] uppercase text-primary-foreground/50">Change Made Possible</span></Link>
 
                     {/* Desktop nav */}
-                    <nav className="hidden md:flex items-center gap-7 lg:gap-8">
-                        {/* Counselling dropdown */}
-                        <div className="relative group">
-                            <NavLink to="/services" className={({
-              isActive
-            }) => `flex items-center gap-1 text-[13px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/75 hover:text-primary-foreground'}`}>
-                                Counselling <ChevronDown size={12} />
+                    <nav aria-label="Main" className="hidden lg:flex items-center gap-7 xl:gap-8">
+                        {/* Services: full-width three-column panel */}
+                        <div className="group">
+                            <NavLink to={SERVICES_MENU.to} aria-haspopup="true" onClick={() => trackNav('header', SERVICES_MENU)} className={topLinkClass}>
+                                {SERVICES_MENU.label} <ChevronDown size={12} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                             </NavLink>
-                            <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                                <div className="w-64 border border-white/10 bg-primary shadow-xl rounded-sm p-1.5 max-h-[70vh] overflow-y-auto">
-                                    <Link to="/leamington-spa-counselling" className="block rounded-sm px-3 py-2 text-[13px] text-accent hover:bg-white/10 hover:text-accent transition-colors">
-                                        Counselling in Leamington Spa
-                                    </Link>
-                                    <Link to="/counselling" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Counselling
-                                    </Link>
-                                    <Link to="/psychotherapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Psychotherapy
-                                    </Link>
-                                    <Link to="/online-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Online Counselling
-                                    </Link>
-                                    <Link to="/individual-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Individual Therapy
-                                    </Link>
-                                    <Link to="/walk-and-talk-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Walk and Talk Therapy
-                                    </Link>
-                                    <Link to="/couples-counselling" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Couples Counselling
-                                    </Link>
-                                    <Link to="/group-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Group Therapy
-                                    </Link>
-                                    <Link to="/contact" className="block rounded-sm px-3 py-2 text-[13px] text-accent hover:bg-white/10 hover:text-accent transition-colors">
-                                        Getting Started
-                                    </Link>
-                                    <Link to="/family-therapy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Family Therapy
-                                    </Link>
-                                    <Link to="/mental-health-mot" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Mental Health MOT
-                                    </Link>
-                                    <Link to="/packages" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Packages
-                                    </Link>
-                                    <div className="my-1.5 border-t border-white/10" />
-                                    {SPECIALISMS.map(s => <Link key={s.slug} to={`/specialisms/${s.slug}`} className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                            {s.title}
-                                        </Link>)}
+                            <div className="absolute inset-x-0 top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
+                                <div className="border-t border-white/10 bg-primary shadow-2xl">
+                                    <div className="mx-auto max-w-[90rem] px-10 py-10 grid grid-cols-[1fr_1fr_1.25fr_minmax(0,17rem)] gap-10">
+                                        {SERVICES_MENU.columns.map((column, ci) => <div key={ci} className="space-y-8">
+                                                {column.groups.map(group => <div key={group.heading}>
+                                                        <p className="mb-4 text-[11px] uppercase tracking-[0.2em] text-primary-foreground/70">{group.heading}</p>
+                                                        <ul className="space-y-3">
+                                                            {group.links.map(link => <li key={link.to}>
+                                                                    <NavLink to={link.to} onClick={() => trackNav('services', link)} className={({
+                        isActive
+                      }) => `text-[14px] leading-snug transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/90 hover:text-accent'}`}>
+                                                                        {link.label}
+                                                                    </NavLink>
+                                                                </li>)}
+                                                        </ul>
+                                                    </div>)}
+                                            </div>)}
+                                        <Link to={SERVICES_MENU.feature.to} onClick={() => trackNav('services', { to: SERVICES_MENU.feature.to, label: SERVICES_MENU.feature.caption })} className="group/feature block">
+                                            <Img src={SERVICES_MENU.feature.image} alt={SERVICES_MENU.feature.alt} width={544} height={680} sizes="272px" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                                            <span className="mt-3 block text-center font-serif text-[15px] tracking-wide text-primary-foreground group-hover/feature:text-accent transition-colors">
+                                                {SERVICES_MENU.feature.caption}
+                                            </span>
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Insights dropdown */}
-                        <div className="relative group">
-                            <NavLink to="/insights" className={({
-              isActive
-            }) => `flex items-center gap-1 text-[13px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/75 hover:text-primary-foreground'}`}>
-                                Resources <ChevronDown size={12} />
-                            </NavLink>
-                            <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                                <div className="w-64 border border-white/10 bg-primary shadow-xl rounded-sm p-1.5">
-                                    <Link to="/insights" className="block rounded-sm px-3 py-2 text-[13px] text-accent hover:bg-white/10 hover:text-accent transition-colors">
-                                        Insights &amp; Resources
-                                    </Link>
-                                    <Link to="/from-dating-to-relating" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        From Dating to Relating
-                                    </Link>
-                                    <Link to="/faq" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Frequently Asked Questions
-                                    </Link>
-                                    <Link to="/insights/is-therapy-working" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Is Therapy Working?
-                                    </Link>
-                                    <Link to="/recommended-books" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Recommended Reading
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-
-                        <NavLink to="/contact" className={({
-            isActive
-          }) => `text-[13px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/75 hover:text-primary-foreground'}`}>
-                            Contact
+                        <NavLink to={FEES_LINK.to} onClick={() => trackNav('header', FEES_LINK)} className={topLinkClass}>
+                            {FEES_LINK.label}
                         </NavLink>
 
-                        {/* About dropdown (final item, includes Approach & Projects) */}
-                        <div className="relative group">
-                            <NavLink to="/about" className={({
-              isActive
-            }) => `flex items-center gap-1 text-[13px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/75 hover:text-primary-foreground'}`}>
-                                About <ChevronDown size={12} />
-                            </NavLink>
-                            <div className="absolute right-0 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                                <div className="w-56 border border-white/10 bg-primary shadow-xl rounded-sm p-1.5">
-                                    <Link to="/about" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        About Andrew
-                                    </Link>
-                                    <Link to="/approach" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        My Approach
-                                    </Link>
-                                    <Link to="/modalities" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Modalities
-                                    </Link>
-                                    <Link to="/fees" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Fees
-                                    </Link>
-                                    <Link to="/media" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Media
-                                    </Link>
-                                    <Link to="/privacy" className="block rounded-sm px-3 py-2 text-[13px] text-primary-foreground/70 hover:bg-white/10 hover:text-primary-foreground transition-colors">
-                                        Privacy Notice
-                                    </Link>
+                        {[RESOURCES_MENU, ABOUT_MENU].map((menu, i) => <div key={menu.label} className="relative group">
+                                <NavLink to={menu.to} aria-haspopup="true" onClick={() => trackNav('header', menu)} className={topLinkClass}>
+                                    {menu.label} <ChevronDown size={12} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                                </NavLink>
+                                <div className={`absolute top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all ${i === 0 ? 'left-1/2 -translate-x-1/2' : 'right-0'}`}>
+                                    <ul className="w-56 border border-white/10 bg-primary shadow-xl rounded-sm p-1.5">
+                                        {menu.links.map(link => <li key={link.label}>
+                                                <Link to={link.to} onClick={() => trackNav(menu.label.toLowerCase(), link)} className="block rounded-sm px-3 py-2 text-[14px] text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground transition-colors">
+                                                    {link.label}
+                                                </Link>
+                                            </li>)}
+                                    </ul>
                                 </div>
-                            </div>
-                        </div>
+                            </div>)}
 
-                        <Link to="/contact" className="rounded-none bg-accent px-5 py-2.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
-                            Book a free chat
+                        <Link to="/contact" onClick={() => trackNav('header', { to: '/contact', label: 'Book a free initial conversation' })} className="rounded-none bg-accent px-4 xl:px-5 py-2.5 text-[11px] xl:text-[12px] tracking-[0.08em] xl:tracking-[0.18em] whitespace-nowrap uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+                            Book a free initial conversation
                         </Link>
                     </nav>
 
                     {/* Mobile toggle */}
-                    <button className="md:hidden text-primary-foreground" onClick={() => setOpen(!open)} aria-label="Menu">
+                    <button type="button" className="lg:hidden text-primary-foreground" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu">
                         {open ? <X /> : <Menu />}
                     </button>
                 </div>
 
-                {/* Mobile nav */}
-                {open && <nav className="md:hidden border-t border-white/10 px-6 py-5 flex flex-col gap-1 bg-primary">
-                        <NavLink to="/" end onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Home</NavLink>
-                        <NavLink to="/services" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Services</NavLink>
-                        <NavLink to="/counselling" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Counselling</NavLink>
-                        <NavLink to="/psychotherapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Psychotherapy</NavLink>
-                        <NavLink to="/individual-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Individual Therapy</NavLink>
-                        <NavLink to="/walk-and-talk-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Walk and Talk Therapy</NavLink>
-                        <NavLink to="/couples-counselling" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Couples Counselling</NavLink>
-                        <NavLink to="/group-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Group Therapy</NavLink>
-                        <NavLink to="/contact" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Getting Started</NavLink>
-                        <NavLink to="/online-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Online Counselling</NavLink>
-                        <NavLink to="/family-therapy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Family Therapy</NavLink>
-                        <NavLink to="/mental-health-mot" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Mental Health MOT</NavLink>
-                        <NavLink to="/insights" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Resources</NavLink>
-                        <NavLink to="/insights" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Insights &amp; Resources</NavLink>
-                        <NavLink to="/from-dating-to-relating" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>From Dating to Relating</NavLink>
-                        <NavLink to="/faq" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Frequently Asked Questions</NavLink>
-                        <NavLink to="/insights/is-therapy-working" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Is Therapy Working?</NavLink>
-                        <NavLink to="/recommended-books" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Recommended Reading</NavLink>
-                        <NavLink to="/contact" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2.5 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/70'}`}>Contact</NavLink>
-                        <a href={CONTACT.telHref} onClick={() => setOpen(false)} className="py-2.5 text-sm text-primary-foreground/70">{CONTACT.phoneDisplay}</a>
-                        <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">About</p>
-                        <NavLink to="/about" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>About Andrew</NavLink>
-                        <NavLink to="/approach" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>My Approach</NavLink>
-                        <NavLink to="/modalities" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Modalities</NavLink>
-                        <NavLink to="/fees" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Fees</NavLink>
-                        <NavLink to="/media" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Media</NavLink>
-                        <NavLink to="/privacy" onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>Privacy Notice</NavLink>
-                        <p className="pt-4 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">Areas of support</p>
-                        {SPECIALISMS.map(s => <NavLink key={s.slug} to={`/specialisms/${s.slug}`} onClick={() => setOpen(false)} className={({
-          isActive
-        }) => `py-2 pl-3 text-sm ${isActive ? 'text-accent' : 'text-primary-foreground/60'}`}>
-                                {s.title}
-                            </NavLink>)}
-                        <Link to="/contact" onClick={() => setOpen(false)} className="mt-4 w-full inline-flex items-center justify-center bg-accent px-5 py-3 text-[12px] tracking-[0.18em] uppercase text-white font-semibold">
-                            Book a free chat
+                {/* Mobile nav: the first step and contact options first, then collapsible sections */}
+                {open && <nav id="mobile-menu" aria-label="Main" className="lg:hidden border-t border-white/10 px-6 py-5 bg-primary max-h-[calc(100dvh-68px)] overflow-y-auto">
+                        <Link to="/contact" onClick={() => closeAndTrack('mobile', { to: '/contact', label: 'Book a free initial conversation' })} className="w-full inline-flex items-center justify-center bg-accent px-5 py-3 text-[12px] tracking-[0.12em] uppercase text-white font-semibold text-center">
+                            Book a free initial conversation
                         </Link>
+                        <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
+                            <a href={CONTACT.telHref} onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 border border-white/15 py-2.5 text-primary-foreground/85">
+                                <Phone size={14} className="text-accent" /> Call
+                            </a>
+                            <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 border border-white/15 py-2.5 text-primary-foreground/85">
+                                <MessageCircle size={14} className="text-accent" /> WhatsApp
+                            </a>
+                        </div>
+
+                        <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
+                            <NavLink to="/" end onClick={() => setOpen(false)} className={mobileTopClass}>Home</NavLink>
+                            <details className="group/m">
+                                <summary className={summaryClass}>
+                                    {SERVICES_MENU.label} <ChevronDown size={16} className="transition-transform group-open/m:rotate-180" />
+                                </summary>
+                                <div className="pb-3">
+                                    <NavLink to={SERVICES_MENU.to} end onClick={() => closeAndTrack('mobile', { to: SERVICES_MENU.to, label: 'All services' })} className={mobileSubClass}>All services</NavLink>
+                                    {SERVICES_MENU.columns.flatMap(c => c.groups).map(group => <div key={group.heading}>
+                                            <p className="pl-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-primary-foreground/70">{group.heading}</p>
+                                            {group.links.map(link => <NavLink key={link.to} to={link.to} onClick={() => closeAndTrack('mobile', link)} className={mobileSubClass}>{link.label}</NavLink>)}
+                                        </div>)}
+                                </div>
+                            </details>
+                            <NavLink to={FEES_LINK.to} onClick={() => closeAndTrack('mobile', FEES_LINK)} className={mobileTopClass}>{FEES_LINK.label}</NavLink>
+                            {[RESOURCES_MENU, ABOUT_MENU].map(menu => <details key={menu.label} className="group/m">
+                                    <summary className={summaryClass}>
+                                        {menu.label} <ChevronDown size={16} className="transition-transform group-open/m:rotate-180" />
+                                    </summary>
+                                    <div className="pb-3">
+                                        {menu.links.map(link => <NavLink key={link.label} to={link.to} end onClick={() => closeAndTrack('mobile', link)} className={mobileSubClass}>{link.label}</NavLink>)}
+                                    </div>
+                                </details>)}
+                            <NavLink to="/contact" onClick={() => closeAndTrack('mobile', { to: '/contact', label: 'Contact' })} className={mobileTopClass}>Contact</NavLink>
+                        </div>
                     </nav>}
             </header>
             </div>
@@ -278,37 +158,22 @@ const Layout = ({
                             Counselling and psychotherapy in Leamington Spa and online.
                         </p>
                         <p className="text-xs text-primary-foreground/70 mt-3">{QUALIFICATIONS.join(' · ')}</p>
+                        <p className="text-xs text-primary-foreground/70 mt-1">BACP membership no. 00618074</p>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">About</p>
+                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Services</p>
                         <ul className="space-y-2.5 text-sm">
-                            <li><Link to="/about" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">About</Link></li>
-                            <li><Link to="/counselling" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Counselling</Link></li>
-                            <li><Link to="/psychotherapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Psychotherapy</Link></li>
-                            <li><Link to="/family-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Family Therapy</Link></li>
-                            <li><Link to="/online-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Online Counselling</Link></li>
-                            <li><Link to="/individual-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Individual Therapy</Link></li>
-                            <li><Link to="/walk-and-talk-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Walk and Talk Therapy</Link></li>
-                            <li><Link to="/couples-counselling" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Couples Counselling</Link></li>
-                            <li><Link to="/group-therapy" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Group Therapy</Link></li>
-                            <li><Link to="/mental-health-mot" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Mental Health MOT</Link></li>
-                            <li><Link to="/packages" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Packages</Link></li>
-                            <li><Link to="/approach" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Approach</Link></li>
-                            <li><Link to="/modalities" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Modalities</Link></li>
-                            <li><Link to="/contact" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Contact</Link></li>
-                            <li><Link to="/fees" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Fees</Link></li>
-                            <li><Link to="/media" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Media</Link></li>
+                            {[...SERVICES_MENU.columns[0].groups.flatMap(g => g.links), ...SERVICES_MENU.columns[1].groups.flatMap(g => g.links), FEES_LINK].map(link => <li key={link.to}>
+                                    <Link to={link.to} className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">{link.label}</Link>
+                                </li>)}
                         </ul>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Insights</p>
+                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Resources and about</p>
                         <ul className="space-y-2.5 text-sm">
-                            <li><Link to="/insights" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Insights &amp; Resources</Link></li>
-                            <li><Link to="/from-dating-to-relating" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">From Dating to Relating</Link></li>
-                            <li><Link to="/faq" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Frequently Asked Questions</Link></li>
-                            <li><Link to="/insights/is-therapy-working" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Is Therapy Working?</Link></li>
-                            <li><Link to="/recommended-books" className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">Recommended Reading</Link></li>
-                            {SPECIALISMS.slice(0, 4).map(s => <li key={s.slug}><Link to={`/specialisms/${s.slug}`} className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">{s.title}</Link></li>)}
+                            {[...RESOURCES_MENU.links, ...ABOUT_MENU.links, { to: '/contact', label: 'Contact' }].map(link => <li key={link.label}>
+                                    <Link to={link.to} className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">{link.label}</Link>
+                                </li>)}
                         </ul>
                     </div>
                     <div>
@@ -318,7 +183,10 @@ const Layout = ({
                                 <Phone size={14} className="mt-0.5 shrink-0 text-accent" /> <a href={CONTACT.telHref} className="hover:text-primary-foreground transition-colors">{CONTACT.phoneDisplay}</a>
                             </li>
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
-                                <span className="mt-0.5 text-accent">✉</span> <a href={CONTACT.mailtoHref} className="hover:text-primary-foreground transition-colors">{CONTACT.email}</a>
+                                <MessageCircle size={14} className="mt-0.5 shrink-0 text-accent" /> <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-primary-foreground transition-colors">Message on WhatsApp</a>
+                            </li>
+                            <li className="flex items-start gap-2.5 text-primary-foreground/60">
+                                <span className="mt-0.5 text-accent">✉</span> <a href={CONTACT.mailtoHref} className="min-w-0 break-all hover:text-primary-foreground transition-colors">{CONTACT.email}</a>
                             </li>
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
                                 <span className="mt-0.5 text-accent">✦</span> {ADDRESS.line}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import {
     ArrowRight,
@@ -16,10 +16,11 @@ import {
     Phone,
     Lock,
 } from 'lucide-react';
-import pocketbaseClient from '@/lib/pocketbase-client';
-import { trackLead } from '@/lib/trackLead';
+import { submitForm } from '@/lib/submit-form';
+import { goToThankYou } from '@/lib/lead-handoff';
 import { IMAGES } from '@/data';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 const PILLARS = [
     {
@@ -117,6 +118,7 @@ const initialForm = {
 };
 
 const FromDatingToRelatingPage = () => {
+    const navigate = useNavigate();
     const [form, setForm] = useState(initialForm);
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
@@ -165,17 +167,16 @@ const FromDatingToRelatingPage = () => {
         setError('');
         setFieldErrors({});
         try {
-            await pocketbaseClient.collection('masterclass_interest').create({
-                first_name: form.first_name.trim(),
-                email: form.email.trim(),
-                age_range: form.age_range || undefined,
-                preferred_format: form.preferred_format || undefined,
-                question: form.question.trim() || undefined,
-                marketing_consent: !!form.marketing_consent,
-                website: '',
+            await submitForm({
+                kind: 'masterclass',
+                firstName: form.first_name,
+                email: form.email,
+                ageRange: form.age_range,
+                format: form.preferred_format,
+                question: form.question,
+                marketingConsent: !!form.marketing_consent,
             });
-            setStatus('done');
-            trackLead('Masterclass interest registration');
+            goToThankYou(navigate, { formName: 'Masterclass interest registration', kind: 'masterclass' });
         } catch {
             setError(`Something went wrong registering your interest. Please try again, or call ${CONTACT.phoneDisplay}.`);
             setStatus('idle');
@@ -256,7 +257,7 @@ const FromDatingToRelatingPage = () => {
                         </p>
                     </div>
                     <div className="overflow-hidden">
-                        <img
+                        <Img
                             src={IMAGES.portrait}
                             alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors"
                             className="w-full aspect-[4/5] object-cover object-top"
