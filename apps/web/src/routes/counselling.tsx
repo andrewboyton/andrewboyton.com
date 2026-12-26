@@ -4,9 +4,9 @@ import CounsellingPage from '@/components/CounsellingPage';
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
-		title: 'Counsellor in Leamington Spa & Warwickshire | Andrew Boyton',
+		title: 'Counselling with Andrew Boyton | In Person & Online',
 		description:
-			'Counselling in Leamington Spa with Andrew Boyton, BACP counsellor. Focused support face to face, close to Warwick and Kenilworth, or online.',
+			'Focused, short- to medium-term counselling with Andrew Boyton, Individual Member of BACP, for adults going through a difficult time. In person or online.',
 		path: '/counselling',
 	});
 }

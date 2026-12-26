@@ -153,7 +153,7 @@ const CounsellingPage = () => (
             <div className="absolute inset-y-0 right-0 w-[65%] md:relative md:inset-auto md:w-[42%] md:order-2">
                 <Img
                     src="/andrew-boyton-counsellor-psychotherapist-leamington-spa.webp"
-                    alt="Andrew Boyton, BACP counsellor in Leamington Spa, Warwickshire"
+                    alt="Andrew Boyton, counsellor in Leamington Spa, Warwickshire"
                     width={1600}
                     height={1600}
                     fetchPriority="high"

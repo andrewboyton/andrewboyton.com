@@ -65,7 +65,7 @@ const BREADCRUMB_SCHEMA = {
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
-		title: 'Counselling & Psychotherapy, Leamington Spa | Andrew Boyton',
+		title: 'Counselling in Leamington Spa | Andrew Boyton',
 		description:
 			'Face-to-face counselling and psychotherapy in Leamington Spa with Andrew Boyton, Individual Member of BACP. Book a free initial conversation.',
 		path: '/leamington-spa-counselling',
