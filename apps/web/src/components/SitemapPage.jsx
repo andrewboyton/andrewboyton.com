@@ -14,7 +14,7 @@ const SECTIONS = [
             { to: '/about', label: 'About Andrew', desc: (<>Andrew Boyton, <strong>Individual Member of BACP</strong> psychotherapist.</>) },
             { to: '/services', label: 'Counselling & Approach', desc: 'How Andrew works and the services offered to individuals and couples.' },
             { to: '/leamington-spa-counselling', label: 'Leamington Spa Counselling & Psychotherapy', desc: 'Face-to-face counselling and psychotherapy at 19 Binswood Street, Leamington Spa, and online for adults and couples.' },
-            { to: '/counselling', label: 'Counselling', desc: 'Focused, short- to medium-term counselling in Leamington Spa and online with Andrew Boyton, BACP counsellor, for adults working through a difficult time or a particular problem.' },
+            { to: '/counselling', label: 'Counselling', desc: 'Focused, short- to medium-term counselling in Leamington Spa and online with Andrew Boyton, Individual Member of BACP, for adults working through a difficult time or a particular problem.' },
             { to: '/online-therapy', label: 'Online Counselling & Psychotherapy', desc: 'Online counselling and psychotherapy by video, available across the UK with Andrew Boyton.' },
             { to: '/contact', label: 'Contact & Book a Free Initial Conversation', desc: 'Send a confidential enquiry or arrange a free initial conversation by phone, email or form.' },
             { to: '/fees', label: 'Fees & Practical Information', desc: 'Session fees for counselling and psychotherapy, plus session length, payment, cancellations and availability.' },

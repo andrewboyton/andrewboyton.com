@@ -6,7 +6,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
 		title: 'Media Enquiries | Andrew Boyton, Psychotherapist',
 		description:
-			'Journalists and producers are welcome to contact Andrew Boyton, BACP counsellor and psychotherapist in Leamington Spa, for expert comment and interviews.',
+			'Journalists and producers are welcome to contact Andrew Boyton, counsellor and psychotherapist in Leamington Spa, for expert comment and interviews.',
 	});
 }
 
