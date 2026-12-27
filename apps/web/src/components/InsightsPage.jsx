@@ -63,6 +63,24 @@ const BREADCRUMB_SCHEMA = {
 
 const sectionHref = s => `/insights?section=${encodeURIComponent(s)}#stories`;
 
+/**
+ * Cover headline: a title with a colon is set as a headline and an italic deck,
+ * and long titles get a smaller size, as on the articles. The words never change.
+ */
+const coverTitle = (title = '') => {
+	const at = title.indexOf(': ');
+	if (at > 8 && at < title.length - 8) {
+		return (
+			<>
+				{title.slice(0, at + 1)}
+				<span className="mag-title-deck"> {title.slice(at + 2)}</span>
+			</>
+		);
+	}
+	return title;
+};
+const coverLength = (title = '') => (title.length > 64 ? 'ins-cover-title--xlong' : title.length > 40 ? 'ins-cover-title--long' : '');
+
 /** Card label: the section only, the same on every card. */
 const Meta = ({ post, light }) => <p className={`ins-meta ${light ? 'ins-meta--light' : ''}`}>{post.section || post.topic}</p>;
 
@@ -254,11 +272,15 @@ const InsightsPage = ({ posts = [], section = null }) => {
 									</>
 								)}
 							</span>
-							<span id="cover-title" className="ins-cover-title">{cover.title}</span>
+							<span id="cover-title" className={`ins-cover-title ${coverLength(cover.title)}`}>{coverTitle(cover.title)}</span>
 							<span className="ins-cover-summary">{cover.summary}</span>
 							<span className="ins-cover-more">
-								{cover.minutes ? `${cover.minutes} min read` : 'Read the story'}
-								<span aria-hidden="true" className="ins-dot" />
+								{cover.minutes && (
+									<>
+										{cover.minutes} min read
+										<span aria-hidden="true" className="ins-dot" />
+									</>
+								)}
 								Read the story
 							</span>
 						</span>
