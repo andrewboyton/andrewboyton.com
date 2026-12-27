@@ -814,3 +814,161 @@ html:has(.eggshells) { scroll-behavior: smooth; }
 	.eggshells-faq-item { @apply py-6; scroll-margin-top: 7rem; }
 	.eggshells-faq-q { @apply font-serif text-primary text-[1.375rem] sm:text-2xl leading-snug mb-2; }
 }
+
+/*
+  Magazine review (27 Dec 2026): white paper, true black-and-white
+  photography, a reading serif, and a different typographic personality for
+  each opening so no two articles feel the same:
+    cinematic   numbered sections, gold drop capital (relationships, affairs)
+    intellectual  essay style: spaced small-capital headings under a rule
+    reflective  journal style: centred italic headings, italic drop capital
+    immersive   bold left-ruled headings, oversized drop capital
+  Pages change only how the article's own words are set, never the words.
+*/
+@layer components {
+	/* Paper: white, like a printed magazine. Ivory stays for quiet panels. */
+	.mag, .ins { --mag-paper: #FFFFFF; --mag-ink: #1B1F26; --mag-black: #0E0F11; background: var(--mag-paper); }
+	.ins-masthead, .ins-sections, .ins-stories, .ins-letter, .ins-resources, .ins-support, .ins-picks { background: var(--mag-paper); }
+	.ins-picks { border-top: 1px solid var(--mag-navy); }
+	.mag-running { background: var(--mag-paper); }
+
+	/* True black and white: no navy wash, a neutral shade only behind the words */
+	.mag-opening--cinematic, .mag-opening--immersive, .ins-cover { background: var(--mag-black); }
+	@media (min-width: 768px) {
+		.mag-opening--cinematic .mag-opening-frame::after, .mag-opening--immersive .mag-opening-frame::after, .ins-cover-link::after {
+			background: linear-gradient(90deg, rgb(10 10 12 / 0.9) 0%, rgb(10 10 12 / 0.66) 32%, rgb(10 10 12 / 0.12) 62%, rgb(10 10 12 / 0) 100%);
+		}
+	}
+	@media (min-width: 1024px) {
+		.ins-cover-link::after { background: linear-gradient(90deg, rgb(10 10 12 / 0.9) 0%, rgb(10 10 12 / 0.66) 32%, rgb(10 10 12 / 0.12) 62%, rgb(10 10 12 / 0) 100%); }
+	}
+	.mag-opening--immersive .mag-opening-frame::after { background: linear-gradient(0deg, rgb(10 10 12 / 0.94) 0%, rgb(10 10 12 / 0.7) 40%, rgb(10 10 12 / 0.1) 75%, rgb(10 10 12 / 0) 100%); }
+	@media (min-width: 768px) { .mag-opening--immersive .mag-opening-frame::after { background: linear-gradient(90deg, rgb(10 10 12 / 0.92) 0%, rgb(10 10 12 / 0.7) 34%, rgb(10 10 12 / 0.12) 64%, rgb(10 10 12 / 0) 100%); } }
+	.mag-photoquote { background: var(--mag-black); }
+	.mag-photoquote::after { background: linear-gradient(0deg, rgb(10 10 12 / 0.9) 0%, rgb(10 10 12 / 0.55) 55%, rgb(10 10 12 / 0.1) 100%); }
+	@media (min-width: 1024px) { .mag-photoquote::after { background: linear-gradient(90deg, rgb(10 10 12 / 0.88) 0%, rgb(10 10 12 / 0.6) 42%, rgb(10 10 12 / 0) 80%); } }
+	.mag-opening--cinematic .mag-breadcrumb, .mag-opening--immersive .mag-breadcrumb { border-bottom: 1px solid rgb(242 238 230 / 0.12); }
+
+	/* Headlines: long titles are set smaller; a title with a colon gets an italic deck */
+	.mag-title-deck { display: block; margin-top: 0.3em; font-style: italic; font-weight: 400; font-size: 0.6em; line-height: 1.1; letter-spacing: 0; color: var(--mag-gold-on-navy); }
+	.mag-opening--intellectual .mag-title-deck, .mag-opening--reflective .mag-title-deck { color: var(--mag-gold-text); }
+	.mag-title--long { font-size: clamp(2.4rem, 8vw, 3rem); }
+	.mag-title--xlong { font-size: clamp(2.2rem, 7.4vw, 2.75rem); max-width: 20ch; }
+	@media (min-width: 768px) {
+		.mag-title--long { font-size: clamp(3.5rem, 5.2vw, 5.25rem); max-width: 15ch; }
+		.mag-title--xlong { font-size: clamp(3.1rem, 4.4vw, 4.4rem); max-width: 17ch; }
+		.mag-opening--intellectual .mag-title--xlong, .mag-opening--reflective .mag-title--xlong { font-size: clamp(3rem, 4vw, 4.25rem); }
+	}
+
+	/* Byline with the author's portrait */
+	.mag-byline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.15rem; row-gap: 0.25rem; }
+	.mag-byline-portrait { width: 2.5rem; height: 2.5rem; margin-right: 0.75rem; border-radius: 9999px; object-fit: cover; filter: grayscale(1); }
+
+	/* Reading type: Source Serif 4, near-black, about 65 characters a line */
+	.mag .eggshells-body { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; color: var(--mag-ink); font-size: 1.125rem; line-height: 1.7; }
+	@media (min-width: 768px) { .mag .eggshells-body { font-size: 1.1875rem; } }
+	.mag .eggshells-body .eggshells-invite, .mag .eggshells-body .eggshells-author, .mag .eggshells-body .eggshells-faq, .mag .eggshells-body .eggshells-contents { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+	@media (min-width: 1024px) { .mag-columns { grid-template-columns: 12rem minmax(0, 38.5rem); } }
+	@media (min-width: 1280px) { .mag-columns { grid-template-columns: 12rem minmax(0, 38.5rem) 15rem; column-gap: 3.5rem; } }
+
+	/* Lede and drop capital for Doc articles (built-in articles have .eggshells-opening) */
+	.mag .blog-html > p:first-child { font-size: 1.3125rem; line-height: 1.55; color: var(--mag-navy); }
+	@media (min-width: 768px) { .mag .blog-html > p:first-child { font-size: 1.5rem; } }
+	.mag .blog-html > p:first-child::first-letter, .mag .eggshells-opening p::first-letter {
+		float: left; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 4.4em; line-height: 0.8; padding: 0.06em 0.1em 0 0; color: var(--mag-gold-text);
+	}
+	.mag .blog-html > p:first-child + * { clear: left; }
+
+	/* Pictures: captions in italic serif; wide pictures and photo quotes reach into the margin */
+	.mag-inline-figure figcaption, .mag-wide-figure figcaption { margin-top: 0.75rem; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.125rem; line-height: 1.35; color: rgb(52 52 52 / 0.9); }
+	.mag-wide-figure { margin: 3.5rem 0; }
+	.mag-wide-img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; }
+	.blog-html .mag-wide-img { max-width: none; margin: 0; border-radius: 0; }
+	@media (min-width: 1280px) { .mag .mag-photoquote, .mag .mag-wide-figure { margin-right: -18.5rem; } }
+
+	/* Pull quote in the right margin (aria-hidden: the line is already in the text) */
+	.mag-sidequote { margin: 2.5rem 0; padding: 1.25rem 0 0; border-top: 2px solid var(--mag-gold); }
+	.mag-sidequote p { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.875rem; line-height: 1.15; color: var(--mag-navy); text-wrap: balance; }
+	.mag-sidequote p::before { content: '\201C'; display: block; font-style: normal; font-size: 2.5rem; line-height: 0.7; color: var(--mag-gold); }
+	@media (min-width: 1280px) { .mag-sidequote { float: right; clear: right; width: 15rem; margin: 0.5rem -18.5rem 1.5rem 1.5rem; } .mag-sidequote p { font-size: 1.625rem; } }
+
+	/* A partner's inner thoughts, or a question to sit with */
+	.mag-voices { margin: 2rem 0; padding: 0.25rem 0 0.25rem 1.5rem; border-left: 2px solid var(--mag-gold); }
+	.mag-voices p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.625rem; line-height: 1.3; color: var(--mag-navy); }
+	.eggshells-body .blog-html .mag-voices p + p { margin-top: 0.6rem; }
+	@media (min-width: 768px) { .mag-voices { padding-left: 2rem; margin-left: 1rem; } .mag-voices p { font-size: 1.875rem; } }
+
+	/* Questions to ask yourself: numbered, under rules */
+	.eggshells-body .blog-html ul.mag-questions { margin: 2rem 0; padding: 0; border-top: 1px solid var(--mag-navy); counter-reset: mq; }
+	.eggshells-body .blog-html ul.mag-questions > li { counter-increment: mq; display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: 1.1rem 0; margin: 0; border-bottom: 1px solid var(--mag-taupe); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; line-height: 1.28; color: var(--mag-navy); }
+	.eggshells-body .blog-html ul.mag-questions > li::before { content: counter(mq, decimal-leading-zero) / ""; position: static; width: auto; height: auto; background: none; font-size: 1.25rem; line-height: 1.6; color: var(--mag-gold-text); }
+
+	/* Safety signposting: a quiet ruled note, not a box */
+	.mag-safety { margin-top: 2.75rem; padding-top: 1rem; border-top: 1px solid var(--mag-navy); }
+	.mag-safety p { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.6; color: var(--mag-charcoal); }
+
+	/* The invitation at the end: an editorial close, not a form */
+	.mag .eggshells-invite { background: none; padding: 2.5rem 0 0; border-top: 3px double var(--mag-navy); }
+	.mag .eggshells-invite h2 { font-size: clamp(2.25rem, 5vw, 3rem); }
+
+	/* ---- Personalities by opening ---- */
+	.mag .eggshells-body { counter-reset: sec; }
+	.mag .eggshells-h2, .mag .eggshells-body .blog-html h2 { counter-increment: sec; }
+
+	/* Cinematic: numbered sections */
+	.mag--cinematic .eggshells-h2, .mag--cinematic .eggshells-body .blog-html h2 { border-top: 1px solid var(--mag-navy); padding-top: 1.75rem; }
+	.mag--cinematic .eggshells-h2::before, .mag--cinematic .eggshells-body .blog-html h2::before { content: counter(sec, decimal-leading-zero) / ""; display: block; margin-bottom: 0.6rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; line-height: 1; color: var(--mag-gold-text); }
+
+	/* Intellectual: essay headings in spaced small capitals with a running rule */
+	.mag--intellectual .eggshells-h2, .mag--intellectual .eggshells-body .blog-html h2 { display: flex; align-items: center; gap: 1.25rem; border-top: 0; padding-top: 0; margin-top: 4rem; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 1rem; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mag-navy); }
+	.mag--intellectual .eggshells-h2::after, .mag--intellectual .eggshells-body .blog-html h2::after { content: ''; flex: 1 1 3rem; min-width: 2rem; height: 1px; background: var(--mag-navy); }
+	.mag--intellectual .blog-html > p:first-child::first-letter { color: var(--mag-navy); }
+
+	/* Reflective: journal style, centred italic headings under a small ornament */
+	.mag--reflective .eggshells-h2, .mag--reflective .eggshells-body .blog-html h2 { border-top: 0; padding-top: 0; margin-top: 4.5rem; text-align: center; font-style: italic; text-wrap: balance; }
+	.mag--reflective .eggshells-h2::before, .mag--reflective .eggshells-body .blog-html h2::before { content: '' / ""; display: block; width: 0.5rem; height: 0.5rem; margin: 0 auto 1.5rem; background: var(--mag-gold); transform: rotate(45deg); }
+	.mag--reflective .blog-html > p:first-child::first-letter { font-style: italic; font-weight: 500; }
+
+	/* Immersive: big headings with a gold bar, oversized drop capital */
+	.mag--immersive .eggshells-h2, .mag--immersive .eggshells-body .blog-html h2 { border-top: 0; padding-top: 0; padding-left: 1.25rem; border-left: 4px solid var(--mag-gold); font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.05; }
+	.mag--immersive .blog-html > p:first-child::first-letter { font-size: 5.6em; }
+
+	/* ---- Insights front page ---- */
+	@media (min-width: 1024px) { .ins-span-3 { grid-column: 1 / -1; } }
+	@media (min-width: 1024px) {
+		.ins-cell--wide .ins-card { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
+		.ins-cell--wide .ins-card-frame { grid-row: 1 / span 4; }
+	}
+	.ins-card--text { padding: 2rem 1.75rem 2.25rem; background: var(--mag-ivory); border-top: 3px solid var(--mag-navy); }
+	.ins-card--text .ins-meta { margin-top: 0; }
+	.ins-card--text .ins-card-title { font-style: italic; font-size: clamp(1.875rem, 3vw, 2.375rem); }
+	.ins-card--text .ins-card-title::before { content: '\201C'; display: block; font-style: normal; font-size: 3.5rem; line-height: 0.6; margin-bottom: 0.5rem; color: var(--mag-gold); }
+
+	.ins-photobreak { position: relative; width: 100vw; margin: 6rem calc(50% - 50vw); min-height: 24rem; background: var(--mag-black); display: flex; align-items: flex-end; overflow: hidden; }
+	.ins-photobreak-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+	.ins-photobreak::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(10 10 12 / 0.8) 0%, rgb(10 10 12 / 0.2) 60%, rgb(10 10 12 / 0) 100%); }
+	.ins-photobreak-text { position: relative; z-index: 1; display: block; padding: 2.5rem 1.5rem; max-width: 30rem; margin-left: auto; color: var(--mag-ivory); }
+	.ins-photobreak-quote { display: block; padding-left: 1.25rem; border-left: 1px solid rgb(242 238 230 / 0.7); font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+	.ins-photobreak-source { display: block; margin-top: 1rem; padding-left: 1.25rem; font: 600 0.8125rem/1.4 Inter, ui-sans-serif, system-ui, sans-serif; color: rgb(242 238 230 / 0.85); }
+	.ins-photobreak-source a { color: var(--mag-ivory); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--mag-gold); }
+	@media (min-width: 1024px) {
+		.ins-photobreak { min-height: 34rem; align-items: center; }
+		.ins-photobreak::after { background: linear-gradient(270deg, rgb(10 10 12 / 0.82) 0%, rgb(10 10 12 / 0.45) 32%, rgb(10 10 12 / 0) 62%); }
+		.ins-photobreak-text { padding: 3rem max(2rem, calc((100vw - 84rem) / 2 + 3rem)) 3rem 2rem; max-width: none; width: 40%; }
+	}
+
+	.ins-contents-all { display: inline-block; margin-top: 1.25rem; font: 600 0.9375rem/1.4 Inter, ui-sans-serif, system-ui, sans-serif; color: var(--mag-navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--mag-gold); }
+	.ins-contents-list a { grid-template-columns: 2.25rem minmax(0, 1fr); }
+
+	.ins-picks-list a { flex-wrap: wrap; }
+	.ins-picks-frame { display: block; flex-basis: 100%; overflow: hidden; aspect-ratio: 3 / 2; margin-bottom: 0.5rem; }
+	.ins-picks-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+	.ins-picks-list a:hover .ins-picks-img { transform: scale(1.03); }
+	.ins-picks-list a > span:last-child { flex: 1 1 0; min-width: 0; }
+	.ins-collections-grid--one { grid-template-columns: minmax(0, 48rem); }
+}
+@media (prefers-reduced-motion: reduce) { .ins-picks-img { transition: none; } }
+@layer components {
+	.mag #common-questions { counter-increment: none; }
+	.mag #common-questions::before { content: none; }
+}

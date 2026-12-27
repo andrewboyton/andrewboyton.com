@@ -26,11 +26,37 @@ export async function loader({ request }: Route.LoaderArgs) {
 	return { posts, section };
 }
 
-export function meta({ matches, location }: Route.MetaArgs) {
+const SITE_URL = 'https://andrewboyton.com';
+const absolute = (src: string) => (src.startsWith('/') ? `${SITE_URL}${src}` : src);
+
+export function meta({ matches, location, loaderData }: Route.MetaArgs) {
+	const posts = loaderData?.posts ?? [];
+	const lead = posts.find(p => p.cover) ?? posts.find(p => p.image);
 	return seo({ matches, location }, {
 		title: 'Blog: Therapy & Relationships | Andrew Boyton',
 		description:
 			'Articles by Andrew Boyton, counsellor and psychotherapist in Leamington Spa: how therapy works, relationships, couples and taking the first step.',
+		...(lead?.image ? { image: lead.image } : {}),
+		// The publication and its stories, so search engines and AI assistants can read the list without the page design.
+		jsonLd: [
+			{
+				'@context': 'https://schema.org',
+				'@type': 'Blog',
+				name: 'Insights',
+				description: 'An intelligent perspective on the complexities of being human: relationships, wellbeing, work and life.',
+				url: `${SITE_URL}/insights`,
+				inLanguage: 'en-GB',
+				author: { '@type': 'Person', name: 'Andrew Boyton', url: `${SITE_URL}/about`, jobTitle: 'Counsellor and Psychotherapist' },
+				blogPost: posts.map(p => ({
+					'@type': 'BlogPosting',
+					headline: p.title,
+					url: `${SITE_URL}${p.to}`,
+					...(p.date ? { datePublished: p.date } : {}),
+					...(p.image ? { image: absolute(p.image) } : {}),
+					...(p.section ? { articleSection: p.section } : {}),
+				})),
+			},
+		],
 	});
 }
 

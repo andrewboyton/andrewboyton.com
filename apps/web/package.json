@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource/cormorant-garamond": "5",
     "@fontsource/inter": "5",
+    "@fontsource/source-serif-4": "5",
     "@radix-ui/react-accordion": "^1.2.12",
     "@react-router/express": "^8.3.0",
     "@react-router/node": "^8.3.0",
