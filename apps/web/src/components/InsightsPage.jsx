@@ -15,8 +15,17 @@ const SITE_URL = 'https://andrewboyton.com';
 /** The magazine's sections, in the order readers see them. */
 export const SECTIONS = INSIGHTS_SECTIONS;
 
-/** The cover story: chosen by hand, not by date. */
+/**
+ * The cover story: chosen by hand, not by date. A Sheet row with Cover = Yes
+ * wins; otherwise this one leads.
+ */
 const COVER_STORY = 'key-things-to-include-when-disclosing-infidelity';
+
+/** How many of the newest stories the "In this edition" index shows. */
+const CONTENTS_COUNT = 6;
+
+/** A series earns its own panel once it holds at least this many stories. */
+const MIN_SERIES = 3;
 
 /** Editor's picks, chosen by hand, with a line on why each is worth reading. */
 const EDITORS_PICKS = [
@@ -54,16 +63,16 @@ const BREADCRUMB_SCHEMA = {
 
 const sectionHref = s => `/insights?section=${encodeURIComponent(s)}#stories`;
 
-const Meta = ({ post, light }) => (
-	<p className={`ins-meta ${light ? 'ins-meta--light' : ''}`}>
-		{[post.section || post.topic, post.minutes ? `${post.minutes} min read` : null].filter(Boolean).join(' \u00b7 ')}
-	</p>
-);
+/** Card label: the section only, the same on every card. */
+const Meta = ({ post, light }) => <p className={`ins-meta ${light ? 'ins-meta--light' : ''}`}>{post.section || post.topic}</p>;
 
-/** One story card. `shape` sets the image proportion so the grid never repeats itself. */
-const StoryCard = ({ post, shape = 'landscape', size = 'md' }) => (
-	<Link to={post.to} className={`ins-card ins-card--${size} no-underline group`}>
-		{post.image && (
+/**
+ * One story card. `shape` sets the image proportion so the grid never repeats
+ * itself; `text` sets the story as type only, an essay card with no picture.
+ */
+const StoryCard = ({ post, shape = 'landscape', size = 'md', text = false }) => (
+	<Link to={post.to} className={`ins-card ins-card--${size} ${text ? 'ins-card--text' : ''} no-underline group`}>
+		{post.image && !text && (
 			<span className={`ins-card-frame ins-shape--${shape}`}>
 				<Img src={post.image} alt={post.imageAlt} width="800" height="400" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" className="ins-card-img" />
 			</span>
@@ -71,31 +80,75 @@ const StoryCard = ({ post, shape = 'landscape', size = 'md' }) => (
 		<Meta post={post} />
 		<span className="ins-card-title">{post.title}</span>
 		{post.summary && <span className="ins-card-summary">{post.summary}</span>}
-		{post.series && <span className="ins-card-series">{post.series}</span>}
 	</Link>
 );
 
-/** Grid rhythm: wide, tall, then threes with varied proportions. */
-const GRID = [
-	{ shape: 'landscape', size: 'lg', span: 'ins-span-2' },
-	{ shape: 'portrait', size: 'md', span: '' },
-	{ shape: 'square', size: 'sm', span: '' },
-	{ shape: 'landscape', size: 'sm', span: '' },
-	{ shape: 'portrait', size: 'sm', span: '' },
+/**
+ * Grid rhythm in rows of three columns: a wide lead beside a tall card, then a
+ * row of three with one essay card set in type only, then the mirror of the
+ * first row. The last row is always filled: one card left spans the row, two
+ * share it as wide and narrow.
+ */
+const ROWS = [
+	[{ shape: 'landscape', size: 'lg', span: 2 }, { shape: 'portrait', size: 'md', span: 1 }],
+	[{ shape: 'square', size: 'sm', span: 1 }, { shape: 'landscape', size: 'sm', span: 1, text: true }, { shape: 'portrait', size: 'sm', span: 1 }],
+	[{ shape: 'portrait', size: 'md', span: 1 }, { shape: 'landscape', size: 'lg', span: 2 }],
 ];
+const SPAN_CLASS = { 1: '', 2: 'ins-span-2', 3: 'ins-span-3' };
 
-const Stories = ({ posts, offset = 0 }) => (
-	<ul className="ins-grid">
-		{posts.map((post, i) => {
-			const g = GRID[(i + offset) % GRID.length];
-			return (
-				<li key={post.to} className={g.span}>
-					<StoryCard post={post} shape={g.shape} size={g.size} />
-				</li>
-			);
-		})}
-	</ul>
-);
+export function layoutStories(count) {
+	const cells = [];
+	let r = 0;
+	while (cells.length < count) {
+		const row = ROWS[r % ROWS.length];
+		const left = count - cells.length;
+		if (left >= row.length) cells.push(...row);
+		else if (left === 1) cells.push({ shape: 'landscape', size: 'lg', span: 3, wide: true });
+		else cells.push({ shape: 'landscape', size: 'lg', span: 2 }, { shape: 'portrait', size: 'md', span: 1 });
+		r += 1;
+	}
+	return cells.slice(0, count);
+}
+
+const Stories = ({ posts }) => {
+	const cells = layoutStories(posts.length);
+	return (
+		<ul className="ins-grid">
+			{posts.map((post, i) => {
+				const g = cells[i];
+				return (
+					<li key={post.to} className={`${SPAN_CLASS[g.span]} ${g.wide ? 'ins-cell--wide' : ''}`}>
+						<StoryCard post={post} shape={g.shape} size={g.size} text={g.text} />
+					</li>
+				);
+			})}
+		</ul>
+	);
+};
+
+/** A full-width black-and-white landscape between rows, with a line lifted from its article. */
+const PHOTO_BREAK = {
+	slug: 'the-chloroform-effect',
+	image: '/the-chloroform-effect-lake.webp',
+	alt: 'A still lake under low mist at dusk, in black and white',
+	quote: 'One partner experiences it as progress. The other experiences it as withdrawal.',
+};
+
+const PhotoBreak = ({ posts }) => {
+	const source = posts.find(p => p.slug === PHOTO_BREAK.slug);
+	if (!source) return null;
+	return (
+		<figure className="ins-photobreak">
+			<Img src={PHOTO_BREAK.image} alt={PHOTO_BREAK.alt} width="1600" height="1000" loading="lazy" decoding="async" sizes="100vw" className="ins-photobreak-img" />
+			<figcaption className="ins-photobreak-text">
+				<span className="ins-photobreak-quote">{PHOTO_BREAK.quote}</span>
+				<span className="ins-photobreak-source">
+					From <Link to={source.to}>{source.title}</Link>
+				</span>
+			</figcaption>
+		</figure>
+	);
+};
 
 /** A Psychologies-style full-width quote between rows of stories. */
 const Interstitial = ({ posts }) => {
@@ -113,7 +166,7 @@ const Interstitial = ({ posts }) => {
 	);
 };
 
-/** Monocle-style contents index: every story, numbered, with its section. */
+/** Monocle-style contents index: the newest stories, numbered, with their section. */
 const Contents = ({ posts }) => (
 	<ol className="ins-contents-list">
 		{posts.map((p, i) => (
@@ -122,7 +175,6 @@ const Contents = ({ posts }) => (
 					<span className="ins-contents-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 					<span className="ins-contents-sec">{p.section || p.topic}</span>
 					<span className="ins-contents-title">{p.title}</span>
-					{p.minutes ? <span className="ins-contents-min">{p.minutes} min</span> : <span />}
 				</Link>
 			</li>
 		))}
@@ -131,13 +183,17 @@ const Contents = ({ posts }) => (
 
 /** @param {{ posts?: (import('@/config/blog').BlogListing)[], section?: string | null }} props */
 const InsightsPage = ({ posts = [], section = null }) => {
-	const cover = !section && posts.find(p => p.slug === COVER_STORY);
-	const filtered = section ? posts.filter(p => p.section === section) : posts.filter(p => p !== cover);
+	const cover = !section && (posts.find(p => p.cover) || posts.find(p => p.slug === COVER_STORY) || posts[0]);
+	const picks = section
+		? []
+		: EDITORS_PICKS.map(({ slug, why }) => {
+				const p = posts.find(x => x.slug === slug);
+				return p && p !== cover ? { ...p, why } : null;
+			}).filter(Boolean);
+	// Each story appears once, in the grid or the picks, and never twice beside the cover.
+	const filtered = section ? posts.filter(p => p.section === section) : posts.filter(p => p !== cover && !picks.some(k => k.to === p.to));
 	const sectionsWithStories = SECTIONS.filter(s => posts.some(p => p.section === s));
-	const picks = EDITORS_PICKS.map(({ slug, why }) => {
-		const p = posts.find(x => x.slug === slug);
-		return p ? { ...p, why } : null;
-	}).filter(Boolean);
+	const collections = COLLECTIONS.map(c => ({ ...c, items: posts.filter(p => p.series === c.series) })).filter(c => c.items.length >= MIN_SERIES);
 
 	return (
 		<div className="mag ins">
@@ -233,7 +289,12 @@ const InsightsPage = ({ posts = [], section = null }) => {
 						</div>
 						<nav className="ins-contents" aria-labelledby="contents-heading">
 							<p className="mag-panel-label" id="contents-heading">In this edition</p>
-							<Contents posts={posts} />
+							<Contents posts={posts.slice(0, CONTENTS_COUNT)} />
+							{posts.length > CONTENTS_COUNT && (
+								<a href="#stories" className="ins-contents-all">
+									All {posts.length} stories
+								</a>
+							)}
 						</nav>
 					</div>
 				</section>
@@ -250,9 +311,11 @@ const InsightsPage = ({ posts = [], section = null }) => {
 					{filtered.length > 0 && section && <Stories posts={filtered} />}
 					{filtered.length > 0 && !section && (
 						<>
-							<Stories posts={filtered.slice(0, 2)} />
+							<Stories posts={filtered.slice(0, 5)} />
 							<Interstitial posts={posts} />
-							<Stories posts={filtered.slice(2)} offset={2} />
+							<Stories posts={filtered.slice(5, 10)} />
+							<PhotoBreak posts={posts} />
+							<Stories posts={filtered.slice(10)} />
 						</>
 					)}
 				</div>
@@ -261,14 +324,13 @@ const InsightsPage = ({ posts = [], section = null }) => {
 			{/* COLLECTIONS AND PICKS (front page only) */}
 			{!section && (
 				<>
+					{collections.length > 0 && (
 					<section className="ins-collections" aria-labelledby="series-heading">
 						<div className="ins-wrap">
 							<p className="mag-panel-label">02 · Editorial series</p>
 							<h2 id="series-heading" className="ins-h2 ins-h2--light">Read by series</h2>
-							<div className="ins-collections-grid">
-								{COLLECTIONS.map(({ series, blurb }) => {
-									const items = posts.filter(p => p.series === series);
-									if (!items.length) return null;
+							<div className={`ins-collections-grid ${collections.length === 1 ? 'ins-collections-grid--one' : ''}`}>
+								{collections.map(({ series, blurb, items }) => {
 									return (
 										<div key={series} className="ins-collection">
 											<h3 className="ins-collection-title">{series}</h3>
@@ -289,6 +351,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 							</div>
 						</div>
 					</section>
+					)}
 
 					{picks.length > 0 && (
 						<section className="ins-picks" aria-labelledby="picks-heading">
@@ -299,6 +362,11 @@ const InsightsPage = ({ posts = [], section = null }) => {
 									{picks.map((p, i) => (
 										<li key={p.to}>
 											<Link to={p.to} className="no-underline group">
+												{p.image && (
+													<span className="ins-picks-frame">
+														<Img src={p.image} alt={p.imageAlt} width="800" height="400" loading="lazy" decoding="async" sizes="(max-width: 1023px) 100vw, 33vw" className="ins-picks-img" />
+													</span>
+												)}
 												<span className="ins-picks-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 												<span>
 													<span className="ins-picks-title">{p.title}</span>

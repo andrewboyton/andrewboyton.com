@@ -43,6 +43,8 @@ export type BlogListing = {
 	portrait?: string;
 	/** Reading time in minutes. */
 	minutes?: number;
+	/** Sheet "Cover" = Yes: this story leads the Insights front page. */
+	cover?: boolean;
 };
 
 export type BlogPostMeta = BlogListing & {

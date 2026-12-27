@@ -118,6 +118,7 @@ export function rowsToPosts(rows: string[][]): BlogPostMeta[] {
 			preview: show === 'preview',
 			seoTitle: cell(row, 'seo title') || undefined,
 			metaDescription: cell(row, 'meta description') || undefined,
+			cover: cell(row, 'cover').toLowerCase() === 'yes' || undefined,
 		});
 	}
 

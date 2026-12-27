@@ -170,7 +170,7 @@ export function cleanDocHtml(raw: string): CleanPost {
 	const text = sanitizeHtml(tidy, { allowedTags: [], allowedAttributes: {} });
 	const words = text.split(/\s+/).filter(Boolean).length;
 
-	return { html: withFigures(tidy.replace(/&nbsp;/g, ' ')).trim(), words };
+	return { html: withBlocks(withFigures(tidy.replace(/&nbsp;/g, ' '))).trim(), words };
 }
 
 function isAllowedImage(src: string | undefined): boolean {
@@ -196,7 +196,7 @@ function isAllowedImage(src: string | undefined): boolean {
  * The file must be one of the site's own images (a path starting with /) or a
  * Google-hosted https image. Anything else is left as the text that was typed.
  */
-const SHORTCODE = /<p>\s*\[(image|photo quote):\s*([^\]|]+?)\s*\|\s*([^\]|]*?)\s*(?:\|\s*([^\]]*?)\s*)?\]\s*<\/p>/gi;
+const SHORTCODE = /<p>\s*\[(image|photo quote|wide image):\s*([^\]|]+?)\s*\|\s*([^\]|]*?)\s*(?:\|\s*([^\]]*?)\s*)?\]\s*<\/p>/gi;
 
 function figureSrc(src: string): string | null {
 	const clean = src.replace(/<[^>]+>/g, '').trim();
@@ -218,10 +218,35 @@ export function withFigures(html: string): string {
 		const src = figureSrc(rawSrc);
 		if (!src) return whole;
 		const img = `<img src="${attr(src)}"${srcset(src)} alt="${attr(alt)}" loading="lazy" decoding="async"`;
+		if (kind.toLowerCase() === 'wide image') {
+			return `<figure class="mag-wide-figure">${img} width="1600" height="686" class="mag-wide-img" />${extra ? `<figcaption>${extra}</figcaption>` : ''}</figure>`;
+		}
 		if (kind.toLowerCase() === 'image') {
 			return `<figure class="mag-inline-figure">${img} width="1600" height="1067" class="mag-inline-img" />${extra ? `<figcaption>${extra}</figcaption>` : ''}</figure>`;
 		}
 		if (!extra) return whole;
 		return `<figure class="mag-photoquote">${img} width="1600" height="1000" class="mag-photoquote-img" /><blockquote class="mag-photoquote-text"><p>${extra}</p></blockquote></figure>`;
 	});
+}
+
+/** Phone numbers and words that mark the style guide's safety signposting. */
+const SAFETY = /\b999\b|0808 2000 247|116 123|NHS 111/;
+
+/**
+ * Designed blocks (magazine review, 27 Dec 2026). They change how the
+ * article's own paragraphs are set, never the words:
+ * - [margin quote: a line already in the article] becomes a pull quote in the
+ *   right margin on wide screens (hidden from screen readers, which read the
+ *   line in the text itself);
+ * - an all-italic paragraph that gives safety numbers becomes a quiet ruled note;
+ * - a run of short all-italic paragraphs (a partner's inner thoughts, a
+ *   question to sit with) becomes one indented "voices" block;
+ * - a list whose every item is a question becomes a numbered questions block.
+ */
+export function withBlocks(html: string): string {
+	return html
+		.replace(/<p>\s*\[margin quote:\s*([^\]]+?)\s*\]\s*<\/p>/gi, (_, line: string) => `<aside class="mag-sidequote" aria-hidden="true"><p>${line}</p></aside>`)
+		.replace(/<p><em>((?:(?!<\/?p>).)*?)<\/em><\/p>/g, (whole, inner: string) => (SAFETY.test(inner) ? `<aside class="mag-safety" aria-label="Support"><p>${inner}</p></aside>` : whole))
+		.replace(/(?:<p><em>(?:(?!<\/?p>|<\/em>).){1,240}<\/em><\/p>\s*)+/g, run => `<div class="mag-voices">${run.trim()}</div>`)
+		.replace(/<ul>((?:\s*<li>(?:(?!<\/li>).)*\?\s*<\/li>)+\s*)<\/ul>/g, '<ul class="mag-questions">$1</ul>');
 }

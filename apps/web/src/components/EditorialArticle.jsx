@@ -131,9 +131,29 @@ const OPENING_CLASS = {
 	immersive: 'mag-opening--cinematic mag-opening--immersive',
 };
 
-/** Puts `accent` (a phrase inside the title) in italic serif, for the magazine headline. */
+/** Headline length band, so long titles are set smaller and stay above the fold. */
+const titleLength = (title = '') => (title.length > 64 ? 'mag-title--xlong' : title.length > 40 ? 'mag-title--long' : '');
+
+/**
+ * Puts `accent` (a phrase inside the title) in italic serif, for the magazine
+ * headline. With no accent, a title with a colon is set as a headline and an
+ * italic deck on its own line ("The chloroform effect: / is it forgiveness…").
+ * The words never change, only how they are set.
+ */
 const accentTitle = (title, accent) => {
-	if (!accent || !title.includes(accent)) return title;
+	if (!accent) {
+		const at = title.indexOf(': ');
+		if (at > 8 && at < title.length - 8) {
+			return (
+				<>
+					{title.slice(0, at + 1)}
+					<span className="mag-title-deck"> {title.slice(at + 2)}</span>
+				</>
+			);
+		}
+		return title;
+	}
+	if (!title.includes(accent)) return title;
 	const [before, after] = title.split(accent);
 	return (
 		<>
@@ -188,9 +208,10 @@ const MagazineOpening = ({ opening = 'cinematic', portrait, title, titleAccent, 
 						</>
 					)}
 				</p>
-				<h1 className="mag-title">{accentTitle(title, titleAccent)}</h1>
+				<h1 className={`mag-title ${titleLength(title)}`}>{accentTitle(title, titleAccent)}</h1>
 				{subtitle && <p className="mag-standfirst">{subtitle}</p>}
 				<p className="mag-byline">
+					<img src="/andrew-boyton-counsellor-psychotherapist-leamington-spa-480w.webp" alt="" width="40" height="40" decoding="async" className="mag-byline-portrait" />
 					Words by <Link to="/about">Andrew Boyton</Link>
 					<span aria-hidden="true"> · </span>
 					{minutes} min read
@@ -290,7 +311,7 @@ const EditorialArticle = ({
 	);
 
 	return (
-		<div className={`eggshells ${magazine ? 'mag' : 'bg-background'}`}>
+		<div className={`eggshells ${magazine ? `mag mag--${OPENING_CLASS[opening] ? opening : 'cinematic'}` : 'bg-background'}`}>
 			{notice}
 
 			{magazine && <RunningHead title={title} minutes={minutes} />}
