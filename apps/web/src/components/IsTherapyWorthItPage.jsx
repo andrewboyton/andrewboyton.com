@@ -44,7 +44,7 @@ const IsTherapyWorthItPage = () => (
 		opening="intellectual"
 		titleAccent="worth the investment?"
 		kicker="Psychology"
-		series="From the Consulting Room"
+		series="From the Therapy Space"
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'Getting started' }}

@@ -52,7 +52,7 @@ const IsTherapyWorkingPage = () => (
 		opening="reflective"
 		titleAccent="working?"
 		kicker="Personal Growth"
-		series="From the Consulting Room"
+		series="From the Therapy Space"
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}
 		topic={{ label: 'How therapy works', to: '/individual-therapy' }}
