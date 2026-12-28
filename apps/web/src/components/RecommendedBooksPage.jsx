@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { BookOpen, Search, X, Star, ExternalLink, BookMarked, Headphones } from 'lucide-react';
 import { AMAZON_ASSOCIATE_TAG, BOOK_PAGE_PATH, BOOK_TOPICS as TOPICS } from '@/config/books';
+import { SITE } from '@/config/site';
 import Img from '@/components/Img';
 
 const DISCLOSURE =
@@ -33,9 +34,12 @@ const withAffiliateTag = (url) => {
 
 const bookHref = (book) => withAffiliateTag(book.link || amazonSearchUrl(book.title, book.author));
 
-// Andrew's own book has no shop link until it is on sale, and an Amazon search would not find it.
-// Fill in the Link column in the Sheet and the button appears.
-const hasShopLink = (book) => Boolean(book.link) || book.author !== 'Andrew Boyton';
+// Andrew's own book has a page on this site (Sheet: Page = Yes). Its card says "Look inside" and links
+// there instead of to a shop; the buy button, once there is a shop link, is on that page.
+const hasOwnPage = (book) => book.page === 'yes' && Boolean(book.pageDocId);
+
+// With the page switched off and no shop link yet, his book shows no button: an Amazon search would not find it.
+const hasShopLink = (book) => !hasOwnPage(book) && (Boolean(book.link) || book.author !== 'Andrew Boyton');
 
 const linkLabel = (book) => {
     const host = (() => { try { return new URL(bookHref(book)).hostname; } catch { return ''; } })();
@@ -140,7 +144,7 @@ const RecommendedBooksPage = ({ books }) => {
                     '@type': b.format === 'audiobook' ? 'Audiobook' : 'Book',
                     name: b.title,
                     author: { '@type': 'Person', name: b.author },
-                    ...(hasShopLink(b) ? { url: bookHref(b) } : {}),
+                    ...(hasOwnPage(b) ? { url: `${SITE.url}${BOOK_PAGE_PATH}` } : hasShopLink(b) ? { url: bookHref(b) } : {}),
                     ...(b.cover ? { image: b.cover } : {}),
                 },
             })),
@@ -381,13 +385,14 @@ const RecommendedBooksPage = ({ books }) => {
                                                 </p>
                                             )}
 
-                                            {/* The book's own page on this site, once its Page column says Yes */}
-                                            {book.page === 'yes' && book.pageDocId && (
+                                            {/* Andrew's own book: its page on this site, in place of the shop button */}
+                                            {hasOwnPage(book) && (
                                                 <Link
                                                     to={BOOK_PAGE_PATH}
-                                                    className="mt-5 inline-flex items-center justify-center gap-2 border border-primary px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase text-primary transition-colors hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                                                    aria-label={`Look inside ${book.title}`}
+                                                    className="mt-5 inline-flex items-center justify-center gap-2 border border-primary bg-primary px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase text-primary-foreground transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                                                 >
-                                                    About this book
+                                                    Look inside <BookOpen size={13} />
                                                 </Link>
                                             )}
 
