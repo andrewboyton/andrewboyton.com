@@ -40,7 +40,7 @@ const BookPage = ({ book, html }) => (
                             href={book.link}
                             target="_blank"
                             rel="sponsored nofollow noopener"
-                            className="mt-9 inline-flex items-center gap-2 bg-accent px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+                            className="mt-9 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
                         >
                             Buy the book <ExternalLink size={15} />
                         </a>
@@ -52,11 +52,11 @@ const BookPage = ({ book, html }) => (
         <section className="bg-white">
             <div className="mx-auto max-w-[44rem] px-6 py-16 sm:px-10 sm:py-20">
                 {html && (
-                    <div className="eggshells-body">
+                    <div className="eggshells-body book-page-body">
                         <div className="blog-html" dangerouslySetInnerHTML={{ __html: html }} />
                     </div>
                 )}
-                <p className="mt-14">
+                <p className="mt-12 border-t border-accent/40 pt-12">
                     <Link to="/recommended-books" className="text-primary underline decoration-accent/70 underline-offset-4 hover:text-accent-text">
                         See all recommended books
                     </Link>
