@@ -1,6 +1,22 @@
 [
   {
     "format": "book",
+    "title": "Love, Lust & Leadership",
+    "author": "Andrew Boyton",
+    "topics": [
+      "Relationships",
+      "Personal Growth",
+      "Leadership"
+    ],
+    "topPick": false,
+    "why": "",
+    "bestFor": "",
+    "link": "",
+    "cover": "/books/love-lust-and-leadership.webp",
+    "coverAlt": "Cover of Love, Lust & Leadership by Andrew Boyton, with cream title lettering on bright blue above interlocking coral, red, green and yellow shapes"
+  },
+  {
+    "format": "book",
     "title": "Counselling for Toads",
     "author": "Robert de Board",
     "topics": [
