@@ -33,6 +33,10 @@ const withAffiliateTag = (url) => {
 
 const bookHref = (book) => withAffiliateTag(book.link || amazonSearchUrl(book.title, book.author));
 
+// Andrew's own book has no shop link until it is on sale, and an Amazon search would not find it.
+// Fill in the Link column in the Sheet and the button appears.
+const hasShopLink = (book) => Boolean(book.link) || book.author !== 'Andrew Boyton';
+
 const linkLabel = (book) => {
     const host = (() => { try { return new URL(bookHref(book)).hostname; } catch { return ''; } })();
     if (/audible\./i.test(host)) return 'Listen on Audible';
@@ -136,7 +140,7 @@ const RecommendedBooksPage = ({ books }) => {
                     '@type': b.format === 'audiobook' ? 'Audiobook' : 'Book',
                     name: b.title,
                     author: { '@type': 'Person', name: b.author },
-                    url: bookHref(b),
+                    ...(hasShopLink(b) ? { url: bookHref(b) } : {}),
                     ...(b.cover ? { image: b.cover } : {}),
                 },
             })),
@@ -378,19 +382,23 @@ const RecommendedBooksPage = ({ books }) => {
                                             )}
 
                                             {/* Amazon button */}
-                                            {/* eslint-disable-next-line react/jsx-no-target-blank -- affiliate external link requires sponsored nofollow noopener per spec */}
-                                            <a
-                                                href={href}
-                                                target="_blank"
-                                                rel="sponsored nofollow noopener"
-                                                className="mt-5 inline-flex items-center justify-center gap-2 border border-primary bg-primary px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase text-primary-foreground transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
-                                            >
-                                                {linkLabel(book)} <ExternalLink size={13} />
-                                            </a>
-                                            {isSearch && (
-                                                <p className="mt-2 text-center text-[10px] text-muted-foreground/70">
-                                                    Opens an Amazon search for this title.
-                                                </p>
+                                            {hasShopLink(book) && (
+                                                <>
+                                                    {/* eslint-disable-next-line react/jsx-no-target-blank -- affiliate external link requires sponsored nofollow noopener per spec */}
+                                                    <a
+                                                        href={href}
+                                                        target="_blank"
+                                                        rel="sponsored nofollow noopener"
+                                                        className="mt-5 inline-flex items-center justify-center gap-2 border border-primary bg-primary px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase text-primary-foreground transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                                                    >
+                                                        {linkLabel(book)} <ExternalLink size={13} />
+                                                    </a>
+                                                    {isSearch && (
+                                                        <p className="mt-2 text-center text-[10px] text-muted-foreground/70">
+                                                            Opens an Amazon search for this title.
+                                                        </p>
+                                                    )}
+                                                </>
                                             )}
                                         </article>
                                     );
