@@ -87,7 +87,7 @@ export const SERVICES_MENU = {
 	feature: {
 		to: '/contact',
 		image: IMAGES.counselling,
-		alt: 'Andrew Boyton in his counselling room in Leamington Spa',
+		alt: 'Andrew Boyton in his therapy space in Leamington Spa',
 		caption: 'Start with a free initial conversation',
 	},
 };

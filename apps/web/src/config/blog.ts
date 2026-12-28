@@ -138,7 +138,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 		date: '2026-11-05',
 		topic: 'How therapy works',
 		image: '/touch-boundaries-bw-hero-800w.webp',
-		imageAlt: 'Black-and-white photograph of a counselling room: a therapist, seen from behind, sits in an armchair facing a client across the room by the window.',
+		imageAlt: 'Black-and-white photograph of a therapy space: a therapist, seen from behind, sits in an armchair facing a client across the room by the window.',
 	},
 	{
 		slug: 'is-therapy-working',
