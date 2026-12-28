@@ -38,6 +38,7 @@ export default [
 	route('projects', 'routes/redirect.projects.tsx'),
 	route('projects/*', 'routes/redirect.projects.tsx', { id: 'redirect-projects-splat' }),
 	route('approach', 'routes/approach.tsx'),
+	route('love-lust-and-leadership', 'routes/love-lust-and-leadership.tsx'),
 	route('recommended-books', 'routes/recommended-books.tsx'),
 	route('from-dating-to-relating', 'routes/from-dating-to-relating.tsx'),
 	route('fees', 'routes/fees.tsx'),

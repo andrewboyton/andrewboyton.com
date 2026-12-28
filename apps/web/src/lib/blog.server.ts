@@ -176,34 +176,36 @@ async function fetchDoc(docId: string): Promise<CleanPost> {
 	return cleanDocHtml(html);
 }
 
-/** One post by its web address, with its cleaned content, or null if there is none. */
-export async function getPost(slug: string): Promise<{ meta: BlogPostMeta; post: CleanPost } | null> {
-	const meta = (await getPostIndex()).find(p => p.slug === slug);
-
-	if (!meta) {
-		return null;
-	}
-
-	const cached = postCache.get(meta.docId);
+/** A link-shared Google Doc as cleaned HTML, from the cache when fresh, or null if it can't be read. */
+export async function getDoc(docId: string, label: string): Promise<CleanPost | null> {
+	const cached = postCache.get(docId);
 
 	if (cached && Date.now() - cached.at < ttl) {
-		return { meta, post: cached.post };
+		return cached.post;
 	}
 
-	if (Date.now() - (docFailedAt.get(meta.docId) ?? 0) < RETRY_AFTER_MS) {
-		return cached ? { meta, post: cached.post } : null;
+	if (Date.now() - (docFailedAt.get(docId) ?? 0) < RETRY_AFTER_MS) {
+		return cached?.post ?? null;
 	}
 
 	try {
-		const post = await fetchDoc(meta.docId);
+		const post = await fetchDoc(docId);
 
-		postCache.set(meta.docId, { post, at: Date.now() });
+		postCache.set(docId, { post, at: Date.now() });
 
-		return { meta, post };
+		return post;
 	} catch (error) {
-		docFailedAt.set(meta.docId, Date.now());
-		logger.warn(`Blog Doc for "${slug}" unavailable${cached ? ', using last good copy' : ''}: ${String(error)}`);
+		docFailedAt.set(docId, Date.now());
+		logger.warn(`Doc for "${label}" unavailable${cached ? ', using last good copy' : ''}: ${String(error)}`);
 
-		return cached ? { meta, post: cached.post } : null;
+		return cached?.post ?? null;
 	}
+}
+
+/** One post by its web address, with its cleaned content, or null if there is none. */
+export async function getPost(slug: string): Promise<{ meta: BlogPostMeta; post: CleanPost } | null> {
+	const meta = (await getPostIndex()).find(p => p.slug === slug);
+	const post = meta ? await getDoc(meta.docId, slug) : null;
+
+	return meta && post ? { meta, post } : null;
 }

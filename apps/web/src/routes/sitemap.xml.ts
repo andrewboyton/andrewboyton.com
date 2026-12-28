@@ -2,6 +2,8 @@ import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { SPECIALISMS } from '@/data';
 import { getPublishedPosts } from '@/lib/blog.server';
+import { getBookPage } from '@/lib/books.server';
+import { BOOK_PAGE_PATH } from '@/config/books';
 
 type SitemapEntry = {
 	path: string;
@@ -78,9 +80,11 @@ function serializeSitemap(origin: string, entries: SitemapEntry[]): string {
  */
 async function getDynamicEntries(): Promise<SitemapEntry[]> {
 	const posts = await getPublishedPosts();
+	const book = await getBookPage();
 
 	return [
 		...SPECIALISMS.map((s) => ({ path: `/specialisms/${s.slug}` })),
+		...(book?.page === 'yes' ? [{ path: BOOK_PAGE_PATH }] : []),
 		...posts.map(post => ({ path: post.to, ...(post.date ? { lastmod: post.date } : {}) })),
 	];
 }

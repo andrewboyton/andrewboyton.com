@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { BookOpen, Search, X, Star, ExternalLink, BookMarked, Headphones } from 'lucide-react';
-import { AMAZON_ASSOCIATE_TAG, BOOK_TOPICS as TOPICS } from '@/config/books';
+import { AMAZON_ASSOCIATE_TAG, BOOK_PAGE_PATH, BOOK_TOPICS as TOPICS } from '@/config/books';
 import Img from '@/components/Img';
 
 const DISCLOSURE =
@@ -379,6 +379,16 @@ const RecommendedBooksPage = ({ books }) => {
                                                     <span className="font-medium text-foreground/80">Best for: </span>
                                                     {book.bestFor}
                                                 </p>
+                                            )}
+
+                                            {/* The book's own page on this site, once its Page column says Yes */}
+                                            {book.page === 'yes' && book.pageDocId && (
+                                                <Link
+                                                    to={BOOK_PAGE_PATH}
+                                                    className="mt-5 inline-flex items-center justify-center gap-2 border border-primary px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase text-primary transition-colors hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                                                >
+                                                    About this book
+                                                </Link>
                                             )}
 
                                             {/* Amazon button */}
