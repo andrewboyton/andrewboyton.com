@@ -447,7 +447,7 @@ const PrivacyPage = () => {
                     </p>
                     <Link
                         to="/contact"
-                        className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+                        className="site-btn mt-8 bg-accent text-white hover:bg-accent/85 transition-colors"
                     >
                         Contact Andrew <ArrowRight size={16} />
                     </Link>

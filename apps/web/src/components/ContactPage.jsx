@@ -90,8 +90,8 @@ const ContactPage = () => {
                     <p className="mt-4 text-foreground/70 leading-relaxed max-w-xl">
                         You&rsquo;re welcome to call, message me on WhatsApp, email, or send an enquiry using the form below.
                     </p>
-                    <div className="mt-10 grid gap-4 sm:grid-cols-2 max-w-4xl">
-                        <a href={`tel:${PHONE_TEL}`} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                    <div className="mt-10 grid gap-6 sm:grid-cols-2 max-w-4xl">
+                        <a href={`tel:${PHONE_TEL}`} className="group flex items-center gap-4 border border-border/70 bg-card p-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <Phone size={20} />
                             </span>
@@ -100,7 +100,7 @@ const ContactPage = () => {
                                 <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors">{PHONE}</span>
                             </span>
                         </a>
-                        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 border border-border/70 bg-card p-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <MessageCircle size={20} />
                             </span>
@@ -109,7 +109,7 @@ const ContactPage = () => {
                                 <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors">Message on WhatsApp</span>
                             </span>
                         </a>
-                        <a href={`mailto:${EMAIL}`} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                        <a href={`mailto:${EMAIL}`} className="group flex items-center gap-4 border border-border/70 bg-card p-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <Mail size={20} />
                             </span>
@@ -118,7 +118,7 @@ const ContactPage = () => {
                                 <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors break-all">{EMAIL}</span>
                             </span>
                         </a>
-                        <a href="#enquiry-form" className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                        <a href="#enquiry-form" className="group flex items-center gap-4 border border-border/70 bg-card p-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <FileText size={20} />
                             </span>
@@ -141,7 +141,7 @@ const ContactPage = () => {
                         initial conversation.
                     </p>
 
-                    <div className="mt-10 rounded-2xl border border-border/70 bg-card p-7 sm:p-9">
+                    <div className="mt-10 border border-border/70 bg-card p-6 sm:p-10">
                         {status === 'done' ? (
                             <div className="flex flex-col items-center text-center py-14">
                                 <CheckCircle2 size={48} className="text-accent" />
@@ -193,7 +193,7 @@ const ContactPage = () => {
                                     <input id="contact-source" name="source" className={FIELD} value={form.source} onChange={update('source')} />
                                 </div>
                                 {error && <p className="text-sm text-destructive">{error}</p>}
-                                <button type="submit" disabled={status === 'loading'} className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                                <button type="submit" disabled={status === 'loading'} className="site-btn w-full bg-accent text-white hover:bg-accent/85 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                                     {status === 'loading' ? <><Loader2 size={18} className="animate-spin" /> Sending&hellip;</> : 'Send enquiry'}
                                 </button>
                                 <p className="text-xs text-muted-foreground text-center">
@@ -306,7 +306,7 @@ const ContactPage = () => {
                         <p className="font-serif text-2xl text-primary-foreground">Ready to take the first step?</p>
                         <p className="text-sm text-primary-foreground/60 mt-1">Book your free initial conversation today.</p>
                     </div>
-                    <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                    <a href={`tel:${PHONE_TEL}`} className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                         {PHONE} <ArrowRight size={15} />
                     </a>
                 </div>

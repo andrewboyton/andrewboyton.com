@@ -241,10 +241,10 @@ const FromDatingToRelatingPage = () => {
                             differently. Less performance, more presence. Less pattern, more choice.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-3">
-                            <a href="#register" className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors">
+                            <a href="#register" className="site-btn bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
                                 Register your interest
                             </a>
-                            <Link to="/about" className="inline-flex items-center gap-2 border border-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+                            <Link to="/about" className="site-btn border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
                                 Meet Andrew
                             </Link>
                         </div>
@@ -275,7 +275,7 @@ const FromDatingToRelatingPage = () => {
                     <p className="font-serif text-xl sm:text-2xl">
                         For the chapter that comes after the swiping.
                     </p>
-                    <a href="#register" className="inline-flex items-center justify-center bg-primary px-5 py-3 text-[12px] tracking-[0.16em] uppercase text-primary-foreground shrink-0">
+                    <a href="#register" className="site-btn bg-primary text-primary-foreground shrink-0">
                         Save my place
                     </a>
                 </div>
@@ -353,7 +353,7 @@ const FromDatingToRelatingPage = () => {
                             Already in a relationship? Couples counselling <ArrowRight size={14} />
                         </Link>
                     </div>
-                    <div className="bg-secondary/50 border border-border p-8 sm:p-10">
+                    <div className="bg-secondary/50 border border-border p-6 sm:p-10">
                         <p className="font-serif text-2xl text-primary leading-snug">
                             &ldquo;The work is not to find the right person. It is to become someone who can
                             stay present with another person, and with yourself.&rdquo;
@@ -406,7 +406,7 @@ const FromDatingToRelatingPage = () => {
                         </div>
                     </div>
 
-                    <div className="bg-card border border-border p-7 sm:p-9">
+                    <div className="bg-card border border-border p-6 sm:p-10">
                         {status === 'done' ? (
                             <div className="flex flex-col items-center text-center py-12">
                                 <CheckCircle2 size={44} className="text-accent" />
@@ -550,7 +550,7 @@ const FromDatingToRelatingPage = () => {
                                 <button
                                     type="submit"
                                     disabled={status === 'loading'}
-                                    className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-accent-foreground disabled:opacity-60"
+                                    className="site-btn w-full bg-accent text-accent-foreground disabled:opacity-60"
                                 >
                                     {status === 'loading' ? (
                                         <><Loader2 size={15} className="animate-spin" /> Registering</>

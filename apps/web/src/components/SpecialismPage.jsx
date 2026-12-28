@@ -174,7 +174,7 @@ const SpecialismPage = () => {
                             <p className="mt-6 text-foreground/75 leading-relaxed">In counselling, we might work on:</p>
                             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                                 {guide.therapyPoints.map((point) => (
-                                    <li key={point} className="border border-border/70 bg-card rounded-sm px-5 py-4 text-foreground/80 leading-relaxed">
+                                    <li key={point} className="border border-border/70 bg-card px-5 py-4 text-foreground/80 leading-relaxed">
                                         {point}
                                     </li>
                                 ))}
@@ -195,7 +195,7 @@ const SpecialismPage = () => {
                     . Sessions are typically 60 minutes, at a pace that respects what you are carrying.
                 </p>
                 {item.groupDetails && (
-                    <div className="mt-8 border border-border/70 bg-card rounded-sm p-6 sm:p-8">
+                    <div className="mt-8 border border-border/70 bg-card p-6">
                         <h3 className="font-serif text-xl text-primary">{item.groupDetails.heading}</h3>
                         <p className="mt-3 text-foreground/75 leading-relaxed">{item.groupDetails.text}</p>
                         <ul className="mt-4 space-y-1.5 text-sm text-foreground/80">
@@ -211,7 +211,7 @@ const SpecialismPage = () => {
                         </Link>
                     </div>
                 )}
-                <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors">
+                <Link to="/contact" className="site-btn mt-8 bg-accent text-white hover:bg-accent/85 transition-colors">
                     Book a free initial conversation <ArrowRight size={16} />
                 </Link>
                 <p className="mt-4 text-sm text-muted-foreground">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
@@ -257,7 +257,7 @@ const SpecialismPage = () => {
                                 ))}
                             </ul>
                         )}
-                        <div className="mt-8 border border-border/70 bg-card rounded-sm p-5 sm:p-6">
+                        <div className="mt-8 border border-border/70 bg-card p-6">
                             <p className="font-medium text-primary">If you need help now</p>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
                                 Counselling is not an emergency service. If you are in danger or your life is at risk, call 999 or go to A&amp;E.

@@ -138,7 +138,7 @@ const ContactSection = () => {
                             </div>
                             <p className="text-xs text-muted-foreground">All messages are confidential. I aim to respond within one working day.</p>
                             {error && <p className="text-sm text-destructive flex items-start gap-2"><AlertCircle size={15} className="mt-0.5 shrink-0" /> {error}</p>}
-                            <button type="submit" disabled={loading} className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+                            <button type="submit" disabled={loading} className="site-btn w-full bg-accent text-white hover:bg-accent/85 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
                                 {loading ? <><Loader2 size={14} className="animate-spin" /> Sending…</> : <><Send size={14} /> Send Message</>}
                             </button>
                         </form>}
@@ -241,7 +241,7 @@ const HomePage = ({ reviews }) => {
                         <div className="w-12 h-px bg-accent my-7" />
                         <p className="text-primary-foreground/70 leading-relaxed max-w-md">For adults and couples seeking a safe, confidential space to navigate anxiety, trauma, relationship patterns or life transitions with an experienced <strong>Individual Member of BACP</strong>. Face-to-face sessions are available in Leamington Spa, with online options also available.</p>
                         <div className="mt-9 flex flex-wrap gap-4">
-                            <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                            <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                                 Book a free initial conversation
                             </Link>
                         </div>
@@ -289,7 +289,7 @@ const HomePage = ({ reviews }) => {
                         </p>
                         <p className="mt-6 font-serif text-2xl italic text-primary/70">Andrew Boyton</p>
                         <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mt-1"><strong>Individual Member of BACP</strong>, PGCD, MSc</p>
-                        <Link to="/about" className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:bg-primary/85 transition-colors font-medium">
+                        <Link to="/about" className="site-btn mt-8 bg-primary text-primary-foreground hover:bg-primary/85 transition-colors">
                             More About Andrew
                         </Link>
                     </div>
@@ -314,16 +314,16 @@ const HomePage = ({ reviews }) => {
                             </Link>
                         </div>
                     </div>
-                    <div className="grid gap-8 md:grid-cols-3">
-                        {SERVICES.map(s => <div key={s.slug} className="bg-card border border-border/60 overflow-hidden">
+                    <div className="grid gap-6 md:grid-cols-3">
+                        {SERVICES.map(s => <div key={s.slug} className="flex flex-col bg-card border border-border/60 overflow-hidden">
                                 <div className="h-64 overflow-hidden">
                                     <Img src={s.image} width="1200" height="670" alt={s.imageAlt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                 </div>
-                                <div className="p-8">
+                                <div className="flex flex-1 flex-col items-start p-6">
                                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-3">{s.who}</p>
                                     <h3 className="font-serif text-2xl text-primary mb-3">{s.title}</h3>
                                     <p className="text-sm text-foreground/65 leading-relaxed">{s.intro}</p>
-                                    <Link to={s.href} className="mt-5 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-accent hover:gap-2.5 transition-all">
+                                    <Link to={s.href} className="mt-auto pt-6 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-accent hover:gap-2.5 transition-all">
                                         {s.linkText} <ArrowRight size={13} />
                                     </Link>
                                 </div>
@@ -397,7 +397,7 @@ const HomePage = ({ reviews }) => {
                         </div>
                     </div>
                     <div className="flex items-center gap-5">
-                        <Link to="/contact" className="bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                             Book a free initial conversation
                         </Link>
                         <Link to="/contact" className="inline-flex items-center gap-1.5 text-sm text-primary hover:gap-2.5 transition-all">

@@ -31,7 +31,7 @@ const BookIntroSection = ({ withEyebrow = true }) => (
 
             {/* Two side-by-side cards (stacked on mobile) */}
             <div className="mt-12 grid gap-6 md:grid-cols-2">
-                <div className="border border-border/70 bg-card p-8 sm:p-9">
+                <div className="border border-border/70 bg-card p-6">
                     <span className="flex h-10 w-10 items-center justify-center bg-accent text-white font-serif text-lg font-semibold">
                         1
                     </span>
@@ -43,7 +43,7 @@ const BookIntroSection = ({ withEyebrow = true }) => (
                     </p>
                 </div>
 
-                <div className="border border-border/70 bg-card p-8 sm:p-9">
+                <div className="border border-border/70 bg-card p-6">
                     <span className="flex h-10 w-10 items-center justify-center bg-accent text-white font-serif text-lg font-semibold">
                         2
                     </span>
@@ -76,7 +76,7 @@ const BookIntroSection = ({ withEyebrow = true }) => (
             <div className="mt-10">
                 <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 bg-accent px-8 py-4 text-[13px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+                    className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
                 >
                     Book a free initial conversation <ArrowRight size={16} />
                 </Link>

@@ -201,7 +201,7 @@ const MentalHealthMotPage = () => {
                         <div className="mt-8 flex flex-col gap-4">
                             <Link
                                 to="/contact"
-                                className="inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors"
+                                className="site-btn bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                             >
                                 Book a free initial conversation
                             </Link>
@@ -274,7 +274,7 @@ const MentalHealthMotPage = () => {
                         A few of the questions people bring to the MOT. Yours might be one of these, or something else entirely. The replies below are honest, never a diagnosis, and never a promise of an answer.
                     </p>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {WARNING_LIGHTS.map((item) => {
                         const Icon = item.icon;
                         return (
@@ -347,17 +347,17 @@ const MentalHealthMotPage = () => {
                             The MOT is a single, two-hour look at everything that is on your mind. Counselling is regular, ongoing work that builds week by week. One is a check-up; the other is the journey. Some people want the first, some want the second, and plenty start with the MOT and decide later.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-4">
-                            <Link to="/services" className="inline-flex items-center gap-2 border border-primary/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors">
+                            <Link to="/services" className="site-btn border border-primary/25 text-primary hover:border-accent hover:text-accent transition-colors">
                                 Counselling <ArrowRight size={15} />
                             </Link>
                         </div>
                     </div>
-                    <div className="grid gap-4">
-                        <div className="border border-border/70 bg-card p-7">
+                    <div className="grid gap-6">
+                        <div className="border border-border/70 bg-card p-6">
                             <p className="font-serif text-xl text-primary">The Mental Health MOT</p>
                             <p className="mt-2 text-sm text-foreground/70 leading-relaxed">One session, two hours. A broad look at where things stand, a second opinion, or space to say the unsaid. No ongoing commitment.</p>
                         </div>
-                        <div className="border border-border/70 bg-card p-7">
+                        <div className="border border-border/70 bg-card p-6">
                             <p className="font-serif text-xl text-primary">Ongoing counselling</p>
                             <p className="mt-2 text-sm text-foreground/70 leading-relaxed">Regular sessions over time, working deeper into patterns, relationships and the things that keep returning. The journey, not the check-up.</p>
                         </div>
@@ -480,13 +480,13 @@ const MentalHealthMotPage = () => {
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
+                            className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
                         >
                             Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <Link
                             to="/contact"
-                            className="inline-flex items-center gap-2 border border-white/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors"
+                            className="site-btn border border-white/25 text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors"
                         >
                             Ask a question
                         </Link>
@@ -516,7 +516,7 @@ const MentalHealthMotPage = () => {
             <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-primary border-t border-white/10 px-5 py-3">
                 <Link
                     to="/contact"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
+                    className="site-btn w-full bg-accent text-white hover:bg-accent/85 transition-colors"
                 >
                     Book a free initial conversation <ArrowRight size={16} />
                 </Link>

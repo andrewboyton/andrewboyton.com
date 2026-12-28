@@ -99,10 +99,10 @@ const OnlineTherapyPage = () => (
                         Online sessions offer the same counselling and psychotherapy as face-to-face work, from wherever you feel comfortable. They suit people who live further from Leamington Spa, have busy or unpredictable schedules, or simply prefer to talk from home.
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.telHref} className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
@@ -208,10 +208,10 @@ const OnlineTherapyPage = () => (
                         Online sessions cover the same areas as face-to-face work. Explore the areas below, or get in touch if you are not sure where to start.
                     </p>
                 </div>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {SPECIALISMS.map((s) => (
                         <li key={s.slug}>
-                            <Link to={`/specialisms/${s.slug}`} className="group flex h-full items-start justify-between gap-5 border border-border/60 bg-card px-6 py-6 hover:border-accent/60 transition-colors">
+                            <Link to={`/specialisms/${s.slug}`} className="group flex h-full items-start justify-between gap-5 border border-border/60 bg-card p-6 hover:border-accent/60 transition-colors">
                                 <div>
                                     <h3 className="font-serif text-lg text-primary mb-2">{s.title}</h3>
                                     <p className="text-sm leading-relaxed text-foreground/65">{s.tagline}</p>
@@ -258,9 +258,9 @@ const OnlineTherapyPage = () => (
                     </div>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1]">Questions about online therapy</h2>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-6 md:grid-cols-2">
                     {FAQS.map((item) => (
-                        <div key={item.q} className="border border-border/60 bg-card p-7">
+                        <div key={item.q} className="border border-border/60 bg-card p-6">
                             <h3 className="font-serif text-xl text-primary leading-snug mb-3">{item.q}</h3>
                             <p className="text-sm text-foreground/70 leading-relaxed">{item.a}</p>
                         </div>
@@ -275,7 +275,7 @@ const OnlineTherapyPage = () => (
         {/* CTA */}
         <section className="bg-background">
             <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24">
-                <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
+                <div className="border border-border/70 bg-card p-6 py-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
                         Ready to talk?
@@ -284,10 +284,10 @@ const OnlineTherapyPage = () => (
                         The hardest part is reaching out. Send a confidential message and I will get back to you, usually within one working day, to arrange a free initial conversation about online counselling or psychotherapy.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             <Calendar size={14} /> Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.mailtoHref} className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <Mail size={14} /> Email Me
                         </a>
                     </div>

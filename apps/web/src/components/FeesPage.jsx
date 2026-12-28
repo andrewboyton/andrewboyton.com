@@ -150,7 +150,7 @@ const FeesPage = () => {
                             The free initial conversation is the right place to talk it through.
                         </p>
                     </div>
-                    <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                    <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                         Book a free initial conversation <ArrowRight size={15} />
                     </Link>
                 </div>

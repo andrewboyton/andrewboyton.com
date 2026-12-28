@@ -63,10 +63,10 @@ const MediaPage = () => {
                         I am a counsellor and psychotherapist based in Leamington Spa, working with individuals, couples and groups face to face and online. I am happy to offer considered, accessible comment on relationships, emotional wellbeing and the realities of therapy.
                     </p>
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <a href={MAILTO} className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                        <a href={MAILTO} className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                             Email a media enquiry <ArrowRight size={15} />
                         </a>
-                        <a href={`tel:${PHONE_TEL}`} className="inline-flex items-center justify-center gap-2 border border-white/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground font-semibold hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                        <a href={`tel:${PHONE_TEL}`} className="site-btn border border-white/30 text-primary-foreground hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
                             <Phone size={15} /> Call {PHONE_DISPLAY}
                         </a>
                     </div>
@@ -150,8 +150,8 @@ const MediaPage = () => {
                     <p className="mt-7 text-foreground/70 leading-relaxed max-w-xl">
                         I understand that media work often runs to tight deadlines and will reply as quickly as I can.
                     </p>
-                    <div className="mt-8 grid gap-4 sm:grid-cols-2 max-w-xl">
-                        <a href={MAILTO} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                    <div className="mt-8 grid gap-6 sm:grid-cols-2 max-w-xl">
+                        <a href={MAILTO} className="group flex items-center gap-4 border border-border/70 bg-card p-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <Mail size={20} />
                             </span>
@@ -160,7 +160,7 @@ const MediaPage = () => {
                                 <span className="block font-serif text-lg text-primary group-hover:text-accent transition-colors break-all">{EMAIL}</span>
                             </span>
                         </a>
-                        <a href={`tel:${PHONE_TEL}`} className="group flex items-center gap-4 border border-border/70 bg-card px-6 py-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                        <a href={`tel:${PHONE_TEL}`} className="group flex items-center gap-4 border border-border/70 bg-card p-6 hover:border-accent/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
                             <span className="flex items-center justify-center w-12 h-12 shrink-0 bg-accent/10 text-accent">
                                 <Phone size={20} />
                             </span>
@@ -202,7 +202,7 @@ const MediaPage = () => {
                     <p className="mt-4 text-primary-foreground/80 leading-relaxed max-w-lg mx-auto">
                         If you are getting in touch about counselling or psychotherapy for yourself, your relationship or your family, please use the contact page instead. The first step is a free initial conversation (a 15-minute phone call, then a 30-minute session), with no obligation to continue.
                     </p>
-                    <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors">
+                    <Link to="/contact" className="site-btn mt-8 bg-accent text-white hover:bg-accent/85 transition-colors">
                         Go to the contact page <ArrowRight size={16} />
                     </Link>
                 </div>

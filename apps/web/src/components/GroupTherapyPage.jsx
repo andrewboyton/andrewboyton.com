@@ -169,10 +169,10 @@ const GroupTherapyPage = () => {
                         <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.4rem] leading-[0.95] text-primary">Group therapy in Leamington Spa</h1>
                         <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">A small, facilitated group to understand how you relate and why. A space to notice your relational dynamics in real time and to meet others doing the same.</p>
                         <div className="mt-8 flex flex-wrap gap-3">
-                            <a href="#enquire" className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors">
+                            <a href="#enquire" className="site-btn bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
                                 Book a free initial conversation
                             </a>
-                            <Link to="/contact" className="inline-flex items-center gap-2 border border-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+                            <Link to="/contact" className="site-btn border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
                                 Ask a question
                             </Link>
                         </div>
@@ -195,7 +195,7 @@ const GroupTherapyPage = () => {
                     <p className="font-serif text-xl sm:text-2xl">
                         Curious whether a group is right for you? Start with a private conversation.
                     </p>
-                    <a href="#enquire" className="inline-flex items-center justify-center bg-primary px-5 py-3 text-[12px] tracking-[0.16em] uppercase text-primary-foreground shrink-0">
+                    <a href="#enquire" className="site-btn bg-primary text-primary-foreground shrink-0">
                         Ask a question
                     </a>
                 </div>
@@ -373,7 +373,7 @@ const GroupTherapyPage = () => {
                             See current <Link to="/fees" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">fees and practical information</Link>.
                         </p>
                     </div>
-                    <div className="bg-card border border-border p-7 sm:p-9">
+                    <div className="bg-card border border-border p-6 sm:p-10">
                         {status === 'done' ? <div className="flex flex-col items-center text-center py-12">
                                 <CheckCircle2 size={44} className="text-accent" />
                                 <h3 className="font-serif text-2xl text-primary mt-5">Message received</h3>
@@ -400,7 +400,7 @@ const GroupTherapyPage = () => {
                                 {error && <p className="text-sm text-destructive flex items-start gap-2">
                                         <AlertCircle size={15} className="mt-0.5 shrink-0" /> {error}
                                     </p>}
-                                <button type="submit" disabled={status === 'loading'} className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-accent-foreground disabled:opacity-60">
+                                <button type="submit" disabled={status === 'loading'} className="site-btn w-full bg-accent text-accent-foreground disabled:opacity-60">
                                     {status === 'loading' ? <><Loader2 size={15} className="animate-spin" /> Sending</> : <><Send size={14} /> Send a confidential message</>}
                                 </button>
                             </form>}

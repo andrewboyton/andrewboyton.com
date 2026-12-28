@@ -449,10 +449,10 @@ const EditorialArticle = ({
 							I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day.
 						</p>
 						<div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
-							<Link to="/services" className="eggshells-button">
+							<Link to="/services" className="site-btn eggshells-button">
 								Explore individual or couples therapy {!magazine && <ArrowRight size={16} aria-hidden="true" />}
 							</Link>
-							<Link to="/contact" className="eggshells-button eggshells-button--secondary">
+							<Link to="/contact" className="site-btn eggshells-button eggshells-button--secondary border-primary">
 								Get in touch
 							</Link>
 						</div>

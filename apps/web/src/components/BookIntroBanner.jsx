@@ -19,7 +19,7 @@ const BookIntroBanner = () => (
             </div>
             <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-accent px-8 py-4 text-[12px] tracking-[0.18em] uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+                className="site-btn shrink-0 bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
             >
                 Book a free initial conversation <ArrowRight size={15} />
             </Link>

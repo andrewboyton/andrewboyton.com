@@ -193,7 +193,7 @@ const RecommendedBooksPage = ({ books }) => {
                     <div className="mt-9 flex flex-wrap items-center gap-4">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+                            className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
                         >
                             <BookOpen size={16} /> Book a free initial conversation
                         </Link>
@@ -329,7 +329,7 @@ const RecommendedBooksPage = ({ books }) => {
                                     return (
                                         <article
                                             key={book.id}
-                                            className="group flex flex-col rounded-xl border border-border/60 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-accent/50"
+                                            className="group flex flex-col border border-border/60 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-accent/50"
                                         >
                                             {/* Cover */}
                                             <div className="relative mx-auto w-full max-w-[10rem]">
@@ -438,7 +438,7 @@ const RecommendedBooksPage = ({ books }) => {
                         Book a confidential session in Leamington Spa or online.
                     </p>
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             <BookOpen size={16} /> Book a free initial conversation
                         </Link>
                         <Link to="/services" className="inline-flex items-center gap-2 text-[12px] tracking-[0.18em] uppercase text-primary/80 hover:text-accent transition-colors">

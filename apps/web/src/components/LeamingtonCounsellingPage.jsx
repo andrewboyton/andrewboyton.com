@@ -69,13 +69,13 @@ const LeamingtonCounsellingPage = () => (
 					<div className="mt-9 flex flex-wrap gap-4">
 						<Link
 							to="/contact"
-							className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+							className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
 						>
 							Book a free initial conversation
 						</Link>
 						<a
 							href={`tel:${PHONE_TEL}`}
-							className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium"
+							className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors"
 						>
 							<Phone size={14} /> {PHONE_DISPLAY}
 						</a>
@@ -208,12 +208,12 @@ const LeamingtonCounsellingPage = () => (
 						Explore the areas below, or get in touch if you are not sure where to start.
 					</p>
 				</div>
-				<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 					{SPECIALISMS.map((s) => (
 						<li key={s.slug}>
 							<Link
 								to={`/specialisms/${s.slug}`}
-								className="group flex h-full items-start justify-between gap-5 border border-border/60 bg-card px-6 py-6 hover:border-accent/60 transition-colors"
+								className="group flex h-full items-start justify-between gap-5 border border-border/60 bg-card p-6 hover:border-accent/60 transition-colors"
 							>
 								<div>
 									<h3 className="font-serif text-lg text-primary mb-2">{s.title}</h3>
@@ -254,7 +254,7 @@ const LeamingtonCounsellingPage = () => (
 					</p>
 					<Link
 						to="/contact"
-						className="mt-8 inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+						className="site-btn mt-8 bg-accent text-white hover:bg-accent/85 transition-colors"
 					>
 						Book a free initial conversation <ArrowRight size={16} />
 					</Link>
@@ -273,7 +273,7 @@ const LeamingtonCounsellingPage = () => (
 		{/* FINAL CTA */}
 		<section className="bg-background">
 			<div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24">
-				<div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
+				<div className="border border-border/70 bg-card p-6 py-10 sm:p-16 text-center">
 					<p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
 					<h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
 						Ready to take the next step?
@@ -286,13 +286,13 @@ const LeamingtonCounsellingPage = () => (
 					<div className="flex flex-wrap justify-center gap-4">
 						<Link
 							to="/contact"
-							className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+							className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
 						>
 							<Calendar size={14} /> Book a free initial conversation
 						</Link>
 						<a
 							href={`mailto:${EMAIL}`}
-							className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium"
+							className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors"
 						>
 							<Mail size={14} /> Email Me
 						</a>

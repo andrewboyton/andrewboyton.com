@@ -96,7 +96,7 @@ const ThankYouPage = () => {
                             ))}
                         </ol>
 
-                        <div className="mt-12 rounded-2xl border border-border/70 bg-card p-7 sm:p-8">
+                        <div className="mt-12 border border-border/70 bg-card p-6 sm:p-10">
                             <h2 className="font-serif text-2xl text-primary">Prefer to talk sooner?</h2>
                             <ul className="mt-5 space-y-3 text-foreground/80">
                                 <li>
@@ -117,7 +117,7 @@ const ThankYouPage = () => {
                             </ul>
                         </div>
 
-                        <div className="mt-8 border border-border/70 bg-card rounded-sm p-5 sm:p-6">
+                        <div className="mt-8 border border-border/70 bg-card p-6">
                             <p className="font-medium text-primary">If you need help now</p>
                             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
                                 Counselling is not an emergency service. If you are in danger or your life is at risk, call 999 or go to A&amp;E.
