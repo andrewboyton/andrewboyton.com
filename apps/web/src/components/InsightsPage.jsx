@@ -43,7 +43,7 @@ const EDITION = 'Edition 01 \u00b7 Winter 2026';
 /** Series shown as collections on the front page. */
 const COLLECTIONS = [
 	{ series: 'Relationship Notes', blurb: 'Honest writing on what happens between two people, and what it takes to repair it.' },
-	{ series: 'From the Consulting Room', blurb: 'How therapy really works: the questions people ask before, during and after.' },
+	{ series: 'From the Therapy Space', blurb: 'How therapy really works: the questions people ask before, during and after.' },
 ];
 
 const MORE_RESOURCES = [
@@ -296,7 +296,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 							<p className="mag-panel-label">From the editor</p>
 							<h2 id="letter-heading" className="ins-letter-title">A note before you read</h2>
 							<p className="ins-letter-lede">
-								Most of what I write here starts in the consulting room, though none of it is about anyone in particular.
+								Most of what I write here starts in the therapy space, though none of it is about anyone in particular.
 							</p>
 							<p>
 								It comes from the questions people bring again and again: why love is harder than it looks, why honesty can feel so dangerous, and why change is so hard to see from the inside.

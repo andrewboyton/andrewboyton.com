@@ -45,7 +45,7 @@ const TouchBoundariesPage = () => (
 		variant="magazine"
 		opening="intellectual"
 		kicker="Psychology"
-		series="From the Consulting Room"
+		series="From the Therapy Space"
 		titleAccent="contracts"
 		further={[
 			{ slug: 'is-therapy-worth-the-investment', why: 'What you are paying for, and how to tell if it is helping.' },

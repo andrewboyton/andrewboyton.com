@@ -117,7 +117,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
 		slug: 'is-therapy-worth-the-investment',
 		section: 'Psychology',
-		series: 'From the Consulting Room',
+		series: 'From the Therapy Space',
 		minutes: 5,
 		to: '/insights/is-therapy-worth-the-investment',
 		title: 'Is therapy worth the investment?',
@@ -130,7 +130,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
 		slug: 'touch-boundaries-and-contracts',
 		section: 'Psychology',
-		series: 'From the Consulting Room',
+		series: 'From the Therapy Space',
 		minutes: 14,
 		to: '/insights/touch-boundaries-and-contracts',
 		title: 'Touch, boundaries and contracts in therapy',
@@ -143,7 +143,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	{
 		slug: 'is-therapy-working',
 		section: 'Personal Growth',
-		series: 'From the Consulting Room',
+		series: 'From the Therapy Space',
 		minutes: 7,
 		to: '/insights/is-therapy-working',
 		title: 'Is my therapy working?',
