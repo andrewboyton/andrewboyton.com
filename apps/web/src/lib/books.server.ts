@@ -5,6 +5,7 @@
  */
 import { BOOKS_REFRESH_SECONDS, BOOKS_SHEET_ID, BOOKS_SHEET_TAB, type Book } from '@/config/books';
 import snapshot from '@/content/books.json';
+import { docIdFrom } from '@/lib/blog.server';
 import logger from '@/lib/logger.server';
 import { parseCsv } from '@/lib/sheet-csv.server';
 
@@ -17,6 +18,12 @@ type Source = 'sheet' | 'cache' | 'snapshot';
 let cache: { books: Book[]; at: number } | null = null;
 /** After a failed fetch, wait a minute before asking Google again. */
 let failedAt = 0;
+
+const pageStatus = (value: string): Book['page'] => {
+	const v = value.trim().toLowerCase();
+
+	return v === 'yes' || v === 'preview' ? v : '';
+};
 
 const yes = (value: string) => value.trim().toLowerCase() === 'yes';
 
@@ -42,6 +49,9 @@ export function rowsToBooks(rows: string[][]): Book[] {
 			link: cell(row, 'link'),
 			cover: cell(row, 'cover image url'),
 			coverAlt: cell(row, 'cover description'),
+			page: pageStatus(cell(row, 'page')),
+			pageDocId: docIdFrom(cell(row, 'page doc link')),
+			subtitle: cell(row, 'subtitle'),
 		}));
 }
 
@@ -81,4 +91,11 @@ export async function getBooks(): Promise<{ books: Book[]; source: Source }> {
 
 		return cache ? { books: cache.books, source: 'cache' } : { books: snapshotBooks(), source: 'snapshot' };
 	}
+}
+
+/** The book that has its own page (the first with a Page Doc link and Page set to Yes or Preview), or null. */
+export async function getBookPage(): Promise<Book | null> {
+	const { books } = await getBooks();
+
+	return books.find(book => book.page && book.pageDocId) ?? null;
 }

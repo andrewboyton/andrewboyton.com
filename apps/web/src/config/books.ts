@@ -29,6 +29,9 @@ export const BOOK_TOPICS = [
 /** Andrew's Amazon Associates tag, added to Amazon UK links that don't carry it. */
 export const AMAZON_ASSOCIATE_TAG = 'andrewboyton-21';
 
+/** The page for Andrew's own book. Its words live in a Google Doc linked from the books Sheet. */
+export const BOOK_PAGE_PATH = '/love-lust-and-leadership';
+
 export type BookFormat = 'book' | 'audiobook';
 
 export type Book = {
@@ -43,4 +46,10 @@ export type Book = {
 	link: string;
 	cover: string;
 	coverAlt: string;
+	/** Sheet "Page": 'yes' (live), 'preview' (link only, hidden from Google) or ''. */
+	page?: 'yes' | 'preview' | '';
+	/** Sheet "Page Doc link": ID of the Google Doc with the page's words. */
+	pageDocId?: string;
+	/** Sheet "Subtitle": shown under the title on the book's page. */
+	subtitle?: string;
 };
