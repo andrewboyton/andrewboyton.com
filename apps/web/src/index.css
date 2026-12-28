@@ -789,6 +789,8 @@ html:has(.eggshells) { scroll-behavior: smooth; }
 	.eggshells-table td { @apply py-3 px-4 text-foreground/85 align-top border-t border-border/70; }
 	.eggshells-refs { @apply mt-4 space-y-3 text-[15px] leading-relaxed text-foreground/80; }
 	.eggshells-body .blog-html h2 { @apply font-serif text-primary text-[2rem] sm:text-[2.5rem] leading-[1.12] mt-16 mb-6 pt-10 border-t border-accent/40; scroll-margin-top: 7rem; }
+	/* Book page: equal space above and below every section line. */
+	.eggshells-body.book-page-body .blog-html h2 { @apply mt-12 pt-12 mb-5; }
 	.eggshells-body .blog-html h3 { @apply font-serif text-primary text-2xl sm:text-[1.75rem] leading-snug mt-10 mb-4; }
 	.eggshells-body .blog-html p + p, .eggshells-body .blog-html p + ul, .eggshells-body .blog-html ul + p, .eggshells-body .blog-html p + ol { margin-top: 1.25rem; }
 	.eggshells-body .blog-html ul { @apply my-6 space-y-3 pl-0; }

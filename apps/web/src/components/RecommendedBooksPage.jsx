@@ -193,7 +193,7 @@ const RecommendedBooksPage = ({ books }) => {
                     <div className="mt-9 flex flex-wrap items-center gap-4">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+                            className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
                         >
                             <BookOpen size={16} /> Book a free initial conversation
                         </Link>
@@ -243,7 +243,7 @@ const RecommendedBooksPage = ({ books }) => {
 
                     {/* Format: books / audiobooks (shown once the list has an audiobook) */}
                     {hasAudiobooks && (
-                        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Format">
+                        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Format">
                             {FORMATS.map((f) => (
                                 <button
                                     key={f.value}
@@ -264,7 +264,7 @@ const RecommendedBooksPage = ({ books }) => {
                     )}
 
                     {/* Topic chips */}
-                    <div className="mt-3 -mx-1 flex flex-wrap gap-2 overflow-x-auto pb-1">
+                    <div className="mt-4 flex flex-wrap gap-2">
                         <button
                             type="button"
                             onClick={() => setActiveTopics([])}
@@ -320,7 +320,7 @@ const RecommendedBooksPage = ({ books }) => {
                                 Showing {filtered.length} {filtered.length === 1 ? 'title' : 'titles'}
                                 {activeTopics.length > 0 && ` in ${activeTopics.join(', ')}`}
                             </p>
-                            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                                 {filtered.map((book) => {
                                     const topics = book.topics || [];
                                     const href = bookHref(book);
@@ -329,7 +329,7 @@ const RecommendedBooksPage = ({ books }) => {
                                     return (
                                         <article
                                             key={book.id}
-                                            className="group flex flex-col rounded-xl border border-border/60 bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-accent/50"
+                                            className="group flex flex-col rounded-xl border border-border/60 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-accent/50"
                                         >
                                             {/* Cover */}
                                             <div className="relative mx-auto w-full max-w-[10rem]">
@@ -354,7 +354,7 @@ const RecommendedBooksPage = ({ books }) => {
 
                                             {/* Topic tags */}
                                             {topics.length > 0 && (
-                                                <div className="mt-3 flex flex-wrap gap-1.5">
+                                                <div className="mt-4 flex flex-wrap gap-2">
                                                     {topics.map((t) => (
                                                         <button
                                                             key={t}
@@ -379,42 +379,45 @@ const RecommendedBooksPage = ({ books }) => {
 
                                             {/* Best for */}
                                             {book.bestFor && (
-                                                <p className="mt-3 text-[12px] text-muted-foreground">
+                                                <p className="mt-4 text-[12px] leading-relaxed text-muted-foreground">
                                                     <span className="font-medium text-foreground/80">Best for: </span>
                                                     {book.bestFor}
                                                 </p>
                                             )}
 
-                                            {/* Andrew's own book: its page on this site, in place of the shop button */}
-                                            {hasOwnPage(book) && (
-                                                <Link
-                                                    to={BOOK_PAGE_PATH}
-                                                    aria-label={`Look inside ${book.title}`}
-                                                    className="mt-5 inline-flex items-center justify-center gap-2 border border-primary bg-primary px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase text-primary-foreground transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
-                                                >
-                                                    Look inside <BookOpen size={13} />
-                                                </Link>
-                                            )}
-
-                                            {/* Amazon button */}
-                                            {hasShopLink(book) && (
-                                                <>
-                                                    {/* eslint-disable-next-line react/jsx-no-target-blank -- affiliate external link requires sponsored nofollow noopener per spec */}
-                                                    <a
-                                                        href={href}
-                                                        target="_blank"
-                                                        rel="sponsored nofollow noopener"
-                                                        className="mt-5 inline-flex items-center justify-center gap-2 border border-primary bg-primary px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase text-primary-foreground transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                                            {/* One button per card, pinned to the bottom so they line up along each row */}
+                                            <div className="mt-auto pt-6">
+                                                {/* Andrew's own book: its page on this site, in place of the shop button */}
+                                                {hasOwnPage(book) && (
+                                                    <Link
+                                                        to={BOOK_PAGE_PATH}
+                                                        aria-label={`Look inside ${book.title}`}
+                                                        className="flex w-full items-center justify-center gap-2 border border-primary bg-primary px-4 py-3 text-[11px] tracking-[0.14em] uppercase text-primary-foreground transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                                                     >
-                                                        {linkLabel(book)} <ExternalLink size={13} />
-                                                    </a>
-                                                    {isSearch && (
-                                                        <p className="mt-2 text-center text-[10px] text-muted-foreground/70">
-                                                            Opens an Amazon search for this title.
-                                                        </p>
-                                                    )}
-                                                </>
-                                            )}
+                                                        Look inside <BookOpen size={13} />
+                                                    </Link>
+                                                )}
+
+                                                {/* Amazon button */}
+                                                {hasShopLink(book) && (
+                                                    <>
+                                                        {/* eslint-disable-next-line react/jsx-no-target-blank -- affiliate external link requires sponsored nofollow noopener per spec */}
+                                                        <a
+                                                            href={href}
+                                                            target="_blank"
+                                                            rel="sponsored nofollow noopener"
+                                                            className="flex w-full items-center justify-center gap-2 border border-primary bg-primary px-4 py-3 text-[11px] tracking-[0.14em] uppercase text-primary-foreground transition-colors hover:bg-accent hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                                                        >
+                                                            {linkLabel(book)} <ExternalLink size={13} />
+                                                        </a>
+                                                        {isSearch && (
+                                                            <p className="mt-2 text-center text-[10px] text-muted-foreground/70">
+                                                                Opens an Amazon search for this title.
+                                                            </p>
+                                                        )}
+                                                    </>
+                                                )}
+                                            </div>
                                         </article>
                                     );
                                 })}
