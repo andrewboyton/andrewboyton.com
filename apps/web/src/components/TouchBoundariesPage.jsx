@@ -12,7 +12,7 @@ export const ARTICLE = {
 	date: '2026-11-05',
 	minutes: 14,
 	hero: '/touch-boundaries-bw-hero.webp',
-	heroAlt: 'Black-and-white photograph of a counselling room: a therapist, seen from behind, sits in an armchair facing a client across the room by the window.',
+	heroAlt: 'Black-and-white photograph of a therapy space: a therapist, seen from behind, sits in an armchair facing a client across the room by the window.',
 	faq: [
 		{ q: "Will my therapist touch me during counselling?", a: "Not without agreement. In Andrew Boyton's work all touch is contracted and he never initiates it: from a greeting at the door onwards, nothing physical is assumed, and anything that happens is agreed together." },
 		{ q: "Is touch allowed in counselling and psychotherapy in the UK?", a: "Touch in therapy is neither forbidden nor routine. UK professional guidance asks therapists to discuss touch with the client, ask permission, and explore its purpose and meaning." },
@@ -172,7 +172,7 @@ const TouchBoundariesPage = () => (
 			The list runs roughly from least to most emotional risk. Rituals sit near the safe end: they offer recognition (what Berne called &ldquo;strokes&rdquo;) without asking much of either person.
 		</p>
 		<p>
-			In a therapy room, rituals include the greeting at the door, the same chair, the same start time, a handshake on arrival or departure, and &ldquo;see you next week&rdquo;. They help build a dependable frame, which is often what makes harder work possible.
+			In a therapy space, rituals include the greeting at the door, the same chair, the same start time, a handshake on arrival or departure, and &ldquo;see you next week&rdquo;. They help build a dependable frame, which is often what makes harder work possible.
 		</p>
 		<p>Three things follow for touch:</p>
 		<ul className="eggshells-list">
