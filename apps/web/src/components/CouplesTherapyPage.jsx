@@ -194,10 +194,10 @@ const CouplesTherapyPage = () => (
                         made, whether that means healing the relationship or parting ways with dignity.
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.telHref} className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
@@ -232,7 +232,7 @@ const CouplesTherapyPage = () => (
                         relationship to navigating a constructive separation.
                     </p>
                 </div>
-                <div className="border border-border/70 bg-card p-8 sm:p-10">
+                <div className="border border-border/70 bg-card p-6 sm:p-10">
                     <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-5">In short</p>
                     <ul className="space-y-4">
                         {[
@@ -266,9 +266,9 @@ const CouplesTherapyPage = () => (
                         Couples come for many different reasons. These are some of the most common.
                     </p>
                 </div>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {WHAT_COUPLES_BRING.map((item) => (
-                        <li key={item.title} className="border border-border/60 bg-card p-7">
+                        <li key={item.title} className="border border-border/60 bg-card p-6">
                             <h3 className="font-serif text-xl text-primary mb-3 leading-snug">{item.title}</h3>
                             <p className="text-sm text-foreground/70 leading-relaxed">{item.body}</p>
                         </li>
@@ -324,7 +324,7 @@ const CouplesTherapyPage = () => (
                             differences rather than pathologise them, so both partners feel understood.
                         </p>
                     </div>
-                    <div className="border border-white/15 bg-primary p-8 sm:p-10">
+                    <div className="border border-white/15 bg-primary p-6 sm:p-10">
                         <p className="text-[10px] uppercase tracking-widest text-primary-foreground/50 mb-5">What this helps us understand</p>
                         <ul className="space-y-4">
                             {[
@@ -361,11 +361,11 @@ const CouplesTherapyPage = () => (
                         you are at, the work meets you there.
                     </p>
                 </div>
-                <ul className="grid gap-4 sm:grid-cols-3">
+                <ul className="grid gap-6 sm:grid-cols-3">
                     {SITUATIONS.map((item) => {
                         const Icon = item.icon;
                         return (
-                            <li key={item.title} className="border border-border/60 bg-card p-7">
+                            <li key={item.title} className="border border-border/60 bg-card p-6">
                                 <span className="flex h-12 w-12 items-center justify-center border border-accent/50 text-accent mb-5">
                                     <Icon size={22} strokeWidth={1.5} />
                                 </span>
@@ -461,10 +461,10 @@ const CouplesTherapyPage = () => (
                         counselling is available online across the UK.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
-                        <Link to="/leamington-spa-counselling" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <Link to="/leamington-spa-counselling" className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <MapPin size={14} /> Counselling in Leamington Spa
                         </Link>
-                        <Link to="/online-therapy" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <Link to="/online-therapy" className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <Video size={14} /> Online Counselling
                         </Link>
                     </div>
@@ -531,9 +531,9 @@ const CouplesTherapyPage = () => (
                     </div>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1]">Common questions</h2>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-6 md:grid-cols-2">
                     {FAQS.map((item) => (
-                        <div key={item.q} className="border border-border/60 bg-card p-7">
+                        <div key={item.q} className="border border-border/60 bg-card p-6">
                             <h3 className="font-serif text-xl text-primary leading-snug mb-3">{item.q}</h3>
                             <p className="text-sm text-foreground/70 leading-relaxed">{item.a}</p>
                         </div>
@@ -544,7 +544,7 @@ const CouplesTherapyPage = () => (
 
         {/* FEES */}
         <section className="bg-secondary border-t border-border/60">
-            <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[2fr_1fr] items-center">
+            <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] items-center">
                 <div>
                     <div className="flex items-center gap-3 mb-6">
                         <span className="w-8 h-px bg-accent" />
@@ -558,7 +558,7 @@ const CouplesTherapyPage = () => (
                         are on the fees page.
                     </p>
                 </div>
-                <Link to="/fees" className="inline-flex items-center justify-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                <Link to="/fees" className="site-btn lg:whitespace-nowrap border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                     See fees &amp; practical information <ArrowRight size={14} />
                 </Link>
             </div>
@@ -580,7 +580,7 @@ const CouplesTherapyPage = () => (
         {/* CTA */}
         <section className="bg-background">
             <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24">
-                <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
+                <div className="border border-border/70 bg-card p-6 py-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
                         Book a free initial conversation
@@ -591,10 +591,10 @@ const CouplesTherapyPage = () => (
                         fit. Send a message and Andrew will reply personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             <Calendar size={14} /> Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.mailtoHref} className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <Mail size={14} /> Email Me
                         </a>
                     </div>

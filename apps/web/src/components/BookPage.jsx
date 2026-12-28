@@ -40,7 +40,7 @@ const BookPage = ({ book, html }) => (
                             href={book.link}
                             target="_blank"
                             rel="sponsored nofollow noopener"
-                            className="mt-9 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+                            className="site-btn mt-9 bg-accent text-primary transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
                         >
                             Buy the book <ExternalLink size={15} />
                         </a>

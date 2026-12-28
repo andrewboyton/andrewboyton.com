@@ -441,7 +441,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 						<p className="font-serif text-3xl text-[#F2EEE6]">Ready to take the next step?</p>
 						<p className="mt-1 text-sm text-[#F2EEE6]/80">Start with a free initial conversation, in person or online.</p>
 					</div>
-					<Link to="/contact" className="inline-flex items-center gap-2 bg-[#B69A61] px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-[#202B3C] no-underline transition-colors hover:bg-[#c7ad77]">
+					<Link to="/contact" className="site-btn bg-[#B69A61] text-[#202B3C] no-underline transition-colors hover:bg-[#c7ad77]">
 						Book a free initial conversation
 					</Link>
 				</div>

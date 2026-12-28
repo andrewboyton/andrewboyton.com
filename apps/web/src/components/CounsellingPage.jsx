@@ -139,11 +139,11 @@ const CounsellingPage = () => (
                         Focused, confidential counselling in Leamington Spa for adults working through a difficult time.
                         Face to face, close to Warwick and Kenilworth, or online.
                     </p>
-                    <div className="mt-9 flex flex-col sm:flex-row gap-4">
-                        <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium w-full md:w-auto">
+                    <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-4">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.telHref} className="inline-flex items-center justify-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium w-full md:w-auto">
+                        <a href={CONTACT.telHref} className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
@@ -201,7 +201,7 @@ const CounsellingPage = () => (
                         together in a free initial conversation.
                     </p>
                 </div>
-                <div className="border border-border/70 bg-card p-8 sm:p-10">
+                <div className="border border-border/70 bg-card p-6 sm:p-10">
                     <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-5">In short</p>
                     <ul className="space-y-4">
                         {[
@@ -343,10 +343,10 @@ const CounsellingPage = () => (
                         {' '}is available across the UK.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
-                        <Link to="/leamington-spa-counselling" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <Link to="/leamington-spa-counselling" className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <MapPin size={14} /> Counselling in Leamington Spa
                         </Link>
-                        <Link to="/online-therapy" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <Link to="/online-therapy" className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <Video size={14} /> Online Counselling
                         </Link>
                     </div>
@@ -397,7 +397,7 @@ const CounsellingPage = () => (
                         of the British Association for Counselling and Psychotherapy (BACP) and hold a Post Graduate
                         Clinical Diploma and an MSc from Middlesex University.
                     </p>
-                    <Link to="/about" className="mt-8 inline-flex items-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                    <Link to="/about" className="site-btn mt-8 border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                         Read more about Andrew <ArrowRight size={14} />
                     </Link>
                 </div>
@@ -448,7 +448,7 @@ const CounsellingPage = () => (
 
         {/* SECTION 8 — FEES */}
         <section className="bg-secondary border-t border-border/60">
-            <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[2fr_1fr] items-center">
+            <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] items-center">
                 <div>
                     <div className="flex items-center gap-3 mb-6">
                         <span className="w-8 h-px bg-accent" />
@@ -462,7 +462,7 @@ const CounsellingPage = () => (
                         <Link to="/couples-counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">couples counselling</Link>.
                     </p>
                 </div>
-                <Link to="/fees" className="inline-flex items-center justify-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                <Link to="/fees" className="site-btn lg:whitespace-nowrap border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                     See fees &amp; practical information <ArrowRight size={14} />
                 </Link>
             </div>
@@ -471,7 +471,7 @@ const CounsellingPage = () => (
         {/* CLOSING BAND */}
         <section className="bg-background">
             <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24">
-                <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
+                <div className="border border-border/70 bg-card p-6 py-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
                         Book a free initial conversation
@@ -482,10 +482,10 @@ const CounsellingPage = () => (
                         personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             <Calendar size={14} /> Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.mailtoHref} className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <Mail size={14} /> Email Me
                         </a>
                     </div>

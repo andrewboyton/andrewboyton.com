@@ -106,7 +106,7 @@ const ApproachPage = () => {
                             becomes possible.
                         </p>
                     </div>
-                    <div className="border border-border/70 bg-card p-8 sm:p-10">
+                    <div className="border border-border/70 bg-card p-6 sm:p-10">
                         <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-5">What the R-Model helps us understand</p>
                         <ul className="space-y-4">
                             {[
@@ -161,7 +161,7 @@ const ApproachPage = () => {
                             If you would like to understand the specific approaches I draw on, from existential to CBT,
                             gestalt and somatic work, the modalities page explains each one without the jargon.
                         </p>
-                        <Link to="/modalities" className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:bg-primary/85 transition-colors font-medium">
+                        <Link to="/modalities" className="site-btn mt-8 bg-primary text-primary-foreground hover:bg-primary/85 transition-colors">
                             Explore the Modalities <ArrowRight size={16} />
                         </Link>
                     </div>
@@ -182,7 +182,7 @@ const ApproachPage = () => {
                     <p className="mt-4 text-foreground/65 max-w-lg mx-auto leading-relaxed">
                         It starts with a free 15-minute call on WhatsApp, then a free 30-minute session in Leamington Spa or on WhatsApp. No obligation to continue.
                     </p>
-                    <Link to="/contact" className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
+                    <Link to="/contact" className="site-btn mt-8 bg-accent text-white hover:bg-accent/85 transition-colors">
                         Book a free initial conversation <ArrowRight size={16} />
                     </Link>
                 </div>

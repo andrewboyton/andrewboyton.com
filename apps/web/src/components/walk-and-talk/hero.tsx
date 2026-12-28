@@ -15,7 +15,7 @@ export function WalkAndTalkHero() {
           <p className="mt-4 max-w-xl leading-relaxed text-foreground/75">A chance to talk outdoors, make space for freer thinking and explore what comes next, one step at a time.</p>
           <p className="mt-3 inline-flex border border-border px-3 py-1.5 text-xs text-foreground/75">In person, Leamington Spa</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/contact" className="inline-flex min-h-[44px] items-center justify-center bg-accent px-6 py-3 text-sm uppercase tracking-[0.1em] text-accent-foreground transition-colors hover:bg-accent/85">Book a free initial conversation</Link>
+            <Link to="/contact" className="site-btn bg-accent text-accent-foreground transition-colors hover:bg-accent/85">Book a free initial conversation</Link>
             <a href={CONTACT.telHref} className="inline-flex min-h-[44px] items-center border border-primary/40 px-5 py-3 text-sm text-primary transition-colors hover:border-accent">{CONTACT.phoneDisplay}</a>
           </div>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>

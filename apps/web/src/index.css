@@ -201,6 +201,39 @@ button.bg-accent.text-white {
   letter-spacing: 0.12em;  /* readable, <= 0.12em */
 }
 
+/*
+  The site's one button size. Every main button uses this class for its size,
+  spacing and lettering; colour comes from the utilities beside it.
+  Change a value here and it changes on every page.
+*/
+.site-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border-width: 1px;
+  border-style: solid;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.site-btn:not([class*="border-"]) { border-color: transparent; }
+a.site-btn.bg-accent.text-white,
+button.site-btn.bg-accent.text-white { letter-spacing: 0.02em; }
+@media (min-width: 640px) {
+  .site-btn { padding: 0.75rem 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .site-btn { padding: 0.75rem 2rem; letter-spacing: 0.12em; }
+  a.site-btn.bg-accent.text-white,
+  button.site-btn.bg-accent.text-white { letter-spacing: 0.12em; }
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -352,8 +385,8 @@ li.text-accent.uppercase {
 	.eggshells-invite { @apply mt-20 bg-secondary px-6 py-10 sm:px-12 sm:py-14; }
 	.eggshells-invite > p { @apply mt-5; }
 	.eggshells-invite > p:first-of-type { @apply mt-6; }
-	.eggshells-button { @apply inline-flex min-h-[48px] items-center justify-center gap-2 bg-primary px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90; }
-	.eggshells-button--secondary { @apply bg-transparent text-primary border border-primary hover:bg-primary hover:text-primary-foreground; }
+	.eggshells-button { @apply bg-primary text-primary-foreground transition-colors hover:bg-primary/90; }
+	.eggshells-button--secondary { @apply bg-transparent text-primary border-primary hover:bg-primary hover:text-primary-foreground; }
 
 	.eggshells-closing { @apply mt-14 font-serif italic text-primary text-[1.5rem] sm:text-[1.875rem] leading-snug text-center; text-wrap: balance; }
 

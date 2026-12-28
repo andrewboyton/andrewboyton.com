@@ -40,7 +40,7 @@ const ClientReviews = ({ reviews = BUILT_IN_REVIEWS }) => {
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-10">What clients say</p>
 
                     <figure
-                        className="border border-border/70 bg-card p-8 sm:p-10 shadow-sm min-h-[18rem] flex flex-col justify-center"
+                        className="border border-border/70 bg-card p-6 sm:p-10 shadow-sm min-h-[18rem] flex flex-col justify-center"
                         role={several ? 'group' : undefined}
                         aria-roledescription={several ? 'slide' : undefined}
                         aria-label={several ? `${index + 1} of ${list.length}` : undefined}
