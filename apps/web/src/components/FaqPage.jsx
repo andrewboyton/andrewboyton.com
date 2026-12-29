@@ -91,7 +91,7 @@ const FAQ_GROUPS = [
             },
             {
                 q: 'How do I know you are properly qualified?',
-                a: 'I am an Individual Member of the BACP (British Association for Counselling and Psychotherapy) and work within its Ethical Framework, with regular clinical supervision. I hold a Post Graduate Clinical Diploma and an MSc from Middlesex University, trained in Transactional Analysis at The Berne Institute, and have been in practice since 2005.',
+                a: 'I am an Individual Member of BACP (British Association for Counselling and Psychotherapy) and work within its Ethical Framework, with regular clinical supervision. I hold a Post Graduate Clinical Diploma and an MSc from Middlesex University, trained in Transactional Analysis at The Berne Institute, and have been in practice since 2005.',
             },
             {
                 q: 'Is what I share confidential?',

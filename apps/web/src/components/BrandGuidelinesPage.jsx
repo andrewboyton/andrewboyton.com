@@ -219,7 +219,7 @@ const BrandGuidelinesPage = () => {
                             framing anyone as broken.
                         </p>
                         <p>
-                            Andrew is an Individual Member of the BACP. This wording is used exactly as
+                            Andrew is an Individual Member of BACP. This wording is used exactly as
                             established in visible content and as plain text in metadata.
                         </p>
                     </div>

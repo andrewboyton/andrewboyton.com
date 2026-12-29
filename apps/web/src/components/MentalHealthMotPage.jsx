@@ -389,7 +389,7 @@ const MentalHealthMotPage = () => {
                         </p>
                     </div>
                     <p className="mt-6 text-sm text-foreground/80">
-                        <strong>Individual Member of the BACP.</strong>
+                        <strong>Individual Member of BACP.</strong>
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
                         <Link to="/about" className="inline-flex items-center gap-2 text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">
