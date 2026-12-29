@@ -11,7 +11,7 @@ const LOCAL_SCHEMA = {
 	'@id': 'https://andrewboyton.com/#business',
 	name: 'Andrew Boyton',
 	description:
-		'Professional counselling and psychotherapy for individuals, couples and groups. Individual Member of BACP psychotherapist based in Leamington Spa, with sessions available in person and online.',
+		'Professional counselling and psychotherapy for individuals, couples and groups. Individual Member of BACP and psychotherapist based in Leamington Spa, with sessions available in person and online.',
 	url: 'https://andrewboyton.com/',
 	telephone: CONTACT.phone,
 	email: CONTACT.email,

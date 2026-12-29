@@ -14,7 +14,7 @@ const SERVICE_SCHEMA = {
     '@type': 'Service',
     'name': 'Online counselling and psychotherapy',
     'serviceType': 'Online counselling and psychotherapy',
-    'description': 'Online counselling and psychotherapy by video with Andrew Boyton, Individual Member of BACP psychotherapist. Available across the UK.',
+    'description': 'Online counselling and psychotherapy by video with Andrew Boyton, Individual Member of BACP and psychotherapist. Available across the UK.',
     'url': `${SITE_URL}/online-therapy`,
     'provider': {
         '@type': 'Person',

@@ -296,7 +296,7 @@ const PrivacyPage = () => {
                                     I work in the here and now. My attention is on you and on what is happening between us as we talk, not on building a written record. What matters is what you bring each time we meet, not a file about you.
                                 </p>
                                 <p>
-                                    There is no legal requirement in the UK for counsellors or psychotherapists to keep session notes. I am a member of the British Association for Counselling and Psychotherapy (BACP). Its Ethical Framework asks members to keep records that are accurate and appropriate to the service they offer, and to explain their approach to clients before work begins. This policy is that explanation: for the way I work, the appropriate records are the practical ones set out below.
+                                    There is no legal requirement in the UK for counsellors or psychotherapists to keep session notes. I am an Individual Member of the British Association for Counselling and Psychotherapy (BACP). Its Ethical Framework asks members to keep records that are accurate and appropriate to the service they offer, and to explain their approach to clients before work begins. This policy is that explanation: for the way I work, the appropriate records are the practical ones set out below.
                                 </p>
                                 <p>
                                     I discuss my work in regular clinical supervision, as BACP requires. I do this without using your name or details that could identify you.
