@@ -130,7 +130,7 @@ const CounsellingPage = () => (
             {/* Text column — left on md+, full width over the portrait on mobile */}
             <div className="relative z-10 flex items-center px-6 sm:px-10 py-16 md:py-0 md:w-[58%] md:order-1">
                 <div className="max-w-xl md:max-w-[520px] fade-up">
-                    <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">BACP COUNSELLOR · LEAMINGTON SPA</p>
+                    <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Individual Member of BACP · Leamington Spa</p>
                     <h1 className="font-serif text-[2.8rem] sm:text-[3.6rem] lg:text-[4.2rem] leading-[1.05] text-primary-foreground">
                         Counselling with<br className="hidden md:block" /> Andrew Boyton
                     </h1>
