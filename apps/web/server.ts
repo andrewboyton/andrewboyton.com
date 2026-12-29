@@ -271,7 +271,17 @@ const serveProduction = async () => {
 	);
 
 	app.use('/assets', express.static(path.join(clientDirectory, 'assets'), { immutable: true, maxAge: '1y' }));
-	app.use(express.static(clientDirectory, { maxAge: '1h' }));
+	// Images and fonts in public/ keep their file names, so they get a week rather than
+	// a year: long enough for repeat visits, short enough that a replaced photo shows
+	// within days. Everything else there (sitemap, robots.txt, the IndexNow key) stays at
+	// one hour.
+	const LONG_CACHE = /\.(?:webp|avif|png|jpe?g|gif|svg|ico|woff2?)$/i;
+	app.use(express.static(clientDirectory, {
+		maxAge: '1h',
+		setHeaders: (response, filePath) => {
+			if (LONG_CACHE.test(filePath)) response.setHeader('Cache-Control', 'public, max-age=604800');
+		},
+	}));
 	app.use(morgan('tiny'));
 	app.use(serverApp.app);
 
