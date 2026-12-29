@@ -392,7 +392,7 @@ const TouchBoundariesPage = () => (
 			I also support clients in exploring what contact means to them and making sense of it. Touch, and the absence of touch, can stir up feelings, memories and expectations. Understanding what a handshake, a hug or keeping distance means for you can be a valuable part of the work, at your own pace.
 		</p>
 		<p>
-			I am an Individual Member of the BACP and work within its Ethical Framework. I take questions about boundaries, including touch, to regular clinical supervision.
+			I am an Individual Member of BACP and work within its Ethical Framework. I take questions about boundaries, including touch, to regular clinical supervision.
 		</p>
 		{/* Questions you can ask any therapist */}
 		<H2 id="questions-you-can-ask-any-therapist">Questions you can ask any therapist</H2>
