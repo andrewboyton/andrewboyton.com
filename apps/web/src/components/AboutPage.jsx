@@ -24,7 +24,7 @@ const AboutPage = ({ reviews }) => {
                     '@id': 'https://andrewboyton.com/about#person',
                     name: 'Andrew Boyton',
                     jobTitle: 'Counsellor and Psychotherapist',
-                    description: 'Individual Member of BACP psychotherapist based in Leamington Spa. Offers counselling and psychotherapy in person and online for individuals, couples and groups.',
+                    description: 'Individual Member of BACP and psychotherapist based in Leamington Spa. Offers counselling and psychotherapy in person and online for individuals, couples and groups.',
                     url: 'https://andrewboyton.com/about',
                     image: `${SITE.url}${IMAGES.portrait}`,
                     telephone: CONTACT.phone,
@@ -110,7 +110,7 @@ const AboutPage = ({ reviews }) => {
                     </div>
                     <div className="grid gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 py-8 last:pb-0">
                         <h2 className="font-serif text-2xl text-primary">Ethics</h2>
-                        <p className="text-foreground/75 leading-relaxed max-w-3xl">As a member of the BACP, I am bound by its framework for ethical conduct and good practice in counselling and psychotherapy and am subject to its Professional Conduct Procedure.</p>
+                        <p className="text-foreground/75 leading-relaxed max-w-3xl">As an Individual Member of BACP, I am bound by its framework for ethical conduct and good practice in counselling and psychotherapy and am subject to its Professional Conduct Procedure.</p>
                     </div>
                 </div>
             </section>
