@@ -2,19 +2,19 @@
 
 import type { GetInfo, GetAnnotations } from "react-router/internal";
 
-type Module = typeof import("../family-therapy.js")
+type Module = typeof import("../love-lust-and-leadership.js")
 
 type Info = GetInfo<{
-  file: "routes/family-therapy.tsx",
+  file: "routes/love-lust-and-leadership.tsx",
   module: Module
 }>
 
-type Matches = [{
+type Matches = | [{
   id: "root";
   module: typeof import("../../root.js");
 }, {
-  id: "routes/family-therapy";
-  module: typeof import("../family-therapy.js");
+  id: "routes/love-lust-and-leadership";
+  loaderData: Info["loaderData"];
 }];
 
 type Annotations = GetAnnotations<Info & { module: Module, matches: Matches }>;

@@ -46,9 +46,9 @@ export default function CookieBanner() {
 			role="dialog"
 			aria-modal="false"
 			aria-label="Cookie consent"
-			className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/50 px-4 py-6"
+			className="pointer-events-none fixed inset-x-0 bottom-0 z-[100] flex justify-center px-4 pb-4 sm:pb-6"
 		>
-			<div className="w-full max-w-xl bg-primary text-primary-foreground shadow-2xl rounded-sm border border-white/10">
+			<div className="pointer-events-auto w-full max-w-xl bg-primary text-primary-foreground shadow-2xl rounded-sm border border-white/10">
 				<div className="p-6 sm:p-7">
 					<h2 className="font-serif text-xl tracking-wide mb-3">Cookies on this site</h2>
 					<p className="text-sm leading-relaxed text-primary-foreground/80">

@@ -112,6 +112,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 					src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
 				/>
 				<link rel="stylesheet" href={stylesheet} />
+				<link rel="icon" href="/favicon.ico" sizes="any" />
 				<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
 				<Meta />
 				<Links />
