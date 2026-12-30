@@ -7,6 +7,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		title: 'Counselling & Psychotherapy Services | Andrew Boyton',
 		description:
 			'An overview of counselling and psychotherapy with Andrew Boyton, in Leamington Spa and online. Find the right way to work together.',
+		image: '/social/services.jpg',
 	});
 }
 

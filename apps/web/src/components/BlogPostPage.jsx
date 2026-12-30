@@ -31,7 +31,7 @@ function withSectionIds(html) {
 	return { html: out, sections };
 }
 
-const BlogPostPage = ({ post, html, words }) => {
+const BlogPostPage = ({ post, html, words, further, service }) => {
 	const minutes = Math.max(1, Math.round(words / 200));
 	const { html: body, sections } = withSectionIds(html);
 
@@ -45,7 +45,9 @@ const BlogPostPage = ({ post, html, words }) => {
 			kicker={post.section || post.topic || 'Insights'}
 			minutes={minutes}
 			date={post.date}
-			topic={post.topic ? { label: post.topic } : undefined}
+			topic={post.topic ? { label: post.topic, to: service?.to } : undefined}
+			further={further}
+			service={service}
 			hero={post.image}
 			heroAlt={post.imageAlt}
 			heroWidth={1200}

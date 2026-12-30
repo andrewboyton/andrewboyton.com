@@ -166,7 +166,7 @@ const IndividualTherapyPage = () => {
                         <p className="text-[11px] uppercase tracking-[0.28em] text-accent mb-5">
                             Therapy, for you · Leamington Spa
                         </p>
-                        <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.4rem] leading-[0.95] text-primary">Individual Therapy</h1>
+                        <h1 className="font-serif text-[2.75rem] sm:text-5xl lg:text-[3.75rem] leading-[1.02] text-primary">Individual therapy in Leamington Spa and online</h1>
                         <p className="mt-7 text-lg leading-relaxed text-foreground/75 max-w-md">It’s a brave move, reaching out and starting counselling or psychotherapy for the first time. I’ve been there myself, and I realise how difficult it is. I think the hardest step is the first one: acknowledging that there is a problem and reaching out. In person in Leamington Spa, or online.</p>
                         <div className="mt-8 flex flex-wrap gap-3">
                             <a href="#contact" className="site-btn bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">

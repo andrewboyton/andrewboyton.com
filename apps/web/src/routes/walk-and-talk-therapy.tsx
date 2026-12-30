@@ -11,7 +11,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
   return seo({ matches, location }, {
     title: 'Walk and Talk Therapy in Leamington Spa | Andrew Boyton',
     description: 'Explore walk and talk therapy with Andrew Boyton in Leamington Spa. A chance to talk outdoors, reflect and consider what comes next.',
-    image: '/walk-and-talk-therapy-woodland-conversation.jpg',
+    image: '/social/walk-and-talk-therapy.jpg',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'Service',

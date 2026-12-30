@@ -142,7 +142,7 @@ const PsychotherapyPage = () => (
                 <div className="max-w-2xl fade-up">
                     <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Leamington Spa · Warwickshire</p>
                     <h1 className="font-serif text-[2.8rem] sm:text-[3.6rem] lg:text-[4.2rem] leading-[1.05] text-primary-foreground">
-                        Psychotherapy with Andrew Boyton
+                        Psychotherapy in Leamington Spa
                     </h1>
                     <div className="w-12 h-px bg-accent my-7" />
                     <p className="text-primary-foreground/75 leading-relaxed max-w-xl">

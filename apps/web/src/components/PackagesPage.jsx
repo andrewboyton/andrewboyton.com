@@ -12,7 +12,7 @@ const STEPS = [
 	'Establish a shared direction.',
 ];
 
-const FAQS = [
+export const FAQS = [
 	{
 		q: 'Do we both need to come?',
 		a: 'Yes, this is joint work with both partners, in the room or online together.',
@@ -95,6 +95,13 @@ const PackagesPage = () => {
 						Eight 60-minute sessions, usually weekly, in person at 19 Binswood Street, Leamington Spa, or online.
 						Progress and suitability are reviewed throughout, so together we can decide at each stage whether the
 						programme is helping and whether to continue.
+					</p>
+					<p className="mt-4 text-foreground/75 leading-relaxed max-w-xl">
+						If you would rather start without a set programme, read about{' '}
+						<Link to="/couples-counselling" className="text-accent underline underline-offset-2 hover:opacity-80 transition-opacity">
+							couples counselling
+						</Link>
+						.
 					</p>
 				</div>
 			</section>

@@ -15,6 +15,15 @@ const CLINICAL_SPECIALISMS = [
     'trauma-and-post-traumatic-growth',
 ];
 
+/** Short descriptions, in the words each page already uses. */
+const OTHER_WAYS = [
+    { to: '/group-therapy', title: 'Group therapy', text: 'Small, facilitated therapy groups in Leamington Spa. The current group, for autism, ADHD and anxiety, meets on Wednesdays, 7–9pm, at Binswood Street. £50 per two-hour session.' },
+    { to: '/online-therapy', title: 'Online counselling and psychotherapy', text: 'Sessions by video, available across the UK, if you would rather meet from home.' },
+    { to: '/packages', title: 'Couples in Chaos', text: 'An eight-session programme for couples facing significant difficulty, rupture, loss of trust or emotional disconnection.' },
+    { to: '/mental-health-mot', title: 'Mental Health MOT', text: 'A two-hour, no-pass-no-fail check-in to take stock of your life, your head or your therapy, in Leamington Spa or online.' },
+    { to: '/from-dating-to-relating', title: 'From Dating to Relating', text: 'A relationship readiness masterclass for adults in their 40s and 50s.' },
+];
+
 const specialismBySlug = (slug) => SPECIALISMS.find((s) => s.slug === slug);
 
 const ServicesPage = () => {
@@ -149,6 +158,23 @@ const ServicesPage = () => {
                             <Link to="/approach" className="text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">My approach</Link>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            {/* Other ways to work together */}
+            <section className="border-t border-border/60" aria-labelledby="other-ways-heading">
+                <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20">
+                    <h2 id="other-ways-heading" className="font-serif text-3xl text-primary">Other ways to work together</h2>
+                    <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {OTHER_WAYS.map((w) => (
+                            <li key={w.to} className="border border-border/70 bg-card p-6">
+                                <h3 className="font-serif text-xl text-primary">
+                                    <Link to={w.to} className="underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">{w.title}</Link>
+                                </h3>
+                                <p className="mt-3 text-sm text-foreground/75 leading-relaxed">{w.text}</p>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 

@@ -27,7 +27,7 @@ export type SeoInput = {
 	description: string;
 	/** Canonical path, when it differs from the URL being rendered. */
 	path?: string;
-	/** Social card image, absolute or root-relative. */
+	/** Social card image, absolute or root-relative. Falls back to Andrew's photo. */
 	image?: string;
 	/** `article` for blog posts and news, `website` for everything else. */
 	type?: 'website' | 'article';
@@ -42,6 +42,9 @@ export type SeoInput = {
 };
 
 const ROOT_ROUTE_ID = 'root';
+
+/** Shown when a page is shared and has no picture of its own (1200 x 630). */
+const DEFAULT_SOCIAL_IMAGE = '/social/andrew-boyton.jpg';
 
 /** The site's public origin, as published by the root loader. */
 export const siteOriginFrom = (matches: readonly RouteMatchLike[]): string => {
@@ -61,7 +64,7 @@ export const absoluteUrl = (origin: string, target: string): string => {
 export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescriptor[] {
 	const origin = siteOriginFrom(matches);
 	const canonical = absoluteUrl(origin, input.path ?? location.pathname);
-	const imageUrl = input.image ? absoluteUrl(origin, input.image) : '';
+	const imageUrl = absoluteUrl(origin, input.image ?? DEFAULT_SOCIAL_IMAGE);
 
 	const tags: MetaDescriptor[] = [
 		{ title: input.title },
@@ -69,7 +72,7 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 		{ property: 'og:title', content: input.title },
 		{ property: 'og:description', content: input.description },
 		{ property: 'og:type', content: input.type ?? 'website' },
-		{ name: 'twitter:card', content: imageUrl ? 'summary_large_image' : 'summary' },
+		{ name: 'twitter:card', content: 'summary_large_image' },
 		{ name: 'twitter:title', content: input.title },
 		{ name: 'twitter:description', content: input.description },
 	];
@@ -78,9 +81,7 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 		tags.push({ tagName: 'link', rel: 'canonical', href: canonical }, { property: 'og:url', content: canonical });
 	}
 
-	if (imageUrl) {
-		tags.push({ property: 'og:image', content: imageUrl }, { name: 'twitter:image', content: imageUrl });
-	}
+	tags.push({ property: 'og:image', content: imageUrl }, { name: 'twitter:image', content: imageUrl });
 
 	if (input.noindex) {
 		tags.push({ name: 'robots', content: 'noindex' });
