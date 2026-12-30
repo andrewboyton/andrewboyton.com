@@ -38,6 +38,7 @@ const STATIC_PATHS = [
 	'/recommended-books',
 	'/from-dating-to-relating',
 	'/fees',
+	'/testimonials',
 	'/media',
 	'/packages',
 	'/privacy',

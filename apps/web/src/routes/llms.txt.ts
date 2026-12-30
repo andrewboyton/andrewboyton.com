@@ -15,6 +15,7 @@ const PAGES: [string, string, string][] = [
 	['/couples-counselling', 'Couples counselling', 'Counselling for couples.'],
 	['/walk-and-talk-therapy', 'Walk and talk therapy', 'Counselling outdoors in Leamington Spa.'],
 	['/fees', 'Fees', 'Session fees and how to book.'],
+	['/testimonials', 'Testimonials', 'Reviews people have left for Andrew on Google, in their own words.'],
 	['/contact', 'Contact', 'The first step is a free 15-minute call, then a free 30-minute session, with no obligation to continue.'],
 	['/faq', 'FAQs', 'Common questions about counselling and getting started.'],
 ];
