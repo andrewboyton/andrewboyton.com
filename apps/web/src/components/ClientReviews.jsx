@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { Star, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BUILT_IN_REVIEWS, GOOGLE_REVIEWS_URL } from '@/config/reviews';
 
@@ -103,7 +104,10 @@ const ClientReviews = ({ reviews = BUILT_IN_REVIEWS }) => {
                         </div>
                     )}
 
-                    <div className="mt-8">
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+                        <Link to="/testimonials" className="text-sm text-accent hover:underline underline-offset-4">
+                            Read these reviews in full
+                        </Link>
                         <a
                             href={GOOGLE_REVIEWS_URL}
                             target="_blank"
@@ -115,7 +119,7 @@ const ClientReviews = ({ reviews = BUILT_IN_REVIEWS }) => {
                     </div>
 
                     <p className="mt-4 text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
-                        Shared with permission. Reviews are the personal views of named clients.
+                        Shared with permission. Each review is one person&rsquo;s own view.
                     </p>
                 </div>
             </div>

@@ -110,6 +110,7 @@ export const ABOUT_MENU = {
 	links: [
 		{ to: '/about', label: 'About Andrew' },
 		{ to: '/approach', label: 'My approach' },
+		{ to: '/testimonials', label: 'Testimonials' },
 		{ to: '/modalities', label: 'Types of therapy' },
 		{ to: '/media', label: 'Media' },
 	],

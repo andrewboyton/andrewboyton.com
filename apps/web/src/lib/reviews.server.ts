@@ -5,17 +5,22 @@
  */
 import {
 	BUILT_IN_REVIEWS,
+	GOOGLE_RATING_TAB,
+	RATING_MAX_AGE_DAYS,
 	REVIEWS_REFRESH_SECONDS,
 	REVIEWS_SHEET_ID,
 	REVIEWS_SHEET_TAB,
+	type GoogleRating,
 	type Review,
 } from '@/config/reviews';
 import logger from '@/lib/logger.server';
-import { fetchSheetRows } from '@/lib/sheet-csv.server';
+import { byHeading, fetchSheetRows } from '@/lib/sheet-csv.server';
 
 let cache: { reviews: Review[]; at: number } | null = null;
 /** After a failed fetch, wait a minute before asking Google again. */
 let failedAt = 0;
+
+const unquote = (text: string) => text.replace(/^["“'‘]+|["”'’]+$/g, '').trim();
 
 /** Turns the Sheet's rows into reviews: Show = Yes and a Quote, sorted by Order. */
 export function rowsToReviews(rows: string[][]): Review[] {
@@ -33,7 +38,9 @@ export function rowsToReviews(rows: string[][]): Review[] {
 			return {
 				id: `${i}-${cell(row, 'name').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
 				// Quote marks are added by the page, so strip any typed into the Sheet.
-				quote: cell(row, 'quote').replace(/^["“'‘]+|["”'’]+$/g, '').trim(),
+				quote: unquote(cell(row, 'quote')),
+				full: unquote(cell(row, 'full review') || cell(row, 'quote')),
+				heading: unquote(cell(row, 'heading')),
 				name: cell(row, 'name'),
 				about: cell(row, 'about'),
 				date: cell(row, 'date'),
@@ -67,4 +74,35 @@ export async function getReviews(): Promise<Review[]> {
 
 		return cache ? cache.reviews : BUILT_IN_REVIEWS;
 	}
+}
+
+/** Reads the "Google" tab. Anything missing, odd or out of date gives null, and the page leaves the rating out. */
+export function rowsToRating([header = [], row = []]: string[][], now = Date.now()): GoogleRating | null {
+	const cell = byHeading(header);
+	const rating = Number(cell(row, 'rating'));
+	const count = Number(cell(row, 'reviews'));
+	const checked = cell(row, 'checked');
+	const age = (now - Date.parse(checked)) / 86_400_000;
+
+	if (!(rating >= 1 && rating <= 5) || !Number.isInteger(count) || count < 1
+		|| !/^\d{4}-\d{2}-\d{2}$/.test(checked) || !(age <= RATING_MAX_AGE_DAYS)) {
+		return null;
+	}
+
+	return { rating: rating.toFixed(1), count, checked };
+}
+
+let ratingCache: { rating: GoogleRating | null; at: number } | null = null;
+
+export async function getGoogleRating(): Promise<GoogleRating | null> {
+	if (!ratingCache || Date.now() - ratingCache.at > REVIEWS_REFRESH_SECONDS * 1000) {
+		try {
+			ratingCache = { rating: rowsToRating(await fetchSheetRows(REVIEWS_SHEET_ID, GOOGLE_RATING_TAB)), at: Date.now() };
+		} catch (error) {
+			logger.warn(`Google rating unavailable, leaving it out: ${String(error)}`);
+			ratingCache = { rating: null, at: Date.now() };
+		}
+	}
+
+	return ratingCache.rating;
 }
