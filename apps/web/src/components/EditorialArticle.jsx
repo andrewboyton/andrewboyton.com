@@ -247,6 +247,7 @@ const DEFAULT_INVITE_BODY = (
  * @param {Array<{id: string, label: string}>} props.sections  Contents list.
  * @param {string} [props.inviteHeading]
  * @param {React.ReactNode} [props.inviteBody]
+ * @param {{label: string, to: string}} [props.service]  Matching service page, linked in the invitation.
  * @param {React.ReactNode} [props.closing]  Serif italic closing line.
  * @param {React.ReactNode} [props.notice]   Banner above the page (e.g. preview).
  */
@@ -275,12 +276,15 @@ const EditorialArticle = ({
 	titleAccent,
 	reflectQuestion,
 	further,
+	service,
 	children,
 }) => {
 	const dateLabel = formatDate(date);
 	if (faq?.length) sections = [...sections, { id: 'common-questions', label: 'Common questions' }];
 	const hasContents = sections.length > 1;
 	const magazine = variant === 'magazine';
+	// Individual therapy and couples counselling are always linked in the invitation.
+	const extraService = service && !['/individual-therapy', '/couples-counselling'].includes(service.to) ? service : null;
 
 	const authorBlock = (
 	<footer className="eggshells-author" aria-label="About the author">
@@ -457,7 +461,7 @@ const EditorialArticle = ({
 							</Link>
 						</div>
 						<p className="mt-6 text-[15px] text-foreground/80">
-							Or read about <Link to="/individual-therapy" className={articleLinkClass}>individual therapy</Link>, <Link to="/couples-counselling" className={articleLinkClass}>couples counselling</Link> and{' '}
+							Or read about {extraService && <><Link to={extraService.to} className={articleLinkClass}>{extraService.label}</Link>, </>}<Link to="/individual-therapy" className={articleLinkClass}>individual therapy</Link>, <Link to="/couples-counselling" className={articleLinkClass}>couples counselling</Link> and{' '}
 							<Link to="/fees" className={articleLinkClass}>fees</Link>, or <a href={CONTACT.whatsappHref} className={articleLinkClass} rel="noopener">message me on WhatsApp</a>.
 						</p>
 					</section>

@@ -11,7 +11,7 @@ const SECTIONS = [
         heading: 'Main Pages',
         links: [
             { to: '/', label: 'Home', desc: 'Counselling and psychotherapy in Leamington Spa and online.' },
-            { to: '/about', label: 'About Andrew', desc: (<>Andrew Boyton, <strong>Individual Member of BACP</strong> psychotherapist.</>) },
+            { to: '/about', label: 'About Andrew', desc: (<>Andrew Boyton, <strong>Individual Member of BACP</strong> and psychotherapist.</>) },
             { to: '/services', label: 'Counselling & Approach', desc: 'How Andrew works and the services offered to individuals and couples.' },
             { to: '/leamington-spa-counselling', label: 'Leamington Spa Counselling & Psychotherapy', desc: 'Face-to-face counselling and psychotherapy at 19 Binswood Street, Leamington Spa, and online for adults and couples.' },
             { to: '/counselling', label: 'Counselling', desc: 'Focused, short- to medium-term counselling in Leamington Spa and online with Andrew Boyton, Individual Member of BACP, for adults working through a difficult time or a particular problem.' },
@@ -47,21 +47,17 @@ const SECTIONS = [
             { to: '/insights', label: 'Insights', desc: 'Articles on therapy, relationships and taking the first step.' },
             { to: '/from-dating-to-relating', label: 'From Dating to Relating', desc: 'A relationship readiness masterclass for adults in their 40s and 50s, exploring the resilience and relational intelligence needed for healthier relationships.' },
             { to: '/faq', label: 'Frequently Asked Questions', desc: 'Common questions about counselling and getting started.' },
-            { to: '/insights/is-therapy-working', label: 'Is Therapy Working?', desc: 'How to tell whether therapy is helping you move in the right direction.' },
-            { to: '/insights/is-therapy-worth-the-investment', label: 'Is Therapy Worth the Investment?', desc: 'An honest look at the evidence, the value and the cost of counselling and psychotherapy.' },
-            { to: '/insights/touch-boundaries-and-contracts', label: 'Touch, Boundaries and Contracts in Therapy', desc: 'How touch, handshakes and boundaries are agreed in counselling, and why every form of contact is contracted.' },
-            { to: '/insights/key-things-to-include-when-disclosing-infidelity', label: 'Disclosing an Affair: What to Include', desc: 'A counsellor\'s guide to preparing an honest, complete disclosure of an affair, and what tends to help afterwards.' },
             { to: '/recommended-books', label: 'Recommended Reading', desc: 'A curated library of books Andrew recommends to therapy and counselling clients, with links to Amazon UK.' },
         ],
     },
 ];
 
-const SitemapPage = () => {
+const SitemapPage = ({ articles }) => {
     // Build a machine-readable ItemList of every public URL so search engines
     // and AI assistants can discover and reference the full site from one page.
     const staticUrls = SECTIONS.flatMap(s => s.links.map(l => l.to));
     const specialismUrls = SPECIALISMS.map(s => `/specialisms/${s.slug}`);
-    const allUrls = [...staticUrls, ...specialismUrls, '/sitemap'];
+    const allUrls = [...staticUrls, ...specialismUrls, ...articles.map(a => a.to), '/sitemap'];
 
     const itemListSchema = {
         '@context': 'https://schema.org',
@@ -138,6 +134,22 @@ const SitemapPage = () => {
                                     className="inline-flex items-center gap-1.5 text-sm text-foreground/75 hover:text-accent transition-colors"
                                 >
                                     {s.title}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Articles */}
+                    <div className="mt-16 pt-12 border-t border-border/60">
+                        <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Insights articles</p>
+                        <div className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                            {articles.map((a) => (
+                                <Link
+                                    key={a.to}
+                                    to={a.to}
+                                    className="inline-flex items-center gap-1.5 text-sm text-foreground/75 hover:text-accent transition-colors"
+                                >
+                                    {a.title}
                                 </Link>
                             ))}
                         </div>

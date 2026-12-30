@@ -7,6 +7,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		title: 'Counselling with Andrew Boyton | In Person & Online',
 		description:
 			'Focused, short- to medium-term counselling with Andrew Boyton, Individual Member of BACP, for adults going through a difficult time. In person or online.',
+		image: '/social/counselling.jpg',
 		path: '/counselling',
 	});
 }

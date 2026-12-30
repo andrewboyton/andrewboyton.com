@@ -179,7 +179,7 @@ const MediaPage = () => {
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20">
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Ethical boundaries</h2>
                     <p className="mt-5 text-foreground/70 leading-relaxed max-w-2xl">
-                        As a BACP member, I work within the BACP Ethical Framework. This means:
+                        As an Individual Member of BACP, I work within the BACP Ethical Framework. This means:
                     </p>
                     <ul className="mt-6 space-y-3 max-w-2xl">
                         {ETHICS.map((e) => (

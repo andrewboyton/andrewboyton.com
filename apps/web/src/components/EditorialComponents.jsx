@@ -152,12 +152,13 @@ export const Caption = ({ src, alt, children, width = 800, height = 1000 }) => (
 	</figure>
 );
 
-/** Further reading: three hand-picked articles, each { slug, why }. */
+/** Further reading: three hand-picked articles, each { slug, why } for a built-in article, or a full listing with a `why`. */
 export const FurtherReading = ({ items, heading = 'Further reading' }) => {
 	const picks = items
-		.map(({ slug, why }) => {
-			const a = BUILT_IN_ARTICLES.find(x => x.slug === slug);
-			return a ? { ...a, why } : null;
+		.map((item) => {
+			if (item.to) return item;
+			const a = BUILT_IN_ARTICLES.find(x => x.slug === item.slug);
+			return a ? { ...a, why: item.why } : null;
 		})
 		.filter(Boolean);
 

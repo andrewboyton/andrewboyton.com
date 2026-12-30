@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-const FEES = [{
+export const FEES = [{
   service: 'Free initial conversation: a 15-minute call, then a 30-minute session',
   fee: 'Free'
 }, {

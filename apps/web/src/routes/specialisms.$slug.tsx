@@ -15,6 +15,7 @@ export function meta({ matches, location, params }: Route.MetaArgs) {
 	return seo({ matches, location }, {
 		title: m.title,
 		description: m.description,
+		image: item ? `/social/specialism-${item.slug}.jpg` : undefined,
 		path: item ? `/specialisms/${item.slug}` : undefined,
 	});
 }

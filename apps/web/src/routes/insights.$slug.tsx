@@ -2,7 +2,9 @@ import type { Route } from './+types/insights.$slug';
 import { isRouteErrorResponse } from 'react-router';
 import { seo } from '@/lib/seo';
 import { pageTitle, clampDescription } from '@/lib/seo-text';
-import { getPost } from '@/lib/blog.server';
+import { getPost, getPublishedPosts } from '@/lib/blog.server';
+import { BUILT_IN_ARTICLES } from '@/config/blog';
+import { RELATED } from '@/config/related';
 import { SITE } from '@/config/site';
 import BlogPostPage from '@/components/BlogPostPage';
 import NotFoundPage from '@/components/NotFoundPage';
@@ -16,7 +18,17 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 	const { meta, post } = found;
 
-	return { meta, html: post.html, words: post.words };
+	const related = RELATED[meta.slug];
+	const listings = related ? [...(await getPublishedPosts()), ...BUILT_IN_ARTICLES] : [];
+	const further = (related?.further ?? []).flatMap(slug => {
+		const a = listings.find(p => p.slug === slug);
+
+		return a
+			? [{ slug: a.slug, to: a.to, title: a.title, why: a.summary, image: a.image, imageAlt: a.imageAlt, section: a.section, topic: a.topic }]
+			: [];
+	});
+
+	return { meta, html: post.html, words: post.words, further, service: related?.service };
 }
 
 export function meta({ matches, location, loaderData }: Route.MetaArgs) {
@@ -76,5 +88,5 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 }
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
-	return <BlogPostPage post={loaderData.meta} html={loaderData.html} words={loaderData.words} />;
+	return <BlogPostPage post={loaderData.meta} html={loaderData.html} words={loaderData.words} further={loaderData.further} service={loaderData.service} />;
 }

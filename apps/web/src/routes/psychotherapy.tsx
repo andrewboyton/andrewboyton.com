@@ -7,6 +7,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		title: 'Psychotherapy in Leamington Spa & Warwick | Andrew Boyton',
 		description:
 			'Psychotherapy in Leamington Spa with Andrew Boyton, Individual Member of BACP. Weekly, longer-term therapy face to face near Warwick and Kenilworth, or online.',
+		image: '/social/counselling.jpg',
 	});
 }
 

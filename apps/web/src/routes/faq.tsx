@@ -7,6 +7,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		title: 'FAQs About Counselling & Therapy | Andrew Boyton',
 		description:
 			'Common questions about counselling and psychotherapy with Andrew Boyton in Leamington Spa. Sessions, fees, confidentiality and getting started.',
+		image: '/social/therapy-space.jpg',
 	});
 }
 

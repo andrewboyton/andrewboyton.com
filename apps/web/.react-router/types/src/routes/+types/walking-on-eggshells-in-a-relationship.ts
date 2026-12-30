@@ -9,12 +9,12 @@ type Info = GetInfo<{
   module: Module
 }>
 
-type Matches = | [{
+type Matches = [{
   id: "root";
   module: typeof import("../../root.js");
 }, {
   id: "routes/walking-on-eggshells-in-a-relationship";
-  loaderData: Info["loaderData"];
+  module: typeof import("../walking-on-eggshells-in-a-relationship.js");
 }];
 
 type Annotations = GetAnnotations<Info & { module: Module, matches: Matches }>;

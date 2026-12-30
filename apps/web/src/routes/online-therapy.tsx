@@ -7,6 +7,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		title: 'Online Counselling & Psychotherapy (UK) | Andrew Boyton',
 		description:
 			'Online counselling and psychotherapy by video with Andrew Boyton, Individual Member of BACP. Available across the UK. Book a free initial conversation.',
+		image: '/social/counselling.jpg',
 	});
 }
 
