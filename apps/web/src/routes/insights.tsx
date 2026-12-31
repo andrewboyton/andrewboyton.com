@@ -2,6 +2,7 @@ import type { Route } from './+types/insights';
 import { seo } from '@/lib/seo';
 import { getPublishedPosts, sectionFrom } from '@/lib/blog.server';
 import { BUILT_IN_ARTICLES } from '@/config/blog';
+import { issuesFrom } from '@/lib/issues';
 import InsightsPage from '@/components/InsightsPage';
 
 /** Sheet posts have a topic but no section yet: map the topic to a magazine section. */
@@ -21,10 +22,14 @@ export async function loader({ request }: Route.LoaderArgs) {
 	}));
 	const posts = [...fromSheet, ...BUILT_IN_ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 
-	const wanted = new URL(request.url).searchParams.get('section');
+	const params = new URL(request.url).searchParams;
+	const wanted = params.get('section');
 	const section = wanted ? sectionFrom(wanted) || null : null;
 
-	return { posts, section };
+	const issues = issuesFrom(posts);
+	const issueId = issues.find(i => i.id === params.get('issue') && (!i.upcoming || i.letter.length > 0))?.id ?? null;
+
+	return { posts, section: issueId ? null : section, issues, issueId };
 }
 
 const SITE_URL = 'https://andrewboyton.com';
@@ -62,5 +67,5 @@ export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 }
 
 export default function Insights({ loaderData }: Route.ComponentProps) {
-	return <InsightsPage posts={loaderData.posts} section={loaderData.section} />;
+	return <InsightsPage posts={loaderData.posts} section={loaderData.section} issues={loaderData.issues} issueId={loaderData.issueId} />;
 }

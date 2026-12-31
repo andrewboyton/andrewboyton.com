@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import Img from '@/components/Img';
+import { IssueLetter, MagazineShelf, OpenIssue } from '@/components/InsightsShelf';
 import { INSIGHTS_SECTIONS } from '@/config/blog';
 
 /**
@@ -14,12 +15,6 @@ const SITE_URL = 'https://andrewboyton.com';
 
 /** The magazine's sections, in the order readers see them. */
 export const SECTIONS = INSIGHTS_SECTIONS;
-
-/**
- * The cover story: chosen by hand, not by date. A Sheet row with Cover = Yes
- * wins; otherwise this one leads.
- */
-const COVER_STORY = 'key-things-to-include-when-disclosing-infidelity';
 
 /** How many of the newest stories the "In this edition" index shows. */
 const CONTENTS_COUNT = 6;
@@ -36,9 +31,6 @@ const EDITORS_PICKS = [
 
 /** A line lifted word for word from an article, set as a full-width interruption. */
 const INTERSTITIAL = { quote: 'You don\u2019t have to feel better every week for something to be getting better.', slug: 'is-therapy-working' };
-
-/** The publication's edition line (Monocle / The Gentlewoman style folio). */
-const EDITION = 'Edition 01 \u00b7 Winter 2026';
 
 /** Series shown as collections on the front page. */
 const COLLECTIONS = [
@@ -62,24 +54,6 @@ const BREADCRUMB_SCHEMA = {
 };
 
 const sectionHref = s => `/insights?section=${encodeURIComponent(s)}#stories`;
-
-/**
- * Cover headline: a title with a colon is set as a headline and an italic deck,
- * and long titles get a smaller size, as on the articles. The words never change.
- */
-const coverTitle = (title = '') => {
-	const at = title.indexOf(': ');
-	if (at > 8 && at < title.length - 8) {
-		return (
-			<>
-				{title.slice(0, at + 1)}
-				<span className="mag-title-deck"> {title.slice(at + 2)}</span>
-			</>
-		);
-	}
-	return title;
-};
-const coverLength = (title = '') => (title.length > 64 ? 'ins-cover-title--xlong' : title.length > 40 ? 'ins-cover-title--long' : '');
 
 /** Card label: the section only, the same on every card. */
 const Meta = ({ post, light }) => <p className={`ins-meta ${light ? 'ins-meta--light' : ''}`}>{post.section || post.topic}</p>;
@@ -199,10 +173,14 @@ const Contents = ({ posts }) => (
 	</ol>
 );
 
-/** @param {{ posts?: (import('@/config/blog').BlogListing)[], section?: string | null }} props */
-const InsightsPage = ({ posts = [], section = null }) => {
-	const cover = !section && (posts.find(p => p.cover) || posts.find(p => p.slug === COVER_STORY) || posts[0]);
-	const picks = section
+/** @param {{ posts?: (import('@/config/blog').BlogListing)[], section?: string | null, issues?: (import('@/lib/issues').Issue)[], issueId?: string | null }} props */
+const InsightsPage = ({ posts = [], section = null, issues = [], issueId = null }) => {
+	const latest = issues.findLast(i => !i.upcoming);
+	const issue = issues.find(i => i.id === issueId) ?? null;
+	const shown = issue ?? latest;
+	const front = !section && !issue;
+	const cover = front && latest?.cover;
+	const picks = !front
 		? []
 		: EDITORS_PICKS.map(({ slug, why }) => {
 				const p = posts.find(x => x.slug === slug);
@@ -223,7 +201,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 			<header className="ins-masthead">
 				<div className="ins-folio ins-wrap" aria-hidden="true">
 					<span>Insights</span>
-					<span>{EDITION}</span>
+					<span>{shown ? `No. ${shown.number} \u00b7 ${shown.month} ${shown.year}` : ''}</span>
 					<span>andrewboyton.com</span>
 				</div>
 				<div className="ins-wrap">
@@ -244,7 +222,7 @@ const InsightsPage = ({ posts = [], section = null }) => {
 			<nav className="ins-sections" aria-label="Insights sections">
 				<ul className="ins-wrap">
 					<li>
-						<Link to="/insights#stories" aria-current={!section ? 'page' : undefined} className="no-underline">All stories</Link>
+						<Link to="/insights#stories" aria-current={front ? 'page' : undefined} className="no-underline">All stories</Link>
 					</li>
 					{sectionsWithStories.map((s, i) => (
 						<li key={s}>
@@ -257,58 +235,33 @@ const InsightsPage = ({ posts = [], section = null }) => {
 				</ul>
 			</nav>
 
-			{/* COVER STORY */}
-			{cover && (
-				<section className="ins-cover" aria-labelledby="cover-title">
-					<Link to={cover.to} className="ins-cover-link no-underline group">
-						<Img src={cover.image} alt={cover.imageAlt} width="1600" height="800" fetchPriority="high" decoding="async" sizes="100vw" className="ins-cover-img" />
-						<span className="ins-cover-text ins-wrap">
-							<span className="mag-labels">
-								<span>Cover story</span>
-								{cover.series && (
-									<>
-										<span aria-hidden="true" className="mag-labels-rule" />
-										<span>{cover.series}</span>
-									</>
-								)}
-							</span>
-							<span id="cover-title" className={`ins-cover-title ${coverLength(cover.title)}`}>{coverTitle(cover.title)}</span>
-							<span className="ins-cover-summary">{cover.summary}</span>
-							<span className="ins-cover-more">
-								{cover.minutes && (
-									<>
-										{cover.minutes} min read
-										<span aria-hidden="true" className="ins-dot" />
-									</>
-								)}
-								Read the story
-							</span>
-						</span>
-					</Link>
-				</section>
-			)}
+			{/* THE SHELF: every issue's cover, or one issue opened */}
+			{front && issues.length > 0 && <MagazineShelf issues={issues} />}
+			{issue && <OpenIssue issue={issue} issues={issues} />}
 
 			{/* FROM THE EDITOR + CONTENTS (front page only) */}
-			{!section && (
-				<section className="ins-letter" aria-labelledby="letter-heading">
+			{front && (
+				<section className="ins-letter" aria-label="Letter and contents">
 					<div className="ins-wrap ins-letter-grid">
-						<div className="ins-letter-body">
-							<p className="mag-panel-label">From the editor</p>
-							<h2 id="letter-heading" className="ins-letter-title">A note before you read</h2>
-							<p className="ins-letter-lede">
-								Most of what I write here starts in the therapy space, though none of it is about anyone in particular.
-							</p>
-							<p>
-								It comes from the questions people bring again and again: why love is harder than it looks, why honesty can feel so dangerous, and why change is so hard to see from the inside.
-							</p>
-							<p>
-								Insights is where I try to answer those questions properly. Slowly, without promises, and as honestly as I can. Some pieces are practical, and some are more reflective. They&rsquo;re not a substitute for talking to someone, but I hope they make that conversation a little easier to start.
-							</p>
-							<p className="ins-letter-sign">
-								Andrew Boyton
-								<span>Counsellor and psychotherapist, Leamington Spa</span>
-							</p>
-						</div>
+						{latest?.letter.length > 0 ? <IssueLetter issue={latest} /> : (
+							<div className="ins-letter-body">
+								<p className="mag-panel-label">From the editor</p>
+								<h2 id="letter-heading" className="ins-letter-title">A note before you read</h2>
+								<p className="ins-letter-lede">
+									Most of what I write here starts in the therapy space, though none of it is about anyone in particular.
+								</p>
+								<p>
+									It comes from the questions people bring again and again: why love is harder than it looks, why honesty can feel so dangerous, and why change is so hard to see from the inside.
+								</p>
+								<p>
+									Insights is where I try to answer those questions properly. Slowly, without promises, and as honestly as I can. Some pieces are practical, and some are more reflective. They&rsquo;re not a substitute for talking to someone, but I hope they make that conversation a little easier to start.
+								</p>
+								<p className="ins-letter-sign">
+									Andrew Boyton
+									<span>Counsellor and psychotherapist, Leamington Spa</span>
+								</p>
+							</div>
+						)}
 						<nav className="ins-contents" aria-labelledby="contents-heading">
 							<p className="mag-panel-label" id="contents-heading">In this edition</p>
 							<Contents posts={posts.slice(0, CONTENTS_COUNT)} />
@@ -322,29 +275,31 @@ const InsightsPage = ({ posts = [], section = null }) => {
 				</section>
 			)}
 
-			{/* STORIES */}
-			<section id="stories" className="ins-stories" aria-labelledby="stories-heading">
-				<div className="ins-wrap">
-					<div className="ins-section-head">
-						<p className="mag-panel-label">{section ? 'Section' : '01 \u00b7 Latest'}</p>
-						<h2 id="stories-heading" className="ins-h2">{section || 'Recent stories'}</h2>
+			{/* STORIES (an open issue has its index instead) */}
+			{!issue && (
+				<section id="stories" className="ins-stories" aria-labelledby="stories-heading">
+					<div className="ins-wrap">
+						<div className="ins-section-head">
+							<p className="mag-panel-label">{section ? 'Section' : '01 \u00b7 Latest'}</p>
+							<h2 id="stories-heading" className="ins-h2">{section || 'Recent stories'}</h2>
+						</div>
+						{!filtered.length && <p className="ins-empty">New writing for this section is on its way.</p>}
+						{filtered.length > 0 && section && <Stories posts={filtered} />}
+						{filtered.length > 0 && !section && (
+							<>
+								<Stories posts={filtered.slice(0, 5)} />
+								<Interstitial posts={posts} />
+								<Stories posts={filtered.slice(5, 10)} />
+								<PhotoBreak posts={posts} />
+								<Stories posts={filtered.slice(10)} />
+							</>
+						)}
 					</div>
-					{!filtered.length && <p className="ins-empty">New writing for this section is on its way.</p>}
-					{filtered.length > 0 && section && <Stories posts={filtered} />}
-					{filtered.length > 0 && !section && (
-						<>
-							<Stories posts={filtered.slice(0, 5)} />
-							<Interstitial posts={posts} />
-							<Stories posts={filtered.slice(5, 10)} />
-							<PhotoBreak posts={posts} />
-							<Stories posts={filtered.slice(10)} />
-						</>
-					)}
-				</div>
-			</section>
+				</section>
+			)}
 
 			{/* COLLECTIONS AND PICKS (front page only) */}
-			{!section && (
+			{front && (
 				<>
 					{collections.length > 0 && (
 					<section className="ins-collections" aria-labelledby="series-heading">
