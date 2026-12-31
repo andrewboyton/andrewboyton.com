@@ -17,7 +17,7 @@ export const FEES = [{
   service: 'Autism, ADHD and Anxiety Group (Wednesdays, 7–9pm, in person)',
   fee: '£50 / 2 Hours'
 }, {
-  service: 'Emergency session',
+  service: 'Urgent session',
   fee: '£150 / 60 Minutes'
 }, {
   service: 'Mental Health MOT',
@@ -76,7 +76,8 @@ const FeesPage = () => {
                             </tbody>
                         </table>
                     </div>
-                    <p className="mt-4 text-xs text-muted-foreground">Weekend and emergency rates apply.</p>
+                    <p className="mt-4 text-xs text-muted-foreground">Weekend and urgent session rates apply.</p>
+                    <p className="mt-2 text-xs text-muted-foreground">An urgent session isn&rsquo;t a crisis service. If you or someone else is at risk, call 999, or Samaritans free on 116 123.</p>
                 </div>
             </section>
 
