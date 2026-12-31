@@ -594,8 +594,9 @@ li.text-accent.uppercase {
 	.ins-masthead-strap { @apply mt-6 inline-block border-y py-2 px-3 sm:px-4 text-[10px] sm:text-[12px] font-medium uppercase tracking-[0.18em] sm:tracking-[0.32em] whitespace-nowrap; border-color: var(--mag-gold); color: var(--mag-charcoal); }
 
 	.ins-sections { background: var(--mag-ivory); border-bottom: 1px solid var(--mag-taupe); }
-	.ins-sections ul { @apply flex gap-6 sm:gap-9 overflow-x-auto py-4 sm:justify-center; list-style: none; scrollbar-width: none; }
+	.ins-sections ul { @apply flex gap-6 lg:gap-8 overflow-x-auto py-4; justify-content: safe center; list-style: none; scrollbar-width: none; }
 	.ins-sections ul::-webkit-scrollbar { display: none; }
+	@media (max-width: 1279px) { .ins-sections-num { display: none; } }
 	.ins-sections a { @apply whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.2em] pb-1; color: var(--mag-charcoal); border-bottom: 1px solid transparent; }
 	.ins-sections a:hover { border-color: var(--mag-gold); }
 	.ins-sections a[aria-current='page'] { color: var(--mag-navy); border-color: var(--mag-navy); }
