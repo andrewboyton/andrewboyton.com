@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import Img from '@/components/Img';
 
-const HERO = '/kasia-hayward-intimacy-coach-associate-hero.webp';
+const HERO = '/kasia-hayward-intimacy-coach-associate-hero-seated.webp';
 
 // Built from Kasia's own bio (31 Dec 2026), made plainer at Andrew's request.
 // Facts must stay as she gave them; change only with her agreement.
@@ -48,9 +48,9 @@ const KasiaHaywardPage = () => (
                 src={HERO}
                 width="1600"
                 height="800"
-                alt="Kasia Hayward speaking into a microphone on a panel, in black and white"
+                alt="Kasia Hayward smiling, seated, in black and white"
                 fetchPriority="high"
-                className="h-[26rem] w-full object-cover object-[70%_center] sm:h-[32rem] lg:h-[36rem]"
+                className="h-[26rem] w-full object-cover object-[65%_30%] sm:h-[32rem] lg:h-[36rem]"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
             <div className="absolute inset-0 flex items-end">
@@ -119,10 +119,10 @@ const KasiaHaywardPage = () => (
             <figure className="mb-4">
                 {/* eslint-disable-next-line react/no-unknown-property */}
                 <Img
-                    src="/kasia-hayward-intimacy-coach-associate-seated.webp"
+                    src="/kasia-hayward-intimacy-coach-associate-speaking.webp"
                     width="900"
-                    height="1206"
-                    alt="Kasia Hayward sitting in an armchair, smiling, in black and white"
+                    height="1200"
+                    alt="Kasia Hayward speaking into a microphone on a panel, in black and white"
                     loading="lazy"
                     decoding="async"
                     className="aspect-[3/4] w-full max-w-md object-cover"
