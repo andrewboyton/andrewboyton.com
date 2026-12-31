@@ -18,7 +18,7 @@ export const BLOG_REFRESH_SECONDS = 300;
 export const BLOG_PATH = '/insights';
 
 /** Insights sections, in the order they appear on /insights. */
-export const INSIGHTS_SECTIONS = ['Relationships', 'Therapy', 'Emotional Wellbeing', 'Work Life', 'Personal Growth', 'Life Transitions'];
+export const INSIGHTS_SECTIONS = ['Relationships', 'Relational Intelligence', 'Therapy', 'Emotional Wellbeing', 'Work Life', 'Personal Growth', 'Life Transitions'];
 
 /** Earlier section names, still used in the Sheet and in old links. */
 export const RENAMED_SECTIONS: Record<string, string> = { 'work and performance': 'Work Life', psychology: 'Therapy' };

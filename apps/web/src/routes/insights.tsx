@@ -8,6 +8,7 @@ import InsightsPage from '@/components/InsightsPage';
 /** Sheet posts have a topic but no section yet: map the topic to a magazine section. */
 const SECTION_FOR_TOPIC: Record<string, string> = {
 	Couples: 'Relationships',
+	'The R-Model': 'Relational Intelligence',
 	'Couples and families': 'Relationships',
 	'Trauma and family': 'Emotional Wellbeing',
 	'Getting started': 'Therapy',
