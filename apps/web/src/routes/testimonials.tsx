@@ -1,7 +1,7 @@
 import type { Route } from './+types/testimonials';
 import { seo } from '@/lib/seo';
 import { breadcrumbs } from '@/lib/schema';
-import { getGoogleRating, getReviews } from '@/lib/reviews.server';
+import { getReviews } from '@/lib/reviews.server';
 import TestimonialsPage from '@/components/TestimonialsPage';
 
 export function meta({ matches, location }: Route.MetaArgs) {
@@ -14,13 +14,11 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	});
 }
 
-/** Approved reviews and the Google rating from Andrew's Sheet, rendered on the server. */
+/** Approved reviews from Andrew's Google Sheet, rendered on the server. */
 export async function loader() {
-	const [reviews, rating] = await Promise.all([getReviews(), getGoogleRating()]);
-
-	return { reviews, rating };
+	return { reviews: await getReviews() };
 }
 
 export default function Testimonials({ loaderData }: Route.ComponentProps) {
-	return <TestimonialsPage {...loaderData} />;
+	return <TestimonialsPage reviews={loaderData.reviews} />;
 }
