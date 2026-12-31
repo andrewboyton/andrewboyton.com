@@ -4,7 +4,7 @@ import { Menu, X, ChevronDown, Phone, MessageCircle } from 'lucide-react';
 import { QUALIFICATIONS } from '@/data';
 import { openCookiePreferences } from '@/lib/cookie-consent';
 import { CONTACT, ADDRESS } from '@/config/site';
-import { SERVICES_MENU, FEES_LINK, RESOURCES_MENU, ABOUT_MENU, trackNav } from '@/config/navigation';
+import { SERVICES_MENU, FEES_LINK, BLOG_LINK, ABOUT_MENU, trackNav } from '@/config/navigation';
 import Img from '@/components/Img';
 
 const topLinkClass = ({ isActive }) => `flex items-center gap-1 text-[14px] tracking-wide transition-colors ${isActive ? 'text-accent' : 'text-primary-foreground/85 hover:text-primary-foreground'}`;
@@ -70,15 +70,15 @@ const Layout = ({
                             </div>
                         </div>
 
-                        <NavLink to={FEES_LINK.to} onClick={() => trackNav('header', FEES_LINK)} className={topLinkClass}>
-                            {FEES_LINK.label}
-                        </NavLink>
+                        {[FEES_LINK, BLOG_LINK].map(link => <NavLink key={link.to} to={link.to} onClick={() => trackNav('header', link)} className={topLinkClass}>
+                                {link.label}
+                            </NavLink>)}
 
-                        {[RESOURCES_MENU, ABOUT_MENU].map((menu, i) => <div key={menu.label} className="relative group">
+                        {[ABOUT_MENU].map(menu => <div key={menu.label} className="relative group">
                                 <NavLink to={menu.to} aria-haspopup="true" onClick={() => trackNav('header', menu)} className={topLinkClass}>
                                     {menu.label} <ChevronDown size={12} className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                                 </NavLink>
-                                <div className={`absolute top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all ${i === 0 ? 'left-1/2 -translate-x-1/2' : 'right-0'}`}>
+                                <div className="absolute top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all right-0">
                                     <ul className="w-56 border border-white/10 bg-primary shadow-xl rounded-sm p-1.5">
                                         {menu.links.map(link => <li key={link.label}>
                                                 <Link to={link.to} onClick={() => trackNav(menu.label.toLowerCase(), link)} className="block rounded-sm px-3 py-2 text-[14px] text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground transition-colors">
@@ -128,8 +128,8 @@ const Layout = ({
                                         </div>)}
                                 </div>
                             </details>
-                            <NavLink to={FEES_LINK.to} onClick={() => closeAndTrack('mobile', FEES_LINK)} className={mobileTopClass}>{FEES_LINK.label}</NavLink>
-                            {[RESOURCES_MENU, ABOUT_MENU].map(menu => <details key={menu.label} className="group/m">
+                            {[FEES_LINK, BLOG_LINK].map(link => <NavLink key={link.to} to={link.to} onClick={() => closeAndTrack('mobile', link)} className={mobileTopClass}>{link.label}</NavLink>)}
+                            {[ABOUT_MENU].map(menu => <details key={menu.label} className="group/m">
                                     <summary className={summaryClass}>
                                         {menu.label} <ChevronDown size={16} className="transition-transform group-open/m:rotate-180" />
                                     </summary>
@@ -169,9 +169,9 @@ const Layout = ({
                         </ul>
                     </div>
                     <div>
-                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Resources and about</p>
+                        <p className="text-[10px] uppercase tracking-widest text-primary-foreground/70 mb-4">Blog and about</p>
                         <ul className="space-y-2.5 text-sm">
-                            {[...RESOURCES_MENU.links, ...ABOUT_MENU.links, { to: '/contact', label: 'Contact' }].map(link => <li key={link.label}>
+                            {[BLOG_LINK, ...ABOUT_MENU.links, { to: '/contact', label: 'Contact' }].map(link => <li key={link.label}>
                                     <Link to={link.to} className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">{link.label}</Link>
                                 </li>)}
                         </ul>
