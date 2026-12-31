@@ -27,8 +27,9 @@ export default function LocalArea({ online = false }) {
 					<span>{ADDRESS.lineWithRoom}</span>
 				</p>
 				<p className="mt-4 text-foreground/75 leading-relaxed">
-					The practice is easy to reach from Warwick, Kenilworth and Whitnash. If you live further away, or
-					would rather meet from home, sessions are also available online anywhere in the UK.
+					The practice is easy to reach from Warwick, Kenilworth, Coventry, Stratford-upon-Avon, Rugby
+					and Solihull, and clients come from towns up to about 20 miles away. If you live further away,
+					or would rather meet from home, sessions are also available online anywhere in the UK.
 				</p>
 				<div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
 					<Link to="/leamington-spa-counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80">

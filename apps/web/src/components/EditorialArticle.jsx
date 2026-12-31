@@ -450,7 +450,7 @@ const EditorialArticle = ({
 						</h2>
 						{inviteBody}
 						<p className="text-[16px] text-foreground/80">
-							I work with individuals and couples, face to face at {ADDRESS.lineWithRoom}, easy to reach from Warwick, Kenilworth and Whitnash, and online across the UK (more on <Link to="/leamington-spa-counselling" className={articleLinkClass}>counselling in Leamington Spa</Link>). The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day.
+							I work with individuals and couples, face to face at {ADDRESS.lineWithRoom}, easy to reach from Warwick, Kenilworth, Coventry, Stratford-upon-Avon, Rugby and Solihull, and online across the UK (more on <Link to="/leamington-spa-counselling" className={articleLinkClass}>counselling in Leamington Spa</Link>). The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day.
 						</p>
 						<div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
 							<Link to="/services" className="site-btn eggshells-button">

@@ -2,8 +2,9 @@ import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin, Video, Shield, Phone, Calendar, Mail, CheckCircle } from 'lucide-react';
 import { IMAGES, SPECIALISMS } from '@/data';
-import { CONTACT, ADDRESS } from '@/config/site';
+import { CONTACT, ADDRESS, TOWN_GROUPS } from '@/config/site';
 import Img from '@/components/Img';
+
 
 const PHONE_TEL = CONTACT.phone;
 const PHONE_DISPLAY = CONTACT.phoneDisplay;
@@ -164,7 +165,7 @@ const LeamingtonCounsellingPage = () => (
 			<div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[1fr_2fr] items-start">
 				<div>
 					<h2 className="font-serif text-3xl sm:text-4xl text-primary-foreground leading-[1.1]">
-						Also serving Warwick and Kenilworth
+						Clients travel from across Warwickshire and beyond
 					</h2>
 					<div className="w-10 h-px bg-accent my-6" />
 					<p className="text-primary-foreground/60 leading-relaxed text-sm">
@@ -173,10 +174,20 @@ const LeamingtonCounsellingPage = () => (
 				</div>
 				<div className="text-primary-foreground/70 leading-relaxed">
 					<p>
-						Leamington Spa is well placed for clients travelling from across Warwickshire. The
-						practice is easily reached from Warwick and Kenilworth, and is also within easy
-						reach of the surrounding area, including Stratford-upon-Avon and Rugby.
+						Leamington Spa is well placed for clients travelling from across Warwickshire and
+						the neighbouring counties. People come to the practice from the major towns within
+						about 20 miles.
 					</p>
+					<div className="mt-6 grid gap-6 sm:grid-cols-2">
+						{TOWN_GROUPS.map(group => (
+							<div key={group.label}>
+								<h3 className="text-[11px] uppercase tracking-[0.24em] text-accent mb-3">{group.label}</h3>
+								<ul className="space-y-1.5 text-primary-foreground/80">
+									{group.towns.map(town => <li key={town}>{town}</li>)}
+								</ul>
+							</div>
+						))}
+					</div>
 					<p className="mt-4">
 						If you are travelling from further afield, or would simply prefer to meet from
 						home,{' '}
