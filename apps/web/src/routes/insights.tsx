@@ -9,14 +9,14 @@ const SECTION_FOR_TOPIC: Record<string, string> = {
 	Couples: 'Relationships',
 	'Couples and families': 'Relationships',
 	'Trauma and family': 'Emotional Wellbeing',
-	'Getting started': 'Psychology',
-	'How therapy works': 'Psychology',
+	'Getting started': 'Therapy',
+	'How therapy works': 'Therapy',
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
 	const fromSheet = (await getPublishedPosts()).map(({ docId, preview, ...listing }) => ({
 		...listing,
-		section: listing.section || SECTION_FOR_TOPIC[listing.topic] || 'Psychology',
+		section: listing.section || SECTION_FOR_TOPIC[listing.topic] || 'Therapy',
 	}));
 	const posts = [...fromSheet, ...BUILT_IN_ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 

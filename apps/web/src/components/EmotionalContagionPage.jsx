@@ -39,7 +39,7 @@ const EmotionalContagionPage = () => (
 		subtitle={ARTICLE.subtitle}
 		variant="magazine"
 		opening="intellectual"
-		kicker="Psychology"
+		kicker="Therapy"
 		series="The Emotional Landscape"
 		titleAccent="someone else’s mood?"
 		further={[
