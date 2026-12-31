@@ -44,7 +44,7 @@ const TouchBoundariesPage = () => (
 		subtitle={ARTICLE.subtitle}
 		variant="magazine"
 		opening="intellectual"
-		kicker="Psychology"
+		kicker="Therapy"
 		series="From the Therapy Space"
 		titleAccent="contracts"
 		further={[

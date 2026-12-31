@@ -43,7 +43,7 @@ const IsTherapyWorthItPage = () => (
 		variant="magazine"
 		opening="intellectual"
 		titleAccent="worth the investment?"
-		kicker="Psychology"
+		kicker="Therapy"
 		series="From the Therapy Space"
 		minutes={ARTICLE.minutes}
 		date={ARTICLE.date}

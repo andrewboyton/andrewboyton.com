@@ -18,10 +18,10 @@ export const BLOG_REFRESH_SECONDS = 300;
 export const BLOG_PATH = '/insights';
 
 /** Insights sections, in the order they appear on /insights. */
-export const INSIGHTS_SECTIONS = ['Relationships', 'Psychology', 'Emotional Wellbeing', 'Work Life', 'Personal Growth', 'Life Transitions'];
+export const INSIGHTS_SECTIONS = ['Relationships', 'Therapy', 'Emotional Wellbeing', 'Work Life', 'Personal Growth', 'Life Transitions'];
 
 /** Earlier section names, still used in the Sheet and in old links. */
-export const RENAMED_SECTIONS: Record<string, string> = { 'work and performance': 'Work Life' };
+export const RENAMED_SECTIONS: Record<string, string> = { 'work and performance': 'Work Life', psychology: 'Therapy' };
 
 export const INSIGHTS_OPENINGS = ['cinematic', 'intellectual', 'reflective', 'immersive'] as const;
 export type InsightsOpening = (typeof INSIGHTS_OPENINGS)[number];
@@ -80,7 +80,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'emotional-contagion-relationships-leamington-spa',
-		section: 'Psychology',
+		section: 'Therapy',
 		series: 'The Emotional Landscape',
 		minutes: 8,
 		to: '/insights/emotional-contagion-relationships-leamington-spa',
@@ -119,7 +119,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'is-therapy-worth-the-investment',
-		section: 'Psychology',
+		section: 'Therapy',
 		series: 'From the Therapy Space',
 		minutes: 5,
 		to: '/insights/is-therapy-worth-the-investment',
@@ -132,7 +132,7 @@ export const BUILT_IN_ARTICLES: BlogListing[] = [
 	},
 	{
 		slug: 'touch-boundaries-and-contracts',
-		section: 'Psychology',
+		section: 'Therapy',
 		series: 'From the Therapy Space',
 		minutes: 14,
 		to: '/insights/touch-boundaries-and-contracts',
