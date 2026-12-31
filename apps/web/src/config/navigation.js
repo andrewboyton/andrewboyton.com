@@ -104,6 +104,7 @@ export const ABOUT_MENU = {
 		{ to: '/about', label: 'About Andrew' },
 		{ to: '/approach', label: 'My approach' },
 		{ to: '/testimonials', label: 'Testimonials' },
+		{ to: '/associates', label: 'Associates' },
 		{ to: '/modalities', label: 'Types of therapy' },
 		{ to: '/faq', label: 'FAQs' },
 		{ to: '/recommended-books', label: 'Recommended books' },

@@ -39,6 +39,7 @@ const STATIC_PATHS = [
 	'/from-dating-to-relating',
 	'/fees',
 	'/testimonials',
+	'/associates',
 	'/media',
 	'/packages',
 	'/privacy',

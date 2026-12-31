@@ -19,6 +19,7 @@ const SECTIONS = [
             { to: '/contact', label: 'Contact & Book a Free Initial Conversation', desc: 'Send a confidential enquiry or arrange a free initial conversation by phone, email or form.' },
             { to: '/fees', label: 'Fees & Practical Information', desc: 'Session fees for counselling and psychotherapy, plus session length, payment, cancellations and availability.' },
             { to: '/testimonials', label: 'Testimonials', desc: 'What people have said on Google about working with Andrew, in their own words.' },
+            { to: '/associates', label: 'Associates', desc: 'Independent practitioners Andrew works alongside, each with their own practice.' },
             { to: '/media', label: 'Media Enquiries', desc: 'Information for journalists, producers and researchers seeking expert comment or interviews from Andrew Boyton.' },
             { to: '/packages', label: 'Couples in Chaos Programme', desc: 'An eight-session structured programme for couples facing rupture, lost trust or disconnection, in Leamington Spa and online.' },
         ],
