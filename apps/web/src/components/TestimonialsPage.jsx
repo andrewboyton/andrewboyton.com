@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, ExternalLink, Star } from 'lucide-react';
-import { GOOGLE_REVIEWS_URL } from '@/config/reviews';
+import { ArrowRight, Star } from 'lucide-react';
 import { IMAGES } from '@/data';
 import Img from '@/components/Img';
 import BookIntroBanner from '@/components/BookIntroBanner';
@@ -31,13 +30,6 @@ const Byline = ({ review }) => (
 );
 
 const paragraphs = (text) => text.split(/\n+/).map(p => p.trim()).filter(Boolean);
-
-const GoogleLink = ({ className = '', children }) => (
-    <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className={className}>
-        {children} <ExternalLink size={15} aria-hidden="true" />
-        <span className="sr-only">(opens in a new tab)</span>
-    </a>
-);
 
 /**
  * /testimonials: every review with Show = Yes, in the Sheet's Order, all in one layout.
@@ -96,12 +88,6 @@ const TestimonialsPage = ({ reviews }) => {
                     </figure>
                 ))}
             </section>
-
-            <div className="border-t border-border/70 px-6 py-12 text-center sm:px-10">
-                <GoogleLink className="site-btn border-primary text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-                    Read all reviews on Google
-                </GoogleLink>
-            </div>
 
             {/* Next steps */}
             <section className="border-t border-border/70" aria-labelledby="still-deciding">
