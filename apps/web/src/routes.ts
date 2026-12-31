@@ -43,6 +43,7 @@ export default [
 	route('from-dating-to-relating', 'routes/from-dating-to-relating.tsx'),
 	route('testimonials', 'routes/testimonials.tsx'),
 	route('associates', 'routes/associates.tsx'),
+	route('associates/kasia-hayward', 'routes/associates.kasia-hayward.tsx'),
 	route('fees', 'routes/fees.tsx'),
 	route('media', 'routes/media.tsx'),
 	route('packages', 'routes/packages.tsx'),

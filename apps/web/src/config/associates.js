@@ -11,9 +11,10 @@
  *            /kasia-hayward-intimacy-coach-associate-portrait.webp).
  *            With no photo, the frame shows their initials.
  *   website  Optional. Their own website, opened in a new tab.
+ *   page     Optional. Path of their own page on this site.
  */
 
-/** @typedef {{ slug: string, name: string, role: string, format: string, bio?: string, photo?: string, website?: string }} Associate */
+/** @typedef {{ slug: string, name: string, role: string, format: string, bio?: string, photo?: string, website?: string, page?: string }} Associate */
 
 /** @type {Associate[]} */
 export const ASSOCIATES = [
@@ -22,5 +23,8 @@ export const ASSOCIATES = [
 		name: 'Kasia Hayward',
 		role: 'Intimacy coach',
 		format: 'Online',
+		bio: 'Kasia has spent two decades in the business of people, consulting across industries, cultures and generations, with human behaviour and relationship-building at the heart of her career.',
+		photo: '/kasia-hayward-intimacy-coach-associate-portrait.webp',
+		page: '/associates/kasia-hayward',
 	},
 ];

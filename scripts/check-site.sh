@@ -24,7 +24,7 @@ pages=(
 	/specialisms/grief-and-loss /specialisms/identity-and-self-worth
 	/specialisms/leadership-and-organisational-culture /specialisms/neurodivergence-autism-adhd
 	/specialisms/personal-and-professional-transitions /specialisms/psychological-safety
-	/specialisms/trauma-and-post-traumatic-growth /testimonials /associates /sitemap.xml /robots.txt
+	/specialisms/trauma-and-post-traumatic-growth /testimonials /associates /associates/kasia-hayward /sitemap.xml /robots.txt
 )
 
 # old address|where it must redirect

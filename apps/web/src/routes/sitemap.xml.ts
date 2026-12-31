@@ -40,6 +40,7 @@ const STATIC_PATHS = [
 	'/fees',
 	'/testimonials',
 	'/associates',
+	'/associates/kasia-hayward',
 	'/media',
 	'/packages',
 	'/privacy',

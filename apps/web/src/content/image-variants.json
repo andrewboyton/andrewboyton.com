@@ -423,6 +423,35 @@
   ],
   "sizes": "(max-width: 1200px) 100vw, 1200px"
  },
- "/the-ripple-effect-bw-hero.webp": {"widths":[480,800,1600],"sizes":"(max-width: 1200px) 100vw, 1200px"},
- "/being-real-in-therapy-bw-hero.webp": {"widths":[480,800,1600],"sizes":"(max-width: 1200px) 100vw, 1200px"}
+ "/the-ripple-effect-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/being-real-in-therapy-bw-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "(max-width: 1200px) 100vw, 1200px"
+ },
+ "/kasia-hayward-intimacy-coach-associate-hero.webp": {
+  "widths": [
+   480,
+   800,
+   1600
+  ],
+  "sizes": "100vw"
+ },
+ "/kasia-hayward-intimacy-coach-associate-portrait.webp": {
+  "widths": [
+   480,
+   800
+  ],
+  "sizes": "(min-width: 640px) 16rem, 100vw"
+ }
 }
