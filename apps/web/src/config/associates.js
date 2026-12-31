@@ -23,7 +23,7 @@ export const ASSOCIATES = [
 		name: 'Kasia Hayward',
 		role: 'Intimacy coach',
 		format: 'Online',
-		bio: 'Kasia has spent two decades in the business of people, consulting across industries, cultures and generations, with human behaviour and relationship-building at the heart of her career.',
+		bio: 'Kasia offers private intimacy coaching online, for individuals and couples, from her own independent practice.',
 		photo: '/kasia-hayward-intimacy-coach-associate-portrait.webp',
 		page: '/associates/kasia-hayward',
 	},

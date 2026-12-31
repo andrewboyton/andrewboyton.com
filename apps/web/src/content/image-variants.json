@@ -453,5 +453,13 @@
    800
   ],
   "sizes": "(min-width: 640px) 16rem, 100vw"
+ },
+ "/kasia-hayward-intimacy-coach-associate-seated.webp": {
+  "widths": [
+   480,
+   800,
+   900
+  ],
+  "sizes": "(min-width: 1024px) 42rem, 100vw"
  }
 }
