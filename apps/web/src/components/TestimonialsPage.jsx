@@ -12,9 +12,6 @@ const NEXT_STEPS = [
     { to: '/faq', title: 'Common questions', text: 'Plain answers to what people ask before they start.' },
 ];
 
-const longDate = (iso) =>
-    new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-
 const Stars = ({ count, size = 16 }) =>
     count > 0 && (
         <div className="flex gap-0.5" role="img" aria-label={`${count} out of 5 stars`}>
@@ -43,15 +40,11 @@ const GoogleLink = ({ className = '', children }) => (
 );
 
 /**
- * /testimonials: the first review in the Sheet's Order with a long text leads
- * the page; the rest sit in two uneven columns, magazine style.
+ * /testimonials: every review with Show = Yes, in the Sheet's Order, all in one layout.
  *
- * @param {{ reviews: import('@/config/reviews').Review[], rating: import('@/config/reviews').GoogleRating | null }} props
+ * @param {{ reviews: import('@/config/reviews').Review[] }} props
  */
-const TestimonialsPage = ({ reviews, rating }) => {
-    const lead = reviews.find(r => r.full.length > 400) ?? reviews[0];
-    const rest = reviews.filter(r => r !== lead);
-
+const TestimonialsPage = ({ reviews }) => {
     return (
         <div className="bg-white">
             {/* Hero */}
@@ -64,22 +57,9 @@ const TestimonialsPage = ({ reviews, rating }) => {
                         </h1>
                         <div className="my-8 h-px w-12 bg-accent" />
                         <p className="max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-                            Choosing a therapist is hard when you&rsquo;ve never met them. These are the words of
-                            people who left me a review on Google.
+                            Choosing a therapist is hard when you&rsquo;ve never met them. Read some of the
+                            feedback I&rsquo;ve received from clients.
                         </p>
-                        {rating && (
-                            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span className="font-serif text-4xl leading-none lining-nums text-primary-foreground">{rating.rating}</span>
-                                <div>
-                                    <p className="text-sm text-primary-foreground">
-                                        out of 5, from {rating.count} {rating.count === 1 ? 'review' : 'reviews'} on Google
-                                    </p>
-                                    <p className="mt-0.5 text-xs text-primary-foreground/70">
-                                        Checked <time dateTime={rating.checked}>{longDate(rating.checked)}</time>
-                                    </p>
-                                </div>
-                            </div>
-                        )}
                         <div className="mt-10">
                             <Link to="/contact" className="site-btn bg-accent text-white transition-colors hover:bg-accent/85">
                                 Book a free initial conversation <ArrowRight size={16} aria-hidden="true" />
@@ -93,52 +73,29 @@ const TestimonialsPage = ({ reviews, rating }) => {
                 </div>
             </section>
 
-            {/* Lead review */}
-            <section aria-label={`Review by ${lead.name}`}>
-                <figure className="mx-auto grid max-w-[80rem] gap-10 px-6 py-20 sm:px-10 sm:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
-                    <div className="lg:sticky lg:top-28 lg:self-start">
-                        <span aria-hidden="true" className="block h-14 font-serif text-[8rem] leading-[0.8] text-accent">&ldquo;</span>
-                        <h2 className="font-serif text-5xl leading-[1.02] text-primary sm:text-6xl lg:text-7xl">
-                            {lead.heading || lead.name}
-                        </h2>
-                    </div>
-                    <div>
-                        <Stars count={lead.stars} size={20} />
-                        <blockquote className="mt-6 space-y-5 text-lg leading-relaxed text-foreground/85">
-                            {paragraphs(lead.full).map(p => <p key={p}>{p}</p>)}
-                        </blockquote>
-                        <Byline review={lead} />
-                    </div>
-                </figure>
-            </section>
-
-            {/* The other reviews */}
-            {rest.length > 0 && (
-                <section className="border-t border-border/70" aria-labelledby="more-reviews">
-                    <div className="mx-auto max-w-[80rem] px-6 py-20 sm:px-10 sm:py-24">
-                        <h2 id="more-reviews" className="font-serif text-4xl text-primary sm:text-5xl">More reviews</h2>
-                        <div className="mt-10 gap-6 md:columns-2">
-                            {rest.map((review, i) => (
-                                <figure
-                                    key={review.id}
-                                    className={`mb-6 break-inside-avoid border p-6 sm:p-10 ${i % 3 === 0 ? 'border-transparent bg-secondary/60' : 'border-border/70 bg-white'}`}
-                                >
-                                    <Stars count={review.stars} />
-                                    {review.heading && (
-                                        <h3 className="mt-5 font-serif text-3xl leading-tight text-primary sm:text-4xl">
-                                            &ldquo;{review.heading}&rdquo;
-                                        </h3>
-                                    )}
-                                    <blockquote className="mt-5 space-y-4 leading-relaxed text-foreground/85">
-                                        {paragraphs(review.full).map(p => <p key={p}>{p}</p>)}
-                                    </blockquote>
-                                    <Byline review={review} />
-                                </figure>
-                            ))}
+            {/* Every review in the same layout */}
+            <section aria-label="Reviews" className="divide-y divide-border/70">
+                {reviews.map(review => (
+                    <figure
+                        key={review.id}
+                        className="mx-auto grid max-w-[80rem] gap-8 px-6 py-14 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20"
+                    >
+                        <div>
+                            <span aria-hidden="true" className="block h-12 font-serif text-[7rem] leading-[0.8] text-accent">&ldquo;</span>
+                            <h2 className="font-serif text-4xl leading-[1.05] text-primary sm:text-5xl">
+                                {review.heading || review.name}
+                            </h2>
                         </div>
-                    </div>
-                </section>
-            )}
+                        <div>
+                            <Stars count={review.stars} />
+                            <blockquote className="mt-5 space-y-5 text-lg leading-relaxed text-foreground/85">
+                                {paragraphs(review.full).map(p => <p key={p}>{p}</p>)}
+                            </blockquote>
+                            <Byline review={review} />
+                        </div>
+                    </figure>
+                ))}
+            </section>
 
             {/* How these were chosen */}
             <section className="border-t border-border/70 bg-secondary/40" aria-labelledby="about-reviews">
