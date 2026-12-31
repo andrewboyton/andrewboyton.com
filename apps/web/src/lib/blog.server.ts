@@ -14,6 +14,7 @@ import {
 	BLOG_SHEET_TAB,
 	INSIGHTS_OPENINGS,
 	INSIGHTS_SECTIONS,
+	RENAMED_SECTIONS,
 	RESERVED_SLUGS,
 	type BlogPostMeta,
 	type InsightsOpening,
@@ -69,7 +70,7 @@ export function isoDate(value: string): string {
 /** The Sheet's optional Category, matched to an Insights section whatever its capitals; '' if it isn't one. */
 export function sectionFrom(value: string): string {
 	const v = value.trim().toLowerCase();
-	return INSIGHTS_SECTIONS.find(s => s.toLowerCase() === v) ?? '';
+	return INSIGHTS_SECTIONS.find(s => s.toLowerCase() === v) ?? RENAMED_SECTIONS[v] ?? '';
 }
 
 /** The Sheet's optional Opening; blank or unknown means reflective (brief v2). */

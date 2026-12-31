@@ -2,8 +2,8 @@
  * Site navigation, defined once and used by the desktop header, the mobile
  * menu and the footer in Layout.jsx.
  *
- * Structure (agreed with Andrew, 1 Dec 2026):
- *   Services ▾ · Fees · Resources ▾ · About ▾ · [Book a free initial conversation]
+ * Structure (agreed with Andrew, 31 Dec 2026):
+ *   Services ▾ · Fees · Blog · About ▾ · [Book a free initial conversation]
  *
  * Labels are sentence case. URLs never change here; only labels and grouping.
  */
@@ -94,15 +94,8 @@ export const SERVICES_MENU = {
 
 export const FEES_LINK = { to: '/fees', label: 'Fees' };
 
-export const RESOURCES_MENU = {
-	to: '/insights',
-	label: 'Resources',
-	links: [
-		{ to: '/insights', label: 'Insights' },
-		{ to: '/recommended-books', label: 'Recommended books' },
-		{ to: '/faq', label: 'FAQs' },
-	],
-};
+/** The menu says Blog; the page itself keeps its title, Insights. */
+export const BLOG_LINK = { to: '/insights', label: 'Blog' };
 
 export const ABOUT_MENU = {
 	to: '/about',
@@ -112,6 +105,8 @@ export const ABOUT_MENU = {
 		{ to: '/approach', label: 'My approach' },
 		{ to: '/testimonials', label: 'Testimonials' },
 		{ to: '/modalities', label: 'Types of therapy' },
+		{ to: '/faq', label: 'FAQs' },
+		{ to: '/recommended-books', label: 'Recommended books' },
 		{ to: '/media', label: 'Media' },
 	],
 };

@@ -1,7 +1,7 @@
 /**
  * The blog: articles written as Google Docs and listed in a Google Sheet
  * ("Blog posts - andrewboyton.com", tab "Posts"), plus the articles that are
- * built into the site. Both appear on /insights, which the menu calls "Insights".
+ * built into the site. Both appear on /insights, which the menu calls "Blog".
  *
  * Sheet columns (by heading): Show (Yes / Preview / No), Date, Title,
  * Web address, Summary, Google Doc link, Topic, Image URL, Image description.
@@ -18,7 +18,10 @@ export const BLOG_REFRESH_SECONDS = 300;
 export const BLOG_PATH = '/insights';
 
 /** Insights sections, in the order they appear on /insights. */
-export const INSIGHTS_SECTIONS = ['Relationships', 'Psychology', 'Emotional Wellbeing', 'Work and Performance', 'Personal Growth', 'Life Transitions'];
+export const INSIGHTS_SECTIONS = ['Relationships', 'Psychology', 'Emotional Wellbeing', 'Work Life', 'Personal Growth', 'Life Transitions'];
+
+/** Earlier section names, still used in the Sheet and in old links. */
+export const RENAMED_SECTIONS: Record<string, string> = { 'work and performance': 'Work Life' };
 
 export const INSIGHTS_OPENINGS = ['cinematic', 'intellectual', 'reflective', 'immersive'] as const;
 export type InsightsOpening = (typeof INSIGHTS_OPENINGS)[number];

@@ -1,8 +1,8 @@
 import type { Route } from './+types/insights';
 import { seo } from '@/lib/seo';
-import { getPublishedPosts } from '@/lib/blog.server';
+import { getPublishedPosts, sectionFrom } from '@/lib/blog.server';
 import { BUILT_IN_ARTICLES } from '@/config/blog';
-import InsightsPage, { SECTIONS } from '@/components/InsightsPage';
+import InsightsPage from '@/components/InsightsPage';
 
 /** Sheet posts have a topic but no section yet: map the topic to a magazine section. */
 const SECTION_FOR_TOPIC: Record<string, string> = {
@@ -21,7 +21,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 	const posts = [...fromSheet, ...BUILT_IN_ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 
 	const wanted = new URL(request.url).searchParams.get('section');
-	const section = wanted && SECTIONS.includes(wanted) ? wanted : null;
+	const section = wanted ? sectionFrom(wanted) || null : null;
 
 	return { posts, section };
 }
