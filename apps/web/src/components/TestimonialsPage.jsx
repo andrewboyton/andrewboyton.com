@@ -97,30 +97,14 @@ const TestimonialsPage = ({ reviews }) => {
                 ))}
             </section>
 
-            {/* How these were chosen */}
-            <section className="border-t border-border/70 bg-secondary/40" aria-labelledby="about-reviews">
-                <div className="mx-auto grid max-w-[80rem] gap-8 px-6 py-16 sm:px-10 sm:py-20 md:grid-cols-2 md:gap-16">
-                    <h2 id="about-reviews" className="font-serif text-4xl leading-tight text-primary">Read every review, not only these</h2>
-                    <div className="space-y-4 leading-relaxed text-foreground/80">
-                        <p>
-                            This page shows a selection, shared with permission. You can read every review on Google,
-                            including any I haven&rsquo;t included here.
-                        </p>
-                        <p>
-                            Each one is one person&rsquo;s own experience. Yours will be different, and I can&rsquo;t
-                            promise a particular result.
-                        </p>
-                        <p className="pt-2">
-                            <GoogleLink className="site-btn border-primary text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-                                Read all reviews on Google
-                            </GoogleLink>
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <div className="border-t border-border/70 px-6 py-12 text-center sm:px-10">
+                <GoogleLink className="site-btn border-primary text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
+                    Read all reviews on Google
+                </GoogleLink>
+            </div>
 
             {/* Next steps */}
-            <section aria-labelledby="still-deciding">
+            <section className="border-t border-border/70" aria-labelledby="still-deciding">
                 <div className="mx-auto max-w-[80rem] px-6 py-16 sm:px-10 sm:py-20">
                     <h2 id="still-deciding" className="font-serif text-4xl text-primary">Still deciding?</h2>
                     <ul className="mt-8 grid gap-6 md:grid-cols-3">
