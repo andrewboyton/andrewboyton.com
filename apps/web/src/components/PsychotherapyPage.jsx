@@ -11,6 +11,8 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion';
 import { CONTACT, POSTAL_ADDRESS, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
+import { faqId, faqSchema } from '@/lib/faq';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -111,11 +113,13 @@ const FAQS = [
     },
     {
         q: 'Can I have psychotherapy online?',
-        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online psychotherapy</Link> is available by video across the UK.</>)
+        a: (<>Yes. <Link to="/online-therapy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">Online psychotherapy</Link> is available by video across the UK.</>),
+        text: 'Yes. Online psychotherapy is available by video across the UK.'
     },
     {
         q: 'Should I choose counselling or psychotherapy?',
-        a: (<>If you are unsure, that is completely normal. Read about <Link to="/counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">counselling</Link>, or talk it through in your free initial consultation and we can decide together.</>)
+        a: (<>If you are unsure, that is completely normal. Read about <Link to="/counselling" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">counselling</Link>, or talk it through in your free initial conversation and we can decide together.</>),
+        text: 'If you are unsure, that is completely normal. Read about counselling, or talk it through in your free initial conversation and we can decide together.'
     }
 ];
 
@@ -124,20 +128,21 @@ const PsychotherapyPage = () => (
         <JsonLd>
             <script type="application/ld+json">{JSON.stringify(SERVICE_SCHEMA)}</script>
             <script type="application/ld+json">{JSON.stringify(BREADCRUMB_SCHEMA)}</script>
+            <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/psychotherapy'))}</script>
         </JsonLd>
 
         {/* HERO */}
         <section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
             <div className="absolute inset-0">
                 {/* eslint-disable-next-line react/no-unknown-property */}
-                <img src={IMAGES.counselling} alt="A psychotherapist in conversation with clients in a warmly lit therapy room in Leamington Spa, Warwickshire" width={1200} height={675} fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+                <Img src={IMAGES.counselling} alt="A psychotherapist in conversation with clients in a warmly lit therapy room in Leamington Spa, Warwickshire" width={1200} height={675} fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/40" />
             </div>
             <div className="relative mx-auto max-w-[90rem] px-6 sm:px-10 py-24 w-full">
                 <div className="max-w-2xl fade-up">
                     <p className="text-[11px] uppercase tracking-[0.32em] text-accent mb-6">Leamington Spa · Warwickshire</p>
                     <h1 className="font-serif text-[2.8rem] sm:text-[3.6rem] lg:text-[4.2rem] leading-[1.05] text-primary-foreground">
-                        Psychotherapy with Andrew Boyton
+                        Psychotherapy in Leamington Spa
                     </h1>
                     <div className="w-12 h-px bg-accent my-7" />
                     <p className="text-primary-foreground/75 leading-relaxed max-w-xl">
@@ -146,15 +151,15 @@ const PsychotherapyPage = () => (
                         Spa, close to Warwick and Kenilworth, or online across the UK.
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            Book a free chat
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
+                            Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.telHref} className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.telHref} className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors">
                             <Phone size={14} /> {CONTACT.phoneDisplay}
                         </a>
                     </div>
-                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
-                    <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within 24 hours.</p>
+                    <p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
+                    <p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
                 </div>
             </div>
         </section>
@@ -183,7 +188,7 @@ const PsychotherapyPage = () => (
                         that feels safe, so that change can be lasting rather than surface-level.
                     </p>
                 </div>
-                <div className="border border-border/70 bg-card p-8 sm:p-10">
+                <div className="border border-border/70 bg-card p-6 sm:p-10">
                     <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-5">In short</p>
                     <ul className="space-y-4">
                         {[
@@ -241,7 +246,7 @@ const PsychotherapyPage = () => (
                             repaired, change becomes possible.
                         </p>
                     </div>
-                    <div className="border border-white/15 bg-primary p-8 sm:p-10">
+                    <div className="border border-white/15 bg-primary p-6 sm:p-10">
                         <p className="text-[10px] uppercase tracking-widest text-primary-foreground/50 mb-5">What the R-Model helps us understand</p>
                         <ul className="space-y-4">
                             {[
@@ -285,9 +290,9 @@ const PsychotherapyPage = () => (
                         right words ready.
                     </p>
                 </div>
-                <ul className="grid gap-4 sm:grid-cols-2">
+                <ul className="grid gap-6 sm:grid-cols-2">
                     {SUITS.map((item) => (
-                        <li key={item} className="border border-border/60 bg-card px-6 py-6">
+                        <li key={item} className="border border-border/60 bg-card p-6">
                             <p className="text-sm leading-relaxed text-foreground/70">{item}</p>
                         </li>
                     ))}
@@ -295,7 +300,7 @@ const PsychotherapyPage = () => (
                 <p className="mt-8 text-sm text-muted-foreground">
                     If you are unsure whether psychotherapy or{' '}
                     <Link to="/counselling" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">shorter-term counselling</Link>
-                    {' '}is the better fit, we can talk it through in a free initial consultation and decide together.
+                    {' '}is the better fit, we can talk it through in a free initial conversation and decide together.
                 </p>
             </div>
         </section>
@@ -378,10 +383,10 @@ const PsychotherapyPage = () => (
                         available online across the UK.
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
-                        <Link to="/leamington-spa-counselling" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <Link to="/leamington-spa-counselling" className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <MapPin size={14} /> Counselling in Leamington Spa
                         </Link>
-                        <Link to="/online-therapy" className="inline-flex items-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <Link to="/online-therapy" className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <Video size={14} /> Online Counselling
                         </Link>
                     </div>
@@ -451,7 +456,7 @@ const PsychotherapyPage = () => (
                     {FAQS.map((item, idx) => {
                         const value = `psychotherapy-faq-${idx}`;
                         return (
-                            <AccordionItem key={value} value={value} className="border-b border-border/70">
+                            <AccordionItem key={value} value={value} id={faqId(item.q)} className="border-b border-border/70 scroll-mt-28">
                                 <AccordionTrigger className="text-left font-serif text-lg text-primary hover:no-underline py-5">
                                     {item.q}
                                 </AccordionTrigger>
@@ -471,7 +476,7 @@ const PsychotherapyPage = () => (
 
         {/* FEES */}
         <section className="bg-secondary border-t border-border/60">
-            <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[2fr_1fr] items-center">
+            <div className="mx-auto max-w-[80rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] items-center">
                 <div>
                     <div className="flex items-center gap-3 mb-6">
                         <span className="w-8 h-px bg-accent" />
@@ -480,11 +485,11 @@ const PsychotherapyPage = () => (
                     <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-[1.1] mb-4">Fees for psychotherapy</h2>
                     <p className="text-foreground/65 leading-relaxed max-w-2xl">
                         <span className="font-medium text-primary">Psychotherapy sessions are £75 per hour</span>. The initial
-                        consultation is free, and there is no obligation to continue. Current fees, session length,
+                        conversation is free, and there is no obligation to continue. Current fees, session length,
                         payment and cancellation details are on the fees page.
                     </p>
                 </div>
-                <Link to="/fees" className="inline-flex items-center justify-center gap-2 border border-primary/30 px-6 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                <Link to="/fees" className="site-btn lg:whitespace-nowrap border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                     See fees &amp; practical information <ArrowRight size={14} />
                 </Link>
             </div>
@@ -493,21 +498,21 @@ const PsychotherapyPage = () => (
         {/* CTA */}
         <section className="bg-background">
             <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24">
-                <div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
+                <div className="border border-border/70 bg-card p-6 py-10 sm:p-16 text-center">
                     <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
                     <h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
-                        Book a free chat
+                        Book a free initial conversation
                     </h2>
                     <p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
                         A first conversation is free and confidential: a chance to talk about what brings you and
                         see whether working together feels like the right fit. Send a message and I will reply
-                        personally, usually within 24 hours.
+                        personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                            <Calendar size={14} /> Book a free chat
+                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
+                            <Calendar size={14} /> Book a free initial conversation
                         </Link>
-                        <a href={CONTACT.mailtoHref} className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium">
+                        <a href={CONTACT.mailtoHref} className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">
                             <Mail size={14} /> Email Me
                         </a>
                     </div>

@@ -1,4 +1,6 @@
 import { Link } from 'react-router';
+import JsonLd from '@/components/JsonLd';
+import { faqSchema } from '@/lib/faq';
 
 const FAQS = [
   {
@@ -30,14 +32,17 @@ const FAQS = [
 export function WalkAndTalkFaq() {
   return (
     <section className="bg-secondary/40 border-t border-border/60">
+      <JsonLd>
+        <script type="application/ld+json">{JSON.stringify(faqSchema(FAQS, 'https://andrewboyton.com/walk-and-talk-therapy'))}</script>
+      </JsonLd>
       <div className="mx-auto max-w-[80rem] px-6 py-16 sm:px-10 sm:py-20">
         <div className="mb-10 max-w-2xl">
           <p className="mb-4 text-xs uppercase tracking-[0.25em] text-accent">Questions</p>
           <h2 className="font-serif text-4xl leading-tight text-primary sm:text-5xl">Questions about walk and talk therapy</h2>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {FAQS.map((item) => (
-            <div key={item.q} className="border border-border/60 bg-card p-7">
+            <div key={item.q} className="border border-border/60 bg-card p-6">
               <h3 className="font-serif text-xl leading-snug text-primary mb-3">{item.q}</h3>
               <p className="text-sm leading-relaxed text-foreground/70">{item.a}</p>
             </div>

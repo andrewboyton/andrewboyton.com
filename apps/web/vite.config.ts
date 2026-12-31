@@ -33,6 +33,19 @@ export default defineConfig({
 	},
 	// server.ts imports the server build for its Express app and realtime server, so that module is the SSR entry.
 	environments: {
+		// Every Lucide icon used on the site goes into one small "icons" file, instead of
+		// one file per icon (about 35 extra requests per visit before this).
+		client: {
+			build: {
+				rolldownOptions: {
+					output: {
+						advancedChunks: {
+							groups: [{ name: 'icons', test: /[\\/]node_modules[\\/]lucide-react[\\/]/ }],
+						},
+					},
+				},
+			},
+		},
 		ssr: {
 			build: {
 				rollupOptions: {

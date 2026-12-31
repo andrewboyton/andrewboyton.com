@@ -2,7 +2,9 @@ import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, MapPin, Video, Shield, Phone, Calendar, Mail, CheckCircle } from 'lucide-react';
 import { IMAGES, SPECIALISMS } from '@/data';
-import { CONTACT, ADDRESS } from '@/config/site';
+import { CONTACT, ADDRESS, TOWN_GROUPS } from '@/config/site';
+import Img from '@/components/Img';
+
 
 const PHONE_TEL = CONTACT.phone;
 const PHONE_DISPLAY = CONTACT.phoneDisplay;
@@ -29,8 +31,8 @@ const PRACTICAL_POINTS = [
 ];
 
 const GETTING_STARTED_STEPS = [
-	'A free 15-minute call to say hello, share a little of what is bringing you here, and find a time that works.',
-	'A free 30-minute introductory session, in person or online, to explore what you would like to work on and whether working together feels right.',
+	'A 15-minute call to say hello, share a little of what is bringing you here, and find a time that works.',
+	'A 30-minute session, in person or online, to explore what you would like to work on and whether working together feels right.',
 	'No obligation to continue. You take time to decide whether it feels like the right fit for you.',
 ];
 
@@ -40,7 +42,7 @@ const LeamingtonCounsellingPage = () => (
 		<section className="relative min-h-[92dvh] flex items-center bg-primary overflow-hidden">
 			<div className="absolute inset-0">
 				{/* eslint-disable-next-line react/no-unknown-property */}
-				<img
+				<Img
 					src={IMAGES.counselling}
 					width="1200"
 					height="675"
@@ -68,21 +70,21 @@ const LeamingtonCounsellingPage = () => (
 					<div className="mt-9 flex flex-wrap gap-4">
 						<Link
 							to="/contact"
-							className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+							className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
 						>
-							Book a free chat
+							Book a free initial conversation
 						</Link>
 						<a
 							href={`tel:${PHONE_TEL}`}
-							className="inline-flex items-center gap-2 border border-primary-foreground/30 px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:border-accent hover:text-accent transition-colors font-medium"
+							className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors"
 						>
 							<Phone size={14} /> {PHONE_DISPLAY}
 						</a>
 					</div>
 					<p className="mt-5 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">
-						Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.
+						Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.
 					</p>
-					<p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within 24 hours.</p>
+					<p className="mt-6 text-xs text-primary-foreground/55">Enquiries are usually answered within one working day.</p>
 				</div>
 			</div>
 		</section>
@@ -163,7 +165,7 @@ const LeamingtonCounsellingPage = () => (
 			<div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-20 grid gap-10 lg:grid-cols-[1fr_2fr] items-start">
 				<div>
 					<h2 className="font-serif text-3xl sm:text-4xl text-primary-foreground leading-[1.1]">
-						Also serving Warwick and Kenilworth
+						Clients travel from across Warwickshire and beyond
 					</h2>
 					<div className="w-10 h-px bg-accent my-6" />
 					<p className="text-primary-foreground/60 leading-relaxed text-sm">
@@ -172,10 +174,20 @@ const LeamingtonCounsellingPage = () => (
 				</div>
 				<div className="text-primary-foreground/70 leading-relaxed">
 					<p>
-						Leamington Spa is well placed for clients travelling from across Warwickshire. The
-						practice is easily reached from Warwick and Kenilworth, and is also within easy
-						reach of the surrounding area, including Stratford-upon-Avon and Rugby.
+						Leamington Spa is well placed for clients travelling from across Warwickshire and
+						the neighbouring counties. People come to the practice from the major towns within
+						about 20 miles.
 					</p>
+					<div className="mt-6 grid gap-6 sm:grid-cols-2">
+						{TOWN_GROUPS.map(group => (
+							<div key={group.label}>
+								<h3 className="text-[11px] uppercase tracking-[0.24em] text-accent mb-3">{group.label}</h3>
+								<ul className="space-y-1.5 text-primary-foreground/80">
+									{group.towns.map(town => <li key={town}>{town}</li>)}
+								</ul>
+							</div>
+						))}
+					</div>
 					<p className="mt-4">
 						If you are travelling from further afield, or would simply prefer to meet from
 						home,{' '}
@@ -207,12 +219,12 @@ const LeamingtonCounsellingPage = () => (
 						Explore the areas below, or get in touch if you are not sure where to start.
 					</p>
 				</div>
-				<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 					{SPECIALISMS.map((s) => (
 						<li key={s.slug}>
 							<Link
 								to={`/specialisms/${s.slug}`}
-								className="group flex h-full items-start justify-between gap-5 border border-border/60 bg-card px-6 py-6 hover:border-accent/60 transition-colors"
+								className="group flex h-full items-start justify-between gap-5 border border-border/60 bg-card p-6 hover:border-accent/60 transition-colors"
 							>
 								<div>
 									<h3 className="font-serif text-lg text-primary mb-2">{s.title}</h3>
@@ -247,15 +259,15 @@ const LeamingtonCounsellingPage = () => (
 						Taking the first step
 					</h2>
 					<p className="text-foreground/65 leading-relaxed max-w-2xl">
-						Therapy begins with an initial, low-pressure conversation to explore what brings
+						Therapy begins with a free initial conversation, a low-pressure chance to explore what brings
 						you to counselling and see if working together feels like the right fit. There is no
 						need to have everything worked out before we speak.
 					</p>
 					<Link
 						to="/contact"
-						className="mt-8 inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+						className="site-btn mt-8 bg-accent text-white hover:bg-accent/85 transition-colors"
 					>
-						Book a free chat <ArrowRight size={16} />
+						Book a free initial conversation <ArrowRight size={16} />
 					</Link>
 				</div>
 				<ul className="space-y-3 text-sm text-foreground/70">
@@ -272,26 +284,26 @@ const LeamingtonCounsellingPage = () => (
 		{/* FINAL CTA */}
 		<section className="bg-background">
 			<div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-24">
-				<div className="border border-border/70 bg-card p-10 sm:p-16 text-center">
+				<div className="border border-border/70 bg-card p-6 py-10 sm:p-16 text-center">
 					<p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Take the first step</p>
 					<h2 className="font-serif text-4xl sm:text-5xl text-primary leading-[1.1] mb-5">
 						Ready to take the next step?
 					</h2>
 					<p className="text-foreground/65 leading-relaxed max-w-xl mx-auto mb-10">
 						The hardest part is reaching out. Send a confidential message and I will get back
-						to you, usually within 24 hours, to arrange a free initial conversation about
+						to you, usually within one working day, to arrange a free initial conversation about
 						counselling or psychotherapy in Leamington Spa or online.
 					</p>
 					<div className="flex flex-wrap justify-center gap-4">
 						<Link
 							to="/contact"
-							className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+							className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
 						>
-							<Calendar size={14} /> Book a free chat
+							<Calendar size={14} /> Book a free initial conversation
 						</Link>
 						<a
 							href={`mailto:${EMAIL}`}
-							className="inline-flex items-center gap-2 border border-primary/30 px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors font-medium"
+							className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors"
 						>
 							<Mail size={14} /> Email Me
 						</a>

@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-const FEES = [{
-  service: 'Initial consultation: a 15-minute call, then a 30-minute session',
+export const FEES = [{
+  service: 'Free initial conversation: a 15-minute call, then a 30-minute session',
   fee: 'Free'
 }, {
   service: 'Individual session',
@@ -14,7 +14,10 @@ const FEES = [{
   service: 'Couples session (weekend)',
   fee: '£150 / 60 Minutes'
 }, {
-  service: 'Emergency session',
+  service: 'Autism, ADHD and Anxiety Group (Wednesdays, 7–9pm, in person)',
+  fee: '£50 / 2 Hours'
+}, {
+  service: 'Urgent session',
   fee: '£150 / 60 Minutes'
 }, {
   service: 'Mental Health MOT',
@@ -33,7 +36,7 @@ const FeesPage = () => {
                     <div className="w-12 h-px bg-accent my-7" />
                     <p className="text-primary-foreground/75 leading-relaxed max-w-xl">
                         A clear guide to session fees and the practical details of working together, in person at
-                        19 Binswood Street, Leamington Spa, or online across the UK. The initial consultation is
+                        19 Binswood Street, Leamington Spa, or online across the UK. The initial conversation is
                         always free, with no obligation to continue.
                     </p>
                 </div>
@@ -73,7 +76,8 @@ const FeesPage = () => {
                             </tbody>
                         </table>
                     </div>
-                    <p className="mt-4 text-xs text-muted-foreground">Weekend and emergency rates apply.</p>
+                    <p className="mt-4 text-xs text-muted-foreground">Weekend and urgent session rates apply.</p>
+                    <p className="mt-2 text-xs text-muted-foreground">An urgent session isn&rsquo;t a crisis service. If you or someone else is at risk, call 999, or Samaritans free on 116 123.</p>
                 </div>
             </section>
 
@@ -91,7 +95,7 @@ const FeesPage = () => {
                             <p className="mt-3 text-foreground/75 leading-relaxed">
                                 Sessions are usually weekly, at the same time each week, to give the work
                                 consistency and momentum. All sessions are 60 minutes. We will agree a rhythm
-                                that suits you during the initial consultation, and you are never locked into a
+                                that suits you during the initial conversation, and you are never locked into a
                                 fixed number of sessions.
                             </p>
                         </div>
@@ -144,11 +148,11 @@ const FeesPage = () => {
                     <div>
                         <p className="font-serif text-2xl text-primary-foreground">Questions about fees?</p>
                         <p className="text-sm text-primary-foreground/60 mt-1">
-                            The free initial consultation is the right place to talk it through.
+                            The free initial conversation is the right place to talk it through.
                         </p>
                     </div>
-                    <Link to="/contact" className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium">
-                        Book a free consultation <ArrowRight size={15} />
+                    <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
+                        Book a free initial conversation <ArrowRight size={15} />
                     </Link>
                 </div>
             </section>

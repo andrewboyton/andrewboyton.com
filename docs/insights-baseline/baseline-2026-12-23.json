@@ -1,0 +1,730 @@
+{
+ "/insights": {
+  "title": "Blog: Therapy & Relationships | Andrew Boyton",
+  "description": "Articles by Andrew Boyton, counsellor and psychotherapist in Leamington Spa: how therapy works, relationships, couples and taking the first step.",
+  "canonical": "http://localhost:3000/insights",
+  "og:title": "Blog: Therapy & Relationships | Andrew Boyton",
+  "og:description": "Articles by Andrew Boyton, counsellor and psychotherapist in Leamington Spa: how therapy works, relationships, couples and taking the first step.",
+  "og:image": null,
+  "h1": [
+   "Insights"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Insights",
+      "item": "https://andrewboyton.com/insights"
+     }
+    ]
+   }
+  ],
+  "visible_text": "Insights Edition 01 · Winter 2026 andrewboyton.com Andrew Boyton Counselling and psychotherapy Insights An intelligent perspective on the complexities of being human . Relationships. Wellbeing. Work. Life. All stories 01 Relationships 02 Psychology 03 Emotional Wellbeing Cover story Relationship Notes Disclosing an affair: what to include A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards. 7 min read Read the story From the editor A note before you read Most of what I write here starts in the consulting room, though none of it is about anyone in particular. It comes from the questions people bring again and again: why love is harder than it looks, why honesty can feel so dangerous, and why change is so hard to see from the inside. Insights is where I try to answer those questions properly. Slowly, without promises, and as honestly as I can. Some pieces are practical, and some are more reflective. They’re not a substitute for talking to someone, but I hope they make that conversation a little easier to start. Andrew Boyton Counsellor and psychotherapist, Leamington Spa In this edition 01 Psychology Is my therapy working? 7 min 02 Relationships The most complex thing two people ever build 9 min 03 Emotional Wellbeing Emotional contagion: are you carrying someone else’s mood? 8 min 04 Relationships Walking on eggshells in a relationship 10 min 05 Relationships Disclosing an affair: what to include 7 min 06 Psychology Is therapy worth the investment? 5 min 07 Psychology Touch, boundaries and contracts in therapy 14 min 01 · Latest Recent stories Psychology · 7 min read Is my therapy working? Why progress is so hard to see from the inside, the small signs that change is happening, and what to do if it isn’t. From the Consulting Room Relationships · 9 min read The most complex thing two people ever build Why love is harder than it looks, why that isn’t your fault, and how understanding what you build together can help. Modern Relationships You don’t have to feel better every week for something to be getting better. From Is my therapy working? Emotional Wellbeing · 8 min read Emotional contagion: are you carrying someone else’s mood? How moods travel through couples and families, a three-question self-check, and how to put down the moods that aren’t yours. The Emotional Landscape Relationships · 10 min read Walking on eggshells in a relationship When keeping the peace means losing yourself: why it happens, how it affects you, and how individual or couples therapy can help. Relationship Notes Psychology · 5 min read Is therapy worth the investment? An honest look at the evidence, the value and the cost of counselling and psychotherapy. From the Consulting Room Psychology · 14 min read Touch, boundaries and contracts in therapy How touch, handshakes and boundaries are agreed in counselling, and why every form of contact is contracted. From the Consulting Room 02 · Editorial series Read by series Relationship Notes Honest writing on what happens between two people, and what it takes to repair it. Walking on eggshells in a relationship 10 min Disclosing an affair: what to include 7 min From the Consulting Room How therapy really works: the questions people ask before, during and after. Is my therapy working? 7 min Is therapy worth the investment? 5 min Touch, boundaries and contracts in therapy 14 min 03 · Essential reading Editor’s picks 01 The most complex thing two people ever build The essay the rest of this publication grows out of. 02 Walking on eggshells in a relationship For anyone who rehearses what they say at home. 03 Is my therapy working? What progress looks like when it doesn’t feel like progress. More resources Recommended books Books and audiobooks Andrew recommends to counselling and psychotherapy clients. Types of therapy The therapeutic approaches Andrew draws on, explained in plain English. FAQs Common questions about counselling and getting started. Areas of support Explore specific areas of support These articles sit alongside Andrew's specialist areas of support. If you're navigating anxiety , working through addiction and recovery , or facing personal and professional transitions , you can read more about how Andrew approaches each one. Ready to take the next step? Start with a free initial conversation, in person or online. Book a free initial conversation"
+ },
+ "/insights/key-things-to-include-when-disclosing-infidelity": {
+  "title": "Disclosing an Affair: What to Include | Andrew Boyton",
+  "description": "Thinking of telling your partner about an affair? A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
+  "canonical": "http://localhost:3000/insights/key-things-to-include-when-disclosing-infidelity",
+  "og:title": "Disclosing an Affair: What to Include | Andrew Boyton",
+  "og:description": "Thinking of telling your partner about an affair? A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
+  "og:image": "http://localhost:3000/disclosing-an-affair-bw-hero.webp",
+  "h1": [
+   "Telling your partner about an affair"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Telling your partner about an affair",
+    "alternativeHeadline": "What to include, and how to prepare",
+    "description": "Thinking of telling your partner about an affair? A counsellor's guide to preparing an honest, complete disclosure, and what tends to help afterwards.",
+    "datePublished": "2026-11-19",
+    "image": "https://andrewboyton.com/disclosing-an-affair-bw-hero.webp",
+    "mainEntityOfPage": "https://andrewboyton.com/insights/key-things-to-include-when-disclosing-infidelity",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com/about",
+     "jobTitle": "Counsellor and Psychotherapist"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://andrewboyton.com/insights"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Telling your partner about an affair",
+      "item": "https://andrewboyton.com/insights/key-things-to-include-when-disclosing-infidelity"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://andrewboyton.com/insights/key-things-to-include-when-disclosing-infidelity",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Should I tell my partner I cheated?",
+      "url": "https://andrewboyton.com/insights/key-things-to-include-when-disclosing-infidelity#should-i-tell-my-partner-i-cheated",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Only you can decide, and it is worth deciding carefully rather than in a moment of guilt or panic. Secrets rarely stay secret, and finding out without being told often adds to the hurt. A counsellor can help you get clear about what you want to do, and why."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What should I include when telling my partner about an affair?",
+      "url": "https://andrewboyton.com/insights/key-things-to-include-when-disclosing-infidelity#what-should-i-include-when-telling-my-partner-about-an-affair",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Usually what happened, who with, when it started and ended, any sexual health risk, where things stand now, and anything connected to it, such as money spent or lies told to cover it. Be clear and honest, but not graphic."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Why should I tell the whole truth at once?",
+      "url": "https://andrewboyton.com/insights/key-things-to-include-when-disclosing-infidelity#why-should-i-tell-the-whole-truth-at-once",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Telling part of the truth now and the rest later, sometimes called “trickle truth”, means each new piece of information lands as a fresh shock and resets the clock on rebuilding trust."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can counselling help after an affair?",
+      "url": "https://andrewboyton.com/insights/key-things-to-include-when-disclosing-infidelity#can-counselling-help-after-an-affair",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Counselling can help you prepare for a disclosure, be with you both while it happens, or help you make sense of what comes next, whether that means rebuilding the relationship or parting with as much care as possible. It cannot promise a particular outcome."
+      }
+     }
+    ]
+   }
+  ],
+  "visible_text": "Home / Insights / Couples Relationships Relationship Notes Telling your partner about an affair What to include, and how to prepare Words by Andrew Boyton · 7 min read · 19 November 2026 In this article 1 Should I tell my partner I cheated? 2 Why disclosure is different from discovery 3 Tell the whole story, once 4 What a full disclosure usually covers 5 What to leave out 6 Preparing yourself 7 When you’re telling them 8 What helps afterwards 9 How counselling can help 10 Common questions If you’re reading this, you may be carrying something you haven’t yet said out loud. Perhaps you’ve had an affair, or a connection that crossed a line you both understood, and you’ve decided your partner needs to know. Or perhaps you’re still deciding. Choosing to tell is often the first honest step after a long stretch of hiding. How you tell matters too. This article is written mainly for the partner who has been unfaithful and is preparing to disclose. If you’re the partner who has been hurt, it may also help you understand what a full, honest disclosure can look like. It isn’t a script. Every relationship is different, and there’s no way to make this conversation painless. But some ways of telling make it easier to recover from than others. Should I tell my partner I cheated? Only you can make that decision, and it’s worth making carefully rather than in a moment of guilt or panic. Some things people weigh up: Secrets rarely stay secret. When a partner finds out on their own, through a message, a bank statement or a friend, the hurt is usually compounded by the sense that they were never going to be told. Keeping the secret often keeps a distance in the relationship, even when the affair has ended. Your partner may be making decisions about their life, health and future without information that directly affects them. If you’re unsure, talking it through with a counsellor first can help you get clear about what you want to do, and why. Why disclosure is different from discovery An important distinction Discovery When someone discovers an affair, they lose two things at once: the truth about what happened, and their belief that you would have told them. Disclosure A disclosure you choose, and prepare for, doesn’t take the pain away. It does give the relationship a different starting point, one where you’re beginning to act in a trustworthy way again. The guidance below applies to a physical or emotional affair, online relationships, and other serious betrayals such as hidden spending. Where the behaviour has been long-standing or compulsive, it’s wise to have professional support in place before disclosing. Choosing to tell is often the first honest step after a long stretch of hiding. Tell the whole story, once The key insight The most common mistake is telling part of the truth now and the rest later, or only when it’s found out. This is sometimes called “trickle truth” . Each new piece of information lands as a fresh shock and resets the clock on rebuilding trust. People usually hold things back to protect their partner, or themselves. In practice, partial honesty almost always costs more in the long run. Before you speak, ask yourself Is there anything I’m planning to leave out that they would later feel they had a right to know? What a full disclosure usually covers What happened. The nature and extent of it: emotional, physical, online, a single event or something ongoing. Who. Who the other person is and how you know them, especially if they’re part of your shared life. When, and for how long. When it started, when it ended, and roughly how often you were in contact. Where, in general terms. For example, whether it happened in your home or on trips you’d described differently. Health. Whether there has been any sexual health risk. Your partner’s health is not yours to keep private. Confidential testing is available through NHS sexual health services, and it’s worth arranging for yourself regardless. Where things stand now. Whether it’s over, whether you’ve had contact since, and how it was ended. What might come next. Whether you’re likely to see this person at work, socially or elsewhere. It’s far better for your partner to hear this now than to be caught off guard later. Anything connected to it. Money spent, lies told to cover it, and anyone else who already knows. What to leave out Be clear and honest, but not graphic. Sexual or sensory detail tends to create images that are very hard to let go of, and it rarely helps the person hearing it. In practice Avoid two opposite traps. Vague euphemisms (“we got close”) leave your partner guessing and can feel like more concealment. Minimising (“it didn’t mean anything”) tells them how to feel about something that’s theirs to make sense of. Plain, accurate language is kindest. If your partner asks for details you hadn’t planned to share, answer truthfully. It can help to check gently whether a particular detail will help them, and then respect their choice. Preparing yourself Write it down first. Anxiety makes people vague. Notes help you stay complete and accurate. Choose the time and place. Somewhere private and unhurried, with at least two to three hours free. Avoid the night before work, a family occasion, or a time when children are in the house. Think about safety. If there’s any risk of violence, or the relationship involves controlling behaviour, don’t disclose alone. Get professional support first. You can read more about abuse and coercive dynamics . Consider not doing it alone. Some couples choose to have the disclosure in a counselling session, where there is someone to help hold what follows. Individual sessions beforehand can help you prepare what you want to say. Where to get help now (UK) If you are in immediate danger, call 999 . Refuge’s National Domestic Abuse Helpline: 0808 2000 247 (free, 24 hours) · nationaldahelpline.org.uk Respect Men’s Advice Line: 0808 801 0327 · mensadviceline.org.uk Galop National LGBT+ Domestic Abuse Helpline: 0800 999 5428 · galop.org.uk When you’re telling them 01 Lead with the truth. A long preamble or explanation can feel like stalling, or like you’re building a defence. 02 Take responsibility. Say “I did this”, not “it just happened” or “things had been difficult between us”. There may well be context worth exploring later, ideally in counselling. At the moment of disclosure, it tends to sound like blame. 03 Apologise, without asking for forgiveness. A sincere apology acknowledges the hurt you’ve caused. Forgiveness, if it comes, belongs to your partner and can’t be requested on a timetable. 04 Expect strong reactions. Shock, anger, tears, numbness, wanting you to leave, wanting to know everything at once. These are normal responses to a serious hurt, not overreactions. Your part is to stay, listen, and not defend yourself. What helps afterwards Answer follow-up questions honestly, including the ones that get asked again and again. Repetition is often how people make sense of a shock. Don’t push for decisions. What’s said in the first few days often changes. Neither of you needs to decide the future of the relationship that night. Make sure they have support. Encourage them to talk to someone they trust. Offer them the option of their own counsellor, and let the choice be theirs. Get support for yourself. You may feel shame, grief, and sometimes relief. Having your own space to work through that helps you stay present for your partner, rather than collapsing or becoming defensive. Be consistent over time. Trust is rebuilt by what you do over months: openness, keeping your word, and staying with your partner’s hurt rather than asking them to move on. How counselling can help I work with couples and individuals after an affair, in person in Leamington Spa and online across the UK. I can help you prepare for a disclosure, be with you both while it happens, or help you make sense of what comes next. That might mean rebuilding the relationship, or it might mean parting with as much care as possible. Counselling can’t promise a particular outcome. What it can offer is a steady place where the hardest conversations can happen safely, and where both of you are heard. Sessions are 60 minutes and take place weekly, either at 19 Binswood Street in Leamington Spa or online. Getting started is simple: a free initial conversation (a 15-minute call, then a 30-minute session), with no obligation to continue. Common questions Should I tell my partner I cheated? Only you can decide, and it is worth deciding carefully rather than in a moment of guilt or panic. Secrets rarely stay secret, and finding out without being told often adds to the hurt. A counsellor can help you get clear about what you want to do, and why. What should I include when telling my partner about an affair? Usually what happened, who with, when it started and ended, any sexual health risk, where things stand now, and anything connected to it, such as money spent or lies told to cover it. Be clear and honest, but not graphic. Why should I tell the whole truth at once? Telling part of the truth now and the rest later, sometimes called “trickle truth”, means each new piece of information lands as a fresh shock and resets the clock on rebuilding trust. Can counselling help after an affair? Counselling can help you prepare for a disclosure, be with you both while it happens, or help you make sense of what comes next, whether that means rebuilding the relationship or parting with as much care as possible. It cannot promise a particular outcome. A closing thought Telling the truth won’t undo the hurt. It can be where rebuilding trust begins. What would it take to tell the whole truth once, and then stay for what follows? Further reading Couples Walking on eggshells in a relationship Read this if being honest at home has started to feel risky. Read the article Couples The most complex thing two people ever build Why relationships are so hard to repair, even when both people are trying. Read the article How therapy works Is my therapy working? What progress in therapy looks like when it doesn’t feel like progress. Read the article You don’t have to do this alone If you’re preparing to tell your partner about an affair, or making sense of what comes next, get in touch. We can take it from there, at a pace that feels right. I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day. Explore individual or couples therapy Get in touch Or read about individual therapy , couples counselling and fees , or message me on WhatsApp . Andrew Boyton Counsellor and Psychotherapist Helping individuals and couples find greater understanding, connection and wellbeing. Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005. About Andrew · Contact Andrew In this article 1 Should I tell my partner I cheated? 2 Why disclosure is different from discovery 3 Tell the whole story, once 4 What a full disclosure usually covers 5 What to leave out 6 Preparing yourself 7 When you’re telling them 8 What helps afterwards 9 How counselling can help 10 Common questions"
+ },
+ "/insights/walking-on-eggshells-in-a-relationship": {
+  "title": "Walking on Eggshells in a Relationship | Andrew Boyton",
+  "description": "Are you walking on eggshells in your relationship? Explore why it happens, how it affects you and how individual or couples therapy can help.",
+  "canonical": "http://localhost:3000/insights/walking-on-eggshells-in-a-relationship",
+  "og:title": "Walking on Eggshells in a Relationship | Andrew Boyton",
+  "og:description": "Are you walking on eggshells in your relationship? Explore why it happens, how it affects you and how individual or couples therapy can help.",
+  "og:image": "http://localhost:3000/walking-on-eggshells-bw-hero.webp",
+  "h1": [
+   "Walking on eggshells in a relationship"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Walking on eggshells in a relationship",
+    "alternativeHeadline": "When keeping the peace means losing yourself",
+    "description": "Are you walking on eggshells in your relationship? Explore why it happens, how it affects you and how individual or couples therapy can help.",
+    "datePublished": "2026-12-02",
+    "image": "https://andrewboyton.com/walking-on-eggshells-bw-hero.webp",
+    "mainEntityOfPage": "https://andrewboyton.com/insights/walking-on-eggshells-in-a-relationship",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com/about",
+     "jobTitle": "Counsellor and Psychotherapist"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://andrewboyton.com/insights"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Walking on eggshells in a relationship",
+      "item": "https://andrewboyton.com/insights/walking-on-eggshells-in-a-relationship"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://andrewboyton.com/insights/walking-on-eggshells-in-a-relationship",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What does walking on eggshells mean in a relationship?",
+      "url": "https://andrewboyton.com/insights/walking-on-eggshells-in-a-relationship#what-does-walking-on-eggshells-mean-in-a-relationship",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It means feeling that you have to watch what you say and do so that you don't upset your partner: rehearsing conversations, softening what you need, or saying “it's fine” when it isn't. Over time it can leave you less sure of your own feelings and judgement."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is walking on eggshells a sign of emotional abuse?",
+      "url": "https://andrewboyton.com/insights/walking-on-eggshells-in-a-relationship#is-walking-on-eggshells-a-sign-of-emotional-abuse",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Not always. It can grow out of a pattern that both partners are caught in. But if your partner frightens, threatens, humiliates or controls you, or punishes you for disagreeing, that is not simply a communication problem. It can be emotional abuse or coercive control, and your safety comes first."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can couples counselling help if we walk on eggshells around each other?",
+      "url": "https://andrewboyton.com/insights/walking-on-eggshells-in-a-relationship#can-couples-counselling-help-if-we-walk-on-eggshells-around-each-other",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It can help couples understand the pattern that has developed between them, communicate more honestly and find ways of repairing after conflict. Couples therapy is not always appropriate where there is coercive control; individual support and specialist domestic abuse advice come first."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What if my partner won't come to counselling?",
+      "url": "https://andrewboyton.com/insights/walking-on-eggshells-in-a-relationship#what-if-my-partner-wont-come-to-counselling",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "You can begin on your own. Individual therapy can help you understand why you have become so careful, recognise your own boundaries and think about what you need, without having to decide first whether to stay or leave."
+      }
+     }
+    ]
+   }
+  ],
+  "visible_text": "Home / Blog / Couples Relationship notes · 10 min read Walking on eggshells in a relationship When keeping the peace means losing yourself By Andrew Boyton · 2 December 2026 In this article 1 What does walking on eggshells mean? 2 How did we get here? 3 When does being careful become a problem? 4 What if I am the person people walk on eggshells around? 5 When is it more than a difficult relationship pattern? 6 How can therapy help? 7 What if my partner won’t come? 8 A relationship should have room for both of you 9 Common questions Have you ever found yourself rehearsing a conversation before you have it? Perhaps you want to tell your partner something has upset you. You know what you want to say, but you start wondering how they will take it. Will they get angry? Will they go quiet? Will they tell you that you are making a fuss about nothing? Will you end up apologising for bringing it up in the first place? So you change the wording. You soften it. You leave something out. You decide that perhaps now is not the right time. And then, quite possibly, you decide that tomorrow would be better. If this sounds familiar, you may be walking on eggshells. It is an expression we use quite casually, but the experience behind it can be anything but casual. It can be lonely, exhausting and confusing, particularly when the person you are trying not to upset is someone you love. Because here is the difficult thing about relationships: we can love someone very much and still feel frightened of their reactions. “ A relationship should be somewhere you can breathe. What does walking on eggshells mean? When we fall in love, we generally hope to find someone with whom we can be ourselves. We want to be known. We want to be understood. We want to be able to say what we think, share what we feel and have the occasional disagreement without wondering whether the relationship is about to fall apart. But sometimes, without quite noticing, we begin to manage the relationship rather than live in it. We watch our partner’s mood. We listen for a change in their voice. We notice whether they seem distant, irritated or preoccupied. We become rather good at predicting what might upset them. At first, this might seem like being thoughtful. We tell ourselves that we are being considerate, that we know our partner well, that we are choosing our battles. And sometimes we are. There is nothing wrong with being sensitive to another person’s feelings. In fact, it is one of the things that makes relationships possible. But there is a difference between being considerate and feeling responsible for keeping another person emotionally settled. Consideration says “I care about how this affects you.” Walking on eggshells says “I am afraid of what will happen if I get this wrong.” That is a very different experience. How did we get here? It is tempting to look for the person who started it. Perhaps one partner has become more critical. Perhaps the other has become more defensive. Perhaps there has been a betrayal, an argument that was never properly repaired, or years of small disappointments that have accumulated. Often, there is a story behind the pattern. A cycle that feeds itself One person may experience disagreement as rejection. They become upset, angry or withdrawn. The other person learns that expressing a concern can lead to a difficult experience. They begin to avoid raising things. The first person then feels shut out, unwanted or unimportant. They become more insistent, perhaps more critical. The other retreats further. Before long, both people may feel that they are the one trying to keep the relationship together. One is trying to get a response. The other is trying to prevent a reaction. Neither feels particularly understood. This is one of the things that can make relationship difficulties so bewildering. We can find ourselves doing things we never intended to do, in response to things we never quite understood. We may be trying to protect ourselves, while inadvertently making the relationship feel less safe for the other person. And the pattern can become more powerful than either of us. When does being careful become a problem? Perhaps you have stopped telling your partner when you are disappointed. Perhaps you have learnt to say “it’s fine” when it isn’t. Perhaps you have become very good at apologising, even when you are not sure what you have done. You might notice that you feel a sense of relief when your partner is in a good mood. You can relax a little. You can be yourself, at least for a while. Then something changes. A look. A comment. A silence. And you find yourself wondering what you have done. Over time, this can affect the way you see yourself. You may become less confident in your own judgement. You may find it difficult to know what you want. You may begin to question whether your feelings are reasonable, whether your needs are too much, or whether you are simply too sensitive. Sometimes the person walking on eggshells becomes so focused on the other person’s feelings that they lose touch with their own. It is worth asking yourself: What have I stopped saying because I am afraid of the response? What parts of myself have I learnt to hide in order to keep this relationship peaceful? These are not questions about blame. They are questions about what is happening to you. What if I am the person people walk on eggshells around? This is a difficult question to ask, and an important one. Perhaps you have noticed that your partner seems anxious around you. Perhaps they hesitate before telling you something. Perhaps they avoid certain subjects, or you find that they agree with you rather quickly. You may feel hurt by this. You may think they are being dishonest, distant or unwilling to communicate. But it might be worth considering whether they have learnt that being honest with you comes at a cost. When we feel hurt, frightened or rejected, we can sometimes react in ways that make it harder for the person we love to approach us. We might become defensive. We might raise our voice. We might withdraw affection or refuse to talk. We might insist that the other person explain themselves, while finding it difficult to listen to what they are saying. These reactions may have their own history. Perhaps we learnt them in our family, in earlier relationships, or through experiences that left us feeling unsafe. Understanding where a reaction comes from can be helpful. But understanding it does not mean that our partner should have to live with its consequences indefinitely. If someone is frightened of upsetting you, the most useful question may not be, “Why are they so sensitive?” It may be: “What happens when they tell me something I don’t want to hear?” That question can open a rather different conversation. When is it more than a difficult relationship pattern? We need to be careful here. Walking on eggshells can happen in relationships where both people are struggling, where conflict has become habitual and where both genuinely want things to change. But it can also be a sign of emotional abuse or coercive control. If your partner frightens you, threatens you, humiliates you, controls who you see, monitors your movements, restricts your independence or punishes you for disagreeing, this is not simply a communication problem. You may have become careful because you are trying to stay safe. You may know, from experience, what happens when you say no. You may have learnt that even a small disagreement can lead to intimidation, threats or retaliation. In these circumstances, the responsibility does not sit equally with both people. You are not responsible for preventing someone else’s abusive behaviour by becoming more careful, more accommodating or more understanding. If you feel unsafe, seek individual support and specialist domestic abuse advice. Couples therapy is not always appropriate where there is coercive control, and your safety must come first. You can read more about my work with abuse and coercive dynamics . Where to get help now (UK) If you are in immediate danger, call 999 . Refuge’s National Domestic Abuse Helpline: 0808 2000 247 (free, 24 hours) · nationaldahelpline.org.uk Respect Men’s Advice Line: 0808 801 0327 · mensadviceline.org.uk Galop National LGBT+ Domestic Abuse Helpline: 0800 999 5428 · galop.org.uk How can therapy help? Therapy gives us an opportunity to look at what is happening, rather than simply trying to get through the next argument. In couples counselling , we can begin to understand the pattern that has developed between you. We can explore what happens when one person feels criticised, and what happens when the other feels ignored. We can look at the experiences that make disagreement feel so threatening. We can begin to recognise the difference between expressing a need and making a demand, between taking space and withdrawing affection, between being hurt and making someone else responsible for repairing that hurt. And we can practise something that sounds simple but can be surprisingly difficult: listening to another person without immediately preparing our defence. Therapy can help couples develop a greater understanding of themselves and one another. It can help them recognise recurring patterns, communicate more honestly, establish boundaries and find ways of repairing the relationship after conflict. The aim is not to make you agree about everything. Nor is it to make one person responsible for keeping the other happy. The aim is to create enough emotional safety for both people to be themselves, while remaining connected. Sometimes this makes it possible to begin again. Sometimes it helps a couple recognise that they have reached the end of their relationship, and find a way of ending it with greater understanding and care. Therapy is not about persuading you to stay together at any cost. It is about helping you understand what is happening and what is possible. What if my partner won’t come? You can begin on your own. Individual therapy can help you understand why you have become so careful, what you have learnt to expect from relationships, and what you need in order to feel safe and connected. You might explore why you find it difficult to say no, why you feel responsible for another person’s emotions, or why you find yourself repeatedly choosing peace over honesty. You can begin to recognise your own boundaries, and explore what you want from a relationship, and what you might need to change. You do not have to wait for your partner to agree that there is a problem before you take your own experience seriously. And you do not have to arrive at therapy knowing whether you want to stay or leave. Sometimes clarity comes from having somewhere to think, feel and speak without having to manage another person’s response. A relationship should have room for both of you Perhaps the question is not whether we ever walk on eggshells. Most of us have moments when we are careful with someone we love. We all have things that hurt us, and we all have times when we find it difficult to hear what another person is saying. The question is whether carefulness has become a condition of belonging. Can you tell your partner that you are unhappy? Can you say no? Can you express a need that they may not immediately understand? Can you disagree without fearing that the relationship will be withdrawn from you? Can you remain yourself, even when your partner is upset? A relationship needs room for two people: two people with different histories, different feelings, different needs and different ways of seeing the world. The work of a relationship is not to make one person disappear so that the other can feel comfortable. It is to discover whether we can remain connected without losing ourselves. Common questions What does walking on eggshells mean in a relationship? It means feeling that you have to watch what you say and do so that you don't upset your partner: rehearsing conversations, softening what you need, or saying “it's fine” when it isn't. Over time it can leave you less sure of your own feelings and judgement. Is walking on eggshells a sign of emotional abuse? Not always. It can grow out of a pattern that both partners are caught in. But if your partner frightens, threatens, humiliates or controls you, or punishes you for disagreeing, that is not simply a communication problem. It can be emotional abuse or coercive control, and your safety comes first. Can couples counselling help if we walk on eggshells around each other? It can help couples understand the pattern that has developed between them, communicate more honestly and find ways of repairing after conflict. Couples therapy is not always appropriate where there is coercive control; individual support and specialist domestic abuse advice come first. What if my partner won't come to counselling? You can begin on your own. Individual therapy can help you understand why you have become so careful, recognise your own boundaries and think about what you need, without having to decide first whether to stay or leave. You don’t have to work this out alone If you recognise yourself in this article, whether as the person walking on eggshells or the person whose reactions have made a partner feel they must, therapy can provide a place to begin understanding what is happening. You do not need to arrive with all the answers. I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day. Explore individual or couples therapy Get in touch Or read about individual therapy , couples counselling and fees , or message me on WhatsApp . Because a relationship should be somewhere you can breathe. Somewhere you can speak. Somewhere you can belong. Not somewhere you are continually afraid of putting a foot wrong. Andrew Boyton Counsellor and Psychotherapist Helping individuals and couples find greater understanding, connection and wellbeing. Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005. About Andrew · Contact Andrew In this article 1 What does walking on eggshells mean? 2 How did we get here? 3 When does being careful become a problem? 4 What if I am the person people walk on eggshells around? 5 When is it more than a difficult relationship pattern? 6 How can therapy help? 7 What if my partner won’t come? 8 A relationship should have room for both of you 9 Common questions"
+ },
+ "/insights/the-most-complex-thing-two-people-ever-build": {
+  "title": "Why Relationships Are So Hard | Couples Counselling Leamington Spa",
+  "description": "Why do relationships feel so hard, even when both people are trying? A counsellor on why a relationship may be the most complex thing two people create, and how couples counselling can help.",
+  "canonical": "http://localhost:3000/insights/the-most-complex-thing-two-people-ever-build",
+  "og:title": "Why Relationships Are So Hard | Couples Counselling Leamington Spa",
+  "og:description": "Why do relationships feel so hard, even when both people are trying? A counsellor on why a relationship may be the most complex thing two people create, and how couples counselling can help.",
+  "og:image": "http://localhost:3000/the-most-complex-thing-two-people-ever-build-bw-hero.webp",
+  "h1": [
+   "The most complex thing two people ever build"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The most complex thing two people ever build",
+    "alternativeHeadline": "On why love is harder than it looks, and why that isn’t your fault",
+    "description": "Why do relationships feel so hard, even when both people are trying? A counsellor on why a relationship may be the most complex thing two people create, and how couples counselling can help.",
+    "datePublished": "2026-12-12",
+    "image": "https://andrewboyton.com/the-most-complex-thing-two-people-ever-build-bw-hero.webp",
+    "mainEntityOfPage": "https://andrewboyton.com/insights/the-most-complex-thing-two-people-ever-build",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com/about",
+     "jobTitle": "Counsellor and Psychotherapist"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://andrewboyton.com/insights"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The most complex thing two people ever build",
+      "item": "https://andrewboyton.com/insights/the-most-complex-thing-two-people-ever-build"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://andrewboyton.com/insights/the-most-complex-thing-two-people-ever-build",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Why are relationships so hard, even when both people are trying?",
+      "url": "https://andrewboyton.com/insights/the-most-complex-thing-two-people-ever-build#why-are-relationships-so-hard-even-when-both-people-are-trying",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Because a relationship is not simply one person plus another. Each of you brings your own history, needs and ways of protecting yourself, and those histories respond to each other moment by moment. The relationship that results belongs to neither of you alone, which is why two kind, willing people can still find themselves stuck in the same argument."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is it normal for couples to argue?",
+      "url": "https://andrewboyton.com/insights/the-most-complex-thing-two-people-ever-build#is-it-normal-for-couples-to-argue",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Every relationship has ruptures: the misread text, the forgotten promise, the comment that came out wrong. What seems to matter far more than whether you argue is whether you can come back afterwards and repair, with something as simple as acknowledging what happened and saying sorry."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What is the R-Model?",
+      "url": "https://andrewboyton.com/insights/the-most-complex-thing-two-people-ever-build#what-is-the-r-model",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "The R-Model is a framework Andrew Boyton developed for understanding relationships through three lenses: Self (what you bring), Other (how you see each other) and Relationship (the space between you, with a life of its own). You can read more at The Relationship Lab, therelationshiplab.co."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I come to counselling on my own if my partner will not come?",
+      "url": "https://andrewboyton.com/insights/the-most-complex-thing-two-people-ever-build#can-i-come-to-counselling-on-my-own-if-my-partner-will-not-come",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. When one person changes how they show up in a relationship, the whole pattern has to adjust. Individual counselling can help you understand what you bring into your relationships and what you need to feel safe and connected, in Leamington Spa or online anywhere in the UK."
+      }
+     }
+    ]
+   }
+  ],
+  "visible_text": "Home / Blog / Couples Relationship notes · 9 min read The most complex thing two people ever build On why love is harder than it looks, and why that isn’t your fault By Andrew Boyton · 12 December 2026 In this article 1 The relationship belongs to neither of you 2 Why it gets complicated so quickly 3 A relationship is never finished 4 A relationship is a life support system 5 Self, Other and the Relationship between 6 How couples counselling can help 7 What if my partner won’t come? 8 Common questions It’s a Tuesday evening. One of you says, “Did you remember to call your mum?” The other hears, “You always forget the things that matter.” Within ten minutes you’re arguing about something that happened in 2019, and neither of you can quite remember how you got there. Later, lying awake, you might wonder what’s wrong with you. Or, more likely, what’s wrong with them. I’d like to suggest a gentler possibility. Perhaps nothing is especially wrong with either of you. Perhaps you’re simply attempting one of the most difficult things human beings ever try to do. A relationship may be the most complex thing two or more people ever create together. We’re rarely told this. We’re told that love is natural, that the right person will make it easy, and that if it’s hard, we’ve chosen badly. It’s a cruel story, and it leaves a great many decent people feeling like failures. “ A relationship isn’t something you have. It’s something you build together, every day. The relationship belongs to neither of you We tend to speak of a relationship as something we have , like a car or a cold. But a relationship isn’t owned by either person. It lives in the space between you, and it has a character of its own. You might be patient with your friends and short with your partner. Your partner might be relaxed at work and anxious at home. Neither of you is being fake in either place. You’re each responding to something that only exists when the two of you are together. Each of us arrives carrying luggage we didn’t pack ourselves: the family we grew up in, the relationships that came before, the clever and not-so-clever ways we learnt to stay safe. Your partner arrives with theirs. And then the two sets of luggage start talking to each other. So when “Did you remember to call your mum?” turns into a row, it may not really be about the phone call. One person may have grown up in a house where forgetting meant you didn’t care. The other may have grown up in a house where questions were usually accusations. Two histories meet in a single sentence, and neither person sees the other’s history. They only see the reaction. Two people, at least four relationships It gets stranger. Between any two people there isn’t really one relationship. There’s how I experience you, how you experience me, how I imagine you see me, and how you imagine I see you. We are each living in a slightly different version of the same story, and we tend to assume our version is the only one. We usually find this out in an argument, when it turns out that the evening one of us remembers as lovely, the other remembers as the night they felt invisible. It can help to swap “Who’s right?” for a more curious question: “What was that like for you?” Not as a technique, but because you genuinely don’t know. Your partner’s experience of the relationship is real information, even when it doesn’t match yours. Why it gets complicated so quickly Add more people and the complexity doesn’t simply add up. It multiplies. Two people share one relationship. Three people share three. Four share six. Five share ten. Picture a Sunday lunch with two parents, three children and a grandparent. There are fifteen relationships around that table, each with its own history, its own in-jokes and its own unhealed bruises. A sharp word between two people can change the weather for everyone. No wonder family gatherings can be so exhausting, and no wonder the same is true of teams at work and families who have come together after separation. A relationship is never finished A house, once built, mostly stays built. A relationship is more like a garden. It’s made and remade every day, in every greeting at the door, every cup of tea, every apology, and every moment when one of you could have said something kind and didn’t. This sounds tiring, and sometimes it is. But it’s also the most hopeful thing about relationships. Nothing is fixed. A pattern that took years to form can begin to shift, because every interaction is a small chance to do it slightly differently. Ruptures are normal. Repair is what matters. We often imagine that a good relationship is one without arguments. It isn’t. Every relationship has ruptures: the misread text, the forgotten promise, the comment that came out wrong. What seems to matter far more is whether we can come back afterwards and repair. Repair doesn’t need to be grand. It can be as simple as: “I was sharp with you earlier. I think I was worried about something else. I’m sorry.” Saying it costs us a little pride. Not saying it tends to cost the relationship a great deal more. A relationship is a life support system We tend to treat relationships as a pleasant extra, the thing we fit around work and bills. But they’re more fundamental than that. From our first days we depend on other people to soothe us, feed us and help us make sense of the world. That need doesn’t disappear when we grow up; we just get better at pretending it has. Our relationships go on shaping how safe we feel, how we cope with stress and how we recover when life goes wrong. When a relationship is going well, we barely notice it holding us up. When it’s struggling, we notice it everywhere: in our sleep, our concentration, our patience with the children and our sense of who we are. So it deserves our attention. Not as an accessory to life, but as part of what keeps us alive to it. Self, Other and the Relationship between In my work I use a framework I developed called the R-Model. In plain terms, it asks you to look at any relationship in three ways: Self: what you bring with you. Your history, your needs, and the ways you’ve learnt to protect yourself. Other: how you see the other person, and how they see you, which may be quite different from how either of you sees yourselves. Relationship: the space between you, with a life of its own, built from trust, give and take, and the patterns you create together without quite meaning to. Looking through all three can take the heat out of things. Instead of “Whose fault is this?” the question becomes “What are we making together, and is it what we want?” You can read more about the R-Model at The Relationship Lab . Close, and still yourself A good relationship doesn’t ask either person to disappear. I call this symphysis, or connected autonomy: two people who remain fully themselves while growing something shared and alive between them. Neither swallowed up nor kept at arm’s length. Some questions to sit with What did I learn about love before I ever met this person? When I react strongly, how old do I feel? What might my partner be experiencing that I haven’t asked about? What are we building together, day by day, without quite meaning to? These aren’t questions about blame. They’re questions about understanding, and understanding is usually where change begins. How couples counselling can help It’s very hard to see a relationship clearly from the inside, in the same way that it’s hard to read the label on a jar while you’re inside it. In couples counselling , we can step outside for a while and look at the relationship itself, rather than going over who said what. Together we can: explore what each of you brings into the relationship from your own history; understand how differently you may be experiencing the same moments; notice the patterns that keep repeating, and what keeps them going; practise rupture and repair, so that arguments become something you can recover from rather than something you dread. The aim isn’t to decide who’s right. It’s to help you both understand what you’re creating together, and whether you can create something kinder and more sustainable. If arguments at home have started to feel frightening rather than frustrating, you may find Walking on eggshells in a relationship useful. If you ever feel unsafe, you can read about my work with abuse and coercive dynamics , or in an emergency call 999. What if my partner won’t come? You can start on your own. A relationship involves more than one person, but when one person changes how they show up, the whole pattern has to adjust. Individual counselling can help you understand what you bring into your relationships, why certain moments hit you so hard, and what you need to feel safe and connected. And that understanding comes with you into every relationship you have: with a partner, with family, with friends and at work. Common questions Why are relationships so hard, even when both people are trying? Because a relationship is not simply one person plus another. Each of you brings your own history, needs and ways of protecting yourself, and those histories respond to each other moment by moment. The relationship that results belongs to neither of you alone, which is why two kind, willing people can still find themselves stuck in the same argument. Is it normal for couples to argue? Yes. Every relationship has ruptures: the misread text, the forgotten promise, the comment that came out wrong. What seems to matter far more than whether you argue is whether you can come back afterwards and repair, with something as simple as acknowledging what happened and saying sorry. What is the R-Model? The R-Model is a framework Andrew Boyton developed for understanding relationships through three lenses: Self (what you bring), Other (how you see each other) and Relationship (the space between you, with a life of its own). You can read more at The Relationship Lab, therelationshiplab.co. Can I come to counselling on my own if my partner will not come? Yes. When one person changes how they show up in a relationship, the whole pattern has to adjust. Individual counselling can help you understand what you bring into your relationships and what you need to feel safe and connected, in Leamington Spa or online anywhere in the UK. If you recognise yourself in this Perhaps your relationship feels harder than it should. Perhaps you keep ending up in the same argument in different clothes. Perhaps you simply want to understand what’s happening between you. You don’t need to wait until everything has fallen apart. I offer couples counselling and individual counselling in Leamington Spa and online. The first step is a free initial conversation, with no obligation to continue. I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day. Explore individual or couples therapy Get in touch Or read about individual therapy , couples counselling and fees , or message me on WhatsApp . Love was never meant to be easy. It was meant to be worth it. Andrew Boyton Counsellor and Psychotherapist Helping individuals and couples find greater understanding, connection and wellbeing. Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005. About Andrew · Contact Andrew In this article 1 The relationship belongs to neither of you 2 Why it gets complicated so quickly 3 A relationship is never finished 4 A relationship is a life support system 5 Self, Other and the Relationship between 6 How couples counselling can help 7 What if my partner won’t come? 8 Common questions"
+ },
+ "/insights/emotional-contagion-relationships-leamington-spa": {
+  "title": "Emotional Contagion in Families | Leamington Spa Counselling",
+  "description": "Ever catch a partner or family member's bad mood? Discover how emotional contagion affects relationships and explore supportive counselling in Leamington Spa.",
+  "canonical": "http://localhost:3000/insights/emotional-contagion-relationships-leamington-spa",
+  "og:title": "Emotional Contagion in Families | Leamington Spa Counselling",
+  "og:description": "Ever catch a partner or family member's bad mood? Discover how emotional contagion affects relationships and explore supportive counselling in Leamington Spa.",
+  "og:image": "http://localhost:3000/emotional-contagion-bw-hero.webp",
+  "h1": [
+   "Emotional contagion: are you carrying someone else’s mood?"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Emotional contagion: are you carrying someone else’s mood?",
+    "alternativeHeadline": "How moods travel through couples and families, and how to put down the ones that aren’t yours",
+    "description": "Ever catch a partner or family member's bad mood? Discover how emotional contagion affects relationships and explore supportive counselling in Leamington Spa.",
+    "datePublished": "2026-12-04",
+    "image": "https://andrewboyton.com/emotional-contagion-bw-hero.webp",
+    "mainEntityOfPage": "https://andrewboyton.com/insights/emotional-contagion-relationships-leamington-spa",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com/about",
+     "jobTitle": "Counsellor and Psychotherapist"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://andrewboyton.com/insights"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Emotional contagion: are you carrying someone else’s mood?",
+      "item": "https://andrewboyton.com/insights/emotional-contagion-relationships-leamington-spa"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://andrewboyton.com/insights/emotional-contagion-relationships-leamington-spa",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is emotional contagion in a relationship?",
+      "url": "https://andrewboyton.com/insights/emotional-contagion-relationships-leamington-spa#what-is-emotional-contagion-in-a-relationship",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Emotional contagion is the subconscious process of mimicking and absorbing the feelings, posture, and tone of the people around you. In a relationship or family home, one person's stress, anxiety, or irritability can quickly ripple through the household, leaving everyone else feeling tense or exhausted without realising why."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Why do I absorb my partner's or family member's bad mood so easily?",
+      "url": "https://andrewboyton.com/insights/emotional-contagion-relationships-leamington-spa#why-do-i-absorb-my-partners-or-family-members-bad-mood-so-easily",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Humans are wired for empathy and social connection, which helps us bond with the people we love. However, if you naturally take on the role of peacemaker or feel responsible for keeping everyone happy, it is very easy to cross the line from supporting a loved one to absorbing their emotional weather as your own."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How can I stop catching other people's negative emotions at home?",
+      "url": "https://andrewboyton.com/insights/emotional-contagion-relationships-leamington-spa#how-can-i-stop-catching-other-peoples-negative-emotions-at-home",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Start by pausing for ten seconds when your mood shifts and asking, 'Did this feeling start with me, or did I pick it up from someone else?' Taking a brief breather, such as making a cup of tea in another room, slowing your breathing or consciously relaxing your shoulders, helps reset your nervous system so you can stay supportive without taking on their stress."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How can counselling in Leamington Spa help with family and relationship stress?",
+      "url": "https://andrewboyton.com/insights/emotional-contagion-relationships-leamington-spa#how-can-counselling-in-leamington-spa-help-with-family-and-relationship-stress",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Working with a qualified counsellor offers a calm, confidential space to untangle what belongs to you and what you are carrying for others. Through counselling in Leamington Spa, you can explore recurring relationship patterns, build healthier emotional boundaries, and feel more grounded at home."
+      }
+     }
+    ]
+   }
+  ],
+  "visible_text": "Home / Blog / Couples and families Relationship notes · 8 min read Emotional contagion: are you carrying someone else’s mood? How moods travel through couples and families, and how to put down the ones that aren’t yours By Andrew Boyton · 4 December 2026 In this article 1 What is emotional contagion? 2 Why the people we live with are the most contagious 3 How it shows up at home 4 The heavy rucksack: signs you are carrying a mood that isn’t yours 5 A quick self-check 6 Emotional boundaries in families 7 When it is more than a passing mood 8 How counselling can help 9 Common questions Have you ever walked into the kitchen after work in a perfectly good mood, and walked out ten minutes later feeling dreadful? Nothing happened, exactly. Nobody said anything unkind. Your partner was just a bit quiet, a bit clipped, banging the cupboard doors a little harder than strictly necessary. And somehow, by the time the kettle had boiled, their mood had become your mood. Or perhaps it works the other way round. You have had a grim crawl home on the M40. You come through the door tense and tired, and within half an hour the children are bickering, the dog is restless and everyone is snapping at everyone else. There is a name for this, and it is not “being oversensitive”. It is called emotional contagion , and it is one of the most ordinary, most human and most overlooked things that happen in relationships and families. “ Not every mood you feel is yours to carry. What is emotional contagion? Put simply, emotional contagion is the way moods spread from one person to another, often without anyone noticing. Psychologists Elaine Hatfield, John Cacioppo and Richard Rapson, who studied it in depth in the 1990s, described it as our tendency to automatically mirror the facial expressions, voices, postures and movements of the people around us, and in doing so, to drift towards feeling what they feel. It happens fast and mostly below awareness. Someone frowns, and your own face tightens a fraction. Someone sighs heavily, and your shoulders creep up. Your body copies theirs, and your feelings follow your body. Before you know it, you are catching other people’s moods the way you might catch a cold in a busy office. None of this is a flaw. It is part of how we connect. It is why a friend’s laugh can lift you, and why a calm voice can settle a frightened child. The same wiring that lets us share joy also lets us absorb stress, irritability and low mood. Why the people we live with are the most contagious You can shrug off a grumpy stranger on the Parade. The people you share a home with are a different matter. We pay close attention to them. We are tuned in to the faces and voices of the people we love, often more than we realise. Their moods affect us practically. If your partner is stressed about money or work, it is your evening, your weekend and your plans that change too. We spend a lot of time together. Shared kitchens, shared sofas, shared car journeys. There is no meeting room to escape to. Old patterns run deep. Many of us learnt as children to watch a parent’s mood carefully, because so much depended on it. That early radar does not always switch off when we grow up. How it shows up at home In couples One partner comes home flat. The other tries to cheer them up, fails, and ends up flat too. Or one partner is anxious, the other becomes anxious about the anxiety, and the whole evening becomes a quiet competition over who is having the harder time. Sometimes it looks like irritability bouncing back and forth across the kitchen until neither of you can remember who started it. Between parents and children Children are remarkable mood detectors. They may not understand why mum or dad is tense, but they feel it, and they often show it in their behaviour rather than their words. The reverse is true too: a teenager’s storm cloud can hang over the entire house. Across the whole family Families can develop something like their own weather system. There may be one person whose mood sets the forecast for everyone else, and one person who quietly works hard to keep things sunny. If you are the second person, you may be very good at absorbing other people’s emotions and not very good at noticing your own. The heavy rucksack: signs you are carrying a mood that isn’t yours Imagine picking up the wrong rucksack at Leamington Spa station. It looks a bit like yours, so you sling it on and head off. It is only halfway up the hill that you start wondering why it is so heavy, and why there are someone else’s boots inside. Emotional contagion can feel like that. You may be carrying something that is not yours if you notice that: your mood changes noticeably depending on who is in the room you feel tense or on edge before you have even worked out why you find it hard to relax until a particular person seems settled you take on responsibility for fixing other people’s bad days you feel drained after time with someone, even when nothing went wrong you struggle to tell where their feelings end and yours begin. Some people describe themselves as an “emotional sponge”. Sponges are useful. But a sponge that never gets wrung out gets heavy. A quick self-check Make yourself a cup of tea, find a quiet five minutes, and be honest with yourself. There are no right answers here, only useful ones. Three questions to ask yourself Whose mood am I in right now? If you feel tense, low or irritable, pause and ask: did this start with me, or did I pick it up from someone else today? What is it costing me? Is someone else’s stress, irritability or low mood spilling into your sleep, your appetite, your work, or your ability to enjoy your own time? What would I feel if they felt better? If your sense of calm depends almost entirely on how someone else is doing, that is worth noticing, with kindness rather than judgement. If your answers surprised you, that is not a failing. It is information. And information is where change usually begins. Emotional boundaries in families An emotional boundary is not a wall. It does not mean caring less or shutting people out. It is more like the difference between sitting with someone in the rain and lying down in the puddle with them. You can be close, warm and supportive, and still keep hold of your own sense of calm. A few things that can help: Name it, gently. “I think I’ve picked up some of your stress” is very different from “you’ve put me in a bad mood”. One invites connection; the other invites an argument. Notice your body first. Tight jaw, held breath, raised shoulders. Your body often knows you have caught something before your mind does. Create a small pause at the door. A few minutes in the car before you go in, a walk round the block, or ten quiet minutes before anyone asks anything of anyone. A short stroll through Jephson Gardens can do more than you might think. Offer support without taking ownership. “That sounds really hard. How can I help?” is caring. Feeling that you must make the bad mood go away is a much heavier job. Check in with yourself, not just with them. Ask how you are doing, and wait long enough to hear the answer. When it is more than a passing mood Everyone has off days, and absorbing a little of each other’s weather is part of sharing a life. But it is worth paying closer attention if a low or irritable mood in your home has gone on for weeks, if you are losing sleep over it, or if you are starting to feel low or anxious yourself much of the time. Sometimes a persistently low mood in someone you live with is a sign that they need support of their own, and caring for them is easier when you are not running on empty. And sometimes the pattern is less about moods and more about fear: if you find yourself constantly managing someone’s reactions so that things do not go badly, you may find Walking on eggshells in a relationship useful. If you ever feel frightened, controlled or unsafe at home, that is not emotional contagion, and you deserve specialist support. You can read more about my work with abuse and coercive dynamics , or in an emergency call 999. How counselling can help Counselling offers a space that belongs to you, where you do not have to manage anybody else’s mood for an hour. That alone can be a relief. In individual therapy , we can explore why you might be so finely tuned to other people’s feelings, where that pattern began, and how to look after your own wellbeing without becoming distant. In couples counselling , we can slow down the moments when moods bounce back and forth between you, so that you can each understand what is yours, what is shared, and what you need from each other. In family therapy , we can look at the family weather system together, so that nobody has to be the permanent forecaster or the permanent storm. Counselling cannot promise that nobody at home will ever have a bad day again. What it can offer is more understanding, more choice, and a little more room to breathe. Common questions What is emotional contagion in a relationship? Emotional contagion is the subconscious process of mimicking and absorbing the feelings, posture, and tone of the people around you. In a relationship or family home, one person's stress, anxiety, or irritability can quickly ripple through the household, leaving everyone else feeling tense or exhausted without realising why. Why do I absorb my partner's or family member's bad mood so easily? Humans are wired for empathy and social connection, which helps us bond with the people we love. However, if you naturally take on the role of peacemaker or feel responsible for keeping everyone happy, it is very easy to cross the line from supporting a loved one to absorbing their emotional weather as your own. How can I stop catching other people's negative emotions at home? Start by pausing for ten seconds when your mood shifts and asking, 'Did this feeling start with me, or did I pick it up from someone else?' Taking a brief breather, such as making a cup of tea in another room, slowing your breathing or consciously relaxing your shoulders, helps reset your nervous system so you can stay supportive without taking on their stress. How can counselling in Leamington Spa help with family and relationship stress? Working with a qualified counsellor offers a calm, confidential space to untangle what belongs to you and what you are carrying for others. Through counselling in Leamington Spa, you can explore recurring relationship patterns, build healthier emotional boundaries, and feel more grounded at home. You don’t have to carry it all If you have recognised yourself somewhere in this article, perhaps as the one who soaks everything up, or the one whose moods seem to set the weather at home, you are very welcome to get in touch. I offer counselling in Leamington Spa and online, for individuals, couples and families. No pressure, no script. Just a conversation about what is going on, and whether working together might help. I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day. Explore individual or couples therapy Get in touch Or read about individual therapy , couples counselling and fees , or message me on WhatsApp . Moods are catching. But you get a say in which ones you keep. Andrew Boyton Counsellor and Psychotherapist Helping individuals and couples find greater understanding, connection and wellbeing. Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005. About Andrew · Contact Andrew In this article 1 What is emotional contagion? 2 Why the people we live with are the most contagious 3 How it shows up at home 4 The heavy rucksack: signs you are carrying a mood that isn’t yours 5 A quick self-check 6 Emotional boundaries in families 7 When it is more than a passing mood 8 How counselling can help 9 Common questions"
+ },
+ "/insights/is-therapy-worth-the-investment": {
+  "title": "Is Therapy Worth the Investment? | Andrew Boyton",
+  "description": "Is counselling or psychotherapy worth the cost? Explore the evidence, benefits and value of therapy with Andrew Boyton in Leamington Spa.",
+  "canonical": "http://localhost:3000/insights/is-therapy-worth-the-investment",
+  "og:title": "Is Therapy Worth the Investment? | Andrew Boyton",
+  "og:description": "Is counselling or psychotherapy worth the cost? Explore the evidence, benefits and value of therapy with Andrew Boyton in Leamington Spa.",
+  "og:image": "http://localhost:3000/is-therapy-worth-it-bw-hero.webp",
+  "h1": [
+   "Is therapy worth the investment?"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Is therapy worth the investment?",
+    "alternativeHeadline": "What the evidence says, what therapy can realistically offer, and how to think about the cost",
+    "description": "Is counselling or psychotherapy worth the cost? Explore the evidence, benefits and value of therapy with Andrew Boyton in Leamington Spa.",
+    "datePublished": "2026-11-05",
+    "image": "https://andrewboyton.com/is-therapy-worth-it-bw-hero.webp",
+    "mainEntityOfPage": "https://andrewboyton.com/insights/is-therapy-worth-the-investment",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com/about",
+     "jobTitle": "Counsellor and Psychotherapist"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://andrewboyton.com/insights"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Is therapy worth the investment?",
+      "item": "https://andrewboyton.com/insights/is-therapy-worth-the-investment"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://andrewboyton.com/insights/is-therapy-worth-the-investment",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Is counselling worth the money?",
+      "url": "https://andrewboyton.com/insights/is-therapy-worth-the-investment#is-counselling-worth-the-money",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "There is no answer that fits everyone, but there is good evidence that psychological therapies can help with a range of difficulties, and NICE recommends them for conditions such as depression, anxiety, PTSD and OCD. What matters is whether the process offers something meaningful to you."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How many therapy sessions will I need?",
+      "url": "https://andrewboyton.com/insights/is-therapy-worth-the-investment#how-many-therapy-sessions-will-i-need",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It depends on you, your circumstances, the therapeutic approach and what you hope to explore. Some people benefit from a relatively short period of therapy; others need, or choose, to work over a longer period."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What is the first step with Andrew Boyton, and is it free?",
+      "url": "https://andrewboyton.com/insights/is-therapy-worth-the-investment#what-is-the-first-step-with-andrew-boyton-and-is-it-free",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes, the first step is free: a free initial conversation, which is a short phone call followed by a 30-minute session, face to face in Leamington Spa or online. There is no obligation to continue, and current fees are on the fees page."
+      }
+     }
+    ]
+   }
+  ],
+  "visible_text": "Home / Insights / Getting started Psychology From the Consulting Room Is therapy worth the investment? What the evidence says, what therapy can realistically offer, and how to think about the cost Words by Andrew Boyton · 5 min read · 5 November 2026 In this article 1 What does the evidence tell us? 2 What is the cost of not addressing difficulties? 3 Is therapy a worthwhile investment? 4 What can therapy realistically offer? 5 What about the cost? 6 An investment in understanding yourself and your relationships 7 Common questions You’ve found a therapist you like the sound of. You’ve read their About page twice. Then you reach the fees page, and a more awkward question arrives: is this actually worth the money? It’s a fair question, and an honest one, especially when the cost of living is weighing on so many of us. Therapy is a real financial commitment, and it’s reasonable to want some idea of what you might get from it before you decide. There isn’t one answer that fits everyone. But there is good evidence that talking therapies help many people with a wide range of difficulties, and it’s worth knowing what that evidence says, what it doesn’t, and what to expect from the work itself. What does the evidence tell us? The National Institute for Health and Care Excellence (NICE) publishes evidence-based guidance on the treatment and management of a range of mental health difficulties in England. NICE recommends psychological therapies as treatment options for a number of conditions, including depression , generalised anxiety disorder and panic disorder , post-traumatic stress disorder (PTSD) and obsessive-compulsive disorder (OCD) . These recommendations are based on clinical research into the effectiveness of different treatments. Importantly, NICE doesn’t recommend the same therapy, or the same number of sessions, for every condition. Each guideline sets out specific approaches for specific difficulties. For example, the NICE guideline on depression in adults lists a range of treatment options, including cognitive behavioural therapy, behavioural activation, interpersonal psychotherapy, counselling and short-term psychodynamic psychotherapy, and emphasises matching treatment to the person’s needs and preferences. It’s also worth being clear that research into a particular therapy for a particular condition isn’t the same as a promise about any one person’s experience of counselling or psychotherapy. Research describes what tends to help groups of people; it can’t guarantee an individual outcome. Psychological therapy isn’t simply a nice idea. For many people, it can provide an effective and structured way of understanding difficulties, developing new ways of responding and improving emotional wellbeing. The right approach depends on the individual, their circumstances and the nature of their difficulties. What is the cost of not addressing difficulties? It’s also worth considering the impact that unresolved emotional and psychological difficulties can have on everyday life. Anxiety, depression and other mental health difficulties can affect: our ability to concentrate and function at work our relationships with partners, family and friends our physical health and general wellbeing our confidence and sense of self our ability to enjoy life and engage with the things that matter to us. For some people, these difficulties can become harder to manage without support. This doesn’t mean that everyone needs therapy, or that choosing not to begin therapy is a failure. It simply recognises that emotional difficulties can have a real impact on our lives, and that seeking support can be a worthwhile step. Is therapy a worthwhile investment? A course of counselling or psychotherapy may involve a number of sessions over a period of time. Some people benefit from a relatively short period of therapy. Others need, or choose, to work over a longer period. The number of sessions depends on the individual, their circumstances, the therapeutic approach and what they hope to explore. Individual therapy offers an opportunity to dedicate time and attention to understanding yourself, recognising familiar patterns and developing different ways of responding to difficulties. Psychotherapy can offer space to explore these patterns in greater depth, often over a longer period. For couples, couples counselling can provide a space to understand one another more deeply, address relationship difficulties or consciously develop a stronger connection. For couples who would like a more defined structure, I also offer an eight-session couples programme . The value of therapy isn’t simply measured by the number of sessions completed. It may also be reflected in the understanding, awareness and changes that emerge through the process. If you’re already in therapy and wondering whether it is helping, you may find Is Therapy Working? useful. “ What matters is whether the process offers something meaningful to you. What can therapy realistically offer? Therapy is not a magic fix, and no ethical therapist should promise guaranteed results. What it can offer is a structured and supportive process for exploring difficulties, developing greater understanding and considering different ways of moving forward. Depending on the person and the therapeutic approach, this may involve: understanding the experiences that have shaped you recognising patterns in thoughts, feelings and relationships developing greater emotional awareness exploring difficult experiences in a supportive setting finding different ways of responding to familiar difficulties developing a greater understanding of yourself and others. Therapy is a collaborative process. The relationship between therapist and client, the therapeutic approach and the individual’s circumstances all matter. For many people, the opportunity to explore their experiences with care, curiosity and compassion represents genuine value. What about the cost? It’s important to acknowledge that therapy isn’t financially accessible to everyone. The cost of living, family commitments and other financial responsibilities are genuine considerations. Choosing to begin therapy should not mean placing yourself or your family under financial pressure. If you’re considering counselling or psychotherapy, it can help to talk through the fees, session arrangements and possible duration of therapy before making any decision. You can also ask about the therapeutic approach and whether it feels appropriate for your circumstances. To make that easier, the first step with me is free: a free initial conversation, which is a short phone call followed by a 30-minute session, either face to face in Leamington Spa or online . There is no obligation to continue afterwards. You can see my current fees on the counselling and psychotherapy fees page . The aim is to make an informed decision that feels right for you. An investment in understanding yourself and your relationships For some people, therapy is an opportunity to address a particular difficulty. For others, it’s a space to explore their experiences, understand themselves more deeply or develop a different relationship with the people around them. There is no single reason to seek therapy, and there is no single measure of its value. What matters is whether the process offers something meaningful to you. Common questions Is counselling worth the money? There is no answer that fits everyone, but there is good evidence that psychological therapies can help with a range of difficulties, and NICE recommends them for conditions such as depression, anxiety, PTSD and OCD. What matters is whether the process offers something meaningful to you. How many therapy sessions will I need? It depends on you, your circumstances, the therapeutic approach and what you hope to explore. Some people benefit from a relatively short period of therapy; others need, or choose, to work over a longer period. What is the first step with Andrew Boyton, and is it free? Yes, the first step is free: a free initial conversation, which is a short phone call followed by a 30-minute session, face to face in Leamington Spa or online. There is no obligation to continue, and current fees are on the fees page. A closing thought Therapy is an investment in yourself. It’s worth taking the time to choose it well. Is therapy right for you? Deciding whether to begin therapy is a personal decision. It’s reasonable to consider the financial commitment, ask questions and take your time. If you would like to explore whether counselling in Leamington Spa or online might be helpful, you’re welcome to get in touch. We can discuss what brings you to therapy, the approach I offer and the practical arrangements, including fees. There is no obligation to begin therapy simply because you make an enquiry. I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day. Explore individual or couples therapy Get in touch Or read about individual therapy , couples counselling and fees , or message me on WhatsApp . Andrew Boyton Counsellor and Psychotherapist Helping individuals and couples find greater understanding, connection and wellbeing. Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005. About Andrew · Contact Andrew In this article 1 What does the evidence tell us? 2 What is the cost of not addressing difficulties? 3 Is therapy a worthwhile investment? 4 What can therapy realistically offer? 5 What about the cost? 6 An investment in understanding yourself and your relationships 7 Common questions"
+ },
+ "/insights/touch-boundaries-and-contracts": {
+  "title": "Can Your Counsellor Hug You? Touch and Boundaries in Therapy",
+  "description": "Is touch allowed in counselling? How hugs, handshakes and boundaries are agreed in UK therapy, what guidance says, and how I work in Leamington Spa.",
+  "canonical": "http://localhost:3000/insights/touch-boundaries-and-contracts",
+  "og:title": "Can Your Counsellor Hug You? Touch and Boundaries in Therapy",
+  "og:description": "Is touch allowed in counselling? How hugs, handshakes and boundaries are agreed in UK therapy, what guidance says, and how I work in Leamington Spa.",
+  "og:image": "http://localhost:3000/touch-boundaries-bw-hero.webp",
+  "h1": [
+   "Touch, boundaries and contracts in counselling and psychotherapy"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Touch, boundaries and contracts in counselling and psychotherapy",
+    "alternativeHeadline": "What UK guidance and research say, and how touch is agreed in my work",
+    "description": "Is touch allowed in counselling? How hugs, handshakes and boundaries are agreed in UK therapy, what guidance says, and how I work in Leamington Spa.",
+    "datePublished": "2026-11-05",
+    "image": "https://andrewboyton.com/touch-boundaries-bw-hero.webp",
+    "mainEntityOfPage": "https://andrewboyton.com/insights/touch-boundaries-and-contracts",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com/about",
+     "jobTitle": "Counsellor and Psychotherapist"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://andrewboyton.com/insights"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Touch, boundaries and contracts in counselling and psychotherapy",
+      "item": "https://andrewboyton.com/insights/touch-boundaries-and-contracts"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://andrewboyton.com/insights/touch-boundaries-and-contracts",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Will my therapist touch me during counselling?",
+      "url": "https://andrewboyton.com/insights/touch-boundaries-and-contracts#will-my-therapist-touch-me-during-counselling",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Not without agreement. In Andrew Boyton's work all touch is contracted and he never initiates it: from a greeting at the door onwards, nothing physical is assumed, and anything that happens is agreed together."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is touch allowed in counselling and psychotherapy in the UK?",
+      "url": "https://andrewboyton.com/insights/touch-boundaries-and-contracts#is-touch-allowed-in-counselling-and-psychotherapy-in-the-uk",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Touch in therapy is neither forbidden nor routine. UK professional guidance asks therapists to discuss touch with the client, ask permission, and explore its purpose and meaning."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can I change my mind about touch later?",
+      "url": "https://andrewboyton.com/insights/touch-boundaries-and-contracts#can-i-change-my-mind-about-touch-later",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Either person can change or withdraw an agreement about touch at any time, and checking in again is normal, not a sign that something is wrong."
+      }
+     }
+    ]
+   }
+  ],
+  "visible_text": "Home / Blog / How therapy works Therapy notes · 14 min read Touch, boundaries and contracts in counselling and psychotherapy What UK guidance and research say, and how touch is agreed in my work By Andrew Boyton · 5 November 2026 In this article 1 Why touch is worth talking about 2 What UK professional bodies say 3 What the research says 4 Rituals: the handshake is touch too 5 Contracting: the heart of safe touch 6 Adrienne Lee’s process contract 7 How I work with touch 8 Questions you can ask any therapist 9 References 10 Common questions Touch in therapy is neither forbidden nor routine. It’s something to be agreed, openly and in advance, like every other part of how we work together. Why touch is worth talking about You arrive for a first session and hover for a moment in the doorway. Do you shake hands? Will they? Is it odd if you don’t? Most people wonder about this, and very few ask. This post sets out what UK professional guidance says, what the research shows, and how a contract-based way of working keeps touch, and its absence, safe and meaningful. What UK professional bodies say Neither the BACP nor the UKCP bans non-sexual touch. Both make sexual contact with clients an absolute prohibition. It depends on the model. BACP’s boundaries guidance ( GPiA 110, updated March 2023 ) notes that a hug may be acceptable in some humanistic therapies but seen as crossing a boundary in some psychodynamic ones. Talk first, touch second. The same guidance asks therapists to discuss touch with the client, ask permission, and explore its purpose and meaning. Check your own motives. BACP’s complaints learning advises never touching or hugging a client without checking with them first and reflecting on why. Flexibility can be an inclusion issue. A disabled client may need to be guided to the room, while for another client, closeness or touch may feel culturally wrong. The answer is to agree in advance what helps. Autonomy and no exploitation. The UKCP Code (2019) requires respect for client autonomy, no sexual contact, and no exploitation of the relationship for the therapist’s emotional, sexual or financial gain. BACP also notes that physical sexual advances to a client may be a criminal offence as well as a professional conduct matter. What the research says Most clients who are touched in therapy experience it as supportive, but around 1 in 20 experience it as negative or inappropriate. That minority is why consent matters so much. The largest study so far is Tanzer et al. (2025) , published in Psychotherapy Research . It drew on 6,878 UK adults who had had therapy in the previous ten years. Finding Result Reported some touch from their therapist 30% Of those, felt it communicated support 70% Of those, rated the experience negative 5% Of those, felt it was inappropriate 4% Had ever wanted their therapist to hug, hold or touch them 40% In talking therapies, never touched beyond a handshake or accident 75% Attachment style shaped the experience. People higher in avoidant attachment rated touch less positively. People higher in anxious attachment wanted touch more, yet were also more likely to find it inappropriate. The authors are clear that wanting touch doesn’t mean it should be offered. They also point out that choosing not to touch carries its own meaning in the relationship. Earlier work points the same way. In Horton et al. (1995) , most of 159 clients said touch deepened their sense of connection. The few negative accounts mostly involved sensing the therapist’s discomfort, or feeling the touch did not meet the client’s needs. Other research (Geib, 1998) found some clients felt touch served the therapist more than them, or reduced their sense of control. Rituals: the handshake is touch too The most common touch in therapy is a ritual, not an intervention, and rituals carry meaning precisely because they are predictable. Eric Berne, the founder of transactional analysis (TA), described six ways people structure time together, in Games People Play (1964): Withdrawal — retreating into our own thoughts. Rituals — familiar, predictable exchanges such as greetings and goodbyes. Pastimes — light, safe conversation about familiar topics. Activities — working together on a shared task. Games — repeated patterns with a hidden payoff. Intimacy — open, authentic contact without a hidden agenda. The list runs roughly from least to most emotional risk. Rituals sit near the safe end: they offer recognition (what Berne called “strokes”) without asking much of either person. In a therapy room, rituals include the greeting at the door, the same chair, the same start time, a handshake on arrival or departure, and “see you next week”. They help build a dependable frame, which is often what makes harder work possible. Three things follow for touch: A ritual can still be unwelcome. Some people prefer not to shake hands for cultural, religious, health or sensory reasons. Others became less comfortable with handshakes during the pandemic. The ritual should be agreed, not assumed. Changing a ritual says something. If a therapist starts or stops shaking hands, or a client asks for a hug at the last session, the change is worth noticing and talking about. One person’s ritual can be another’s intimacy. A hug meant as a polite goodbye may be felt as deep closeness, or as an intrusion. Naming which kind of moment it is helps both people stay on the same page. Contracting: the heart of safe touch In transactional analysis (TA), nothing important is left to assumption. Client and therapist make an open, two-way agreement about what they are doing together, and touch sits naturally inside that agreement. What “agreed” means This post uses the word “agreed” a lot. Between therapist and client, something counts as agreed only when all of the following are true: Explicit. It has been put into words. Not objecting, going along with something, or a therapist’s assumption isn’t agreement. Informed. The client knows what is being proposed, why, and what it might stir up. Freely given. The client can say no, or not yet, without any cost to the relationship or the work. Mutual. Both people choose it. A therapist can decline too, if something would not serve the work. Made when thinking clearly. Ideally it’s agreed calmly and in advance, not in the middle of acute distress. In TA terms, from the Adult rather than from a wish to please. Specific. It’s clear what kind of contact, when, and for how long. Revisable. Either person can change or withdraw it at any time, and checking in again is normal, not a sign something is wrong. If any of these is missing, the honest answer is that it has not yet been agreed. What a contract is: Berne Eric Berne defined a contract as “an explicit bilateral commitment to a well defined course of action” ( Principles of Group Treatment , 1966). Explicit means it’s spoken, not assumed. Bilateral means both people commit. Well defined means both know what they are agreeing to. Berne wanted to move away from the idea of the therapist as expert and the client as passive patient. He asked people what they saw as the problem and what they wanted from him, then agreed together whether and how he could help. He described three levels of contract, explained in detail by Charlotte Sills in Contracts in Counselling and Psychotherapy (2006). Level What it covers The question it asks about touch Administrative Time, place, fees, confidentiality and its limits, ethical code What is my stated position on touch, including handshakes? Professional The goals of the work and the tasks used to reach them Does touch serve the agreed goals, or not? Psychological The unspoken, often unconscious, expectations both people bring What might touch mean to this person — proof of care, a threat, a test? The psychological level is where touch most often goes wrong. A client may hope, without saying so, that a hug will prove they matter. A therapist may feel pulled to comfort rather than stay with distress. Neither is chosen, which is exactly why it needs naming. What makes a contract sound: Steiner Claude Steiner, in Scripts People Live (1974), borrowed four requirements from contract law: Mutual consent — both people genuinely agree. For touch, either can say no without consequence. Valid consideration — something of value is exchanged, usually time and skill for a fee. Touch is never part of that exchange: not a reward, a payment or a favour. Competency — both are able to make the agreement. A yes given in the middle of acute distress isn’t the same as a yes agreed calmly beforehand. Lawful object — the agreement is legal and ethical. Sexual or sensual touch fails this test and can never be contracted. Holding contracts flexibly: Sills Sills distinguishes hard contracts, with observable goals (“I will make three new friends this year”), from soft contracts, which are more subjective (“I want to start enjoying my life”). She warns that hard contracts can backfire: some clients adapt to what they think the therapist wants, or turn the goal into another test to pass. Her contracting matrix offers four kinds of agreement, depending on how clear the goal is and how well the client understands what needs to change: Client doesn’t yet understand the change Client understands the change Hard goal Clarifying — find out what the problem is Outcome-focused — “I know what I want to change” Soft goal Exploratory — “I just want to feel better” Autonomy or discovery — “I want more of myself” Sills also nests contracts inside one another, like Russian dolls: with society, with the organisation, with the client for the overall work, for each session, and moment by moment. Each level holds the next safely. On touch she is direct: clearly negotiated contracts protect both people, and any body-based work must be explained at the outset. Her book includes a written touch consent form by body psychotherapist James Kepner. He stresses that a form is only one part of consent: touch work belongs inside an established relationship and an ongoing conversation. Making contracts precise: Stewart Ian Stewart, author of Transactional Analysis Counselling in Action (1989) and Developing Transactional Analysis Counselling (1996), focuses on the craft of making contracts work. He distinguishes the outcome the client wants from the actions that lead there. He also recommends contracts that are sensory-based (you would know when they are met), finishable, clear and flexible. With Vann Joines in TA Today (1987), Stewart argues that a key job of the contract is to bring any hidden agenda into the open, and that contracts work best phrased positively — what someone will do, not what they will stop. Making the hidden explicit helps both people avoid the repeated, unhelpful patterns TA calls games. Third parties: English Where an employer or insurer pays for sessions, Fanita English’s three-cornered contract (1975) is a reminder to be clear what each party expects. An agency’s own policy on touch may also apply, and the client should know about it from the start. Putting it together: touch at each level of contract Touch practice Where it’s agreed Handshake, wave or nod Administrative: a stated position, agreed not assumed Passing tissues, offering a hand to stand Moment by moment: “Would a hand help?” Hand on the shoulder, holding a hand Professional (does it serve the work?), then asked each time A hug at the final session Agreed in advance as part of how we end Grounding or body-based touch Professional contract plus written consent; needs specific training Touch a client hopes for or fears Psychological: named and explored, not acted out Sexual or sensual touch Never: fails Steiner’s lawful object Adrienne Lee’s process contract A single agreement at the start isn’t enough for touch. Adrienne Lee’s process contracts treat consent as something renewed, moment by moment, as the work unfolds. Lee wrote the chapter on process contracts in Sills’ Contracts in Counselling and Psychotherapy (2006). As summarised in Self & Society , she describes contracting as a sequence: Administrative contract — sets the scene and prepares the client for the central question: “What do you want now?” Treatment contract — the overall direction of the work, usually held more loosely, and arrived at through experience rather than reasoning alone. Process contracts — small, spontaneous agreements within a session, which work as miniature versions of the overall contract. Completion contracts — agreeing how the work ends. Lee emphasises that change is co-created by client and therapist, not done by one to the other. Applied to touch, this approach suggests: Ask, don’t reach. In a moment of distress, the therapist asks what would help now, rather than deciding on the client’s behalf. Yes once isn’t yes always. A handshake agreed in week one can be revisited in week ten. Either person can change their mind. The question is the intervention. Being asked “What do you want now?” can matter more than the touch itself, because it returns choice to the client. Endings need contracting too. How to say goodbye, including whether a final handshake or hug is wanted, belongs in the completion contract rather than being improvised at the door. “ All touch in my work is contracted, and I never initiate it. How I work with touch All touch in my work is contracted, and I never initiate it. I use contracting for contact and touch with every client: from a greeting at the door to any form of touch, nothing physical between us is assumed, and anything that happens is agreed together in the sense described above. Handshakes. I won’t offer my hand first. If you’d like to shake hands, you’re welcome to say so; if you’d rather not, that’s completely fine and needs no explanation. In our first session. We agree how we will work together, including boundaries around contact and touch, contact between sessions, and confidentiality. During the work. If you’re distressed, I won’t reach out to you. I’ll ask what would help, and we can talk about it together. Changing your mind. Anything we agree can be revisited at any time, by either of us. Endings. We’ll agree together how we say goodbye. Online sessions. Touch doesn’t arise, but the same principle applies to any grounding or body-based exercises: they are offered, explained and always optional. I also support clients in exploring what contact means to them and making sense of it. Touch, and the absence of touch, can stir up feelings, memories and expectations. Understanding what a handshake, a hug or keeping distance means for you can be a valuable part of the work, at your own pace. I am an Individual Member of the BACP and work within its Ethical Framework. I take questions about boundaries, including touch, to regular clinical supervision. Questions you can ask any therapist A good therapist will welcome these questions in a first session or consultation: Do you ever use touch in your work, and if so, how and why? Will you shake my hand, and is it OK if I’d rather not? What would you do if I became very upset during a session? How do we agree, and change, the boundaries of our work? Which professional body do you belong to, and how could I raise a concern? If something in therapy ever felt wrong to you, it’s worth raising with the therapist directly. BACP also runs a Get help with counselling concerns service for clients. References BACP (2023) Good Practice in Action 110: Boundaries within the counselling professions . Lutterworth: BACP. BACP What complaints tell us: boundaries . Berne, E. (1964) Games People Play . New York: Grove Press. Berne, E. (1966) Principles of Group Treatment . New York: Oxford University Press. English, F. (1975) The three-cornered contract. Transactional Analysis Journal , 5(4). Geib, P. (1998) The experience of nonerotic physical contact in traditional psychotherapy. In E. Smith, P. Clance and S. Imes (eds) Touch in Psychotherapy . New York: Guilford Press. Horton, J.A., Clance, P.R., Sterk-Elifson, C. and Emshoff, J. (1995) Touch in psychotherapy: a survey of patients’ experiences . Psychotherapy , 32(3), 443–457. Lee, A. (2006) Process contracts. In C. Sills (ed.) Contracts in Counselling and Psychotherapy , 2nd edn. London: Sage. Sills, C. (2006) Contracts and contract making . In C. Sills (ed.) Contracts in Counselling and Psychotherapy , 2nd edn. London: Sage. Steiner, C. (1974) Scripts People Live . New York: Grove Press. Stewart, I. (1989) Transactional Analysis Counselling in Action . London: Sage. Stewart, I. (1996) Developing Transactional Analysis Counselling . London: Sage. Stewart, I. (2006) Outcome-focused contracts. In C. Sills (ed.) Contracts in Counselling and Psychotherapy , 2nd edn. London: Sage. Stewart, I. and Joines, V. (1987) TA Today . Nottingham: Lifespace Publishing. Tanzer, M. et al. (2025) Touch in psychotherapy: experiences, desires and attitudes in a large population survey . Psychotherapy Research . UKCP (2019) Code of Ethics and Professional Practice . Common questions Will my therapist touch me during counselling? Not without agreement. In Andrew Boyton's work all touch is contracted and he never initiates it: from a greeting at the door onwards, nothing physical is assumed, and anything that happens is agreed together. Is touch allowed in counselling and psychotherapy in the UK? Touch in therapy is neither forbidden nor routine. UK professional guidance asks therapists to discuss touch with the client, ask permission, and explore its purpose and meaning. Can I change my mind about touch later? Yes. Either person can change or withdraw an agreement about touch at any time, and checking in again is normal, not a sign that something is wrong. Ready to take the next step? If you have questions about how I work, including boundaries, contact and touch, you’re welcome to ask them in a free initial conversation, in person or online, before deciding anything. I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day. Explore individual or couples therapy Get in touch Or read about individual therapy , couples counselling and fees , or message me on WhatsApp . Every kind of contact in therapy, including none at all, is something we agree together. Andrew Boyton Counsellor and Psychotherapist Helping individuals and couples find greater understanding, connection and wellbeing. Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005. About Andrew · Contact Andrew In this article 1 Why touch is worth talking about 2 What UK professional bodies say 3 What the research says 4 Rituals: the handshake is touch too 5 Contracting: the heart of safe touch 6 Adrienne Lee’s process contract 7 How I work with touch 8 Questions you can ask any therapist 9 References 10 Common questions"
+ },
+ "/insights/is-therapy-working": {
+  "title": "Is Therapy Working? How to Tell | Andrew Boyton",
+  "description": "Wondering whether counselling is helping? A therapist on why progress is hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.",
+  "canonical": "http://localhost:3000/insights/is-therapy-working",
+  "og:title": "Is Therapy Working? How to Tell | Andrew Boyton",
+  "og:description": "Wondering whether counselling is helping? A therapist on why progress is hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.",
+  "og:image": "http://localhost:3000/is-therapy-working-bw-hero.webp",
+  "h1": [
+   "Is my therapy working?"
+  ],
+  "structured_data": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Is my therapy working?",
+    "alternativeHeadline": "Why progress is so hard to see from the inside, and what to look for instead",
+    "description": "Wondering whether counselling is helping? A therapist on why progress is hard to see from the inside, the small signs that change is happening, and what to do if it isn’t.",
+    "datePublished": "2026-12-23",
+    "image": "https://andrewboyton.com/is-therapy-working-bw-hero.webp",
+    "mainEntityOfPage": "https://andrewboyton.com/insights/is-therapy-working",
+    "author": {
+     "@type": "Person",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com/about",
+     "jobTitle": "Counsellor and Psychotherapist"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Andrew Boyton",
+     "url": "https://andrewboyton.com"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://andrewboyton.com"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://andrewboyton.com/insights"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Is my therapy working?",
+      "item": "https://andrewboyton.com/insights/is-therapy-working"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://andrewboyton.com/insights/is-therapy-working",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How do I know if my therapy is working?",
+      "url": "https://andrewboyton.com/insights/is-therapy-working#how-do-i-know-if-my-therapy-is-working",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Look for small, ordinary shifts rather than big breakthroughs: catching a familiar thought sooner, an argument ending sooner, saying no without the world falling in, or noticing your body tense before you react. Looking back at what brought you to therapy in the first place often shows more change than you can feel week to week."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is it normal to feel worse before feeling better in therapy?",
+      "url": "https://andrewboyton.com/insights/is-therapy-working#is-it-normal-to-feel-worse-before-feeling-better-in-therapy",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It can be. Therapy often brings up feelings you’ve kept at arm’s length for a long time, and that can feel worse for a while. What matters is whether you feel safe and understood while it happens. Feeling unsettled is common; feeling dismissed, judged or unsafe is not, and is worth raising straight away."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What should I do if I feel therapy isn’t helping?",
+      "url": "https://andrewboyton.com/insights/is-therapy-working#what-should-i-do-if-i-feel-therapy-isnt-helping",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Say so in your next session. A good therapist will welcome it, because your doubt is useful information about the work. Together you can look again at what you came for and how you are working. If, after an honest conversation, it still doesn’t fit, it is fine to try a different therapist."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does the relationship with my therapist matter?",
+      "url": "https://andrewboyton.com/insights/is-therapy-working#does-the-relationship-with-my-therapist-matter",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Decades of research suggest that the working relationship between client and therapist is one of the strongest predictors of whether therapy helps, across many different approaches. Feeling understood, able to disagree, and safe enough to be honest all matter."
+      }
+     }
+    ]
+   }
+  ],
+  "visible_text": "Home / Insights / How therapy works Psychology From the Consulting Room Is my therapy working? Why progress is so hard to see from the inside, and what to look for instead Words by Andrew Boyton · 7 min read · 23 December 2026 In this article 1 Why progress is so hard to see from the inside 2 What change usually looks like first 3 When it feels worse before it feels better 4 The relationship in the room 5 Look back at why you came 6 Say it in the room 7 Common questions You’re walking back to the car after your sixth session, and a small, awkward question arrives before you’ve found your keys. Is this actually doing anything? You talked for fifty minutes. It felt useful at the time, mostly. But last weekend’s argument at home went the way it always goes. The 3 am worry still turns up on schedule. And you’re paying for this. So somewhere between the car park and the kettle, you start rehearsing whether to cancel next week. If that sounds familiar, you’re in good company. Most people wonder this at some point, and it’s a fair question to ask. It isn’t disloyal to your therapist, and it isn’t a sign that you’re doing therapy wrong. It’s usually a sign that you’re taking it seriously. The trouble is that therapy is one of the hardest places to judge your own progress, for reasons that have very little to do with whether it’s working. Why progress is so hard to see from the inside Anyone with children will know this one. You see them every day, so you never quite see them grow. Then an aunt who hasn’t visited since the summer walks in at Christmas and says, before her coat is off, “Haven’t you shot up?” She isn’t cleverer than you. She just wasn’t standing quite so close. Change in therapy tends to work the same way. We live inside our own heads all week, so the shifts are small, gradual and easy to miss. We also tend to measure ourselves on our worst days rather than our ordinary ones, and we remember the argument far more vividly than the three evenings that didn’t turn into one. So rather than asking “Do I feel better?”, which can change by the hour, it often helps to step back the way the aunt does, and ask a slightly different question: what am I doing now that I wasn’t doing when I started? “ You don’t always see yourself grow. Other people often do first. What change usually looks like first Real change is rarely dramatic. It tends to show up in small, ordinary moments, often before we have the words for it. You might notice that: you catch a familiar thought sooner, and recognise it as a pattern rather than the truth; an argument still happens, but it ends sooner, or someone comes back to repair it; you say no to something, and the sky doesn’t fall in; you notice your shoulders rising or your jaw tightening before you react, rather than afterwards; you talk in a session about something you have never said out loud to anyone; someone close to you says, almost in passing, that you seem a bit different. Each one looks small on its own. Together, they are usually what change looks like while it is still happening. When it feels worse before it feels better Here is the part that catches many people out. Sometimes therapy feels worse for a while. Feelings you’ve kept at arm’s length for years start to come closer. Memories surface. You might leave a session more unsettled than when you arrived. That can be a sign the work is reaching something that matters, not a sign that it’s failing. But there is an important difference worth holding on to. Feeling unsettled is common. Feeling dismissed, judged, ashamed or unsafe is not. If therapy is leaving you feeling smaller rather than more understood, that is something to raise straight away. And if at any point you feel unable to keep yourself safe, please don’t wait for your next session. Call 999 in an emergency, NHS 111, or Samaritans on 116 123, any time, day or night. The relationship in the room Of everything that shapes whether therapy helps, one of the most consistent is the relationship itself. Decades of research across many different approaches suggest that the working relationship between client and therapist is one of the strongest predictors of a good outcome. The method matters. The person you’re sitting with, and how it feels to sit with them, matters at least as much. A few honest questions can tell you a lot: Do I feel understood here, even when I’m not explaining myself well? Could I disagree with my therapist, and would it be all right if I did? Am I editing what I say, and if so, what am I leaving out? Every relationship has its moments of misunderstanding, and the therapy relationship is no different. What matters is whether those moments can be talked about and repaired. In my experience, some of the most useful work happens in exactly those conversations. Look back at why you came Most people arrive in therapy with something specific: anxiety that won’t settle, a relationship in trouble, a loss, a decision, or simply a sense that something isn’t right. It’s worth looking back at that now. Is it still the thing you want help with, or has it changed shape? In Transactional Analysis, the approach I trained in, this is called a contract: a clear, shared agreement about what you want from therapy and how you’ll know when you’ve got there. It isn’t a legal document. It’s more like a map you draw together and keep checking against the ground. Goals often shift as the work goes on, and that’s fine. What matters is that you both know what you are working towards now. Say it in the room If you’re unsure whether therapy is helping, the most useful thing you can do is say so, in the session, to your therapist. That can feel rude, or risky, as though you’re criticising someone who is trying to help. It isn’t. It’s some of the most useful information a therapist can be given, and a good one will welcome it. I would always rather know. It gives us the chance to look again at what you came for, what’s working, what isn’t, and whether we need to work differently. And if, after an honest conversation, it still doesn’t feel right, it is completely fine to try a different therapist. Finding the right fit is part of the work, not a failure of it. Some questions to sit with before your next session What am I doing now that I wasn’t doing when I started? What have I been side-stepping in sessions, and why? What would I like to be different three months from now? Is there something I haven’t yet said to my therapist about how this is going? You don’t need tidy answers. Bringing even one of these questions into the room is often enough to move things on. Common questions How do I know if my therapy is working? Look for small, ordinary shifts rather than big breakthroughs: catching a familiar thought sooner, an argument ending sooner, saying no without the world falling in, or noticing your body tense before you react. Looking back at what brought you to therapy in the first place often shows more change than you can feel week to week. Is it normal to feel worse before feeling better in therapy? It can be. Therapy often brings up feelings you’ve kept at arm’s length for a long time, and that can feel worse for a while. What matters is whether you feel safe and understood while it happens. Feeling unsettled is common; feeling dismissed, judged or unsafe is not, and is worth raising straight away. What should I do if I feel therapy isn’t helping? Say so in your next session. A good therapist will welcome it, because your doubt is useful information about the work. Together you can look again at what you came for and how you are working. If, after an honest conversation, it still doesn’t fit, it is fine to try a different therapist. Does the relationship with my therapist matter? Yes. Decades of research suggest that the working relationship between client and therapist is one of the strongest predictors of whether therapy helps, across many different approaches. Feeling understood, able to disagree, and safe enough to be honest all matter. A closing thought You don’t have to feel better every week for something to be getting better. If you’re wondering about therapy Whether you’re thinking about starting therapy, or unsure about the therapy you’re already in, you’re welcome to get in touch. I offer individual counselling and couples counselling in Leamington Spa and online. No pressure and no script. Just a conversation about what’s going on, and whether working together might help. I work with individuals and couples, face to face in Leamington Spa and online across the UK. The first step is a free initial conversation: a 15-minute call, then a 30-minute session, with no obligation to continue. I reply within one working day. Explore individual or couples therapy Get in touch Or read about individual therapy , couples counselling and fees , or message me on WhatsApp . Andrew Boyton Counsellor and Psychotherapist Helping individuals and couples find greater understanding, connection and wellbeing. Individual Member of BACP · Post Graduate Clinical Diploma and MSc, Middlesex University · Supporting individuals, couples and families since 2005. About Andrew · Contact Andrew In this article 1 Why progress is so hard to see from the inside 2 What change usually looks like first 3 When it feels worse before it feels better 4 The relationship in the room 5 Look back at why you came 6 Say it in the room 7 Common questions"
+ }
+}

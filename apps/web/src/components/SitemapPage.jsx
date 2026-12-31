@@ -11,13 +11,16 @@ const SECTIONS = [
         heading: 'Main Pages',
         links: [
             { to: '/', label: 'Home', desc: 'Counselling and psychotherapy in Leamington Spa and online.' },
-            { to: '/about', label: 'About Andrew', desc: (<>Andrew Boyton, <strong>Individual Member of BACP</strong> psychotherapist.</>) },
+            { to: '/about', label: 'About Andrew', desc: (<>Andrew Boyton, <strong>Individual Member of BACP</strong> and psychotherapist.</>) },
             { to: '/services', label: 'Counselling & Approach', desc: 'How Andrew works and the services offered to individuals and couples.' },
             { to: '/leamington-spa-counselling', label: 'Leamington Spa Counselling & Psychotherapy', desc: 'Face-to-face counselling and psychotherapy at 19 Binswood Street, Leamington Spa, and online for adults and couples.' },
-            { to: '/counselling', label: 'Counselling', desc: 'Focused, short- to medium-term counselling in Leamington Spa and online with Andrew Boyton, BACP counsellor, for adults working through a difficult time or a particular problem.' },
+            { to: '/counselling', label: 'Counselling', desc: 'Focused, short- to medium-term counselling in Leamington Spa and online with Andrew Boyton, Individual Member of BACP, for adults working through a difficult time or a particular problem.' },
             { to: '/online-therapy', label: 'Online Counselling & Psychotherapy', desc: 'Online counselling and psychotherapy by video, available across the UK with Andrew Boyton.' },
-            { to: '/contact', label: 'Contact & Book a Free Consultation', desc: 'Send a confidential enquiry or arrange a free initial consultation by phone, email or form.' },
+            { to: '/contact', label: 'Contact & Book a Free Initial Conversation', desc: 'Send a confidential enquiry or arrange a free initial conversation by phone, email or form.' },
             { to: '/fees', label: 'Fees & Practical Information', desc: 'Session fees for counselling and psychotherapy, plus session length, payment, cancellations and availability.' },
+            { to: '/testimonials', label: 'Testimonials', desc: 'What people have said on Google about working with Andrew, in their own words.' },
+            { to: '/associates', label: 'Associates', desc: 'Independent practitioners Andrew works alongside, each with their own practice.' },
+            { to: '/associates/kasia-hayward', label: 'Kasia Hayward, intimacy coach', desc: 'Private online intimacy coaching for individuals and couples, from an independent associate.' },
             { to: '/media', label: 'Media Enquiries', desc: 'Information for journalists, producers and researchers seeking expert comment or interviews from Andrew Boyton.' },
             { to: '/packages', label: 'Couples in Chaos Programme', desc: 'An eight-session structured programme for couples facing rupture, lost trust or disconnection, in Leamington Spa and online.' },
         ],
@@ -25,8 +28,7 @@ const SECTIONS = [
     {
         heading: 'Counselling',
         links: [
-            { to: '/contact', label: 'Getting Started', desc: 'Book a free initial consultation and find out what happens next.' },
-            { to: '/family-therapy', label: 'Family Therapy', desc: 'Therapy for families working through conflict, change and communication.' },
+            { to: '/contact', label: 'Getting Started', desc: 'Book a free initial conversation and find out what happens next.' },
             { to: '/individual-therapy', label: 'Individual Therapy', desc: 'Confidential one-to-one counselling and psychotherapy in Leamington Spa and online.' },
             { to: '/walk-and-talk-therapy', label: 'Walk and Talk Therapy', desc: 'Outdoor counselling in Leamington Spa, with space to talk, reflect and explore what comes next.' },
             { to: '/psychotherapy', label: 'Psychotherapy', desc: 'Longer-term, depth-oriented psychotherapy in Leamington Spa and online, drawing on psychodynamic, humanistic and relational approaches.' },
@@ -43,26 +45,22 @@ const SECTIONS = [
         ],
     },
     {
-        heading: 'Insights',
+        heading: 'Blog and resources',
         links: [
-            { to: '/insights', label: 'Insights & Resources', desc: 'A hub of articles, reading lists and guides on therapy and relationships.' },
+            { to: '/insights', label: 'Insights', desc: 'Articles on therapy, relationships and taking the first step.' },
             { to: '/from-dating-to-relating', label: 'From Dating to Relating', desc: 'A relationship readiness masterclass for adults in their 40s and 50s, exploring the resilience and relational intelligence needed for healthier relationships.' },
             { to: '/faq', label: 'Frequently Asked Questions', desc: 'Common questions about counselling and getting started.' },
-            { to: '/insights/is-therapy-working', label: 'Is Therapy Working?', desc: 'How to tell whether therapy is helping you move in the right direction.' },
-            { to: '/insights/is-therapy-worth-the-investment', label: 'Is Therapy Worth the Investment?', desc: 'An honest look at the evidence, the value and the cost of counselling and psychotherapy.' },
-            { to: '/insights/touch-boundaries-and-contracts', label: 'Touch, Boundaries and Contracts in Therapy', desc: 'How touch, handshakes and boundaries are agreed in counselling, and why every form of contact is contracted.' },
-            { to: '/insights/key-things-to-include-when-disclosing-infidelity', label: 'Disclosing an Affair: What to Include', desc: 'A counsellor\'s guide to preparing an honest, complete disclosure of an affair, and what tends to help afterwards.' },
             { to: '/recommended-books', label: 'Recommended Reading', desc: 'A curated library of books Andrew recommends to therapy and counselling clients, with links to Amazon UK.' },
         ],
     },
 ];
 
-const SitemapPage = () => {
+const SitemapPage = ({ articles }) => {
     // Build a machine-readable ItemList of every public URL so search engines
     // and AI assistants can discover and reference the full site from one page.
     const staticUrls = SECTIONS.flatMap(s => s.links.map(l => l.to));
     const specialismUrls = SPECIALISMS.map(s => `/specialisms/${s.slug}`);
-    const allUrls = [...staticUrls, ...specialismUrls, '/sitemap'];
+    const allUrls = [...staticUrls, ...specialismUrls, ...articles.map(a => a.to), '/sitemap'];
 
     const itemListSchema = {
         '@context': 'https://schema.org',
@@ -94,7 +92,7 @@ const SitemapPage = () => {
                         A complete index of every page on the Andrew Boyton Counselling and Psychotherapy website. Use it to find what you are looking for, or get in touch if you have a question.
                     </p>
                     <a
-                        href="/sitemap-andrewboyton.xml"
+                        href="/sitemap.xml"
                         className="inline-flex items-center gap-2 mt-8 text-[12px] tracking-[0.18em] uppercase text-accent hover:text-accent/85 transition-colors"
                     >
                         Machine-readable XML sitemap
@@ -144,6 +142,22 @@ const SitemapPage = () => {
                         </div>
                     </div>
 
+                    {/* Articles */}
+                    <div className="mt-16 pt-12 border-t border-border/60">
+                        <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-6">Insights articles</p>
+                        <div className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                            {articles.map((a) => (
+                                <Link
+                                    key={a.to}
+                                    to={a.to}
+                                    className="inline-flex items-center gap-1.5 text-sm text-foreground/75 hover:text-accent transition-colors"
+                                >
+                                    {a.title}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
                     {/* Modalities */}
                     <div className="mt-16 pt-12 border-t border-border/60">
                         <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-2">Therapy Modalities</p>
@@ -168,13 +182,13 @@ const SitemapPage = () => {
                 <div className="mx-auto max-w-[90rem] px-6 sm:px-10 py-12 flex flex-wrap items-center gap-6 justify-between">
                     <div>
                         <p className="font-serif text-2xl text-primary">Can't find what you're looking for?</p>
-                        <p className="text-sm text-foreground/60 mt-1">Send a message and I'll get back to you within 24 hours.</p>
+                        <p className="text-sm text-foreground/70 mt-1">Send a message and I'll get back to you within one working day.</p>
                     </div>
                     <Link
                         to="/contact"
-                        className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+                        className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
                     >
-                        Book a free chat <ArrowRight size={15} />
+                        Book a free initial conversation <ArrowRight size={15} />
                     </Link>
                 </div>
             </section>

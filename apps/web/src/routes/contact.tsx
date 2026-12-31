@@ -4,9 +4,9 @@ import ContactPage from '@/components/ContactPage';
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
-		title: 'Book a Free Introductory Session | Andrew Boyton',
+		title: 'Book a Free Initial Conversation | Andrew Boyton',
 		description:
-			'Book a free 30-minute introductory session with Andrew Boyton, Individual Member of BACP, in Leamington Spa or online. Reach out by phone, email or form.',
+			'Book a free initial conversation with Andrew Boyton, Individual Member of BACP, in Leamington Spa or online. Reach out by phone, email or form.',
 	});
 }
 

@@ -2,7 +2,7 @@ import type { Route } from './+types/leamington-spa-counselling';
 import { seo } from '@/lib/seo';
 import { IMAGES, QUALIFICATIONS } from '@/data';
 import LeamingtonCounsellingPage from '@/components/LeamingtonCounsellingPage';
-import { CONTACT, POSTAL_ADDRESS } from '@/config/site';
+import { CONTACT, POSTAL_ADDRESS, TOWN_GROUPS } from '@/config/site';
 
 const SITE_URL = 'https://andrewboyton.com';
 
@@ -25,8 +25,7 @@ const SERVICE_SCHEMA = {
 	},
 	areaServed: [
 		{ '@type': 'City', name: 'Leamington Spa' },
-		{ '@type': 'City', name: 'Warwick' },
-		{ '@type': 'City', name: 'Kenilworth' },
+		...TOWN_GROUPS.flatMap(group => group.towns.map(name => ({ '@type': 'City', name }))),
 		{ '@type': 'AdministrativeArea', name: 'Warwickshire' },
 		{ '@type': 'Country', name: 'United Kingdom (online sessions)' },
 	],
@@ -65,9 +64,9 @@ const BREADCRUMB_SCHEMA = {
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo({ matches, location }, {
-		title: 'Counselling & Psychotherapy, Leamington Spa | Andrew Boyton',
+		title: 'Counselling in Leamington Spa | Andrew Boyton',
 		description:
-			'Face-to-face counselling and psychotherapy in Leamington Spa with Andrew Boyton, Individual Member of BACP. Book a free 30-minute introductory session.',
+			'Face-to-face counselling and psychotherapy in Leamington Spa with Andrew Boyton, Individual Member of BACP. Book a free initial conversation.',
 		path: '/leamington-spa-counselling',
 		image: IMAGES.counselling,
 		jsonLd: [SERVICE_SCHEMA, BREADCRUMB_SCHEMA],

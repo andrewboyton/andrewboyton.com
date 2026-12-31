@@ -1,6 +1,9 @@
 import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { SPECIALISMS } from '@/data';
+import { getPublishedPosts } from '@/lib/blog.server';
+import { getBookPage } from '@/lib/books.server';
+import { BOOK_PAGE_PATH } from '@/config/books';
 
 type SitemapEntry = {
 	path: string;
@@ -19,10 +22,12 @@ const STATIC_PATHS = [
 	'/insights/is-therapy-worth-the-investment',
 	'/insights/touch-boundaries-and-contracts',
 	'/insights/key-things-to-include-when-disclosing-infidelity',
+	'/insights/walking-on-eggshells-in-a-relationship',
+	'/insights/the-most-complex-thing-two-people-ever-build',
+	'/insights/emotional-contagion-relationships-leamington-spa',
 	'/about',
 	'/faq',
 	'/modalities',
-	'/family-therapy',
 	'/individual-therapy',
 	'/walk-and-talk-therapy',
 	'/group-therapy',
@@ -33,6 +38,9 @@ const STATIC_PATHS = [
 	'/recommended-books',
 	'/from-dating-to-relating',
 	'/fees',
+	'/testimonials',
+	'/associates',
+	'/associates/kasia-hayward',
 	'/media',
 	'/packages',
 	'/privacy',
@@ -74,7 +82,14 @@ function serializeSitemap(origin: string, entries: SitemapEntry[]): string {
  * again in the same change that removes the collection.
  */
 async function getDynamicEntries(): Promise<SitemapEntry[]> {
-	return SPECIALISMS.map((s) => ({ path: `/specialisms/${s.slug}` }));
+	const posts = await getPublishedPosts();
+	const book = await getBookPage();
+
+	return [
+		...SPECIALISMS.map((s) => ({ path: `/specialisms/${s.slug}` })),
+		...(book?.page === 'yes' ? [{ path: BOOK_PAGE_PATH }] : []),
+		...posts.map(post => ({ path: post.to, ...(post.date ? { lastmod: post.date } : {}) })),
+	];
 }
 
 export async function loader({ request }: Route.LoaderArgs) {

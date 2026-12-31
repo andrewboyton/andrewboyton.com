@@ -27,6 +27,14 @@ export const CONTACT = {
 	/** Public enquiries address, used on the site and in structured data. */
 	email: EMAIL,
 	mailtoHref: mailtoHref({ email: EMAIL }),
+	/**
+	 * WhatsApp chat with the practice mobile, with a short opening message
+	 * filled in. The text says nothing about why someone wants help, so
+	 * nothing personal is put in the link.
+	 */
+	whatsappHref: `https://wa.me/${PHONE.replace('+', '')}?text=${encodeURIComponent(
+		"Hello Andrew, I'd like to arrange a free initial conversation.",
+	)}`,
 } as const;
 
 const STREET = '19 Binswood Street';
@@ -57,3 +65,25 @@ export const POSTAL_ADDRESS = {
 	postalCode: POSTCODE,
 	addressCountry: 'GB',
 } as const;
+
+/** Main towns named across the site as easy to reach (the full 20-mile list is on /leamington-spa-counselling). */
+export const NEARBY_TOWNS = ['Warwick', 'Kenilworth', 'Coventry', 'Stratford-upon-Avon', 'Rugby', 'Solihull'] as const;
+
+/** One line used wherever the site says where sessions happen. */
+export const AREAS_LINE =
+	'Face to face in Leamington Spa, easy to reach from Warwick, Kenilworth, Coventry, Stratford-upon-Avon, Rugby and Solihull. Online across the UK.';
+
+/** schema.org areaServed for face-to-face only services: Leamington Spa and the nearby towns. */
+export const LOCAL_AREA_SERVED = [
+	{ '@type': 'City', name: 'Leamington Spa' },
+	...NEARBY_TOWNS.map(name => ({ '@type': 'City', name })),
+];
+
+/** schema.org areaServed: the local towns, plus the UK for online sessions. */
+export const AREA_SERVED = [...LOCAL_AREA_SERVED, { '@type': 'Country', name: 'United Kingdom' }];
+
+/** Major towns within about 20 miles of 19 Binswood Street (straight-line), shown on /leamington-spa-counselling. */
+export const TOWN_GROUPS = [
+	{ label: 'Within about 10 miles', towns: ['Warwick', 'Whitnash', 'Kenilworth', 'Southam', 'Coventry', 'Stratford-upon-Avon', 'Henley-in-Arden'] },
+	{ label: 'Within about 20 miles', towns: ['Rugby', 'Solihull', 'Bedworth', 'Alcester', 'Nuneaton', 'Daventry', 'Shipston-on-Stour', 'Redditch', 'Lutterworth', 'Banbury', 'Hinckley', 'Atherstone'] },
+] as const;

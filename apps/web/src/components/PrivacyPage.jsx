@@ -88,7 +88,7 @@ const SECTIONS = [
             <>
                 <p>
                     I use the information you provide solely to respond to your enquiry, arrange a free initial
-                    consultation, and, if we go on to work together, to begin taking the details needed to offer you
+                    conversation, and, if we go on to work together, to begin taking the details needed to offer you
                     a service. I do not use your information for marketing unless you have separately given me
                     consent to do so.
                 </p>
@@ -115,10 +115,6 @@ const SECTIONS = [
                         that agreement with you.
                     </li>
                 </ul>
-                <p className="mt-4">
-                    [IF YOU RELY ON A DIFFERENT OR ADDITIONAL LAWFUL BASIS, SUCH AS LEGAL OBLIGATION OR VITAL
-                    INTERESTS, INSERT IT HERE.]
-                </p>
             </>
         ),
     },
@@ -134,8 +130,8 @@ const SECTIONS = [
                     below.
                 </p>
                 <p className="mt-4">
-                    [IF WE WORK TOGETHER, INSERT THE RETENTION PERIOD FOR CLIENT RECORDS, e.g. records are kept for
-                    6 years after our final session.]
+                    If we work together, how long I keep each type of record is set out in the Notes,
+                    Communication and Data Retention Policy below.
                 </p>
             </>
         ),
@@ -156,8 +152,7 @@ const SECTIONS = [
                 </p>
                 <p className="mt-4">
                     I do not sell your information, and I do not share it with any other organisation for their own
-                    purposes. [IF YOU USE A SUPERVISOR, NOTE-TAKING SOFTWARE OR A PRACTICE MANAGEMENT SYSTEM, INSERT
-                    DETAILS HERE.]
+                    purposes.
                 </p>
             </>
         ),
@@ -210,9 +205,6 @@ const SECTIONS = [
                     <li>Phone: 0303 123 1113</li>
                     <li>Post: Information Commissioner&rsquo;s Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF</li>
                 </ul>
-                <p className="mt-4">
-                    [ICO REGISTRATION NUMBER IF APPLICABLE]
-                </p>
             </>
         ),
     },
@@ -266,7 +258,7 @@ const PrivacyPage = () => {
                     </div>
 
                     <p className="mt-16 text-xs text-muted-foreground">
-                        This privacy notice may be updated from time to time. [DATE OF LAST REVIEW TO BE INSERTED.]
+                        This privacy notice may be updated from time to time. Last reviewed: December 2026.
                     </p>
                 </div>
             </section>
@@ -304,7 +296,7 @@ const PrivacyPage = () => {
                                     I work in the here and now. My attention is on you and on what is happening between us as we talk, not on building a written record. What matters is what you bring each time we meet, not a file about you.
                                 </p>
                                 <p>
-                                    There is no legal requirement in the UK for counsellors or psychotherapists to keep session notes. I am a member of the British Association for Counselling and Psychotherapy (BACP). Its Ethical Framework asks members to keep records that are accurate and appropriate to the service they offer, and to explain their approach to clients before work begins. This policy is that explanation: for the way I work, the appropriate records are the practical ones set out below.
+                                    There is no legal requirement in the UK for counsellors or psychotherapists to keep session notes. I am an Individual Member of the British Association for Counselling and Psychotherapy (BACP). Its Ethical Framework asks members to keep records that are accurate and appropriate to the service they offer, and to explain their approach to clients before work begins. This policy is that explanation: for the way I work, the appropriate records are the practical ones set out below.
                                 </p>
                                 <p>
                                     I discuss my work in regular clinical supervision, as BACP requires. I do this without using your name or details that could identify you.
@@ -455,7 +447,7 @@ const PrivacyPage = () => {
                     </p>
                     <Link
                         to="/contact"
-                        className="mt-8 inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+                        className="site-btn mt-8 bg-accent text-white hover:bg-accent/85 transition-colors"
                     >
                         Contact Andrew <ArrowRight size={16} />
                     </Link>

@@ -1,4 +1,5 @@
 import React from 'react';
+import LocalArea from '@/components/LocalArea';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import {
@@ -22,6 +23,7 @@ import {
 } from 'lucide-react';
 import { IMAGES } from '@/data';
 import { CONTACT, ADDRESS } from '@/config/site';
+import Img from '@/components/Img';
 
 const SITE_URL = 'https://andrewboyton.com';
 const HERO_IMG = '/mental-health-mot-hero.webp';
@@ -142,8 +144,8 @@ const FAQS = [
         a: 'Yes. Many people want space to reflect on how their therapy is going, or a second opinion on whether it is moving in the right direction. I will not undermine your current therapist or the work you are doing together.',
     },
     {
-        q: 'How is this different from the free initial consultation?',
-        a: 'The free initial consultation is a short chat to see whether we are a good fit and what kind of support might help. The MOT is the full two-hour session — a proper look under the bonnet, not just a glance at the dashboard.',
+        q: 'How is this different from the free initial conversation?',
+        a: 'The free initial conversation is a short chat to see whether we are a good fit and what kind of support might help. The MOT is the full two-hour session — a proper look under the bonnet, not just a glance at the dashboard.',
     },
     {
         q: 'Do I have to book more sessions afterwards?',
@@ -200,9 +202,9 @@ const MentalHealthMotPage = () => {
                         <div className="mt-8 flex flex-col gap-4">
                             <Link
                                 to="/contact"
-                                className="inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors"
+                                className="site-btn bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                             >
-                                Book a free chat
+                                Book a free initial conversation
                             </Link>
                             <Link
                                 to="/contact"
@@ -211,10 +213,10 @@ const MentalHealthMotPage = () => {
                                 Ask a question <ArrowRight size={14} />
                             </Link>
                         </div>
-                        <p className="mt-5 text-sm text-foreground/60 leading-relaxed max-w-md">Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.</p>
+                        <p className="mt-5 text-sm text-foreground/70 leading-relaxed max-w-md">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
                     </div>
                     <div className="overflow-hidden rounded-sm border border-border/70 shadow-sm">
-                        <img
+                        <Img
                             src={HERO_IMG}
                             width="1024"
                             height="1024"
@@ -273,7 +275,7 @@ const MentalHealthMotPage = () => {
                         A few of the questions people bring to the MOT. Yours might be one of these, or something else entirely. The replies below are honest, never a diagnosis, and never a promise of an answer.
                     </p>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {WARNING_LIGHTS.map((item) => {
                         const Icon = item.icon;
                         return (
@@ -346,17 +348,17 @@ const MentalHealthMotPage = () => {
                             The MOT is a single, two-hour look at everything that is on your mind. Counselling is regular, ongoing work that builds week by week. One is a check-up; the other is the journey. Some people want the first, some want the second, and plenty start with the MOT and decide later.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-4">
-                            <Link to="/services" className="inline-flex items-center gap-2 border border-primary/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary hover:border-accent hover:text-accent transition-colors">
+                            <Link to="/services" className="site-btn border border-primary/25 text-primary hover:border-accent hover:text-accent transition-colors">
                                 Counselling <ArrowRight size={15} />
                             </Link>
                         </div>
                     </div>
-                    <div className="grid gap-4">
-                        <div className="border border-border/70 bg-card p-7">
+                    <div className="grid gap-6">
+                        <div className="border border-border/70 bg-card p-6">
                             <p className="font-serif text-xl text-primary">The Mental Health MOT</p>
                             <p className="mt-2 text-sm text-foreground/70 leading-relaxed">One session, two hours. A broad look at where things stand, a second opinion, or space to say the unsaid. No ongoing commitment.</p>
                         </div>
-                        <div className="border border-border/70 bg-card p-7">
+                        <div className="border border-border/70 bg-card p-6">
                             <p className="font-serif text-xl text-primary">Ongoing counselling</p>
                             <p className="mt-2 text-sm text-foreground/70 leading-relaxed">Regular sessions over time, working deeper into patterns, relationships and the things that keep returning. The journey, not the check-up.</p>
                         </div>
@@ -368,7 +370,7 @@ const MentalHealthMotPage = () => {
             <section className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 grid gap-12 md:grid-cols-12 items-start">
                 <div className="md:col-span-5">
                     <div className="overflow-hidden rounded-sm border border-border/70">
-                        <img
+                        <Img
                             src={IMAGES.portrait}
                             width="1200"
                             height="1200"
@@ -388,7 +390,7 @@ const MentalHealthMotPage = () => {
                         </p>
                     </div>
                     <p className="mt-6 text-sm text-foreground/80">
-                        <strong>Individual Member of the BACP.</strong>
+                        <strong>Individual Member of BACP.</strong>
                     </p>
                     <div className="mt-8 flex flex-wrap gap-4">
                         <Link to="/about" className="inline-flex items-center gap-2 text-sm text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">
@@ -471,21 +473,21 @@ const MentalHealthMotPage = () => {
                 <div className="mx-auto max-w-[80rem] px-5 sm:px-8 py-20 text-center">
                     <p className="text-xs uppercase tracking-[0.28em] text-accent mb-5">Ready when you are</p>
                     <h2 className="font-serif text-3xl sm:text-4xl max-w-2xl mx-auto leading-tight">
-                        Book a free chat.
+                        Book a free initial conversation.
                     </h2>
                     <p className="mt-5 text-primary-foreground/70 max-w-xl mx-auto leading-relaxed">
-                        Two hours, no pass, no fail. If you would rather start with a shorter chat first, the free initial consultation is always there too.
+                        Two hours, no pass, no fail. If you would rather start with a shorter chat first, the free initial conversation is always there too.
                     </p>
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Link
                             to="/contact"
-                            className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
+                            className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
                         >
-                            Book a free chat <ArrowRight size={16} />
+                            Book a free initial conversation <ArrowRight size={16} />
                         </Link>
                         <Link
                             to="/contact"
-                            className="inline-flex items-center gap-2 border border-white/25 px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors"
+                            className="site-btn border border-white/25 text-primary-foreground/85 hover:border-accent hover:text-accent transition-colors"
                         >
                             Ask a question
                         </Link>
@@ -511,13 +513,15 @@ const MentalHealthMotPage = () => {
                 </div>
             </section>
 
+            <LocalArea />
+
             {/* Sticky mobile book button */}
             <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-primary border-t border-white/10 px-5 py-3">
                 <Link
                     to="/contact"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors"
+                    className="site-btn w-full bg-accent text-white hover:bg-accent/85 transition-colors"
                 >
-                    Book a free chat <ArrowRight size={16} />
+                    Book a free initial conversation <ArrowRight size={16} />
                 </Link>
             </div>
         </div>

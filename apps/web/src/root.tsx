@@ -17,6 +17,9 @@ import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/source-serif-4/latin-600.css';
 import stylesheet from '@/index.css?url';
 import SiteLayout from '@/components/Layout';
 import CookieBanner from '@/components/CookieBanner';
@@ -72,8 +75,14 @@ export function loader({ request }: Route.LoaderArgs) {
 	}
 
 	if (hasTrailingSlash) {
-		const base = isLocal ? `http://${url.host}` : CANONICAL_ORIGIN;
-		return redirect(`${base}${url.pathname.replace(/\/$/, '')}${url.search}`, { status: 301 });
+		// A path-only Location keeps the visitor on the host they used (the
+		// live domain, or the test site when testing). Browsers and crawlers
+		// resolve it against the current address.
+		// Leading slashes are collapsed so "//other-site.com/" can't become a
+		// redirect to another site.
+		const path = `/${url.pathname.replace(/^\/+/, '').replace(/\/+$/, '')}`;
+
+		return redirect(`${path}${url.search}`, { status: 301 });
 	}
 
 	const origin = isLocal ? `http://${url.host}` : CANONICAL_ORIGIN;
@@ -103,6 +112,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 					src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
 				/>
 				<link rel="stylesheet" href={stylesheet} />
+				<link rel="icon" href="/favicon.ico" sizes="any" />
 				<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
 				<Meta />
 				<Links />
@@ -121,8 +131,8 @@ export default function App() {
 		initConsentSync();
 	}, []);
 
-	// Site-wide phone/email click tracking. Fires gtag events for tel: and
-	// mailto: links. Capture phase so it runs before the browser navigates.
+	// Site-wide phone/email/WhatsApp click tracking. Fires gtag events for
+	// tel:, mailto: and wa.me links. Capture phase so it runs before the browser navigates.
 	useEffect(() => {
 		const handleClick = (event: MouseEvent) => {
 			const anchor = (event.target as HTMLElement | null)?.closest?.('a');
@@ -134,6 +144,8 @@ export default function App() {
 				gtag('event', 'phone_click', { page_path: window.location.pathname });
 			} else if (href.startsWith('mailto:')) {
 				gtag('event', 'email_click', { page_path: window.location.pathname });
+			} else if (href.startsWith('https://wa.me/')) {
+				gtag('event', 'whatsapp_click', { page_path: window.location.pathname });
 			}
 		};
 		document.addEventListener('click', handleClick, true);

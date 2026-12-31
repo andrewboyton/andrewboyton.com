@@ -6,6 +6,7 @@ import { siteOrigin } from '@/lib/site-origin.server';
  * published on before its owner connects one of their own. Neither should reach a
  * search index — the site is not on its final URL yet.
  */
+/** Keep in step with the same list in server.ts (X-Robots-Tag). */
 const UNPUBLISHED_HOST_SUFFIXES = [
 	'.app-preview.com',
 	'.app-preview.io',
@@ -58,7 +59,6 @@ const AI_ANSWER_AGENTS = [
 const AI_TRAINING_AGENTS = [
 	'GPTBot',
 	'ClaudeBot',
-	'Google-Extended',
 	'Applebot-Extended',
 	'meta-externalagent',
 	'Amazonbot',

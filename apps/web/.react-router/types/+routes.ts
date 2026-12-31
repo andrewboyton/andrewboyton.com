@@ -44,6 +44,20 @@ type Pages = {
   "/insights/key-things-to-include-when-disclosing-infidelity": {
     params: {};
   };
+  "/insights/emotional-contagion-relationships-leamington-spa": {
+    params: {};
+  };
+  "/insights/walking-on-eggshells-in-a-relationship": {
+    params: {};
+  };
+  "/insights/the-most-complex-thing-two-people-ever-build": {
+    params: {};
+  };
+  "/insights/:slug": {
+    params: {
+      "slug": string;
+    };
+  };
   "/about": {
     params: {};
   };
@@ -88,6 +102,9 @@ type Pages = {
   "/book": {
     params: {};
   };
+  "/emotional-contagion-relationships-leamington-spa": {
+    params: {};
+  };
   "/getting-started": {
     params: {};
   };
@@ -111,10 +128,22 @@ type Pages = {
   "/approach": {
     params: {};
   };
+  "/love-lust-and-leadership": {
+    params: {};
+  };
   "/recommended-books": {
     params: {};
   };
   "/from-dating-to-relating": {
+    params: {};
+  };
+  "/testimonials": {
+    params: {};
+  };
+  "/associates": {
+    params: {};
+  };
+  "/associates/kasia-hayward": {
     params: {};
   };
   "/fees": {
@@ -135,6 +164,9 @@ type Pages = {
   "/privacy": {
     params: {};
   };
+  "/thank-you": {
+    params: {};
+  };
   "/sitemap": {
     params: {};
   };
@@ -149,7 +181,13 @@ type Pages = {
   "/robots.txt": {
     params: {};
   };
+  "/llms.txt": {
+    params: {};
+  };
   "/api/health": {
+    params: {};
+  };
+  "/api/enquiry": {
     params: {};
   };
   "/api/*": {
@@ -160,192 +198,240 @@ type Pages = {
 };
 
 type RouteFiles = {
-  "root.tsx": {
+  "root.tsx": | {
     id: "root";
-    page: "/" | "/services" | "/counselling" | "/psychotherapy" | "/leamington-spa-counselling" | "/online-therapy" | "/insights" | "/insights/is-therapy-working" | "/insights/is-therapy-worth-the-investment" | "/insights/touch-boundaries-and-contracts" | "/insights/key-things-to-include-when-disclosing-infidelity" | "/about" | "/specialisms/:slug" | "/faq" | "/modalities" | "/family-therapy" | "/individual-therapy" | "/walk-and-talk-therapy" | "/group-therapy" | "/couples-counselling" | "/couples-therapy" | "/mental-health-mot" | "/mot-check" | "/contact" | "/book" | "/getting-started" | "/coaching" | "/executive-coaching" | "/sleep-coaching" | "/projects" | "/projects/*" | "/approach" | "/recommended-books" | "/from-dating-to-relating" | "/fees" | "/media" | "/packages" | "/brand-guidelines" | "/image-library" | "/privacy" | "/sitemap" | "/*" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/services" | "/counselling" | "/psychotherapy" | "/leamington-spa-counselling" | "/online-therapy" | "/insights" | "/insights/is-therapy-working" | "/insights/is-therapy-worth-the-investment" | "/insights/touch-boundaries-and-contracts" | "/insights/key-things-to-include-when-disclosing-infidelity" | "/insights/emotional-contagion-relationships-leamington-spa" | "/insights/walking-on-eggshells-in-a-relationship" | "/insights/the-most-complex-thing-two-people-ever-build" | "/insights/:slug" | "/about" | "/specialisms/:slug" | "/faq" | "/modalities" | "/family-therapy" | "/individual-therapy" | "/walk-and-talk-therapy" | "/group-therapy" | "/couples-counselling" | "/couples-therapy" | "/mental-health-mot" | "/mot-check" | "/contact" | "/book" | "/emotional-contagion-relationships-leamington-spa" | "/getting-started" | "/coaching" | "/executive-coaching" | "/sleep-coaching" | "/projects" | "/projects/*" | "/approach" | "/love-lust-and-leadership" | "/recommended-books" | "/from-dating-to-relating" | "/testimonials" | "/associates" | "/associates/kasia-hayward" | "/fees" | "/media" | "/packages" | "/brand-guidelines" | "/image-library" | "/privacy" | "/thank-you" | "/sitemap" | "/*" | "/sitemap.xml" | "/robots.txt" | "/llms.txt" | "/api/health" | "/api/enquiry" | "/api/*";
   };
-  "routes/home.tsx": {
+  "routes/home.tsx": | {
     id: "routes/home";
-    page: "/";
+    page: | "/";
   };
-  "routes/services.tsx": {
+  "routes/services.tsx": | {
     id: "routes/services";
-    page: "/services";
+    page: | "/services";
   };
-  "routes/counselling.tsx": {
+  "routes/counselling.tsx": | {
     id: "routes/counselling";
-    page: "/counselling";
+    page: | "/counselling";
   };
-  "routes/psychotherapy.tsx": {
+  "routes/psychotherapy.tsx": | {
     id: "routes/psychotherapy";
-    page: "/psychotherapy";
+    page: | "/psychotherapy";
   };
-  "routes/leamington-spa-counselling.tsx": {
+  "routes/leamington-spa-counselling.tsx": | {
     id: "routes/leamington-spa-counselling";
-    page: "/leamington-spa-counselling";
+    page: | "/leamington-spa-counselling";
   };
-  "routes/online-therapy.tsx": {
+  "routes/online-therapy.tsx": | {
     id: "routes/online-therapy";
-    page: "/online-therapy";
+    page: | "/online-therapy";
   };
-  "routes/insights.tsx": {
+  "routes/insights.tsx": | {
     id: "routes/insights";
-    page: "/insights";
+    page: | "/insights";
   };
-  "routes/is-therapy-working.tsx": {
+  "routes/is-therapy-working.tsx": | {
     id: "routes/is-therapy-working";
-    page: "/insights/is-therapy-working";
+    page: | "/insights/is-therapy-working";
   };
-  "routes/is-therapy-worth-the-investment.tsx": {
+  "routes/is-therapy-worth-the-investment.tsx": | {
     id: "routes/is-therapy-worth-the-investment";
-    page: "/insights/is-therapy-worth-the-investment";
+    page: | "/insights/is-therapy-worth-the-investment";
   };
-  "routes/touch-boundaries-and-contracts.tsx": {
+  "routes/touch-boundaries-and-contracts.tsx": | {
     id: "routes/touch-boundaries-and-contracts";
-    page: "/insights/touch-boundaries-and-contracts";
+    page: | "/insights/touch-boundaries-and-contracts";
   };
-  "routes/key-things-to-include-when-disclosing-infidelity.tsx": {
+  "routes/key-things-to-include-when-disclosing-infidelity.tsx": | {
     id: "routes/key-things-to-include-when-disclosing-infidelity";
-    page: "/insights/key-things-to-include-when-disclosing-infidelity";
+    page: | "/insights/key-things-to-include-when-disclosing-infidelity";
   };
-  "routes/about.tsx": {
+  "routes/emotional-contagion-relationships-leamington-spa.tsx": | {
+    id: "routes/emotional-contagion-relationships-leamington-spa";
+    page: | "/insights/emotional-contagion-relationships-leamington-spa";
+  };
+  "routes/walking-on-eggshells-in-a-relationship.tsx": | {
+    id: "routes/walking-on-eggshells-in-a-relationship";
+    page: | "/insights/walking-on-eggshells-in-a-relationship";
+  };
+  "routes/the-most-complex-thing-two-people-ever-build.tsx": | {
+    id: "routes/the-most-complex-thing-two-people-ever-build";
+    page: | "/insights/the-most-complex-thing-two-people-ever-build";
+  };
+  "routes/insights.$slug.tsx": | {
+    id: "routes/insights.$slug";
+    page: | "/insights/:slug";
+  };
+  "routes/about.tsx": | {
     id: "routes/about";
-    page: "/about";
+    page: | "/about";
   };
-  "routes/specialisms.$slug.tsx": {
+  "routes/specialisms.$slug.tsx": | {
     id: "routes/specialisms.$slug";
-    page: "/specialisms/:slug";
+    page: | "/specialisms/:slug";
   };
-  "routes/faq.tsx": {
+  "routes/faq.tsx": | {
     id: "routes/faq";
-    page: "/faq";
+    page: | "/faq";
   };
-  "routes/modalities.tsx": {
+  "routes/modalities.tsx": | {
     id: "routes/modalities";
-    page: "/modalities";
+    page: | "/modalities";
   };
-  "routes/family-therapy.tsx": {
-    id: "routes/family-therapy";
-    page: "/family-therapy";
+  "routes/redirect.family-therapy.tsx": | {
+    id: "routes/redirect.family-therapy";
+    page: | "/family-therapy";
   };
-  "routes/individual-therapy.tsx": {
+  "routes/individual-therapy.tsx": | {
     id: "routes/individual-therapy";
-    page: "/individual-therapy";
+    page: | "/individual-therapy";
   };
-  "routes/walk-and-talk-therapy.tsx": {
+  "routes/walk-and-talk-therapy.tsx": | {
     id: "routes/walk-and-talk-therapy";
-    page: "/walk-and-talk-therapy";
+    page: | "/walk-and-talk-therapy";
   };
-  "routes/group-therapy.tsx": {
+  "routes/group-therapy.tsx": | {
     id: "routes/group-therapy";
-    page: "/group-therapy";
+    page: | "/group-therapy";
   };
-  "routes/couples-counselling.tsx": {
+  "routes/couples-counselling.tsx": | {
     id: "routes/couples-counselling";
-    page: "/couples-counselling";
+    page: | "/couples-counselling";
   };
-  "routes/redirect.couples-therapy.tsx": {
+  "routes/redirect.couples-therapy.tsx": | {
     id: "routes/redirect.couples-therapy";
-    page: "/couples-therapy";
+    page: | "/couples-therapy";
   };
-  "routes/mental-health-mot.tsx": {
+  "routes/mental-health-mot.tsx": | {
     id: "routes/mental-health-mot";
-    page: "/mental-health-mot";
+    page: | "/mental-health-mot";
   };
-  "routes/redirect.mot-check.tsx": {
+  "routes/redirect.mot-check.tsx": | {
     id: "routes/redirect.mot-check";
-    page: "/mot-check";
+    page: | "/mot-check";
   };
-  "routes/contact.tsx": {
+  "routes/contact.tsx": | {
     id: "routes/contact";
-    page: "/contact";
+    page: | "/contact";
   };
-  "routes/redirect.book.tsx": {
+  "routes/redirect.book.tsx": | {
     id: "routes/redirect.book";
-    page: "/book";
+    page: | "/book";
   };
-  "routes/redirect.getting-started.tsx": {
+  "routes/redirect.emotional-contagion.tsx": | {
+    id: "routes/redirect.emotional-contagion";
+    page: | "/emotional-contagion-relationships-leamington-spa";
+  };
+  "routes/redirect.getting-started.tsx": | {
     id: "routes/redirect.getting-started";
-    page: "/getting-started";
+    page: | "/getting-started";
   };
-  "routes/redirect.coaching.tsx": {
+  "routes/redirect.coaching.tsx": | {
     id: "routes/redirect.coaching";
-    page: "/coaching";
+    page: | "/coaching";
   };
-  "routes/redirect.executive-coaching.tsx": {
+  "routes/redirect.executive-coaching.tsx": | {
     id: "routes/redirect.executive-coaching";
-    page: "/executive-coaching";
+    page: | "/executive-coaching";
   };
-  "routes/redirect.sleep-coaching.tsx": {
+  "routes/redirect.sleep-coaching.tsx": | {
     id: "routes/redirect.sleep-coaching";
-    page: "/sleep-coaching";
+    page: | "/sleep-coaching";
   };
   "routes/redirect.projects.tsx": {
     id: "routes/redirect.projects";
-    page: "/projects";
+    page: | "/projects";
   } | {
     id: "redirect-projects-splat";
-    page: "/projects/*";
+    page: | "/projects/*";
   };
-  "routes/approach.tsx": {
+  "routes/approach.tsx": | {
     id: "routes/approach";
-    page: "/approach";
+    page: | "/approach";
   };
-  "routes/recommended-books.tsx": {
+  "routes/love-lust-and-leadership.tsx": | {
+    id: "routes/love-lust-and-leadership";
+    page: | "/love-lust-and-leadership";
+  };
+  "routes/recommended-books.tsx": | {
     id: "routes/recommended-books";
-    page: "/recommended-books";
+    page: | "/recommended-books";
   };
-  "routes/from-dating-to-relating.tsx": {
+  "routes/from-dating-to-relating.tsx": | {
     id: "routes/from-dating-to-relating";
-    page: "/from-dating-to-relating";
+    page: | "/from-dating-to-relating";
   };
-  "routes/fees.tsx": {
+  "routes/testimonials.tsx": | {
+    id: "routes/testimonials";
+    page: | "/testimonials";
+  };
+  "routes/associates.tsx": | {
+    id: "routes/associates";
+    page: | "/associates";
+  };
+  "routes/associates.kasia-hayward.tsx": | {
+    id: "routes/associates.kasia-hayward";
+    page: | "/associates/kasia-hayward";
+  };
+  "routes/fees.tsx": | {
     id: "routes/fees";
-    page: "/fees";
+    page: | "/fees";
   };
-  "routes/media.tsx": {
+  "routes/media.tsx": | {
     id: "routes/media";
-    page: "/media";
+    page: | "/media";
   };
-  "routes/packages.tsx": {
+  "routes/packages.tsx": | {
     id: "routes/packages";
-    page: "/packages";
+    page: | "/packages";
   };
-  "routes/brand-guidelines.tsx": {
+  "routes/brand-guidelines.tsx": | {
     id: "routes/brand-guidelines";
-    page: "/brand-guidelines";
+    page: | "/brand-guidelines";
   };
-  "routes/image-library.tsx": {
+  "routes/image-library.tsx": | {
     id: "routes/image-library";
-    page: "/image-library";
+    page: | "/image-library";
   };
-  "routes/privacy.tsx": {
+  "routes/privacy.tsx": | {
     id: "routes/privacy";
-    page: "/privacy";
+    page: | "/privacy";
   };
-  "routes/sitemap.tsx": {
+  "routes/thank-you.tsx": | {
+    id: "routes/thank-you";
+    page: | "/thank-you";
+  };
+  "routes/sitemap.tsx": | {
     id: "routes/sitemap";
-    page: "/sitemap";
+    page: | "/sitemap";
   };
-  "routes/not-found.tsx": {
+  "routes/not-found.tsx": | {
     id: "routes/not-found";
-    page: "/*";
+    page: | "/*";
   };
-  "routes/sitemap.xml.ts": {
+  "routes/sitemap.xml.ts": | {
     id: "routes/sitemap.xml";
-    page: "/sitemap.xml";
+    page: | "/sitemap.xml";
   };
-  "routes/robots.txt.ts": {
+  "routes/robots.txt.ts": | {
     id: "routes/robots.txt";
-    page: "/robots.txt";
+    page: | "/robots.txt";
   };
-  "routes/api.health.ts": {
+  "routes/llms.txt.ts": | {
+    id: "routes/llms.txt";
+    page: | "/llms.txt";
+  };
+  "routes/api.health.ts": | {
     id: "routes/api.health";
-    page: "/api/health";
+    page: | "/api/health";
   };
-  "routes/api.$.ts": {
+  "routes/api.enquiry.ts": | {
+    id: "routes/api.enquiry";
+    page: | "/api/enquiry";
+  };
+  "routes/api.$.ts": | {
     id: "routes/api.$";
-    page: "/api/*";
+    page: | "/api/*";
   };
 };
 
@@ -362,11 +448,15 @@ type RouteModules = {
   "routes/is-therapy-worth-the-investment": typeof import("./src/routes/is-therapy-worth-the-investment.tsx");
   "routes/touch-boundaries-and-contracts": typeof import("./src/routes/touch-boundaries-and-contracts.tsx");
   "routes/key-things-to-include-when-disclosing-infidelity": typeof import("./src/routes/key-things-to-include-when-disclosing-infidelity.tsx");
+  "routes/emotional-contagion-relationships-leamington-spa": typeof import("./src/routes/emotional-contagion-relationships-leamington-spa.tsx");
+  "routes/walking-on-eggshells-in-a-relationship": typeof import("./src/routes/walking-on-eggshells-in-a-relationship.tsx");
+  "routes/the-most-complex-thing-two-people-ever-build": typeof import("./src/routes/the-most-complex-thing-two-people-ever-build.tsx");
+  "routes/insights.$slug": typeof import("./src/routes/insights.$slug.tsx");
   "routes/about": typeof import("./src/routes/about.tsx");
   "routes/specialisms.$slug": typeof import("./src/routes/specialisms.$slug.tsx");
   "routes/faq": typeof import("./src/routes/faq.tsx");
   "routes/modalities": typeof import("./src/routes/modalities.tsx");
-  "routes/family-therapy": typeof import("./src/routes/family-therapy.tsx");
+  "routes/redirect.family-therapy": typeof import("./src/routes/redirect.family-therapy.tsx");
   "routes/individual-therapy": typeof import("./src/routes/individual-therapy.tsx");
   "routes/walk-and-talk-therapy": typeof import("./src/routes/walk-and-talk-therapy.tsx");
   "routes/group-therapy": typeof import("./src/routes/group-therapy.tsx");
@@ -376,6 +466,7 @@ type RouteModules = {
   "routes/redirect.mot-check": typeof import("./src/routes/redirect.mot-check.tsx");
   "routes/contact": typeof import("./src/routes/contact.tsx");
   "routes/redirect.book": typeof import("./src/routes/redirect.book.tsx");
+  "routes/redirect.emotional-contagion": typeof import("./src/routes/redirect.emotional-contagion.tsx");
   "routes/redirect.getting-started": typeof import("./src/routes/redirect.getting-started.tsx");
   "routes/redirect.coaching": typeof import("./src/routes/redirect.coaching.tsx");
   "routes/redirect.executive-coaching": typeof import("./src/routes/redirect.executive-coaching.tsx");
@@ -383,18 +474,25 @@ type RouteModules = {
   "routes/redirect.projects": typeof import("./src/routes/redirect.projects.tsx");
   "redirect-projects-splat": typeof import("./src/routes/redirect.projects.tsx");
   "routes/approach": typeof import("./src/routes/approach.tsx");
+  "routes/love-lust-and-leadership": typeof import("./src/routes/love-lust-and-leadership.tsx");
   "routes/recommended-books": typeof import("./src/routes/recommended-books.tsx");
   "routes/from-dating-to-relating": typeof import("./src/routes/from-dating-to-relating.tsx");
+  "routes/testimonials": typeof import("./src/routes/testimonials.tsx");
+  "routes/associates": typeof import("./src/routes/associates.tsx");
+  "routes/associates.kasia-hayward": typeof import("./src/routes/associates.kasia-hayward.tsx");
   "routes/fees": typeof import("./src/routes/fees.tsx");
   "routes/media": typeof import("./src/routes/media.tsx");
   "routes/packages": typeof import("./src/routes/packages.tsx");
   "routes/brand-guidelines": typeof import("./src/routes/brand-guidelines.tsx");
   "routes/image-library": typeof import("./src/routes/image-library.tsx");
   "routes/privacy": typeof import("./src/routes/privacy.tsx");
+  "routes/thank-you": typeof import("./src/routes/thank-you.tsx");
   "routes/sitemap": typeof import("./src/routes/sitemap.tsx");
   "routes/not-found": typeof import("./src/routes/not-found.tsx");
   "routes/sitemap.xml": typeof import("./src/routes/sitemap.xml.ts");
   "routes/robots.txt": typeof import("./src/routes/robots.txt.ts");
+  "routes/llms.txt": typeof import("./src/routes/llms.txt.ts");
   "routes/api.health": typeof import("./src/routes/api.health.ts");
+  "routes/api.enquiry": typeof import("./src/routes/api.enquiry.ts");
   "routes/api.$": typeof import("./src/routes/api.$.ts");
 };

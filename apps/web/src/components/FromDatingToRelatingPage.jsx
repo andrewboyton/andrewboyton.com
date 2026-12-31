@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import {
     ArrowRight,
@@ -16,10 +16,11 @@ import {
     Phone,
     Lock,
 } from 'lucide-react';
-import pocketbaseClient from '@/lib/pocketbase-client';
-import { trackLead } from '@/lib/trackLead';
+import { submitForm } from '@/lib/submit-form';
+import { goToThankYou } from '@/lib/lead-handoff';
 import { IMAGES } from '@/data';
 import { CONTACT } from '@/config/site';
+import Img from '@/components/Img';
 
 const PILLARS = [
     {
@@ -117,6 +118,7 @@ const initialForm = {
 };
 
 const FromDatingToRelatingPage = () => {
+    const navigate = useNavigate();
     const [form, setForm] = useState(initialForm);
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
@@ -165,17 +167,16 @@ const FromDatingToRelatingPage = () => {
         setError('');
         setFieldErrors({});
         try {
-            await pocketbaseClient.collection('masterclass_interest').create({
-                first_name: form.first_name.trim(),
-                email: form.email.trim(),
-                age_range: form.age_range || undefined,
-                preferred_format: form.preferred_format || undefined,
-                question: form.question.trim() || undefined,
-                marketing_consent: !!form.marketing_consent,
-                website: '',
+            await submitForm({
+                kind: 'masterclass',
+                firstName: form.first_name,
+                email: form.email,
+                ageRange: form.age_range,
+                format: form.preferred_format,
+                question: form.question,
+                marketingConsent: !!form.marketing_consent,
             });
-            setStatus('done');
-            trackLead('Masterclass interest registration');
+            goToThankYou(navigate, { formName: 'Masterclass interest registration', kind: 'masterclass' });
         } catch {
             setError(`Something went wrong registering your interest. Please try again, or call ${CONTACT.phoneDisplay}.`);
             setStatus('idle');
@@ -240,10 +241,10 @@ const FromDatingToRelatingPage = () => {
                             differently. Less performance, more presence. Less pattern, more choice.
                         </p>
                         <div className="mt-8 flex flex-wrap gap-3">
-                            <a href="#register" className="inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary-foreground hover:bg-primary/90 transition-colors">
+                            <a href="#register" className="site-btn bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
                                 Register your interest
                             </a>
-                            <Link to="/about" className="inline-flex items-center gap-2 border border-primary px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+                            <Link to="/about" className="site-btn border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
                                 Meet Andrew
                             </Link>
                         </div>
@@ -256,7 +257,7 @@ const FromDatingToRelatingPage = () => {
                         </p>
                     </div>
                     <div className="overflow-hidden">
-                        <img
+                        <Img
                             src={IMAGES.portrait}
                             alt="Andrew Boyton, counsellor and psychotherapist in Leamington Spa, sitting outdoors"
                             className="w-full aspect-[4/5] object-cover object-top"
@@ -274,7 +275,7 @@ const FromDatingToRelatingPage = () => {
                     <p className="font-serif text-xl sm:text-2xl">
                         For the chapter that comes after the swiping.
                     </p>
-                    <a href="#register" className="inline-flex items-center justify-center bg-primary px-5 py-3 text-[12px] tracking-[0.16em] uppercase text-primary-foreground shrink-0">
+                    <a href="#register" className="site-btn bg-primary text-primary-foreground shrink-0">
                         Save my place
                     </a>
                 </div>
@@ -352,7 +353,7 @@ const FromDatingToRelatingPage = () => {
                             Already in a relationship? Couples counselling <ArrowRight size={14} />
                         </Link>
                     </div>
-                    <div className="bg-secondary/50 border border-border p-8 sm:p-10">
+                    <div className="bg-secondary/50 border border-border p-6 sm:p-10">
                         <p className="font-serif text-2xl text-primary leading-snug">
                             &ldquo;The work is not to find the right person. It is to become someone who can
                             stay present with another person, and with yourself.&rdquo;
@@ -405,7 +406,7 @@ const FromDatingToRelatingPage = () => {
                         </div>
                     </div>
 
-                    <div className="bg-card border border-border p-7 sm:p-9">
+                    <div className="bg-card border border-border p-6 sm:p-10">
                         {status === 'done' ? (
                             <div className="flex flex-col items-center text-center py-12">
                                 <CheckCircle2 size={44} className="text-accent" />
@@ -549,7 +550,7 @@ const FromDatingToRelatingPage = () => {
                                 <button
                                     type="submit"
                                     disabled={status === 'loading'}
-                                    className="w-full inline-flex items-center justify-center gap-2 bg-accent px-6 py-3.5 text-[12px] tracking-[0.16em] uppercase text-accent-foreground disabled:opacity-60"
+                                    className="site-btn w-full bg-accent text-accent-foreground disabled:opacity-60"
                                 >
                                     {status === 'loading' ? (
                                         <><Loader2 size={15} className="animate-spin" /> Registering</>

@@ -1,4 +1,5 @@
 import React from 'react';
+import LocalArea from '@/components/LocalArea';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 
@@ -12,7 +13,7 @@ const STEPS = [
 	'Establish a shared direction.',
 ];
 
-const FAQS = [
+export const FAQS = [
 	{
 		q: 'Do we both need to come?',
 		a: 'Yes, this is joint work with both partners, in the room or online together.',
@@ -53,12 +54,12 @@ const PackagesPage = () => {
 					<div className="mt-8">
 						<Link
 							to="/contact"
-							className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+							className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
 						>
-							Book a free chat <ArrowRight size={15} />
+							Book a free initial conversation <ArrowRight size={15} />
 						</Link>
 						<p className="mt-3 text-xs text-primary-foreground/55 leading-relaxed max-w-md">
-							Starts with a free 15-minute call, then a free 30-minute session. No obligation to continue.
+							Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.
 						</p>
 					</div>
 				</div>
@@ -95,6 +96,13 @@ const PackagesPage = () => {
 						Eight 60-minute sessions, usually weekly, in person at 19 Binswood Street, Leamington Spa, or online.
 						Progress and suitability are reviewed throughout, so together we can decide at each stage whether the
 						programme is helping and whether to continue.
+					</p>
+					<p className="mt-4 text-foreground/75 leading-relaxed max-w-xl">
+						If you would rather start without a set programme, read about{' '}
+						<Link to="/couples-counselling" className="text-accent underline underline-offset-2 hover:opacity-80 transition-opacity">
+							couples counselling
+						</Link>
+						.
 					</p>
 				</div>
 			</section>
@@ -174,17 +182,18 @@ const PackagesPage = () => {
 					<div>
 						<p className="font-serif text-2xl text-primary-foreground">Ready to talk it through?</p>
 						<p className="text-sm text-primary-foreground/60 mt-1">
-							Start with a free 15-minute call, then a free 30-minute session. No obligation to continue.
+							Start with a free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.
 						</p>
 					</div>
 					<Link
 						to="/contact"
-						className="inline-flex items-center gap-2 bg-accent px-8 py-3.5 text-[12px] tracking-[0.18em] uppercase text-white hover:bg-accent/85 transition-colors font-medium"
+						className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors"
 					>
-						Book a free chat <ArrowRight size={15} />
+						Book a free initial conversation <ArrowRight size={15} />
 					</Link>
 				</div>
 			</section>
+		    <LocalArea />
 		</div>
 	);
 };
