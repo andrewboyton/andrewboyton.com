@@ -54,12 +54,26 @@ const AssociatesPage = ({ associates }) => (
             <ul className="mx-auto max-w-[80rem] divide-y divide-border/70 px-6 sm:px-10">
                 {associates.map(a => (
                     <li key={a.slug} id={a.slug} className="grid gap-8 py-14 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-14">
-                        <PortraitFrame associate={a} />
+                        {a.page ? (
+                            <Link to={a.page} aria-label={`Read about ${a.name}`} tabIndex={-1}>
+                                <PortraitFrame associate={a} />
+                            </Link>
+                        ) : (
+                            <PortraitFrame associate={a} />
+                        )}
                         <div className="max-w-2xl">
                             <p className="text-[11px] uppercase tracking-[0.30em] text-accent-text">{a.format}</p>
                             <h2 className="mt-3 font-serif text-4xl leading-tight text-primary">{a.name}</h2>
                             <p className="mt-2 text-lg text-foreground/75">{a.role}</p>
                             {a.bio && <p className="mt-5 leading-relaxed text-foreground/80">{a.bio}</p>}
+                            {a.page && (
+                                <Link
+                                    to={a.page}
+                                    className="mt-6 inline-flex items-center gap-2 text-primary underline underline-offset-4 hover:text-accent-text"
+                                >
+                                    Read about {a.name.split(' ')[0]} <ArrowRight size={16} aria-hidden="true" />
+                                </Link>
+                            )}
                             {a.website && (
                                 <a
                                     href={a.website}
