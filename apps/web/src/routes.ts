@@ -42,6 +42,7 @@ export default [
 	route('recommended-books', 'routes/recommended-books.tsx'),
 	route('from-dating-to-relating', 'routes/from-dating-to-relating.tsx'),
 	route('testimonials', 'routes/testimonials.tsx'),
+	route('associates', 'routes/associates.tsx'),
 	route('fees', 'routes/fees.tsx'),
 	route('media', 'routes/media.tsx'),
 	route('packages', 'routes/packages.tsx'),
