@@ -1025,6 +1025,7 @@ html:has(.eggshells) { scroll-behavior: smooth; }
 	.shelf-track { --w: min(74vw, 24rem); display: flex; gap: clamp(0rem, 1vw, 1rem); margin: 0; padding: 1.5rem calc(50% - var(--w) / 2) 0; list-style: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; perspective: 1400px; }
 	.shelf-track::-webkit-scrollbar { display: none; }
 	.shelf-track > li { flex: 0 0 var(--w); scroll-snap-align: center; transform-origin: 50% 100%; transform: scale(calc(1 - 0.2 * var(--far, 0))) rotateY(calc(-14deg * var(--gap, 0))); opacity: calc(1 - 0.35 * var(--far, 0)); will-change: transform; }
+	.shelf-track > li:has(.cov--next) { opacity: 1; }
 	.shelf-item { display: block; }
 	.shelf-item:focus-visible { outline: 3px solid var(--mag-gold); outline-offset: 6px; }
 	.shelf-edge { height: 1px; background: linear-gradient(90deg, transparent, var(--mag-gold) 18%, var(--mag-gold) 82%, transparent); }

@@ -24,28 +24,11 @@ const COMING: Record<string, { title: string; line: string }> = {
 	},
 };
 
-/** Andrew's letter for each issue: short paragraphs, the first set larger. */
-const LETTERS: Record<string, string[]> = {
-	'2026-11': [
-		'Is therapy worth the money? Would a therapist ever put a hand on your shoulder? What do you say when you\u2019ve had an affair and you\u2019ve decided to tell the truth?',
-		'People bring me questions like these, usually after saying sorry for asking. There\u2019s nothing to be sorry for. They\u2019re good questions.',
-		'So this first issue is three honest answers. They aren\u2019t the only answers. Take what\u2019s useful and leave the rest.',
-	],
-	'2026-12': [
-		'Parenting\u2019s hard. Work\u2019s hard. Life\u2019s hard. Everything gets in the way. And then it\u2019s December, and we\u2019re all meant to feel close.',
-		'A lot of this issue is about what doesn\u2019t get said. The question about the affair that stops being asked. The thing you nearly brought up over the washing-up. The quiet that looks like peace from the outside.',
-		'I don\u2019t think most couples stop talking because they\u2019ve stopped caring. They\u2019re tired, and it never feels like the right time.',
-		'If you only read one piece, read the cover story. Then ask someone how they are, and wait for the whole answer.',
-	],
-	'2027-01': [
-		'It\u2019s a new year. And some of you are lying awake wondering whether you want to go into it together.',
-		'I blame Disney, a bit. Every one of those films ends at the exact moment the bridge opens. The kiss, the wedding, the credits, happily ever after, and then nothing. Nobody shows you the bins, or the redundancy, or the Tuesday night when neither of you can find a kind word.',
-		'I write about this in my book, Love, Lust, and Leadership. When it gets hard, we think we must have picked the wrong person. Sometimes we did. Often nobody ever showed us what happens after the credits.',
-		'That\u2019s where I find the hope. If you were never shown how, some of it can still be learned. Not every couple stays together, and ending well matters too. But you don\u2019t have to decide in January.',
-		'You can\u2019t go back to how it was. You can ask where you are today, and where you\u2019d both like to be. This month\u2019s cover story starts there.',
-		'If you\u2019re frightened of your partner, that\u2019s different, and it isn\u2019t yours to fix. The National Domestic Abuse Helpline is free, day and night, on 0808 2000 247. In an emergency, call 999.',
-	],
-};
+/**
+ * Andrew's letter for each issue, by month ('2027-01'): short paragraphs, the
+ * first set larger. A letter goes in only once Andrew has read and approved it.
+ */
+const LETTERS: Record<string, string[]> = {};
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
