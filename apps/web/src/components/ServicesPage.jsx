@@ -1,4 +1,6 @@
 import React from 'react';
+import { AREA_SERVED } from '@/config/site';
+import LocalArea from '@/components/LocalArea';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { Check, ArrowRight, MapPin, Monitor } from 'lucide-react';
@@ -36,7 +38,7 @@ const ServicesPage = () => {
                     name: 'Counselling and Psychotherapy',
                     serviceType: 'Counselling and Psychotherapy',
                     provider: { '@type': 'Person', name: 'Andrew Boyton' },
-                    areaServed: { '@type': 'City', name: 'Leamington Spa' },
+                    areaServed: AREA_SERVED,
                     url: 'https://andrewboyton.com/services'
                 })}</script>
             </JsonLd>
@@ -199,6 +201,7 @@ const ServicesPage = () => {
                 </div>
             </section>
             <BookIntroBanner />
+            <LocalArea />
         </div>
     );
 };

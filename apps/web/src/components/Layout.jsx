@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { Menu, X, ChevronDown, Phone, MessageCircle } from 'lucide-react';
 import { QUALIFICATIONS } from '@/data';
 import { openCookiePreferences } from '@/lib/cookie-consent';
-import { CONTACT, ADDRESS } from '@/config/site';
+import { CONTACT, ADDRESS, AREAS_LINE } from '@/config/site';
 import { SERVICES_MENU, FEES_LINK, BLOG_LINK, ABOUT_MENU, trackNav } from '@/config/navigation';
 import Img from '@/components/Img';
 
@@ -191,6 +191,7 @@ const Layout = ({
                             <li className="flex items-start gap-2.5 text-primary-foreground/60">
                                 <span className="mt-0.5 text-accent">✦</span> {ADDRESS.line}
                             </li>
+                            <li className="pl-6 text-sm text-primary-foreground/60">{AREAS_LINE}</li>
                             <li className="pl-6">
                                 <Link to="/leamington-spa-counselling" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors">Counselling in Leamington Spa</Link>
                             </li>

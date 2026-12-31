@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import LocalArea from '@/components/LocalArea';
 import { Link, useNavigate } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Phone, Mail, MapPin, CheckCircle2, Loader2, Send, AlertCircle, ShieldCheck, Users, HeartHandshake, Eye, MessageSquare, Sparkles, CalendarDays } from 'lucide-react';
@@ -407,6 +408,7 @@ const GroupTherapyPage = () => {
                     </div>
                 </div>
             </section>
+            <LocalArea />
         </div>;
 };
 export default GroupTherapyPage;

@@ -1,4 +1,5 @@
 import React from 'react';
+import LocalArea from '@/components/LocalArea';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, Video, Clock, Wifi, Shield, Phone, Calendar, Mail, MapPin } from 'lucide-react';
@@ -304,6 +305,7 @@ const OnlineTherapyPage = () => (
                 </div>
             </div>
         </section>
+        <LocalArea online />
     </div>
 );
 
