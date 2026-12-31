@@ -194,7 +194,7 @@ const CouplesTherapyPage = () => (
                         made, whether that means healing the relationship or parting ways with dignity.
                     </p>
                     <div className="mt-9 flex flex-wrap gap-4">
-                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
+                        <Link to="/contact#enquiry-form" state={{ service: 'Couples counselling' }} className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors">
@@ -278,7 +278,7 @@ const CouplesTherapyPage = () => (
                     Couples counselling does not promise a particular outcome. It gives you both a fair, structured space to understand what is happening and decide what you want.{' '}
                     <Link to="/fees" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">See fees</Link>{' '}
                     or{' '}
-                    <Link to="/contact" className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">Book a free initial conversation</Link>.
+                    <Link to="/contact#enquiry-form" state={{ service: 'Couples counselling' }} className="text-primary underline decoration-accent/60 underline-offset-4 hover:text-accent transition-colors">Book a free initial conversation</Link>.
                 </p>
             </div>
         </section>
@@ -591,7 +591,7 @@ const CouplesTherapyPage = () => (
                         fit. Send a message and Andrew will reply personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
+                        <Link to="/contact#enquiry-form" state={{ service: 'Couples counselling' }} className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">

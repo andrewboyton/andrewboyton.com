@@ -89,7 +89,7 @@ const Layout = ({
                                 </div>
                             </div>)}
 
-                        <Link to="/contact" onClick={() => trackNav('header', { to: '/contact', label: 'Book a free initial conversation' })} className="rounded-none bg-accent px-4 xl:px-5 py-2.5 text-[11px] xl:text-[12px] tracking-[0.08em] xl:tracking-[0.18em] whitespace-nowrap uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
+                        <Link to="/contact#enquiry-form" onClick={() => trackNav('header', { to: '/contact', label: 'Book a free initial conversation' })} className="rounded-none bg-accent px-4 xl:px-5 py-2.5 text-[11px] xl:text-[12px] tracking-[0.08em] xl:tracking-[0.18em] whitespace-nowrap uppercase text-white font-semibold hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
                             Book a free initial conversation
                         </Link>
                     </nav>
@@ -102,7 +102,7 @@ const Layout = ({
 
                 {/* Mobile nav: the first step and contact options first, then collapsible sections */}
                 {open && <nav id="mobile-menu" aria-label="Main" className="lg:hidden border-t border-white/10 px-6 py-5 bg-primary max-h-[calc(100dvh-68px)] overflow-y-auto">
-                        <Link to="/contact" onClick={() => closeAndTrack('mobile', { to: '/contact', label: 'Book a free initial conversation' })} className="w-full inline-flex items-center justify-center bg-accent px-5 py-3 text-[12px] tracking-[0.12em] uppercase text-white font-semibold text-center">
+                        <Link to="/contact#enquiry-form" onClick={() => closeAndTrack('mobile', { to: '/contact', label: 'Book a free initial conversation' })} className="w-full inline-flex items-center justify-center bg-accent px-5 py-3 text-[12px] tracking-[0.12em] uppercase text-white font-semibold text-center">
                             Book a free initial conversation
                         </Link>
                         <div className="mt-3 grid grid-cols-2 gap-2 text-sm">

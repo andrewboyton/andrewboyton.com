@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import JsonLd from '@/components/JsonLd';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import BookIntroSection from '@/components/BookIntroSection';
 import { Phone, Mail, MessageCircle, FileText, MapPin, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { submitForm } from '@/lib/submit-form';
@@ -9,7 +9,8 @@ import { CONTACT, ADDRESS } from '@/config/site';
 
 const FIELD = 'w-full border border-input bg-card px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-accent/50';
 const LABEL = 'block text-[11px] uppercase tracking-widest text-muted-foreground mb-2';
-const SERVICES = ['Counselling', 'Psychotherapy', 'Couples counselling', 'Not sure yet', 'General Enquiry'];
+// Must match the Google Form's options (config/forms.ts).
+const SERVICES = ['Counselling', 'Psychotherapy', 'Couples counselling', 'Group therapy', 'Not sure yet', 'General enquiry'];
 const FORMATS = ['Leamington Spa', 'Online', 'Either'];
 
 const PHONE = CONTACT.phoneDisplay;
@@ -20,15 +21,28 @@ const MAP_QUERY = ADDRESS.line;
 
 const ContactPage = () => {
     const navigate = useNavigate();
+    const location = useLocation();
+    // A service page can pass the visitor's choice in link state (kept out of the URL and analytics).
+    const preselected = SERVICES.includes(location.state?.service) ? location.state.service : '';
     const [form, setForm] = useState({
         name: '',
         email: '',
         phone: '',
-        service: '',
+        service: preselected,
         format: '',
-        message: '',
-        source: ''
+        message: ''
     });
+
+    // Links to /contact#enquiry-form (header, service pages) land on the form itself.
+    useEffect(() => {
+        if (location.hash !== '#enquiry-form') return;
+        const el = document.getElementById('enquiry-form');
+        if (el) el.scrollIntoView({ block: 'start' });
+    }, [location.hash, location.key]);
+
+    useEffect(() => {
+        if (preselected) setForm(f => ({ ...f, service: preselected }));
+    }, [preselected]);
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
 
@@ -40,7 +54,7 @@ const ContactPage = () => {
         setError('');
         try {
             await submitForm({ kind: 'enquiry', ...form });
-            goToThankYou(navigate, { formName: 'Contact enquiry', kind: 'enquiry', service: form.service });
+            goToThankYou(navigate, { formName: 'Contact enquiry', kind: 'enquiry' });
         } catch (err) {
             setError(`Something went wrong sending your enquiry. Please try again or email ${CONTACT.email}.`);
             setStatus('idle');
@@ -76,6 +90,14 @@ const ContactPage = () => {
                         you here, ask questions, and decide together whether working with me feels right.
                     </p>
                     <p className="mt-4 text-sm text-primary-foreground/60 leading-relaxed max-w-xl">Your free initial conversation: a 15-minute call, then a 30-minute session. No obligation to continue.</p>
+                    <div className="mt-9 flex flex-wrap items-center gap-4">
+                        <a href="#enquiry-form" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                            Request a free initial call <ArrowRight size={16} aria-hidden="true" />
+                        </a>
+                        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="site-btn border border-white/40 text-primary-foreground hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
+                            Ask a question on WhatsApp <MessageCircle size={16} aria-hidden="true" />
+                        </a>
+                    </div>
                 </div>
             </section>
 
@@ -134,10 +156,10 @@ const ContactPage = () => {
             {/* Enquiry form */}
             <section id="enquiry-form" className="bg-background border-t border-border/60 scroll-mt-24">
                 <div className="mx-auto max-w-[56rem] px-6 sm:px-10 py-16">
-                    <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-4">Enquiry form</p>
-                    <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Send an enquiry</h2>
+                    <p className="text-[11px] uppercase tracking-[0.30em] text-accent mb-4">Initial call request</p>
+                    <h2 className="font-serif text-3xl sm:text-4xl text-primary leading-tight">Request your free initial call</h2>
                     <p className="mt-4 text-foreground/70 leading-relaxed max-w-xl">
-                        Share a few details and I&rsquo;ll be in touch personally to arrange your free
+                        Your name and email are all I need. I&rsquo;ll be in touch personally to arrange your free
                         initial conversation.
                     </p>
 
@@ -169,41 +191,37 @@ const ContactPage = () => {
                                         <input id="contact-phone" name="phone" type="tel" className={FIELD} value={form.phone} onChange={update('phone')} autoComplete="tel" />
                                     </div>
                                     <div>
-                                        <label htmlFor="contact-service" className={LABEL}>Are you interested in&hellip;</label>
-                                        <select id="contact-service" name="service" className={FIELD} required value={form.service} onChange={update('service')}>
-                                            <option value="">Select&hellip;</option>
+                                        <label htmlFor="contact-service" className={LABEL}>Are you interested in&hellip; <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                        <select id="contact-service" name="service" className={FIELD} value={form.service} onChange={update('service')}>
+                                            <option value="">Choose if you know&hellip;</option>
                                             {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
                                         </select>
                                     </div>
                                 </div>
                                 <div>
-                                    <label htmlFor="contact-format" className={LABEL}>In person or online?</label>
+                                    <label htmlFor="contact-format" className={LABEL}>In person or online? <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
                                     <select id="contact-format" name="format" className={FIELD} value={form.format} onChange={update('format')}>
                                         <option value="">Select&hellip;</option>
                                         {FORMATS.map((f) => <option key={f} value={f}>{f}</option>)}
                                     </select>
                                 </div>
                                 <div>
-                                    <label htmlFor="contact-message" className={LABEL}>Message <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
-                                    <textarea id="contact-message" name="message" rows={4} className={FIELD} value={form.message} onChange={update('message')} />
-                                    <p className="mt-2 text-xs text-muted-foreground">Share as much or as little as you like.</p>
-                                </div>
-                                <div>
-                                    <label htmlFor="contact-source" className={LABEL}>How did you hear about me? <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
-                                    <input id="contact-source" name="source" className={FIELD} value={form.source} onChange={update('source')} />
+                                    <label htmlFor="contact-message" className={LABEL}>Short message <span className="text-muted-foreground normal-case tracking-normal">(optional)</span></label>
+                                    <p id="contact-message-help" className="mb-3 text-sm text-foreground/70 leading-relaxed">
+                                        Your details are kept confidential and used only to arrange your call. You don&rsquo;t need to
+                                        share health details here; we can talk when we speak. Read the{' '}
+                                        <Link to="/privacy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">
+                                            privacy notice
+                                        </Link>.
+                                    </p>
+                                    <textarea id="contact-message" name="message" rows={4} className={FIELD} value={form.message} onChange={update('message')} aria-describedby="contact-message-help" />
                                 </div>
                                 {error && <p className="text-sm text-destructive">{error}</p>}
                                 <button type="submit" disabled={status === 'loading'} className="site-btn w-full bg-accent text-white hover:bg-accent/85 transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40">
-                                    {status === 'loading' ? <><Loader2 size={18} className="animate-spin" /> Sending&hellip;</> : 'Send enquiry'}
+                                    {status === 'loading' ? <><Loader2 size={18} className="animate-spin" /> Sending&hellip;</> : 'Request my free initial call'}
                                 </button>
                                 <p className="text-xs text-muted-foreground text-center">
-                                    Your details are kept confidential and used only to respond to your enquiry.
-                                </p>
-                                <p className="text-xs text-muted-foreground text-center">
-                                    Please don&rsquo;t include detailed personal or health information in this first message. Read the{' '}
-                                    <Link to="/privacy" className="text-accent underline decoration-accent/60 underline-offset-4 hover:text-accent/80 transition-colors">
-                                        privacy notice
-                                    </Link>.
+                                    I usually reply within one working day.
                                 </p>
                             </form>
                         )}

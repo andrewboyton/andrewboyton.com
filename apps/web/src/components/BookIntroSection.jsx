@@ -75,7 +75,7 @@ const BookIntroSection = ({ withEyebrow = true }) => (
             {/* Primary CTA + tel/email */}
             <div className="mt-10">
                 <Link
-                    to="/contact"
+                    to="/contact#enquiry-form"
                     className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
                 >
                     Book a free initial conversation <ArrowRight size={16} />

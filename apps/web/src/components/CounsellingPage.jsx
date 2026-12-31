@@ -140,7 +140,7 @@ const CounsellingPage = () => (
                         Face to face, close to Warwick and Kenilworth, or online.
                     </p>
                     <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-4">
-                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
+                        <Link to="/contact#enquiry-form" state={{ service: 'Counselling' }} className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             Book a free initial conversation
                         </Link>
                         <a href={CONTACT.telHref} className="site-btn border border-primary-foreground/30 text-primary-foreground hover:border-accent hover:text-accent transition-colors">
@@ -482,7 +482,7 @@ const CounsellingPage = () => (
                         personally, usually within one working day.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
-                        <Link to="/contact" className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
+                        <Link to="/contact#enquiry-form" state={{ service: 'Counselling' }} className="site-btn bg-accent text-white hover:bg-accent/85 transition-colors">
                             <Calendar size={14} /> Book a free initial conversation
                         </Link>
                         <a href={CONTACT.mailtoHref} className="site-btn border border-primary/30 text-primary hover:border-accent hover:text-accent transition-colors">

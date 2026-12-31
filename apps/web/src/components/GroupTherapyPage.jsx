@@ -172,7 +172,7 @@ const GroupTherapyPage = () => {
                             <a href="#enquire" className="site-btn bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
                                 Book a free initial conversation
                             </a>
-                            <Link to="/contact" className="site-btn border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+                            <Link to="/contact#enquiry-form" state={{ service: 'Group therapy' }} className="site-btn border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
                                 Ask a question
                             </Link>
                         </div>
