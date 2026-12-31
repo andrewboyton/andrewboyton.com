@@ -1,4 +1,6 @@
 import React from 'react';
+import { AREA_SERVED } from '@/config/site';
+import LocalArea from '@/components/LocalArea';
 import { Link, useParams } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import { ArrowRight, ArrowLeft, ExternalLink, Phone } from 'lucide-react';
@@ -89,7 +91,7 @@ const SpecialismPage = () => {
         serviceType: 'Counselling',
         ...(guide?.hero ? { image: `https://andrewboyton.com${guide.hero}` } : {}),
         provider: { '@type': 'Person', name: 'Andrew Boyton' },
-        areaServed: { '@type': 'City', name: 'Leamington Spa' },
+        areaServed: AREA_SERVED,
         url: `https://andrewboyton.com/specialisms/${item.slug}`
     };
     const breadcrumbSchema = item && {
@@ -313,6 +315,7 @@ const SpecialismPage = () => {
                     </div>
                 </div>
             </section>
+            <LocalArea />
         </div>
     );
 };

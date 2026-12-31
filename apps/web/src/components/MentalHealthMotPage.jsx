@@ -1,4 +1,5 @@
 import React from 'react';
+import LocalArea from '@/components/LocalArea';
 import { Link } from 'react-router';
 import JsonLd from '@/components/JsonLd';
 import {
@@ -511,6 +512,8 @@ const MentalHealthMotPage = () => {
                     </div>
                 </div>
             </section>
+
+            <LocalArea />
 
             {/* Sticky mobile book button */}
             <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-primary border-t border-white/10 px-5 py-3">

@@ -1,4 +1,5 @@
 import React from 'react';
+import LocalArea from '@/components/LocalArea';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 
@@ -192,6 +193,7 @@ const PackagesPage = () => {
 					</Link>
 				</div>
 			</section>
+		    <LocalArea />
 		</div>
 	);
 };

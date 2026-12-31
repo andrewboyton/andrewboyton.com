@@ -65,3 +65,19 @@ export const POSTAL_ADDRESS = {
 	postalCode: POSTCODE,
 	addressCountry: 'GB',
 } as const;
+
+/** Towns named on the site as easy to reach for face-to-face sessions. */
+export const NEARBY_TOWNS = ['Warwick', 'Kenilworth', 'Whitnash'] as const;
+
+/** One line used wherever the site says where sessions happen. */
+export const AREAS_LINE =
+	'Face to face in Leamington Spa, easy to reach from Warwick, Kenilworth and Whitnash. Online across the UK.';
+
+/** schema.org areaServed for face-to-face only services: Leamington Spa and the nearby towns. */
+export const LOCAL_AREA_SERVED = [
+	{ '@type': 'City', name: 'Leamington Spa' },
+	...NEARBY_TOWNS.map(name => ({ '@type': 'City', name })),
+];
+
+/** schema.org areaServed: the local towns, plus the UK for online sessions. */
+export const AREA_SERVED = [...LOCAL_AREA_SERVED, { '@type': 'Country', name: 'United Kingdom' }];
